@@ -2,6 +2,12 @@
 
 How to keep many values in order, reach any of them, and avoid the most common surprise in Python: two names for one list.
 
+After this lesson you can:
+
+- take any item or any part out of a list,
+- predict when a change made through one name shows up under another,
+- sort a list without losing the original.
+
 ## Lists
 
 ```python Reading a list
@@ -24,7 +30,21 @@ print(72 in marks)
 True
 ```
 
+::: lines
+marks = [55 | Five values between square brackets. Their positions are 0, 1, 2, 3 and 4
+print(marks[0] | The first item and the last one
+print(marks[1:3]) | Positions 1 and 2
+print(marks[:2] | Nothing before the colon means *from the start*. Nothing after it means *to the end*
+print(marks[::2]) | The third number is the step
+print(len(marks) | How many, the smallest, the largest, and the average: the sum divided by how many
+print(72 in marks) | Is there a 72 somewhere in the list?
+:::
+
 A [[slice]] is written `start:stop:step`. The start is included and the stop is not, so `marks[:2]` and `marks[2:]` fit together with nothing lost or repeated. NumPy and pandas use the same rule.
+
+::: check What is marks[1:4], and how many items does it have?
+`[80, 72, 91]`, three items: positions 1, 2 and 3. Because the end is left out, the length of a slice is end minus start, $4 - 1 = 3$.
+:::
 
 ```python Changing a list
 queue = ["Asha", "Ravi"]
@@ -43,6 +63,15 @@ print(queue)
 ['John', 'Aisha', 'Ravi'] removed Meena
 ['John', 'Aisha', 'Sara', 'Imran']
 ```
+
+::: lines
+queue.append | Adds one item at the end
+queue.insert | Puts an item at position 0. Everybody else moves back by one
+queue[1] = | Replaces what is at position 1. After John came first, that is Asha
+last = queue.pop() | Takes the last item out and hands it to you
+queue.extend | Adds each item of another list. `append` would have added that whole list as a *single* item
+queue.remove | Takes out the first item that equals “Ravi”
+:::
 
 ## Two names, one list
 
@@ -84,6 +113,16 @@ print(right)
 [[1, 0], [0, 0], [0, 0]]
 ```
 
+::: lines
+import copy | Makes a part of Python’s own library available
+grid = | A list that contains two lists: a small table with two rows
+shallow = … deep = | A shallow copy is a new outer list with the *same* rows in it. A deep copy also copies the rows
+grid[0][0] = 9 | Row 0, then position 0 in that row
+print(shallow) … print(deep) | The change shows in the shallow copy, because its first row is the same row
+row = … print(wrong) | `[row] * 3` repeats a tag, not a list. One change appears three times
+right = … print(right) | Here every round of the loop makes a fresh row. `_` is the usual name for a value nobody needs
+:::
+
 ## Sorting
 
 ```python Sorting without losing the original
@@ -107,6 +146,15 @@ print(marks)
 None
 [55, 72, 80]
 ```
+
+::: lines
+print(sorted(marks), marks) | A new, sorted list. The old one is unchanged
+reverse=True | Largest first
+students = | A list of pairs: a name and a mark
+print(sorted(students | Sort by what the function gives for each pair. `pair[1]` is the mark
+print(max(students | The same trick finds the pair with the highest mark
+print(marks.sort()) … print(marks) | This one sorts the list itself, and returns nothing: `None`
+:::
 
 `key` is a function applied to each item to decide its place. `lambda pair: pair[1]` is a small function without a name.
 
@@ -137,6 +185,14 @@ print(count, height * width)
 60000 784
 ```
 
+::: lines
+point = (3, 4) | A tuple, in round brackets
+x, y = point | Unpacking: the first part goes to `x`, the second to `y`
+x, y = y, x | The right side is worked out completely before the names move, so nothing is lost
+first, *rest | The star collects everything that is left over
+shape = … print(count | 60,000 pictures, each 28 points high and 28 wide, which makes 784 points per picture
+:::
+
 You will see tuples every day as the *shape* of an array.
 
 ## Common mistakes
@@ -152,10 +208,18 @@ Methods that change a list in place return `None`. That line sorts the list and 
 ## Try it yourself
 
 ```exercise
-{"id":"split","q":"You have a list of 250 examples. `train = data[:int(0.8 * len(data))]` and `test` is the rest. How many items are in `test`?","answer":50,"tolerance":0.1,"slips":[{"value":200,"say":"That is the training part."},{"value":49,"say":"Slices fit together exactly. Nothing is lost between [:200] and [200:]."}],"hints":["What is 0.8 × 250?","The rest starts at position 200 and goes to the end."],"solution":["`int(0.8 * 250)` is 200, so `train` has positions 0 to 199.","`data[200:]` has $250 - 200 = 50$ items."]}
+{"id":"reach","level":1,"q":"Given `marks = [4, 8, 15, 16, 23, 42]`, what is `marks[2] + marks[-1]`?","answer":57,"tolerance":0.001,"slips":[{"value":50,"say":"Counting starts at 0, so position 2 is the third item."},{"value":38,"say":"−1 is the last item, not the one before it."}],"hints":["Position 0 is 4. What is at position 2?","Position −1 is the last item."],"solution":["`marks[2]` is 15 and `marks[-1]` is 42.","$15 + 42 = 57$."]}
 ```
 
-In the notebook: given a list of marks, build a new list with each mark minus the average. Check that the new list sums to zero, or very nearly. Why only nearly?
+```exercise
+{"id":"split","level":2,"q":"You have a list of 250 examples. `train = data[:int(0.8 * len(data))]` and `test` is the rest. How many items are in `test`?","answer":50,"tolerance":0.1,"slips":[{"value":200,"say":"That is the training part."},{"value":49,"say":"Slices fit together exactly. Nothing is lost between [:200] and [200:]."}],"hints":["What is 0.8 × 250?","The rest starts at position 200 and goes to the end."],"solution":["`int(0.8 * 250)` is 200, so `train` has positions 0 to 199.","`data[200:]` has $250 - 200 = 50$ items."]}
+```
+
+```exercise
+{"id":"tags","level":3,"q":"Follow the tags: `a = [1, 2, 3]`, then `b = a`, then `c = a[:]`, then `b.append(4)` and `c.append(5)`. What is `sum(a) + sum(c)`?","answer":21,"tolerance":0.001,"slips":[{"value":17,"say":"`b` is a second name for the list `a`, so the 4 is in `a` as well."},{"value":30,"say":"`a[:]` makes a new list. The 5 goes only into `c`."},{"value":12,"say":"Both lists got one more item."}],"hints":["How many lists are there in memory? How many names?","`a` and `b` are one list, now 1, 2, 3, 4. `c` is another."],"solution":["`a` is `[1, 2, 3, 4]` with the sum 10.","`c` is `[1, 2, 3, 5]` with the sum 11.","$10 + 11 = 21$."]}
+```
+
+**A larger challenge.** In the notebook, given a list of marks, build a new list with each mark minus the average. Check that the new list sums to zero, or very nearly. Why only nearly?
 
 ## Check your understanding
 

@@ -123,4 +123,4 @@ flipper limit 202 bill limit 45
 
 - Which birds does the rule miss, and would a person have managed?
 - Does the rule work equally well on every island and for both sexes?
-- You have just grown a decision tree of depth two by hand. In Phase 3 a program will do it for you. Keep your score and compare.
+- You have just grown a decision tree of depth two by hand. In the lesson on [decision trees](#/learn/decision-trees) a program does it for you. Keep your score and compare.

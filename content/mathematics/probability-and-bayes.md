@@ -68,7 +68,7 @@ $$
 P(\text{spam}\mid\text{prize}) = \frac{0.080}{0.086}\approx 0.93
 $$
 
-A second word multiplies in another pair of numbers, *if* you assume words are independent within each class. That assumption is false and works surprisingly well. The method is called naive Bayes, and you will build it in Phase 3.
+A second word multiplies in another pair of numbers, *if* you assume words are independent within each class. That assumption is false and works surprisingly well. The method is called naive Bayes, and you will build it in [a lesson of its own](#/learn/naive-bayes).
 
 ## Build it from scratch
 

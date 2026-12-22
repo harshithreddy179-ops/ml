@@ -2,6 +2,12 @@
 
 How to turn a table people typed by hand into one a model can use, without inventing facts on the way.
 
+After this lesson you can:
+
+- find the faults that hide in a table typed by hand,
+- repair text, numbers and dates, and count what could not be read,
+- decide what to do about a gap, and leave a trace of your decision.
+
 ## Why does it matter?
 
 A model believes everything you give it. An age of 290 pulls the average up, “pune” and “Pune ” become two cities, and a duplicated customer counts twice. None of these raises an error.
@@ -49,7 +55,22 @@ print(df.to_string())
 5   Sara  Delhi  290.0 2024-03-09  1610.0
 ```
 
+::: lines
+raw = … """ | The file as text, so that you can see the faults: spaces, three spellings of Pune, a 30th of February, a comma inside a number
+df = pd.read_csv | `keep_default_na=False` leaves texts such as “n/a” as they are, so that we can watch the repair. Normally you leave it out
+print(df.dtypes | All five columns are text
+df["city"] = | Cut the spaces at both ends, then give every name a capital first letter
+df["age"] = … df["spend"] = | Turn text into numbers. In `spend` the comma of “1,610” has to go first
+df["joined"] = | Turn text into real dates, so that Python can calculate with them
+df = df.drop_duplicates() | Only now are the two rows of Ravi identical, and one of them goes
+print(df.to_string()) | `NaN` marks a missing number, `NaT` a missing date (*not a time*)
+:::
+
 `errors="coerce"` means *turn what you cannot read into a gap*. That is useful and dangerous. Always count the gaps before and after, because a column that suddenly has 400 of them was read with the wrong format.
+
+::: check Before the conversion a date column had 3 gaps, afterwards 412. What do you do?
+Look at the texts that failed, for example with `df.loc[converted.isna(), "joined"].unique()`. Very often a second format turns up, such as `05/01/2024` next to `2024-01-05`. The values are fine. The instruction for reading them was not.
+:::
 
 Notice the date “2024-02-30”. It looked fine as text. Only the conversion revealed that it does not exist.
 
@@ -79,6 +100,14 @@ print(df, "\nlimit", limit)
 4   NaN   1610         True 
 limit 685.0
 ```
+
+::: lines
+df = pd.DataFrame | Five customers with one impossible age and one unusual purchase
+df.loc[~df["age"].between | `~` means *not*. Where the age is not between 0 and 120, write a gap
+q1, q3 = | A quarter of the values lie below `q1`, and three quarters below `q3`
+limit = | A common rule of thumb: go one and a half times that distance beyond `q3`
+df["check_spend"] = | Mark the row for a person to look at. Nothing is deleted
+:::
 
 ## Gaps
 
@@ -115,6 +144,14 @@ print(s.ffill().tolist(), s.interpolate().tolist())
 [10.0, 10.0, 10.0, 16.0] [10.0, 12.0, 14.0, 16.0]
 ```
 
+::: lines
+df = pd.DataFrame | One age is missing, and one city
+df["age_missing"] = | First note where the gap was. Afterwards nobody could tell
+df["age"] = | Fill it with the median of the known ages
+df["city"] = | For text, an honest word of its own
+s = … print(s.ffill() | Two gaps in a row, filled in two ways
+:::
+
 `ffill` repeats the last known value and `interpolate` draws a straight line between known ones. Both make sense only when the rows are in time order.
 
 ## Check your work with code
@@ -136,10 +173,17 @@ print("all checks passed")
 all checks passed
 ```
 
+::: lines
+assert df["id"].is_unique | `assert` means: this has to be true, otherwise stop with an error
+between(0, 120).all() | `.all()` is true only if every row passes
+assert set(df["city"]) | Between sets, `<=` means *is contained in*. An unknown city would fail here
+df.notna().all().all() | The first `.all()` gives one answer per column, the second one for the whole table
+:::
+
 ## Common mistakes
 
 ::: mistake Filling gaps before splitting the data
-If the median is computed from all rows, the test rows have influenced the training rows. That is a small leak. Compute it on the training part and apply it to both. Phase 3 shows how to do this safely.
+If the median is computed from all rows, the test rows have influenced the training rows. That is a small leak. Compute it on the training part and apply it to both. The lesson [Getting columns ready](#/learn/preparing-features) shows how to do this safely.
 :::
 
 - **Overwriting the raw file.** Keep the original untouched, and keep the cleaning in a script that can be run again.
@@ -149,10 +193,18 @@ If the median is computed from all rows, the test rows have influenced the train
 ## Try it yourself
 
 ```exercise
-{"id":"median","q":"The ages are 23, 31, gap, 27, 290, 35. You blank the 290 and then fill both gaps with the median of the rest. What value do you fill in?","answer":29,"tolerance":0.01,"slips":[{"value":31,"say":"That is the median with 290 still included. Blank it first."},{"value":27,"say":"With four values, the median is halfway between the middle two."}],"hints":["Four ages are left: 23, 27, 31, 35.","The middle two are 27 and 31."],"solution":["After blanking, the known ages are 23, 27, 31, 35.","The median is $(27+31)/2 = 29$. In the other order you would have filled in 31."]}
+{"id":"coerce","level":1,"q":"A column holds the texts \"410\", \"1,610\", \"n/a\", \"\" and \"520\". You run `pd.to_numeric(column, errors=\"coerce\")` without touching the commas. How many gaps does the result have?","answer":3,"tolerance":0.001,"slips":[{"value":2,"say":"The comma makes \"1,610\" unreadable as well."},{"value":1,"say":"Empty text and \"n/a\" both become gaps."}],"hints":["Which of these texts would `float` accept?","Only \"410\" and \"520\"."],"solution":["\"410\" and \"520\" are read.","\"1,610\", \"n/a\" and \"\" are not, so there are 3 gaps. One of them was a perfectly good number."]}
 ```
 
-In the notebook: the penguin table has 11 birds with no recorded sex. Look at their other measurements. Would you drop, fill, or keep them as “unknown”? Write one sentence defending your choice.
+```exercise
+{"id":"median","level":2,"q":"The ages are 23, 31, gap, 27, 290, 35. You blank the 290 and then fill both gaps with the median of the rest. What value do you fill in?","answer":29,"tolerance":0.01,"slips":[{"value":31,"say":"That is the median with 290 still included. Blank it first."},{"value":27,"say":"With four values, the median is halfway between the middle two."}],"hints":["Four ages are left: 23, 27, 31, 35.","The middle two are 27 and 31."],"solution":["After blanking, the known ages are 23, 27, 31, 35.","The median is $(27+31)/2 = 29$. In the other order you would have filled in 31."]}
+```
+
+```exercise
+{"id":"why","level":3,"q":"Of 200 customers, 160 tell you their income, and the average is 50 (thousand). You fill the 40 gaps with that average. In truth, those 40 earn 90 on average. By how much is the average of your repaired column too low?","answer":8,"tolerance":0.01,"slips":[{"value":40,"say":"That is the difference between the two groups. Only 40 of the 200 are in the second one."},{"value":58,"say":"That is the true average. How far is it from the average of your column?"}],"hints":["After filling, the average is still 50.","The true total is 160 × 50 + 40 × 90."],"solution":["True average: $(160 \\times 50 + 40 \\times 90) / 200 = 11600 / 200 = 58$.","Your column says 50, so it is $58 - 50 = 8$ too low. No formula can see this from the table. You have to ask why the values are missing."]}
+```
+
+**A larger challenge.** In the notebook: the penguin table has 11 birds with no recorded sex. Look at their other measurements. Would you drop, fill, or keep them as “unknown”? Write one sentence defending your choice.
 
 ## Check your understanding
 

@@ -4,6 +4,12 @@ How to load a table, look at it, and pick out the rows and columns you want. [[p
 
 The table is real: 344 penguins measured near Palmer Station in Antarctica, collected by Dr Kristen Gorman and published by Horst, Hill and Gorman.
 
+After this lesson you can:
+
+- check a new table for size, types and gaps in a minute,
+- choose rows by a condition and columns by name,
+- add, change and sort columns without a loop.
+
 ## Look before you touch
 
 ```python First minutes with a new table
@@ -13,16 +19,21 @@ URL = "https://raw.githubusercontent.com/harshithreddy179-ops/ml/main/assets/dat
 df = pd.read_csv(URL)
 
 print(df.shape)
-print(df.head(3).to_string())
+print(df.head(3).T)      # .T lays the table on its side
 print(df.dtypes)
 ```
 
 ```output
 (344, 8)
-  species     island  bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g     sex  year
-0  Adelie  Torgersen            39.1           18.7              181.0       3750.0    male  2007
-1  Adelie  Torgersen            39.5           17.4              186.0       3800.0  female  2007
-2  Adelie  Torgersen            40.3           18.0              195.0       3250.0  female  2007
+                           0          1          2
+species               Adelie     Adelie     Adelie
+island             Torgersen  Torgersen  Torgersen
+bill_length_mm          39.1       39.5       40.3
+bill_depth_mm           18.7       17.4       18.0
+flipper_length_mm      181.0      186.0      195.0
+body_mass_g           3750.0     3800.0     3250.0
+sex                     male     female     female
+year                    2007       2007       2007
 species                  str
 island                   str
 bill_length_mm       float64
@@ -33,6 +44,15 @@ sex                      str
 year                   int64
 dtype: object
 ```
+
+::: lines
+import pandas as pd | Load pandas. Its usual short name is `pd`
+URL = | The address of a [[csv|CSV]] file: a table as plain text, with commas between the values
+df = pd.read_csv(URL) | Read it into a table. `df` is short for DataFrame
+print(df.shape) | 344 rows and 8 columns
+print(df.head(3).T) | The first three penguins. Without `.T` each penguin is a row, which is how the table really looks, but eight columns do not fit on a phone
+print(df.dtypes) | The type of each column: `str` is text, `float64` a decimal number, `int64` a whole number
+:::
 
 ```python What is in it, and what is missing
 import pandas as pd
@@ -71,7 +91,17 @@ year                  0
 dtype: int64
 ```
 
+::: lines
+describe() | How many values, their mean, their spread (`std`), the smallest and the largest. The line 25% says: a quarter of the penguins are lighter than this
+value_counts() | How often each value occurs, most frequent first
+df.isna().sum() | `isna` marks every empty cell, and `sum` counts the marks in each column
+:::
+
 Do this every time: size, a few rows, types, ranges, gaps. Five minutes here save hours later.
+
+::: check The table has 344 rows, but the count for body mass is 342. What does its mean of 4,201.8 describe?
+The 342 penguins that were weighed. pandas leaves gaps out of the calculation without saying so. With two gaps in 344 that changes nothing. With 200 gaps it would matter a lot *which* penguins were not weighed.
+:::
 
 ## Series and DataFrame
 
@@ -98,6 +128,14 @@ dtype: int64
 0  Asha      5         60
 1  Ravi      2         36
 ```
+
+::: lines
+marks = pd.Series | Three marks with a name for each
+print(marks["Ravi"] | Ask by label. `idxmax` gives the label of the largest value
+print(marks[marks > 60]) | The mask works as in NumPy, and the labels come along
+df = pd.DataFrame | A table from a dictionary: the keys become column names
+df["predicted"] = | A new column, calculated from another one for all rows at once
+:::
 
 Arithmetic between two Series matches **labels**, not positions. That prevents many silent mistakes, and it produces `NaN`, “not a number”, where a label is missing on one side.
 
@@ -139,6 +177,14 @@ print(df[df["island"].isin(["Dream", "Biscoe"])].shape)
 (292, 8)
 ```
 
+::: lines
+heavy = | Two conditions joined with `&`: the species is Gentoo, and the bird weighs more than 6 kg
+print(heavy[["species" | Two pairs of brackets: the outer ones select, the inner ones are a list of column names
+print(df.loc[0:2 | By label. Rows 0 to 2 and the columns from species to bill length, ends included
+print(df.iloc[0:2 | By position. The first two rows and the first two columns
+isin( | Penguins from one of these two islands
+:::
+
 Watch the ends. `loc` slices by label and **includes** the end. `iloc` slices by position and leaves it out, like everything else in Python.
 
 ## Adding, changing, sorting
@@ -157,7 +203,7 @@ df = df.rename(columns={"bill_length_mm": "bill"}).drop(columns=["year"])
 print(list(df.columns))
 
 df.loc[df["island"] == "Torgersen", "island"] = "Torgersen Island"
-print(df["island"].unique())
+print(list(df["island"].unique()))
 ```
 
 ```output
@@ -166,10 +212,16 @@ print(df["island"].unique())
 185  Gentoo     6.05
 269  Gentoo     6.00
 ['species', 'island', 'bill', 'bill_depth_mm', 'flipper_length_mm', 'body_mass_g', 'sex', 'mass_kg', 'long_bill']
-<StringArray>
 ['Torgersen Island', 'Biscoe', 'Dream']
-Length: 3, dtype: str
 ```
+
+::: lines
+df["mass_kg"] = … df["long_bill"] = | Two new columns: one with numbers, one with true or false
+sort_values | Heaviest first. Then only two columns, and only three rows
+df = df.rename | Change the name of one column and leave another one out. The result has to be stored again
+df.loc[df["island"] | Choose the rows, choose the column, and set a new value: all in one step
+print(list(df["island"].unique())) | Every value that occurs, once
+:::
 
 To change some cells, use **one** `df.loc[rows, column] = value`. Since pandas 3, the older habit `df[rows][column] = value` changes a temporary copy and your table stays as it was.
 
@@ -186,10 +238,18 @@ To change some cells, use **one** `df.loc[rows, column] = value`. Since pandas 3
 ## Try it yourself
 
 ```exercise
-{"id":"iloc","q":"A DataFrame has index labels 10, 20, 30, 40, 50. How many rows does `df.loc[20:40]` return?","answer":3,"tolerance":0.1,"slips":[{"value":2,"say":"With loc the end label is included."},{"value":20,"say":"These are labels, not a count."}],"hints":["loc works with labels.","Labels 20, 30 and 40."],"solution":["`loc` includes both ends: labels 20, 30 and 40, so 3 rows. `df.iloc[1:3]` would give 2."]}
+{"id":"gaps","level":1,"q":"A table has 344 rows. `df[\"sex\"].count()` gives 333. How many values are missing in that column?","answer":11,"tolerance":0.001,"slips":[{"value":333,"say":"That is how many are there."}],"hints":["`count` counts the values that are not missing."],"solution":["$344 - 333 = 11$ penguins have no recorded sex."]}
 ```
 
-In the notebook: which island has the most female Adelie penguins, and what is the lightest penguin of each species?
+```exercise
+{"id":"iloc","level":2,"q":"A DataFrame has index labels 10, 20, 30, 40, 50. How many rows does `df.loc[20:40]` return?","answer":3,"tolerance":0.1,"slips":[{"value":2,"say":"With loc the end label is included."},{"value":20,"say":"These are labels, not a count."}],"hints":["loc works with labels.","Labels 20, 30 and 40."],"solution":["`loc` includes both ends: labels 20, 30 and 40, so 3 rows. `df.iloc[1:3]` would give 2."]}
+```
+
+```exercise
+{"id":"align","level":3,"q":"Given `a = pd.Series([1, 2, 3], index=[\"x\", \"y\", \"z\"])` and `b = pd.Series([10, 20, 30], index=[\"y\", \"z\", \"w\"])`, what is `(a + b).sum()`? Gaps are left out of the sum.","answer":35,"tolerance":0.001,"slips":[{"value":66,"say":"That adds by position. pandas matches the labels."},{"value":45,"say":"Look at the labels again: a has 2 at y, and b has 10 at y."}],"hints":["Only y and z occur in both.","x and w find no partner and become NaN."],"solution":["At y: $2 + 10 = 12$. At z: $3 + 20 = 23$. At x and w there is a gap.","$12 + 23 = 35$."]}
+```
+
+**A larger challenge.** In the notebook, find out which island has the most female Adelie penguins, and what the lightest penguin of each species weighs.
 
 Then try the [penguin laboratory](#/playground/explorer) and look for a surprise.
 

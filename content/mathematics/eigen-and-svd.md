@@ -4,7 +4,7 @@ Which directions a matrix leaves alone, and how to take *any* matrix apart into 
 
 ## Why does it matter?
 
-Data with 500 columns rarely contains 500 independent facts. Finding the few directions that carry most of the information is an eigenvector problem. You will use it in Phase 3 to flatten many dimensions into two, and it is the reason a photograph can shrink to a tenth of its size and still be recognised.
+Data with 500 columns rarely contains 500 independent facts. Finding the few directions that carry most of the information is an eigenvector problem. You will use it in the lesson on [principal components](#/learn/pca) to flatten many dimensions into two, and it is the reason a photograph can shrink to a tenth of its size and still be recognised.
 
 ## The idea in plain words
 

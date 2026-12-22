@@ -2,6 +2,12 @@
 
 How to hold thousands of numbers in one object and work on all of them at once. [[numpy|NumPy]] arrays are the shared language of the Python data world: pandas, scikit-learn and PyTorch all speak it.
 
+After this lesson you can:
+
+- make an array and read its shape,
+- calculate with all items at once, and select some with a condition,
+- summarise a table down its columns or across its rows.
+
 ## Why does it matter?
 
 A Python list can hold anything, so Python must check every item before adding it to another. A NumPy array holds one type in one solid block of memory, and hands the whole job to fast compiled code. For a million numbers the difference is usually tens of times. You will write less, too, because loops disappear.
@@ -32,6 +38,16 @@ int64 float64
  [ 8  9 10 11]]
 ```
 
+::: lines
+import numpy as np | Load NumPy. Everybody shortens the name to `np`
+a = … m = | An array made from a list, and a table made from a list of lists
+print(a.shape | The shape, the number of axes, the number of items. `(3,)` is how Python writes a tuple with one number
+print(a.dtype | Whole numbers stay whole. A single decimal is enough to make all items decimal
+np.zeros | A table full of zeros. The inner brackets are its shape: 2 rows, 3 columns
+np.arange(0, 10, 3) | `arange` works like `range`. `linspace` gives five evenly spaced values, both ends included
+reshape(3, 4) | The numbers 0 to 11, poured row by row into 3 rows of 4
+:::
+
 The [[shape]] is the most important fact about an array. `(2, 3)` means 2 rows and 3 columns. An array of 60,000 grey pictures of 28 by 28 pixels has shape `(60000, 28, 28)`.
 
 The [[dtype]] is the type shared by every item. Whole numbers default to 64-bit integers and decimals to 64-bit floats. Deep learning mostly uses `float32`, which takes half the memory.
@@ -53,6 +69,12 @@ print(small + np.uint8(10))    # 8 bits stop at 255, then start again
 [4.5 1.  1.5]
 [4]
 ```
+
+::: lines
+a[0] = 9.7 | The decimals are cut off, without a warning
+a.astype(float) | A new array that can hold decimals
+small = … print(small | `uint8` holds whole numbers from 0 to 255, the usual type for pixels. $250 + 10$ goes past the end, starts again at 0 and arrives at 4
+:::
 
 The last line is a true story from image processing. Convert pixels to floats before doing arithmetic.
 
@@ -79,7 +101,19 @@ print(np.where(marks >= 60, "pass", "fail"))
 ['fail' 'pass' 'pass' 'pass']
 ```
 
+::: lines
+print(marks + 5) … print(marks / 100) | The calculation happens to every item
+print(marks >= 75) | So does the question. One true or false per item
+print(marks[marks >= 75]) | The answers used as a filter: keep the items where it says true
+print((marks >= 60) & | Both conditions, item by item. Each needs its own brackets
+np.where | For every item: the first value if the condition is true, otherwise the second
+:::
+
 `marks >= 75` gives an array of true and false, called a [[mask]]. Using it as an index keeps only the true positions. Combine masks with `&`, `|` and `~`, with brackets round each part. The words `and` and `or` do not work here.
+
+::: check How do you count the students with at least 60, without a loop?
+`(marks >= 60).sum()`. True counts as 1 and false as 0, so the sum of a mask is a count: 3. And `(marks >= 60).mean()` is the *share*, 0.75.
+:::
 
 ## Picking parts out
 
@@ -106,6 +140,14 @@ print(a[[0, 3]])          # chosen rows
  [15 16 17 18 19]]
 ```
 
+::: lines
+a = np.arange(20) | The numbers 0 to 19 in 4 rows of 5
+print(a[1, 2] | Row 1, column 2. Then the last row and the last column
+print(a[:, 1]) | All rows, column 1
+print(a[1:3, 2:]) | Rows 1 and 2, and the columns from 2 to the end
+print(a[[0, 3]]) | A list of positions picks exactly these rows
+:::
+
 ::: idea A slice is a view
 A slice of an array is a window onto the same memory, not a copy. Change the window and the original changes. Write `.copy()` when you want independence.
 :::
@@ -122,6 +164,12 @@ print(a, copy)
 ```output
 [100   1   2   3   4   5] [0 1 2]
 ```
+
+::: lines
+view, copy = | The same three items, once as a window and once as a real copy
+view[0] = 100 | Write through the window
+print(a, copy) | The original has changed, the copy has not
+:::
 
 ## Summaries, along an axis
 
@@ -145,6 +193,15 @@ print(m.std().round(2))
 11.76
 ```
 
+::: lines
+m = np.array([[55 … [90, 60 | Two students in rows, three tests in columns
+print(m.sum() | All six numbers together
+print(m.mean(axis=0)) | Walk down the rows: one mean for each test
+print(m.mean(axis=1)) | Walk along the columns: one mean for each student
+print(m.max(axis=1) | The best mark of each student, and the *position* where it stands
+print(m.std() | The [[standard-deviation]]: how far the marks typically lie from their mean
+:::
+
 `axis` names the axis that **disappears**. The shape is `(2, 3)`, so `axis=0` removes the 2 and leaves 3 answers.
 
 ## Text and sets
@@ -167,6 +224,13 @@ print(np.intersect1d(a, b), np.union1d(a, b), np.setdiff1d(a, b), np.isin(a, b))
 [3] [1 2 3 4] [1 2] [False False  True  True]
 ```
 
+::: lines
+city = | Three spellings of two cities
+clean = | From the inside out: cut the spaces, then write everything in small letters
+np.unique | Every value once, and how often it occurs
+np.intersect1d | In both, in either, only in the first. `isin` asks for each item of `a` whether it is also in `b`
+:::
+
 ## Common mistakes
 
 ::: mistake Reading axis the wrong way round
@@ -180,10 +244,18 @@ print(np.intersect1d(a, b), np.union1d(a, b), np.setdiff1d(a, b), np.isin(a, b))
 ## Try it yourself
 
 ```exercise
-{"id":"batch","q":"`images` has shape `(500, 28, 28)`. What is `images.reshape(500, -1).shape[1]`?","answer":784,"tolerance":0.1,"slips":[{"value":56,"say":"The two lengths multiply, they do not add."},{"value":28,"say":"Both remaining axes are folded into one."}],"hints":["The total number of items must stay the same.","Each image has 28 × 28 values."],"solution":["$28 \\times 28 = 784$. This flattening is exactly what a simple classifier needs: one row per picture."]}
+{"id":"cell","level":1,"q":"What is `np.arange(12).reshape(3, 4)[1, 2]`?","answer":6,"tolerance":0.001,"slips":[{"value":9,"say":"Rows come first: row 1, column 2."},{"value":1,"say":"Counting starts at 0, for rows and for columns."}],"hints":["The rows are 0 to 3, then 4 to 7, then 8 to 11.","Row 1 is the second one: 4, 5, 6, 7."],"solution":["Row 1 holds 4, 5, 6 and 7. Its column 2 is 6."]}
 ```
 
-In the notebook: make a table of 5 students and 3 tests with `np.random.default_rng(0).integers(40, 100, (5, 3))`. Find each student’s average, the hardest test, and the students above the overall average, without writing a loop.
+```exercise
+{"id":"batch","level":2,"q":"`images` has shape `(500, 28, 28)`. What is `images.reshape(500, -1).shape[1]`?","answer":784,"tolerance":0.1,"slips":[{"value":56,"say":"The two lengths multiply, they do not add."},{"value":28,"say":"Both remaining axes are folded into one."}],"hints":["The total number of items must stay the same.","Each image has 28 × 28 values."],"solution":["$28 \\times 28 = 784$. This flattening is exactly what a simple classifier needs: one row per picture."]}
+```
+
+```exercise
+{"id":"above","level":3,"q":"With `m = np.array([[55, 80, 72], [90, 60, 75]])`, what is `(m > m.mean()).sum()`?","answer":3,"tolerance":0.001,"slips":[{"value":4,"say":"One of the marks is exactly the mean, and 72 is not greater than 72."},{"value":245,"say":"That adds the marks themselves. The brackets hold true and false, and each true counts as 1."}],"hints":["The six marks add up to 432.","The mean is 72. Which marks are greater?"],"solution":["The mean is $432 / 6 = 72$.","80, 90 and 75 are greater, so the mask has three trues, and the sum is 3."]}
+```
+
+**A larger challenge.** In the notebook, make a table of 5 students and 3 tests with `np.random.default_rng(0).integers(40, 100, (5, 3))`. Find each student’s average, the hardest test, and the students above the overall average, without writing a loop.
 
 ## Check your understanding
 

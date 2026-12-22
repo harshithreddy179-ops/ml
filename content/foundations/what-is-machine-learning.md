@@ -4,6 +4,12 @@ What people mean when they say a machine *learns*. By the end you will have writ
 
 You need no mathematics beyond counting.
 
+After this lesson you can:
+
+- explain to a friend what “the machine learns” means, without magic words,
+- use the words feature, label, model and loss correctly,
+- find the best cut-off for a handful of examples by hand and with ten lines of Python.
+
 ## Why does it matter?
 
 Every topic on this site, up to the systems behind modern chatbots, is a larger version of what you do in this lesson: make a guess, count how wrong it is, adjust, repeat. If this one idea is solid, the rest has something to stand on.
@@ -20,6 +26,10 @@ That works well when you can explain the rule. It fails when you cannot. Try wri
 |---|---|---|
 | Ordinary programming | Rules and data | Answers |
 | Machine learning | Data and answers | A rule |
+
+::: check A calculator adds two numbers. Has it learned to add?
+No. Somebody wrote the rule for adding and built it in. The calculator never saw examples, and it will not get better with use. Learning would mean: it gets pairs such as “2 and 3 give 5” and finds the rule itself.
+:::
 
 Three words you will meet everywhere:
 
@@ -57,6 +67,14 @@ $$
 \hat{y} = \begin{cases} 1 \ (\text{ripe}) & \text{if } x \ge c \\ 0 \ (\text{not ripe}) & \text{if } x < c \end{cases}
 $$
 
+::: symbols
+$x$ | x | the softness of a mango, the input
+$c$ | c | the cut-off, the one setting that can be learned
+$\hat{y}$ | y hat | what the rule says: 1 for ripe, 0 for not ripe
+$x \ge c$ | x is at least c | the condition: read the line as “1 if this is true”
+$\begin{cases} \ldots \end{cases}$ | either, or | look for the line whose condition is true and take the number in front of it
+:::
+
 The hat on $\hat{y}$, read “y hat”, means *predicted*. Plain $y$ is the true answer. Keeping them apart matters, because learning is all about the gap between them.
 
 Next, one number for how wrong a cut-off is. Go through all $n$ examples and count the disagreements:
@@ -65,6 +83,13 @@ $$
 \text{mistakes}(c) = \sum_{i=1}^{n} \begin{cases} 1 & \text{if } \hat{y}_i \ne y_i \\ 0 & \text{otherwise} \end{cases}
 $$
 
+::: symbols
+$\text{mistakes}(c)$ | mistakes of c | how many examples the rule gets wrong with this cut-off
+$\sum_{i=1}^{n}$ | sum over i from 1 to n | go through all $n$ examples, number 1, number 2 and so on, and add up
+$y_i$ | y i | the true answer of example number $i$
+$\ne$ | is not equal to | here: the rule and the truth disagree
+:::
+
 The symbol $\sum$ is a `for` loop that adds things up. A number like this, which measures how wrong a model is, is called a [[loss]].
 
 Learning is then one line:
@@ -72,6 +97,11 @@ Learning is then one line:
 $$
 c^* = \arg\min_{c}\ \text{mistakes}(c)
 $$
+
+::: symbols
+$c^*$ | c star | the best cut-off, the result of learning
+$\arg\min_c$ | arg min over c | the $c$ for which the following number is smallest
+:::
 
 “Arg min” means *the value of $c$ that makes this smallest*, as opposed to the smallest value itself.
 
@@ -126,7 +156,20 @@ mistakes on the examples: 1
 a new mango with softness 6 is ripe
 ```
 
+::: lines
+softness = … ripe     = | The examples: softness of five mangoes, and what we found when we cut them open. The first number of one list belongs to the first number of the other
+def predict … return 1 if | The model. It answers 1 for every mango that is at least as soft as the cut-off
+def mistakes … return wrong | The loss. `zip` takes one softness and one answer at a time. Each time the model disagrees with the truth, `wrong` goes up by 1
+best_cut, fewest = | Before the search there is no best cut-off yet. `float("inf")` means infinity, so the first try is certain to be better
+for step in … best_cut, fewest = cut | Learning: try 21 cut-offs, and remember one whenever it makes fewer mistakes than the best so far
+print("learned … print("a new | Show the result, then use it on a mango that was not among the examples
+:::
+
 Look at what is *not* in this code: the number 4.5. The program found it.
+
+::: check The rule uses 4.5. Would 4.2 have been just as good for these five mangoes?
+Yes. Between 4 and 5 there is no mango, so every cut-off in this gap gives the same answers. The program reports 4.5 because it tries steps of a half. The examples cannot tell us more.
+:::
 
 ## The same thing with a library
 
@@ -149,6 +192,13 @@ print("prediction for softness 6:", model.predict([[6]])[0])
 learned cut-off: 4.5
 prediction for softness 6: 1
 ```
+
+::: lines
+X = … y = | The same five mangoes. `X` needs double brackets, because a real table may have many columns per row
+model = | A decision tree that may ask only one question
+model.fit | The search for the best cut-off happens in here
+print("learned … print("prediction | Look inside the model, then ask it about softness 6. The answer 1 means ripe
+:::
 
 `fit` learns and `predict` uses what was learned. Almost every scikit-learn model follows this pattern.
 
@@ -178,10 +228,18 @@ It cannot recover information that is not in the data. It does not tell you *why
 ## Try it yourself
 
 ```exercise
-{"id":"cut","q":"Softness is 1, 3, 6, 8 and the labels are not ripe, ripe, not ripe, ripe. The cut-off is 5. How many mistakes does the rule make?","answer":2,"tolerance":0.001,"slips":[{"value":1,"say":"Close. Check both sides of the cut-off: the ones it calls ripe, and the ones it calls not ripe."}],"hints":["The rule says ripe for every softness of 5 or more. Write down its four answers first.","Its answers are: no, no, yes, yes. Compare them with the labels one by one."],"solution":["Predictions: no, no, yes, yes.","Labels: no, yes, no, yes.","They differ for softness 3 and softness 6, so there are **2** mistakes."]}
+{"id":"cut","level":1,"q":"Softness is 1, 3, 6, 8 and the labels are not ripe, ripe, not ripe, ripe. The cut-off is 5. How many mistakes does the rule make?","answer":2,"tolerance":0.001,"slips":[{"value":1,"say":"Close. Check both sides of the cut-off: the ones it calls ripe, and the ones it calls not ripe."}],"hints":["The rule says ripe for every softness of 5 or more. Write down its four answers first.","Its answers are: no, no, yes, yes. Compare them with the labels one by one."],"solution":["Predictions: no, no, yes, yes.","Labels: no, yes, no, yes.","They differ for softness 3 and softness 6, so there are **2** mistakes."]}
 ```
 
-A larger challenge: change the from-scratch program so the cut-offs it tries are the midpoints between neighbouring softness values. Why is it safe to skip everything in between?
+```exercise
+{"id":"best","level":2,"q":"Softness is 2, 3, 5, 6, 8, 9 and the labels are not ripe, not ripe, ripe, not ripe, ripe, ripe. What is the smallest number of mistakes that any cut-off can reach?","answer":1,"tolerance":0.001,"slips":[{"value":0,"say":"Look at the mangoes at 5 and 6. The softer one is the one that is *not* ripe. Can a single cut-off get both right?"},{"value":2,"say":"Try a cut-off of 4, and one of 7. Count again."}],"hints":["Try a cut-off in each gap: 4, then 5.5, then 7.","With 4, only the mango at 6 is wrong."],"solution":["Cut-off 4: ripe for 5, 6, 8, 9. Only 6 is wrong, so 1 mistake.","Cut-off 7: ripe for 8 and 9. Only 5 is wrong, also 1 mistake.","Zero is impossible: 5 is ripe and 6 is not, and a cut-off can only call the *softer* one ripe. The best is **1**."]}
+```
+
+```exercise
+{"id":"tries","level":3,"q":"Your rule now has two settings: a cut-off for softness and one for smell. You try 21 values for each setting, in every combination. How many combinations must the program check?","answer":441,"tolerance":0.001,"slips":[{"value":42,"say":"That would be right if you tried them one after the other. But each softness cut-off can be combined with each smell cut-off."}],"hints":["For one fixed softness cut-off there are 21 smell cut-offs.","And there are 21 softness cut-offs."],"solution":["$21 \\times 21 = 441$. With ten settings it would be $21^{10}$, more than sixteen trillion. This is why trying everything does not scale, and why the next lessons look for a direction instead."]}
+```
+
+**A larger challenge.** Change the from-scratch program so the cut-offs it tries are the midpoints between neighbouring softness values. Why is it safe to skip everything in between?
 
 ## Check your understanding
 

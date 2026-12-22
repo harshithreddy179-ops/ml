@@ -2,6 +2,12 @@
 
 How to read and write files, and what to do when something goes wrong. Real data is missing, misspelt or in the wrong folder, so this is not a side topic.
 
+After this lesson you can:
+
+- read an error message and find the line that caused it,
+- let a program survive bad values without hiding them,
+- write a text file, read it back, and read a CSV file safely.
+
 ## Reading an error
 
 ```text A traceback
@@ -14,6 +20,10 @@ ZeroDivisionError: division by zero
 ```
 
 Read it from the bottom. The last line is *what* happened. The lines above are *where*, with the innermost call last. Here `average` divided by zero, and it was line 9 that gave it an empty list. The fault is often in the caller.
+
+::: check The last line says KeyError: 'emial'. What probably happened?
+Python looked up the key `'emial'` in a dictionary and did not find it. Look closely at the spelling: it should be `'email'`. Most errors are this small. The message shows the exact text Python tried, so read it letter by letter.
+:::
 
 | Error | Usual cause |
 |---|---|
@@ -39,6 +49,13 @@ print([to_number(r) for r in rows])
 ```output
 [23.0, 31.5, None, None]
 ```
+
+::: lines
+try: … return float(text) | Try to turn the text into a number. If that works, the function is finished
+except ValueError: … return None | If it is impossible, come here instead and return `None`, “no value”
+rows = | Four pieces of text, two of them unusable
+print([to_number(r) | Apply the function to each. The bad ones do not stop the program
+:::
 
 When a line inside `try` fails, Python jumps straight to a matching `except`. Watch which lines are skipped:
 
@@ -70,6 +87,14 @@ skipped: mean() needs at least one value
 done with []
 ```
 
+::: lines
+if not values: … raise ValueError | An empty list counts as false. `raise` stops the function here and reports the problem
+for data in | Two tests: a normal list and an empty one
+try: … print(mean(data)) | May fail
+except ValueError as error: … print("skipped:" | Runs only after a failure. `error` holds the message
+finally: … print("done with" | Runs in both cases, whatever happened
+:::
+
 ## Files
 
 ```python Writing, then reading
@@ -94,6 +119,13 @@ Asha -> 80
 Ravi -> 55
 Meena -> absent
 ```
+
+::: lines
+from pathlib import Path … path = | A `Path` describes where a file is
+with open(path, "w" … f.write("Meena | Open for writing and write three lines. `\n` is the character that ends a line
+with open(path, encoding="utf-8") … print(name, "->", mark) | Open for reading. A file can be walked through line by line, like a list
+path.unlink() | Deletes the file again
+:::
 
 `with` closes the file even if an error happens half way. The letter says what you intend: `"r"` read, `"w"` write **and erase what was there**, `"a"` add to the end.
 
@@ -124,6 +156,16 @@ average 76.0 from 2 rows
 could not read: [(3, 'Ravi')]
 ```
 
+::: lines
+import csv, io | `csv` knows the rules for commas and quotation marks
+raw = | A small file as text. The city “Pune, MH” contains a comma, and Ravi has no mark
+good, bad = [], [] | Two empty lists, for what worked and for what did not
+for number, row in enumerate | `DictReader` uses the first line as names, so each row is a dictionary. Counting starts at 2, because line 1 of the file holds those names
+good.append(float | May fail, because `float("")` is impossible
+bad.append((number | Remember *where* it went wrong and for whom
+print("average" … print("could not read:" | The result, and next to it what it does not include
+:::
+
 Notice what the program does with the bad row. It does not crash, and it does not hide it. It counts and reports. `io.StringIO` makes text behave like an open file, which is handy for small tests.
 
 ## Common mistakes
@@ -139,10 +181,18 @@ Notice what the program does with the bad row. It does not crash, and it does no
 ## Try it yourself
 
 ```exercise
-{"id":"valid","q":"The column holds: \"12\", \" 7 \", \"3.5\", \"4,5\", \"\", \"1e2\". For how many of these does `float(text)` succeed?","answer":4,"tolerance":0.1,"slips":[{"value":3,"say":"Check \"1e2\" again. It is scientific notation for 100. Spaces at the ends are allowed too."},{"value":5,"say":"A decimal comma is not accepted, and neither is empty text."}],"hints":["float ignores spaces at both ends.","\"1e2\" is a valid way to write 100. \"4,5\" is not a Python number."],"solution":["\"12\", \" 7 \", \"3.5\" and \"1e2\" convert, giving 12, 7, 3.5 and 100.","\"4,5\" and \"\" raise a ValueError. The first may be a European decimal, which only a person can tell you."]}
+{"id":"flow","level":1,"q":"A list holds `[\"4\", \"x\", \"6\", \"\"]`. For each text, a program tries `total += int(text)`, and on a `ValueError` it runs `bad += 1`. Both start at 0. What is `total * 10 + bad` at the end?","answer":102,"tolerance":0.001,"slips":[{"value":101,"say":"Empty text cannot become a number either."},{"value":40,"say":"The loop goes on after an error, because it was caught."}],"hints":["Which of the four texts can become a whole number?","total is 4 + 6, and two texts fail."],"solution":["\"4\" and \"6\" work, so `total` is 10. \"x\" and \"\" fail, so `bad` is 2.","$10 \\times 10 + 2 = 102$."]}
 ```
 
-In the notebook: write a function that reads a file of one number per line and returns the numbers with a list of the line numbers it could not read.
+```exercise
+{"id":"valid","level":2,"q":"The column holds: \"12\", \" 7 \", \"3.5\", \"4,5\", \"\", \"1e2\". For how many of these does `float(text)` succeed?","answer":4,"tolerance":0.1,"slips":[{"value":3,"say":"Check \"1e2\" again. It is scientific notation for 100. Spaces at the ends are allowed too."},{"value":5,"say":"A decimal comma is not accepted, and neither is empty text."}],"hints":["float ignores spaces at both ends.","\"1e2\" is a valid way to write 100. \"4,5\" is not a Python number."],"solution":["\"12\", \" 7 \", \"3.5\" and \"1e2\" convert, giving 12, 7, 3.5 and 100.","\"4,5\" and \"\" raise a ValueError. The first may be a European decimal, which only a person can tell you."]}
+```
+
+```exercise
+{"id":"report","level":3,"q":"A file has 200 rows. In 8 of them the mark is missing, and in 2 it says “absent”. The other marks add up to 13,300. Your program skips what it cannot read. By how many points is the average too low if somebody counts the skipped rows as 0 instead?","answer":3.5,"tolerance":0.01,"slips":[{"value":70,"say":"That is the average over the readable rows. How far below it is the other one?"},{"value":66.5,"say":"That is the average with zeros. Compare it with the one over the readable rows."}],"hints":["Readable rows: 200 − 10.","Compare 13300 / 190 with 13300 / 200."],"solution":["Over the readable rows: $13300 / 190 = 70$.","With zeros for the ten others: $13300 / 200 = 66.5$.","The difference is $3.5$ points. A missing value is not a zero, and a program that treats it as one lies quietly."]}
+```
+
+**A larger challenge.** In the notebook, write a function that reads a file of one number per line and returns the numbers with a list of the line numbers it could not read.
 
 ## Check your understanding
 

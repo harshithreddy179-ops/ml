@@ -2,6 +2,12 @@
 
 How to look at a real problem and say which kind of machine learning fits it, or that none does. No code and no formulas are needed today. This is the skill that decides whether the rest of the work is worth doing.
 
+After this lesson you can:
+
+- ask the two questions that sort almost every machine learning problem,
+- tell regression from classification, even when the answer is made of digits,
+- turn a vague wish into a prediction that somebody can act on.
+
 ## Why does it matter?
 
 Most tools in this field answer one of a handful of questions. If you turn “we want happier customers” into “predict which customers will cancel next month”, there is a well-known set of methods waiting for you. If you cannot, no algorithm will help.
@@ -20,6 +26,10 @@ Ask two questions, in this order.
 
 - A number on a scale: [[regression]]. Minutes late, tonnes of rice, tomorrow’s temperature.
 - One of a few categories: [[classification]]. Spam or not, which of ten digits.
+
+::: check A weather service predicts “rain: yes or no”, and another predicts “millimetres of rain”. Same problem?
+The same sky, but two kinds of problem. Yes or no is a category, so the first is classification. Millimetres are a quantity on a scale, so the second is regression. *You* choose which one to ask for, and the choice depends on what you want to decide with it.
+:::
 
 ::: analogy Three ways to learn cooking
 With a teacher who tastes every dish and says what is right, you learn from answers. That is supervised learning.
@@ -61,6 +71,10 @@ A clinic says: “Many patients do not come to their appointments. Can AI help?�
 
 Step 4 catches more failed projects than any other. Step 5 catches most of the rest.
 
+::: check The clinic also stores “reminder call made: yes or no”. May the model use it?
+It depends on when it is known. If the ranking is made *before* the calls, this column does not exist yet for tomorrow’s patients, so it must not be used. Always imagine yourself at the moment of the decision, with only the facts that are on the table then.
+:::
+
 ## What machine learning cannot do
 
 - **Know what was never recorded.** If nobody wrote down the distance to the clinic, no method will recover it.
@@ -81,10 +95,18 @@ Step 4 catches more failed projects than any other. Step 5 catches most of the r
 ## Try it yourself
 
 ```exercise
-{"id":"rows","q":"A shop has 36 months of daily sales for 12 branches and wants to predict tomorrow’s sales in each branch. One row is one branch on one day. Using 30 days per month, how many rows are there?","answer":12960,"tolerance":0.5,"slips":[{"value":1080,"say":"That is the number of days. Each day has one row for every branch."},{"value":432,"say":"That is branch-months. The records are daily."}],"hints":["How many days are there in total?","36 × 30 days, and 12 rows for each day."],"solution":["$36 \\times 30 = 1080$ days.","$1080 \\times 12 = 12960$ rows. Saying what one row is comes before any modelling."]}
+{"id":"number","level":1,"q":"Here are six questions. How many of them are regression problems?\n(1) How warm will it be tomorrow at noon? (2) Is this mail spam? (3) How many minutes late will the train be? (4) Which of five products will a customer buy next? (5) What will this flat cost? (6) Which bus line does this passenger use?","answer":3,"tolerance":0.001,"slips":[{"value":4,"say":"Careful with the bus line. It has a number, but line 20 is not twice line 10. It is a name."},{"value":2,"say":"Look again for answers that are quantities: degrees, minutes, money."}],"hints":["Regression predicts a quantity on a scale.","Would it make sense to average two answers? Then it is a quantity."],"solution":["Degrees (1), minutes (3) and a price (5) are quantities, so there are 3 regression problems.","Spam (2), the product (4) and the bus line (6) are categories."]}
 ```
 
-Now take a problem from your own life or work. Write one sentence for each of the five steps in the worked example. If you get stuck at step 2, you have found the real task: collecting examples.
+```exercise
+{"id":"rows","level":2,"q":"A shop has 36 months of daily sales for 12 branches and wants to predict tomorrow’s sales in each branch. One row is one branch on one day. Using 30 days per month, how many rows are there?","answer":12960,"tolerance":0.5,"slips":[{"value":1080,"say":"That is the number of days. Each day has one row for every branch."},{"value":432,"say":"That is branch-months. The records are daily."}],"hints":["How many days are there in total?","36 × 30 days, and 12 rows for each day."],"solution":["$36 \\times 30 = 1080$ days.","$1080 \\times 12 = 12960$ rows. Saying what one row is comes before any modelling."]}
+```
+
+```exercise
+{"id":"rival","level":3,"q":"In a clinic, 20 out of 100 patients do not come. Reception can phone 20 people a day. The simple rule “phone those who missed their last appointment” reaches 9 of the 20. A model reaches 13. How many percentage points more of all missing patients does the model reach?","answer":20,"tolerance":0.01,"slips":[{"value":4,"say":"That is the number of patients. The question asks for the share of the 20 who do not come."},{"value":44.4,"say":"That is how much better the model is *relative to the rule*. The question asks for the difference between two shares."}],"hints":["The rule reaches 9 of 20, the model 13 of 20.","$9/20 = 45\\%$."],"solution":["The rule reaches $9/20 = 45\\%$, the model $13/20 = 65\\%$.","The difference is 20 percentage points. Without the simple rule as a rival, 65% would have been a number without a meaning."]}
+```
+
+**A larger challenge.** Take a problem from your own life or work. Write one sentence for each of the five steps in the worked example. If you get stuck at step 2, you have found the real task: collecting examples.
 
 ## Check your understanding
 

@@ -2,6 +2,12 @@
 
 What NumPy does when two arrays have different shapes, and how to multiply matrices. These two rules let you write a model’s prediction for a thousand examples in a single short line.
 
+After this lesson you can:
+
+- predict the shape of a result before you run the line,
+- standardise every column of a table without a loop,
+- tell `*` from `@`, and predict for a thousand examples in one line.
+
 ## The rule for unequal shapes
 
 Adding a number to an array works, though the number has no shape. NumPy behaves as if the number were copied into every cell. This is [[broadcasting]], and the full rule is short:
@@ -40,7 +46,18 @@ print(row.reshape(3, 1) * col)               # (3, 1) * (4,) is a times table
  [ 3  6  9 12]]
 ```
 
+::: lines
+X = np.array([[1.0 … [3.0, 700.0]]) | Three examples in rows, two features in columns
+print(X - X.mean(axis=0)) | The column means are 2 and 400. NumPy stretches them over all three rows, so each column loses its own mean
+print(X / X.sum(axis=1 | One total for each row, kept as a column. Every row is divided by its own total, so it adds up to 1
+row, col = … print(row.reshape(3, 1) | A column times a row. Both are stretched, and a full table appears
+:::
+
 `keepdims=True` keeps the summed axis with length 1, so the result still lines up with the rows. Without it, shape `(3,)` would be compared with the 2 columns and fail.
+
+::: check Do the shapes (8, 1, 6) and (7, 1) fit together, and what comes out?
+Yes. From the right: 6 and 1 give 6, then 1 and 7 give 7, then 8 meets nothing and stays. The result has the shape `(8, 7, 6)`.
+:::
 
 ## Standardising a table
 
@@ -49,6 +66,7 @@ This is [[feature-scaling|feature scaling]], one of the commonest steps in machi
 ```python Every column to mean 0 and spread 1
 import numpy as np
 
+np.set_printoptions(suppress=True)      # write 39345.1 and not 3.93e+04
 rng = np.random.default_rng(1)
 X = np.column_stack([rng.normal(35, 10, 500), rng.normal(40000, 9000, 500)])
 
@@ -58,9 +76,17 @@ print("after ", np.abs(Z.mean(axis=0)).round(6), Z.std(axis=0).round(6))
 ```
 
 ```output
-before [3.46000e+01 3.93451e+04] [9.1000e+00 9.4875e+03]
+before [   34.6 39345.1] [   9.1 9487.5]
 after  [0. 0.] [1. 1.]
 ```
+
+::: lines
+np.set_printoptions | How numbers are shown, not what they are
+rng = … X = | 500 invented people: an age around 35, and an income around 40,000. The two columns are put side by side
+Z = | Two stretches in one line: take away each column’s mean, then divide by each column’s spread
+print("before" | The two columns live on very different scales
+print("after " | Now both have mean 0 and spread 1
+:::
 
 ## Matrix multiplication
 
@@ -84,9 +110,16 @@ print(A @ np.array([10, 1]))
 [12 34]
 ```
 
+::: lines
+A = … B = | Two small matrices
+print(A * B) | Cell by cell: $1 \times 0$, $2 \times 1$, $3 \times 1$, $4 \times 0$
+print(A @ B) | Rows times columns. Top left: row (1, 2) and column (0, 1) give $1 \times 0 + 2 \times 1 = 2$
+print(A @ np.array([10, 1])) | Every row meets the vector: $1 \times 10 + 2 \times 1 = 12$, and $3 \times 10 + 4 \times 1 = 34$
+:::
+
 The inner lengths must agree: `(3, 2) @ (2, 4)` gives `(3, 4)`. The 2s meet and vanish.
 
-Here is why this matters. For a linear model, one example’s prediction is $w_1x_1 + w_2x_2 + b$. For all of them at once:
+Here is why this matters. A linear model multiplies each feature by a weight and adds a bias. With two features, one prediction is $w_1x_1 + w_2x_2 + b$, where the $x$ are the features, the $w$ their weights and $b$ is the bias. For all examples at once:
 
 ```python A thousand predictions in one line
 import numpy as np
@@ -104,6 +137,14 @@ print(pred.shape, np.isclose(pred[0], by_hand))
 ```output
 (1000,) True
 ```
+
+::: lines
+X = rng.normal | 1000 invented examples in rows, 3 features in columns
+w = … b = | One weight for each feature, and the bias
+pred = | Every row times the weights, plus the bias: 1000 predictions
+by_hand = | The first example calculated the long way
+print(pred.shape | `isclose` asks whether both are equal up to rounding
+:::
 
 A neural network layer is this same line, with a matrix in place of `w`.
 
@@ -128,6 +169,14 @@ print(again.integers(1, 7, size=5))
 [1 5 4 3 3]
 ```
 
+::: lines
+rng = np.random.default_rng(42) | A generator of random numbers, started with the seed 42
+print(rng.integers | Five throws of a die. The end, 7, is not included
+print(rng.normal | Three values from a bell curve with centre 0 and spread 1
+print(rng.permutation(6)) | The numbers 0 to 5 in a random order, useful for shuffling rows
+again = … print(again | A second generator with the same seed gives the same five throws
+:::
+
 The same [[random-seed|seed]] gives the same numbers, so an experiment can be repeated exactly. Always write the seed down.
 
 ## Common mistakes
@@ -150,6 +199,12 @@ print(((y.ravel() - pred) ** 2).mean())
 0.0
 ```
 
+::: lines
+y = … pred = | The same three numbers, once as a column and once flat
+print((y - pred).shape | `(3, 1)` and `(3,)` are stretched to `(3, 3)`, so every target meets every prediction
+print(((y.ravel() | `ravel` makes the column flat. Now each target meets its own prediction
+:::
+
 The prediction is perfect, yet the first line reports an error above zero.
 
 - **Reshaping when you meant to transpose.** `reshape` keeps the reading order and reflows it. `.T` swaps rows and columns.
@@ -158,10 +213,18 @@ The prediction is perfect, yet the first line reports an error above zero.
 ## Try it yourself
 
 ```exercise
-{"id":"axes","q":"`A` has shape `(64, 10)` and `W` has shape `(10, 32)`. How many numbers are in `A @ W`?","answer":2048,"tolerance":0.5,"slips":[{"value":20480,"say":"The inner 10 disappears."},{"value":320,"say":"That is the size of W."}],"hints":["The result has the outer lengths.","Shape (64, 32)."],"solution":["The 10s meet and vanish, so the shape is $(64, 32)$.","$64 \\times 32 = 2048$. In a network this is a batch of 64 examples going from 10 numbers to 32."]}
+{"id":"stretch","level":1,"q":"`A` has shape `(3, 4)` and `B` has shape `(4,)`. How many numbers are in `A + B`?","answer":12,"tolerance":0.001,"slips":[{"value":16,"say":"The arrays are not put together. B is stretched over the rows of A."},{"value":48,"say":"Stretching adds no new axis here: 4 meets 4, and 3 meets nothing."}],"hints":["Line the shapes up from the right.","The result has the shape (3, 4)."],"solution":["4 and 4 agree, and the missing length is stretched to 3.","The result has the shape `(3, 4)`, so $3 \\times 4 = 12$ numbers."]}
 ```
 
-In the notebook: given 5 points in a `(5, 2)` array, compute the `(5, 5)` table of distances between all pairs in one line. Hint: `P[:, None, :] - P[None, :, :]`.
+```exercise
+{"id":"axes","level":2,"q":"`A` has shape `(64, 10)` and `W` has shape `(10, 32)`. How many numbers are in `A @ W`?","answer":2048,"tolerance":0.5,"slips":[{"value":20480,"say":"The inner 10 disappears."},{"value":320,"say":"That is the size of W."}],"hints":["The result has the outer lengths.","Shape (64, 32)."],"solution":["The 10s meet and vanish, so the shape is $(64, 32)$.","$64 \\times 32 = 2048$. In a network this is a batch of 64 examples going from 10 numbers to 32."]}
+```
+
+```exercise
+{"id":"pairs","level":3,"q":"`P` has shape `(100, 1, 2)`: a hundred points. `Q` has shape `(1, 40, 2)`: forty others. How many numbers are in `((P - Q) ** 2).sum(axis=2)`?","answer":4000,"tolerance":0.5,"slips":[{"value":8000,"say":"That is the size before the sum. axis=2 disappears."},{"value":140,"say":"Every one of the 100 points meets every one of the 40."}],"hints":["The shape of P − Q is (100, 40, 2).","The sum removes the last axis."],"solution":["The lengths of 1 are stretched, so `P - Q` has the shape `(100, 40, 2)`.","The sum over the last axis leaves $(100, 40)$, which is $100 \\times 40 = 4000$ squared distances, one for every pair."]}
+```
+
+**A larger challenge.** In the notebook, given 5 points in a `(5, 2)` array, compute the `(5, 5)` table of distances between all pairs in one line. Hint: `P[:, None, :] - P[None, :, :]`.
 
 ## Check your understanding
 

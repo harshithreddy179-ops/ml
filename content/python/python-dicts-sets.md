@@ -2,6 +2,12 @@
 
 How to look something up by name instead of by position, and how to ask “have I seen this before?” without searching. Dictionaries hold most of the settings, records and counts in ML code.
 
+After this lesson you can:
+
+- store and look up values by name in a dictionary,
+- count things, and group them, in one pass,
+- use a set to remove repeats and to find what two groups share.
+
 ## Dictionaries
 
 ```python Keys and values
@@ -21,6 +27,14 @@ print(student.get("email", "not given"))
 False
 not given
 ```
+
+::: lines
+student = | Curly brackets, and pairs of *key: value*. The key is how you ask, the value is what you get
+print(student["score"]) | Ask with the key, in square brackets
+student["city"] = … student["hours"] = | A new key is added, an existing one gets a new value. The writing is the same
+print("email" in student) | Is there such a *key*?
+print(student.get | Look it up, or use this answer if it is missing
+:::
 
 A [[dictionary]] connects keys to values. `student["email"]` would stop with a `KeyError`, while `.get` lets you say what to use instead.
 
@@ -43,6 +57,14 @@ oil    150
 oil
 {'rice': 120, 'salt': 40}
 ```
+
+::: lines
+prices = | Three goods and what they cost
+for item, price … print(f"{item:5} | `.items()` gives the pairs, one per round. `{item:5}` pads the text to five characters, so the columns line up
+print(list(prices) | A dictionary on its own means its keys. `.values()` gives the other side
+print(max(prices | The key whose value is largest: compare the keys by what `prices.get` returns for them
+print({item: | A comprehension with curly brackets builds a new dictionary
+:::
 
 ## Counting
 
@@ -72,6 +94,15 @@ print({k: sorted(v) for k, v in by_length.items()})
 {2: ['be', 'or', 'to'], 3: ['not']}
 ```
 
+::: lines
+from collections import | Take two ready-made tools from Python’s library
+counts = Counter | `split()` cuts the text into words at the spaces. `Counter` counts them
+print(counts.most_common(2)) | The two most frequent words with their counts
+print(counts["to"] | A word that never appeared counts 0, without an error
+by_length = … append(word) | `defaultdict(list)` supplies an empty list for every new key. Here words are grouped by their length
+print({k: | Shown with the words of each group in alphabetical order
+:::
+
 ## Why lookups are fast
 
 A list is searched from the front, so a list twice as long takes twice as long to search. A dictionary turns the key into a number, called a hash, and goes almost straight to the right place, however many entries there are.
@@ -96,7 +127,18 @@ list: 1000000 comparisons
 set: found with one lookup: True
 ```
 
+::: lines
+data = | The numbers from 1 to a million. The underscores only make it easier to read
+for v in data: … break | Look at one item after another until the wanted one appears. It is the last, the worst case
+table = set(data) | A set stores its values by their hash, like the keys of a dictionary
+wanted in table | One calculation, one look
+:::
+
 The price is that keys must not change. Strings, numbers and tuples can be keys. Lists cannot.
+
+::: check You have to check 10,000 names against a guest list of 5,000. List or set?
+A set. Searching a list takes up to 5,000 comparisons per name, so up to 50 million in all. With `guests = set(names)` it is about one step per name, 10,000 in all. The change in the program is one word.
+:::
 
 ## Sets
 
@@ -118,6 +160,13 @@ print(len({3, 3, 3, 1}))
 ['asha', 'meena', 'ravi']
 2
 ```
+
+::: lines
+train = … test = | Curly brackets with single values, no pairs
+print(train & test) | Who is in both? `&` stands for *and*
+sorted(train | Three questions that need no loop: `|` is *or*, `-` means *without*. `sorted` gives them a fixed order, because a set has none
+print(len({3 | Repeats disappear, so only 3 and 1 are left
+:::
 
 That first line is a real check. A person in both the training and the test data is a leak, and one `&` finds it.
 
@@ -142,6 +191,13 @@ rice
 True
 ```
 
+::: lines
+order = | A dictionary with a list inside, and dictionaries inside that list
+print(order["items"][0]["name"]) | Read it from left to right: the items, the first of them, its name
+text = json.dumps(order) | Turns the whole thing into one piece of text, ready to be saved or sent. Notice that `True` became `true`
+json.loads(text) == order | Turns the text back into Python. Nothing was lost
+:::
+
 ## Common mistakes
 
 ::: mistake Writing {} for an empty set
@@ -155,10 +211,18 @@ True
 ## Try it yourself
 
 ```exercise
-{"id":"vocab","q":"The text is “the cat sat on the mat the end”. How many different words does it have, meaning `len(set(text.split()))`?","answer":6,"tolerance":0.1,"slips":[{"value":8,"say":"That counts every word. A set keeps repeated words once."},{"value":5,"say":"“the” still counts once."}],"hints":["Write the words down, crossing out repeats.","the, cat, sat, on, mat, end."],"solution":["There are 8 words in all, and “the” appears 3 times.","The different ones are the, cat, sat, on, mat, end: 6. In language processing this set is called the vocabulary."]}
+{"id":"lookup","level":1,"q":"Given `stock = {\"rice\": 3, \"oil\": 2}`, the lines `stock[\"rice\"] += 4` and `stock[\"salt\"] = 1` are run. What is `sum(stock.values()) + stock.get(\"tea\", 0)`?","answer":10,"tolerance":0.001,"slips":[{"value":7,"say":"`+= 4` adds to the 3 that is there already."},{"value":9,"say":"Salt is a new key, and it counts too."},{"value":5,"say":"Those two lines changed the dictionary."}],"hints":["After the two lines: rice 7, oil 2, salt 1.","There is no tea, so `get` gives 0."],"solution":["The dictionary is now `{\"rice\": 7, \"oil\": 2, \"salt\": 1}`.","$7 + 2 + 1 + 0 = 10$."]}
 ```
 
-In the notebook: write `invert(d)`, which turns `{"a": 1, "b": 2}` into `{1: "a", 2: "b"}`. What goes wrong when two keys share a value, and what would you return instead?
+```exercise
+{"id":"vocab","level":2,"q":"The text is “the cat sat on the mat the end”. How many different words does it have, meaning `len(set(text.split()))`?","answer":6,"tolerance":0.1,"slips":[{"value":8,"say":"That counts every word. A set keeps repeated words once."},{"value":5,"say":"“the” still counts once."}],"hints":["Write the words down, crossing out repeats.","the, cat, sat, on, mat, end."],"solution":["There are 8 words in all, and “the” appears 3 times.","The different ones are the, cat, sat, on, mat, end: 6. In language processing this set is called the vocabulary."]}
+```
+
+```exercise
+{"id":"jaccard","level":3,"q":"One customer bought {rice, oil, salt, tea}, another {oil, tea, milk}. The similarity of two sets is the size of what they share, divided by the size of both together: `len(a & b) / len(a | b)`. What is it here?","answer":0.4,"tolerance":0.001,"slips":[{"value":0.2857,"say":"Both together has no repeats. Oil and tea count once."},{"value":2,"say":"That is how many they share. Divide by the number of different items in both baskets."},{"value":0.5,"say":"Divide by the items of *both* customers together, not of the first one."}],"hints":["They share oil and tea.","Together: rice, oil, salt, tea, milk."],"solution":["Shared: oil and tea, so 2.","Together: rice, oil, salt, tea and milk, so 5.","$2 / 5 = 0.4$. This number is called the Jaccard similarity, and shops use it to find customers with similar tastes."]}
+```
+
+**A larger challenge.** In the notebook, write `invert(d)`, which turns `{"a": 1, "b": 2}` into `{1: "a", 2: "b"}`. What goes wrong when two keys share a value, and what would you return instead?
 
 ## Check your understanding
 
