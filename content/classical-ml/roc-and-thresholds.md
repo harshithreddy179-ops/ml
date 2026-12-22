@@ -2,6 +2,12 @@
 
 How to judge a classifier across *all* thresholds with the **[[roc-curve|ROC curve]]** and its area, **[[auc|AUC]]**, and then how to choose the one threshold you will use.
 
+After this lesson you can:
+
+- read a ROC curve and the area under it,
+- work out the AUC of a short list by hand,
+- choose a threshold from what the mistakes cost.
+
 ## Why does it matter?
 
 A model gives a score. The decision is yours. Moving the threshold costs nothing and needs no new training, yet it often matters more than changing the model. A bank, a hospital and a spam filter may use the same model with different thresholds.
@@ -34,11 +40,22 @@ $$
 \text{recall}(t)=\frac{TP}{TP+FN},\qquad \text{false alarm rate}(t)=\frac{FP}{FP+TN}
 $$
 
+::: symbols
+$t$ | t | the threshold: say yes from this score upwards
+$\text{recall}(t)$ | recall at t | the share of real cases that are found. It is the height in the picture
+$\text{false alarm rate}(t)$ | false alarm rate at t | the share of harmless cases that set off an alarm. It is the distance to the right
+:::
+
 The ROC curve plots the first against the second for every $t$. The area under it has a neat meaning:
 
 $$
 \text{AUC}=P\big(s(\text{random positive})>s(\text{random negative})\big)
 $$
+
+::: symbols
+$s(\ldots)$ | the score of | the number that the model gives to this case
+$P(\ldots)$ | the probability that | how often this is true when you draw one positive and one negative at random
+:::
 
 with ties counted as half. 0.5 is guessing, 1 is a perfect order. An AUC of 0.2 is a good model with its sign flipped.
 
@@ -48,7 +65,17 @@ $$
 \hat p > \frac{c_{FP}}{c_{FP}+c_{FN}}
 $$
 
+::: symbols
+$\hat p$ | p hat | the model’s probability for “yes”
+$c_{FP}$ | c F P | what a false alarm costs
+$c_{FN}$ | c F N | what a miss costs
+:::
+
 If a miss costs nine times as much as a false alarm, act from 10% upwards. If both cost the same, you get the familiar 0.5. So 0.5 is not neutral. It is a claim that the two errors are equally bad.
+
+::: check A false alarm of a smoke detector costs a minute of your time. A missed fire costs a house. Where does its threshold belong?
+Very close to zero. If a miss costs 10,000 times as much, the formula gives $1/10001$. The detector *should* go off when you burn the toast now and then. One that never annoys you has been set wrongly.
+:::
 
 ## A worked example
 
@@ -94,6 +121,15 @@ AUC 0.889
 share of pairs in the right order 0.889
 ```
 
+::: lines
+truth = … score = | The six cases of the worked example
+P, N = … x = y = area = 0 | Three positives and three negatives. The path starts in the lower left corner
+for s, t in sorted | From the highest score downwards
+y += 1 / P … area += y / N | A real case is one step up. A false alarm is one step to the right, and the strip below that step is added to the area
+print(f"threshold | Where the path stands after this case
+pairs = … print("share of pairs | Every positive against every negative: 1 if the positive has the higher score, one half if they are equal
+:::
+
 Two completely different calculations, one number.
 
 ## The same thing with a library
@@ -119,15 +155,28 @@ def cost(truth, p, cut, miss=20, alarm=1):
 
 cuts = np.linspace(0.01, 0.99, 99)
 best = cuts[np.argmin([cost(v, pv, c) for c in cuts])]
-print("theory says", round(1 / 21, 3), "  validation says", best.round(2))
-print("test cost at 0.5:", cost(t, pt, 0.5), "  at the chosen threshold:", cost(t, pt, best))
+print("theory says", round(1 / 21, 3))
+print("validation says", best.round(2))
+print("test cost at 0.5:", cost(t, pt, 0.5))
+print("test cost at the chosen threshold:", cost(t, pt, best))
 ```
 
 ```output
 AUC 0.819   average precision 0.356
-theory says 0.048   validation says 0.07
-test cost at 0.5: 2147   at the chosen threshold: 1026
+theory says 0.048
+validation says 0.07
+test cost at 0.5: 2147
+test cost at the chosen threshold: 1026
 ```
+
+::: lines
+X, y = … V, T, v, t = | 9,000 invented rows with about 5% positives, cut into training, validation and test
+model = … pv, pt = | Train once. Then get the probabilities for the validation and the test rows
+def cost … return miss | A miss costs 20 and a false alarm 1. `~says` means *did not say yes*
+cuts = … best = | Try 99 thresholds on the validation rows and keep the cheapest
+print("theory says" | The formula with the costs 1 and 20
+print("test cost at 0.5:" … print("test cost at the chosen | The same model with two thresholds, on rows that nobody has looked at
+:::
 
 The model did not change. Only the threshold did.
 
@@ -144,12 +193,18 @@ With 1 positive in 1,000, a false alarm rate of 2% looks tiny on the ROC curve, 
 ## Try it yourself
 
 ```exercise
-{"id":"auc","q":"Positives have the scores 0.7 and 0.4. Negatives have 0.6 and 0.1. What is the AUC?","answer":0.75,"tolerance":0.001,"slips":[{"value":3,"say":"That is the number of pairs in the right order. Divide by all pairs."},{"value":0.5,"say":"Only one of the four pairs is in the wrong order."}],"hints":["There are four pairs.","Only 0.4 against 0.6 is wrong."],"solution":["3 of 4 pairs are in the right order: 0.75."]}
+{"id":"auc","level":1,"q":"Positives have the scores 0.7 and 0.4. Negatives have 0.6 and 0.1. What is the AUC?","answer":0.75,"tolerance":0.001,"slips":[{"value":3,"say":"That is the number of pairs in the right order. Divide by all pairs."},{"value":0.5,"say":"Only one of the four pairs is in the wrong order."}],"hints":["There are four pairs.","Only 0.4 against 0.6 is wrong."],"solution":["3 of 4 pairs are in the right order: 0.75."]}
 ```
 
 ```exercise
-{"id":"cut","q":"A miss costs 4 and a false alarm costs 1. From which probability should you say yes?","answer":0.2,"tolerance":0.001,"slips":[{"value":0.8,"say":"Expensive misses should lower the threshold."},{"value":0.25,"say":"Divide by the sum of both costs, 5."}],"hints":["1 / (1 + 4)"],"solution":["0.2"]}
+{"id":"cut","level":2,"q":"A miss costs 4 and a false alarm costs 1. From which probability should you say yes?","answer":0.2,"tolerance":0.001,"slips":[{"value":0.8,"say":"Expensive misses should lower the threshold."},{"value":0.25,"say":"Divide by the sum of both costs, 5."}],"hints":["1 / (1 + 4)"],"solution":["0.2"]}
 ```
+
+```exercise
+{"id":"cheaper","level":3,"q":"Of 10,000 payments, 100 are fraud. Threshold A gives a recall of 90% and a false alarm rate of 5%. Threshold B gives 60% and 1%. A missed fraud costs 50, a false alarm 2. How much cheaper is the better threshold?","answer":708,"tolerance":1,"slips":[{"value":1490,"say":"That is the total cost of A. Subtract it from the cost of B."},{"value":2198,"say":"That is the total cost of B. Subtract the cost of A."}],"hints":["A misses 10 frauds and raises 5% of 9,900 false alarms.","B misses 40 frauds and raises 1% of 9,900 false alarms."],"solution":["A: $10 \\times 50 + 495 \\times 2 = 1490$.","B: $40 \\times 50 + 99 \\times 2 = 2198$.","A is cheaper by $2198 - 1490 = 708$, although it raises five times as many false alarms."]}
+```
+
+**A larger challenge.** In the notebook, draw the ROC curve and the precision and recall curve of this model side by side, with `RocCurveDisplay` and `PrecisionRecallDisplay`. Then lower the share of positives from 5% to 0.5%. Which of the two pictures changes, and which hardly moves?
 
 ## Check your understanding
 

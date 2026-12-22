@@ -2,6 +2,12 @@
 
 How to turn a weighted sum into a probability, and a probability into a decision. This is **logistic regression**. Despite its name, it is a classifier.
 
+After this lesson you can:
+
+- turn a weighted sum into a probability,
+- read a weight as a change in the odds,
+- explain why a confident mistake is so expensive.
+
 ## Why does it matter?
 
 It is the first model to try on almost any yes-or-no question, and often it is hard to beat. It also is exactly one [[neuron]]. Everything in deep learning is built by stacking it.
@@ -34,11 +40,26 @@ $$
 z = w^\top x+b,\qquad \hat p = \sigma(z)=\frac{1}{1+e^{-z}}
 $$
 
+::: symbols
+$z$ | z | the evidence: weights times features, plus the bias. It can be any number
+$w^\top x$ | w transpose x | the dot product of the weights and the features
+$\sigma(z)$ | sigma of z | the sigmoid, which squeezes any number into the range from 0 to 1
+$e^{-z}$ | e to the minus z | nearly 0 when $z$ is large, and huge when $z$ is very negative
+$\hat p$ | p hat | the probability of “yes”, according to the model
+:::
+
+For $z = 0$ that is $1/(1+1) = 0.5$. For $z = 2$ it is 0.88, and for $z = -2$ it is 0.12.
+
 Solve for $z$ and you find what the weights are measured in:
 
 $$
 z = \ln\frac{\hat p}{1-\hat p}
 $$
+
+::: symbols
+$\frac{\hat p}{1-\hat p}$ | p hat over one minus p hat | the odds: how many times as likely “yes” is as “no”. A probability of 0.8 means odds of 4, or “four to one”
+$\ln$ | the natural logarithm of | it answers the question: $e$ to which power gives this number?
+:::
 
 This is the **log-odds**. Adding 1 to a feature adds $w$ to the log-odds, which multiplies the odds by $e^{w}$.
 
@@ -48,13 +69,29 @@ $$
 L=-\big[y\ln\hat p+(1-y)\ln(1-\hat p)\big]
 $$
 
+::: symbols
+$y$ | y | the truth: 1 for yes, 0 for no
+$y\ln\hat p$ | y times the log of p hat | counts only when the answer was yes, because otherwise $y$ is 0
+$(1-y)\ln(1-\hat p)$ | the same for no | counts only when the answer was no
+$-[\ldots]$ | minus | the logarithm of a number below 1 is negative. The minus turns it into a price
+:::
+
 Say 0.99 when the answer is “no” and you pay 4.6. Say 0.6 and you pay only 0.92. Confident mistakes are expensive.
+
+::: check A model always says 0.5, whatever it is asked. What does it pay for each row?
+Always $-\ln 0.5 = 0.693$, whether the answer is yes or no. That is the price of knowing nothing. A model with a higher average loss than this is worse than a coin.
+:::
 
 **The gradient** turns out to be beautifully simple:
 
 $$
 \frac{\partial L}{\partial w}=(\hat p-y)\,x
 $$
+
+::: symbols
+$\hat p-y$ | p hat minus y | the error: what the model said, minus what was true
+$x$ | x | the input that the weight belongs to
+:::
 
 Error times input: the same as in linear regression. It works out this way because $\sigma'=\sigma(1-\sigma)$ cancels the fractions that the logarithm produces. The loss is convex, so there is only one valley.
 
@@ -100,6 +137,16 @@ accuracy 0.83
 undecided at 2.63 hours
 ```
 
+::: lines
+rng = … passed = | 100 invented students. Their true rule is $z = -4 + 1.5 \cdot \text{hours}$, and chance decides each case with that probability
+w, b = 0.0, 0.0 | At the start the model knows nothing
+p = 1 / (1 | The weighted sum and the sigmoid, for all students at once
+if step in … print(f"step | The average log loss at five moments of the training
+w -= … b -= | Error times input, averaged over the students, times a learning rate of 0.2
+print("accuracy" | Say yes above 0.5, and compare with the truth
+print("undecided at" | $wx + b = 0$, solved for $x$
+:::
+
 The first loss is 0.6931, which is $\ln 2$: the price of knowing nothing. The weights end up in the neighbourhood of the 1.5 and −4 that produced the data, not on them. A hundred students are a small sample. The point where the model is undecided, 2.63 hours, is very close to the true 2.67.
 
 ## The same thing with a library
@@ -129,6 +176,13 @@ test accuracy 0.78
 [0.86 0.09]
 ```
 
+::: lines
+X = … y = | Three yes-or-no features, written as 1 and 0
+A, B, a, b = … model = | Split, then learn from the larger part
+for name, w in … print(f"{name | `np.exp` turns a weight into the factor by which the odds change
+print(model.predict_proba | The probabilities for two invented passengers. `[:, 1]` takes the column for “yes”
+:::
+
 The last line gives a woman outside third class and a man in third class. The model reports what happened in 1912. It does not say why, or what ought to happen.
 
 ## Common mistakes
@@ -144,12 +198,18 @@ If a line splits the classes without a single error, the model can always lower 
 ## Try it yourself
 
 ```exercise
-{"id":"sig","q":"The weighted sum is $z = 0$. What probability does the model give?","answer":0.5,"tolerance":0.001,"slips":[{"value":0,"say":"Zero evidence means undecided, not impossible."},{"value":1,"say":"$e^0 = 1$, but the formula is $1/(1+1)$."}],"hints":["Any number to the power 0 is 1, so $e^{0} = 1$."],"solution":["$1/(1+e^{0}) = 1/(1+1) = 0.5$. No evidence either way, so the model is undecided."]}
+{"id":"sig","level":1,"q":"The weighted sum is $z = 0$. What probability does the model give?","answer":0.5,"tolerance":0.001,"slips":[{"value":0,"say":"Zero evidence means undecided, not impossible."},{"value":1,"say":"$e^0 = 1$, but the formula is $1/(1+1)$."}],"hints":["Any number to the power 0 is 1, so $e^{0} = 1$."],"solution":["$1/(1+e^{0}) = 1/(1+1) = 0.5$. No evidence either way, so the model is undecided."]}
 ```
 
 ```exercise
-{"id":"grad","q":"The model says $\\hat p = 0.9$, the truth is $y = 0$, and the feature is $x = 2$. What is the gradient of the loss for the weight?","answer":1.8,"tolerance":0.001,"slips":[{"value":-1.8,"say":"It is prediction minus truth."},{"value":0.9,"say":"Multiply by the input."}],"hints":["(0.9 − 0) × 2"],"solution":["1.8. Positive, so gradient descent lowers the weight."]}
+{"id":"grad","level":2,"q":"The model says $\\hat p = 0.9$, the truth is $y = 0$, and the feature is $x = 2$. What is the gradient of the loss for the weight?","answer":1.8,"tolerance":0.001,"slips":[{"value":-1.8,"say":"It is prediction minus truth."},{"value":0.9,"say":"Multiply by the input."}],"hints":["(0.9 − 0) × 2"],"solution":["1.8. Positive, so gradient descent lowers the weight."]}
 ```
+
+```exercise
+{"id":"odds","level":3,"q":"For some passenger the odds of “yes” are 3 to 1. Now a feature with the weight $\\ln 2 \\approx 0.693$ rises by 1. What is the new probability?","answer":0.857,"tolerance":0.002,"slips":[{"value":6,"say":"Those are the new odds. Turn them into a probability: odds / (1 + odds)."},{"value":0.75,"say":"That is the old probability."},{"value":1.5,"say":"The *odds* double, not the probability. A probability is never above 1."}],"hints":["The odds are multiplied by $e^{0.693} = 2$.","Odds of 6 mean 6 chances of yes against 1 of no."],"solution":["The odds become $3 \\times 2 = 6$.","The probability is $6/(6+1) = 0.857$. It rose from 0.75, not by a fixed amount but as far as the odds allow."]}
+```
+
+**A larger challenge.** In the notebook, give the invented students a second feature, hours slept, and train again. Draw the line $w_1x_1 + w_2x_2 + b = 0$ over the scatter plot. Then try two clusters that do not overlap at all, and print the weights every 1,000 steps. Do they ever settle?
 
 ## Check your understanding
 
