@@ -11,7 +11,7 @@ export default function intervals() {
   const chart = board(sc, { label: 'One hundred confidence intervals', height: 440, role: 'img', draw(layer, w, hgt) {
     const reach = Math.min(45, Math.max(6, (4.4 * SPREAD) / Math.sqrt(n))), sx = linear(TRUTH - reach, TRUTH + reach, 12, w - 12), gap = (hgt - 58) / 100;
     const hold = (v) => Math.max(8, Math.min(w - 8, sx(v)));
-    add(layer, [s('line', { class: 'ink-line', x1: sx(TRUTH), x2: sx(TRUTH), y1: 24, y2: hgt - 30 }), s('text', { class: 'axis-name', x: sx(TRUTH), y: 16, 'text-anchor': 'middle' }, `True average: ${TRUTH}`),
+    add(layer, [s('line', { class: 'ink-line', x1: sx(TRUTH), x2: sx(TRUTH), y1: 24, y2: hgt - 30 }), s('text', { class: 'curve-label', x: sx(TRUTH), y: 16, 'text-anchor': 'middle' }, `True average: ${TRUTH}`),
       rows.map((r, i) => { const hit = r.low <= TRUTH && r.high >= TRUTH, y = 30 + i * gap; return [s('line', { class: hit ? 'ci' : 'ci miss', x1: hold(r.low), x2: hold(r.high), y1: y, y2: y }), s('circle', { class: hit ? 'ci-dot' : 'ci-dot miss', cx: hold(r.mean), cy: y, r: hit ? 1.6 : 3 })]; }),
       s('g', { class: 'axes' }, [-1, -0.5, 0, 0.5, 1].map((k) => s('text', { x: sx(TRUTH + k * reach * 0.9), y: hgt - 8, 'text-anchor': 'middle' }, num(TRUTH + k * reach * 0.9, 0))))]);
   } });

@@ -4,6 +4,7 @@ import { render } from '../render.js';
 import { math } from '../math.js';
 import { LESSONS, lessonById, moduleById } from '../data/curriculum.js';
 import * as progress from '../progress.js';
+import { colab } from './practice.js';
 import notFound from './not-found.js';
 
 export default async function lesson({ args, onDestroy, sideForLesson, alive }) {
@@ -19,6 +20,7 @@ export default async function lesson({ args, onDestroy, sideForLesson, alive }) 
   progress.set({ last: meta.id });
 
   const formulas = () => h('div', { class: 'formulas' }, h('p', { class: 'rail-title' }, 'Formulas to keep'), meta.formulas.map(([label, tex]) => h('div', {}, label && h('p', {}, label), math(tex, true))));
+  const kept = () => meta.formulas.length > 0 && formulas();
   const mark = h('button', { type: 'button', class: 'btn quiet', onclick: () => { progress.toggleBookmark(meta.id); showMark(); } });
   const showMark = () => { const on = progress.get().bookmarks.includes(meta.id); mark.replaceChildren(icon('bookmark'), on ? 'Bookmarked' : 'Bookmark'); mark.setAttribute('aria-pressed', String(on)); };
   showMark();
@@ -37,15 +39,20 @@ export default async function lesson({ args, onDestroy, sideForLesson, alive }) 
   };
   showFinish();
 
+  const own = `notebooks/${meta.id}.ipynb`, code = tree.some((n) => n.type === 'code' && n.lang === 'python');
+  const further = (code || meta.practice) && h('div', { class: 'further' }, h('h2', {}, 'Now with your own hands'),
+    h('p', {}, code ? 'The notebook holds the code from this lesson. Change something, predict what will happen, then run it.' : 'Short problems on this topic, with an explanation for each.'),
+    h('div', { class: 'btn-row' }, code && h('a', { class: 'btn', href: colab(own), target: '_blank', rel: 'noopener' }, 'Open the notebook in Colab'), code && h('a', { class: 'btn quiet', href: own, download: '' }, 'Download it'), meta.practice && h('a', { class: 'btn', href: `#/practice/${meta.practice}` }, 'Practice problems')));
+
   const body = h('article', { class: 'prose' }, render(tree, { id: meta.id, onDestroy }));
   const el = h('div', { class: 'wrap page lesson' },
     h('div', { class: 'lesson-main' },
       h('header', { class: 'lesson-head' },
         h('p', {}, h('a', { href: `#/courses/${module.id}` }, `Module ${module.n}: ${module.title}`), ` · about ${meta.minutes} minutes`),
         h('h1', {}, meta.title), h('p', { class: 'lede' }, meta.summary), mark),
-      h('details', { class: 'lesson-inline-rail' }, h('summary', {}, 'Contents and formulas'), h('ol', { class: 'toc' }, sections.map((x) => h('li', {}, h('a', { href: `#/learn/${meta.id}/${x.id}` }, x.text)))), formulas()),
-      body, finish),
-    h('aside', { class: 'lesson-rail', 'aria-label': 'Notes for this lesson' }, formulas(),
+      h('details', { class: 'lesson-inline-rail' }, h('summary', {}, meta.formulas.length ? 'Contents and formulas' : 'Contents'), h('ol', { class: 'toc' }, sections.map((x) => h('li', {}, h('a', { href: `#/learn/${meta.id}/${x.id}` }, x.text)))), kept()),
+      body, further, finish),
+    h('aside', { class: 'lesson-rail', 'aria-label': 'Notes for this lesson' }, kept(),
       h('p', { class: 'rail-note' }, 'Words with a dotted underline open a short definition.')));
 
   // Keep the contents list in step with the reader.

@@ -14,10 +14,13 @@ export function closeTerm(refocus) {
   if (refocus) button.focus();
 }
 
+const PROPER = /^(NumPy|Matplotlib|Bayes|Jacobian|Hessian|Simpson|Adam|Gauss|Markov|PyTorch|Shapley|LoRA|Q-learning|[A-Z]{2,})/;
+/** How a term reads in the middle of a sentence. */
+const spoken = (entry) => { const t = entry.term.replace(/ \(.*\)$/, ''); return PROPER.test(t) ? t : t[0].toLowerCase() + t.slice(1); };
 export function term(id, label) {
   const entry = termById(id);
   if (!entry) return document.createTextNode(label || id);
-  const button = h('button', { type: 'button', class: 'term', 'aria-expanded': 'false' }, label || entry.term);
+  const button = h('button', { type: 'button', class: 'term', 'aria-expanded': 'false' }, label || spoken(entry));
   button.addEventListener('click', () => {
     const wasOpen = open?.button === button;
     closeTerm();

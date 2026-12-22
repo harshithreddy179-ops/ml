@@ -1,22 +1,37 @@
-// Planned projects. None is open yet: each opens with the modules it depends on.
+// [title, module it needs, what you do, id once it is open]. Open projects live in content/projects/<id>.md.
 export const PROJECTS = [
+  ['First steps', 'Plain Python, then one real dataset. No machine learning yet.', [
+    ['The guessing game, played backwards', 'm2', 'The computer guesses your number. Make it need as few questions as possible, and prove it.', 'guessing-game'],
+    ['Expense tracker', 'm2', 'Record spending in a file, survive bad input, and report where the money goes.', 'expense-tracker'],
+    ['Fingerprint of a text', 'm2', 'Tell who wrote a passage by counting words. A first taste of text data.', 'text-fingerprint'],
+    ['What separates three penguins?', 'm2', 'Investigate a real dataset and write a one-page answer with two charts.', 'penguin-report']]],
   ['Beginner', 'Your first finished pieces of work, on small clean datasets.', [
-    ['House price prediction', 'm5', 'Predict a price from size, rooms and age, and explain each error you make.'],
+    ['House price prediction', 'm5', 'Predict prices of flats, such as those in Bengaluru, from size, rooms and location, and explain each error you make.'],
+    ['Titanic survival', 'm6', 'A famous small table with gaps in it. Who survived, and what may you conclude?'],
     ['Student performance prediction', 'm5', 'Find out which habits predict marks, and which only seem to.'],
-    ['Spam classification', 'm6', 'Separate spam from real messages in a toy dataset by counting words.'],
+    ['Spam classification', 'm6', 'Separate spam from real messages by counting words.'],
+    ['Language detection', 'm7', 'Name the language of a sentence from its letters alone.'],
     ['Movie recommendation system', 'm8', 'Suggest films using nothing but who liked what.'],
     ['Iris classification', 'm7', 'The classic three-flower dataset, done properly with a held-out test.']]],
   ['Intermediate', 'Messier data, and mistakes that cost different amounts.', [
     ['Customer churn prediction', 'm10', 'Predict who is about to leave while most customers stay.'],
     ['Credit-risk classification', 'm10', 'Synthetic loans, unequal costs, and a fairness check.'],
+    ['Ride cancellation', 'm10', 'Predict which bookings will be cancelled in simulated ride data, using only what is known in time.'],
+    ['Finding customer groups', 'm8', 'Cluster shoppers, flatten the data into two dimensions, and argue that the groups are real.'],
+    ['Hate speech detection', 'm9', 'A hard problem of definitions as much as models. Measure who gets wrongly flagged.'],
     ['Fraud detection', 'm10', 'Find very rare events in synthetic transactions without drowning in false alarms.'],
-    ['Sentiment analysis', 'm9', 'Tell praise from complaint, then study the sentences that fool you.'],
-    ['Image classification', 'm15', 'Train a small network on tiny images that fits an ordinary laptop.']]],
+    ['Sentiment analysis', 'm9', 'Tell praise from complaint in film reviews, then study the sentences that fool you.'],
+    ['Handwritten digits', 'm15', 'Train a small network on tiny images that fits an ordinary laptop.'],
+    ['Cat or dog', 'm15', 'Borrow a network that already sees, and teach it two new words.']]],
   ['Advanced', 'Build the machinery yourself.', [
     ['Neural network from scratch', 'm13', 'Forward pass, backpropagation and training loop, in NumPy only.'],
     ['Mini-transformer', 'm17', 'A few thousand parameters that learn to continue text.'],
     ['Semantic search engine', 'm19', 'Search by meaning, not spelling.'],
     ['RAG application', 'm19', 'Answer questions from your own documents, with citations you can check.'],
+    ['Study assistant', 'm19', 'Turn your own notes into questions, answers and a quiz, each with its source.'],
+    ['News brief generator', 'm18', 'Summarise articles and check every claim against the original.'],
+    ['Resume and code reviewer', 'm19', 'Structured feedback from a language model, with tests that catch it inventing things.'],
+    ['Office assistant with tools', 'm20', 'An agent that reads a calendar and drafts mail, and always asks before it acts.'],
     ['Fine-tune a small open model', 'm20', 'Adapt a small model with LoRA on a free notebook.'],
     ['End-to-end ML pipeline', 'm22', 'From raw file to monitored prediction service.']]],
   ['Research', 'Questions without an answer key.', [
@@ -25,3 +40,6 @@ export const PROJECTS = [
     ['Implement an algorithm from a paper', 'm23', 'Turn equations into tested code.'],
     ['Design and evaluate a new variation', 'm23', 'State a hypothesis, try to break it, write it up.']]],
 ];
+
+export const projectById = (id) => { for (const [, , list] of PROJECTS) for (const [title, needs, text, key] of list) if (key && key === id) return { id, title, needs, text }; return null; };
+export const projectCount = () => PROJECTS.reduce((n, [, , list]) => n + list.length, 0);

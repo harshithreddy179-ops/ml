@@ -4,11 +4,11 @@ import * as progress from './progress.js';
 import { themePicker } from './theme.js';
 import { openSearch, searchKeys } from './search-ui.js';
 import { closeTerm } from './terms.js';
-import { lessonById, moduleById, LESSONS } from './data/curriculum.js';
+import { lessonById, moduleById, lessonsOf } from './data/curriculum.js';
 
 const NAV = [
   ['Learn', [['home', 'Home'], ['path', 'Learning path'], ['courses', 'Courses']]],
-  ['Practise', [['playground', 'Playground'], ['algorithms', 'Algorithms'], ['projects', 'Projects']]],
+  ['Practise', [['practice', 'Practice problems'], ['playground', 'Playground'], ['algorithms', 'Algorithms'], ['projects', 'Projects']]],
   ['Look further', [['glossary', 'Glossary'], ['research', 'Research'], ['career', 'Career roadmap'], ['progress', 'My progress']]],
 ];
 const href = (name) => (name === 'home' ? '#/' : `#/${name}`);
@@ -17,6 +17,7 @@ const ROUTES = {
   path: () => import('./views/path.js'),
   courses: () => import('./views/courses.js'),
   learn: () => import('./views/lesson.js'),
+  practice: () => import('./views/practice.js'),
   playground: () => import('./views/playground.js'),
   algorithms: () => import('./views/algorithms.js'),
   projects: () => import('./views/projects.js'),
@@ -65,8 +66,8 @@ function sideForLesson(id, sections) {
   swap(box,
     h('a', { class: 'nav-link back', href: `#/courses/${lesson.module}` }, h('span', {}, icon('back'), moduleById(lesson.module).title)),
     h('ol', { class: 'toc', 'aria-label': 'Sections of this lesson' }, sections.map((x) => h('li', {}, h('a', { href: `#/learn/${id}/${x.id}`, 'data-section': x.id }, x.text)))),
-    h('p', { class: 'toc-title' }, 'Open lessons'),
-    LESSONS.map((l) => h('a', { class: 'nav-link small', href: `#/learn/${l.id}`, 'aria-current': l.id === id ? 'page' : null }, l.title, progress.isDone(l.id) ? h('small', { 'aria-label': 'completed' }, '✓') : null)));
+    h('p', { class: 'toc-title' }, moduleById(lesson.module).title),
+    lessonsOf(lesson.module).map((l) => h('a', { class: 'nav-link small', href: `#/learn/${l.id}`, 'aria-current': l.id === id ? 'page' : null }, l.title, progress.isDone(l.id) ? h('small', { 'aria-label': 'completed' }, '✓') : null)));
 }
 
 let cleanup = [];

@@ -60,6 +60,8 @@ i.tag { font-style: normal; }
 .nav-link.back span { display: flex; gap: 8px; align-items: center; } .nav-link.back svg { width: 18px; height: 18px; flex: none; } .nav-link.small { font-size: .9375rem; line-height: 1.25; } .nav-link.back { margin-bottom: 8px; }
 .finish { margin-top: 64px; padding: 28px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--sheet); display: grid; gap: 14px; }
 
+.further { margin-top: 56px; padding-top: 24px; border-top: 1.5px solid var(--ink); display: grid; gap: 12px; } .further p { max-width: 60ch; color: var(--ink-2); }
+
 /* Progress */
 .prog-grid { display: grid; gap: 48px; } @media (min-width: 900px) { .prog-grid { grid-template-columns: 1fr 1fr; gap: 56px 72px; } .full { grid-column: 1 / -1; } } .prog-grid h2 { font-size: 1.4rem; margin-bottom: 14px; } .prog-grid section > h2:not(:first-child) { margin-top: 34px; } .prog-grid .seg { margin: 14px 0; }
 .prog-list li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; } .prog-list a { font-weight: 600; } .prog-list span { color: var(--ink-2); font-size: .97rem; } .history li { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .history time { color: var(--ink-2); } .prog-grid .btn-row { margin-top: 16px; }
@@ -88,3 +90,4 @@ i.tag { font-style: normal; }
 .lines.pool { background: none; padding: 0; gap: 6px; } .lines.pool button { background: var(--code-bg); } .lines.pool button:hover { background: #24305e; }
 .turn { margin-top: 16px; justify-content: space-between; }
 .writing { max-width: 780px; margin-top: 72px; } .writing > p { margin: 10px 0 18px; } .task { margin-top: 34px; } .task h3 { margin-bottom: 4px; } .task summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.projects .open b a { font-size: 1.15rem; } .project .page-head .btn-row { margin-top: 18px; } .project > .prose, .project > .finish { max-width: 780px; }

@@ -119,6 +119,7 @@ def main():
             files[f"notebooks/practice-{t.id}.ipynb"] = json.dumps(notebook(t), indent=1, ensure_ascii=False) + "\n"
         os.chdir(home)
     files["assets/data/practice.json"] = json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n"
+    files["js/data/practice-topics.js"] = "// Written by training/build_practice.py. Kept small so that search need not load every problem.\nexport const PRACTICE = " + json.dumps([[t["id"], t["title"], f"Short problems on {t['title']}, checked against real Python."] for t in result], ensure_ascii=False, indent=2) + ";\n"
     stale = [name for name, text in files.items() if not (ROOT / name).exists() or (ROOT / name).read_text() != text]
     if "--update" in sys.argv:
         for name in stale:

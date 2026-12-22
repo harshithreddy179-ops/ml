@@ -6,6 +6,7 @@
 Needs numpy, scipy and scikit-learn.
 """
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -27,8 +28,29 @@ def notebook(title, blocks):
     return {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
 
 
+DATA = "https://raw.githubusercontent.com/harshithreddy179-ops/ml/main/assets/data/"  # lessons read this, tests read the local copy
+
+PROJECT = re.compile(r"```(starter|tests)[^\n]*\n(.*?)\n```", re.S)
+for path in sorted((ROOT / "content" / "projects").glob("*.md")):  # the solution must pass the tests, and the starter must not
+    text = path.read_text()
+    parts = dict(PROJECT.findall(text))
+    answer = PAIR.search(text) or re.search(r"```python([^\n]*)\n(.*?)\n```", text, re.S)
+    count += 1
+    for code, wanted in [(answer.group(2), True), (parts["starter"], False)]:
+        result = subprocess.run([sys.executable, "-c", (code + "\n" + parts["tests"]).replace(DATA, str(ROOT / "assets/data") + "/")], capture_output=True, text=True, timeout=240, env={**os.environ, "MPLBACKEND": "agg"})
+        if (result.returncode == 0) != wanted:
+            failures += 1
+            print(f"FAIL {path.name}: the {'solution fails' if wanted else 'starter already passes'}\n{result.stderr[-800:]}")
+    if update:
+        title = path.stem.replace("-", " ").capitalize()
+        book = notebook(f"Project: {title}", [("Your code", parts["starter"]), ("Tests: do not change these", parts["tests"])])
+        book["cells"][0]["source"] = [f"# Project: {title}\n", "\n", f"The full description, with hints, is at https://mindcraft-ml.vercel.app/#/projects/{path.stem}"]
+        (ROOT / "notebooks" / f"project-{path.stem}.ipynb").write_text(json.dumps(book, indent=1) + "\n")
+
 for path in sorted((ROOT / "content").rglob("*.md")):
     text = path.read_text()
+    if update:  # a new Python block gets an empty output block, filled in below
+        text = re.sub(r"(```python[^\n]*\n(?:(?!```).)*\n```\n)(?!\n```output)", r"\1\n```output\n```\n", text, flags=re.S)
     blocks = []
 
     def run(match):
@@ -36,7 +58,7 @@ for path in sorted((ROOT / "content").rglob("*.md")):
         title, code, expected = match.groups()
         count += 1
         blocks.append((title.strip(), code))
-        result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+        result = subprocess.run([sys.executable, "-W", "error::DeprecationWarning:__main__", "-c", code.replace(DATA, str(ROOT / "assets/data") + "/")], capture_output=True, text=True, timeout=240, env={**os.environ, "MPLBACKEND": "agg"})
         if result.returncode:
             failures += 1
             print(f"FAIL {path.name}:{title}\n{result.stderr}")
@@ -52,9 +74,9 @@ for path in sorted((ROOT / "content").rglob("*.md")):
     if text.count("```python") != len(blocks):
         failures += 1
         print(f"FAIL {path.name}: a Python block has no output block after it")
-    if update and new != text:
+    if update:
         path.write_text(new)
-    if update and blocks:
+    if update and blocks and path.parent.name != "projects":
         (ROOT / "notebooks").mkdir(exist_ok=True)
         (ROOT / "notebooks" / f"{path.stem}.ipynb").write_text(json.dumps(notebook(path.stem.replace("-", " ").capitalize(), blocks), indent=1) + "\n")
 

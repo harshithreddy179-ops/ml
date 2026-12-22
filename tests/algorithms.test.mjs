@@ -1,3 +1,9 @@
+import { rng, gaussian } from '../js/algorithms/random.js';
+import { broadcast, parseIndex } from '../js/algorithms/arrays.js';
+import { dot, norm, angle, eigen, singular, det } from '../js/algorithms/linear-algebra.js';
+import { DISTRIBUTIONS, screening, interval } from '../js/algorithms/statistics.js';
+import { HILLS, METHODS, begin } from '../js/algorithms/optimizers.js';
+import { faults, run } from '../js/visualizations/cleaner.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -73,4 +79,40 @@ test('digits: an empty pad gives no input, a dot does not crash', () => {
   assert.equal(digits.fromStrokes([], () => []), null);
   const out = digits.fromStrokes([[{ x: 0.5, y: 0.5 }]], () => Array(1024).fill(true));
   assert.ok(out.every((v) => v === 1));
+});
+
+test('arrays: indexing and broadcasting follow NumPy', () => {
+  assert.deepEqual(broadcast([3, 4], [4]).shape, [3, 4]); assert.deepEqual(broadcast([3, 1], [4]).shape, [3, 4]); assert.equal(broadcast([3, 4], [3]).ok, false);
+  assert.deepEqual(parseIndex('1:3, 2:', [4, 5]).shape, [2, 3]); assert.deepEqual(parseIndex(':, -1', [4, 5]).shape, [4]); assert.deepEqual(parseIndex('1, 2', [4, 5]).shape, []);
+  assert.throws(() => parseIndex('9', [4, 5])); assert.throws(() => parseIndex('alert(1)', [4, 5]));
+});
+test('linear algebra: known answers', () => {
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+  near(dot([5, 4], [4, 5]), 40); near(norm([3, 4]), 5); near(angle([1, 0], [0, 2]), 90);
+  const e = eigen([[2, 1], [1, 2]]); near(e[0].value, 3); near(e[1].value, 1); near(Math.abs(e[0].vector[0]), Math.SQRT1_2);
+  assert.equal(eigen([[0, -1], [1, 0]]).length, 0);
+  for (const m of [[[1, 1], [0, 1]], [[2, 0.3], [-1, 0.5]], [[1, 0.5], [0.5, 0.25]]]) { const [a, b] = singular(m); near(a * b, Math.abs(det(m))); near(a * a + b * b, m.flat().reduce((t, v) => t + v * v, 0)); }
+});
+test('distributions: sum to one, samples match the formulas', () => {
+  const random = rng(3);
+  for (const [name, d] of Object.entries(DISTRIBUTIONS)) {
+    const v = d.dials.map((q) => q[4]), step = d.whole ? 1 : 0.005;
+    let total = 0, m = 0; for (let x = d.whole ? 0 : -20; x <= 40; x += step) { const p = d.p(x, ...v) * step; total += p; m += p * x; }
+    assert.ok(Math.abs(total - 1) < 0.01, name); assert.ok(Math.abs(m - d.mean(...v)) < 0.03, name);
+    const draws = Array.from({ length: 20000 }, () => d.draw(random, ...v)), avg = draws.reduce((a, b) => a + b, 0) / draws.length;
+    assert.ok(Math.abs(avg - d.mean(...v)) < 0.08, `${name}: ${avg}`);
+  }
+});
+test('screening and intervals', () => {
+  const r = screening({ base: 0.01, sensitivity: 0.9, specificity: 0.9 }); assert.equal(r.found, 9); assert.equal(r.alarm, 99); assert.ok(Math.abs(r.given - 1 / 12) < 1e-9);
+  const random = rng(8); let hits = 0; for (let i = 0; i < 4000; i += 1) { const q = interval(Array.from({ length: 5 }, () => gaussian(random))); hits += q.low < 0 && q.high > 0; }
+  assert.ok(Math.abs(hits / 4000 - 0.95) < 0.012, `${hits / 4000}`);
+});
+test('optimizers: gradients match measured slopes, tuned methods arrive', () => {
+  for (const [name, hill] of Object.entries(HILLS)) for (const [x, y] of [[1, 0.5], [-2, 1.5]]) { const h = 1e-5, g = hill.g(x, y); assert.ok(Math.abs((hill.f(x + h, y) - hill.f(x - h, y)) / (2 * h) - g[0]) < 1e-4, name); assert.ok(Math.abs((hill.f(x, y + h) - hill.f(x, y - h)) / (2 * h) - g[1]) < 1e-4, name); }
+  const walk = (m, rate) => { let s = begin(HILLS.valley.start); for (let i = 0; i < 300; i += 1) s = METHODS[m].step(s, HILLS.valley.g(...s.at), rate, rng(1)); return Math.hypot(...s.at); };
+  assert.ok(walk('plain', 0.1) < 0.01); assert.ok(walk('momentum', 0.05) < 0.01); assert.ok(walk('adam', 0.1) < 0.05); assert.ok(walk('plain', 0.24) > 1e3);
+});
+test('cleaner: only a complete repair leaves no faults, and order matters', () => {
+  assert.equal(faults(run([])).length > 3, true); assert.deepEqual(faults(run(['text', 'numbers', 'range', 'copies', 'fill'])), []); assert.ok(faults(run(['copies', 'text', 'numbers', 'range', 'fill'])).length > 0);
 });

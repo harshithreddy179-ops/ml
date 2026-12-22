@@ -1,12 +1,17 @@
 import { h, swap, plural, toast } from '../dom.js';
 import * as progress from '../progress.js';
 import { LESSONS, lessonById } from '../data/curriculum.js';
+import { PRACTICE } from '../data/practice-topics.js';
+import { projectById } from '../data/projects.js';
 import { segmented } from '../visualizations/kit.js';
 
-const NAMES = { lesson: 'Finished a lesson', quiz: 'Answered a quiz question first try', exercise: 'Solved an exercise', lab: 'Made a discovery in a lab' };
+const NAMES = { lesson: 'Finished a lesson', quiz: 'Answered a quiz question first try', exercise: 'Solved an exercise', lab: 'Made a discovery in a lab', project: 'Finished a project' };
 const about = (e) => {
   if (e.type === 'lab') return progress.LAB_GOALS[e.id]?.[0] || e.id;
-  return lessonById(e.id.split(':')[0])?.title || e.id;
+  if (e.type === 'project') return projectById(e.id)?.title || e.id;
+  const [first, topic] = e.id.split(':');
+  if (first === 'practice') return `Practice: ${PRACTICE.find(([id]) => id === topic)?.[1] || topic}`;
+  return lessonById(first)?.title || e.id;
 };
 
 export default function view({ onDestroy }) {

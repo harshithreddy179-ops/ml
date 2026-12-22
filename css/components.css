@@ -79,8 +79,9 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 24px; border: 2px s
 .prose ul, .prose ol { padding-left: 1.35em; list-style: disc; }
 .prose ol { list-style: decimal; }
 .prose li + li { margin-top: .45em; }
+.prose .viz-host :is(ul, ol) { padding-left: 0; list-style: none; } .prose .viz-host li + li { margin-top: 0; }
 .prose li::marker { color: var(--cobalt-text); font-weight: 600; }
-.prose :not(pre) > code { padding: .1em .35em; background: var(--sunk); border-radius: 3px; }
+.prose :not(pre) > code:not(.viz-host *) { padding: .1em .35em; background: var(--sunk); border-radius: 3px; }
 .prose strong { font-weight: 650; }
 .prose .table { overflow-x: auto; }
 .prose table { font: 400 var(--t-sm)/1.45 var(--sans); }
@@ -98,6 +99,7 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 24px; border: 2px s
 .callout.idea { background: var(--cobalt-wash); border-color: transparent; }
 .callout.analogy { background: var(--amber-wash); border-color: transparent; }
 .callout.mistake { border: 1.5px solid var(--amber); }
+.fold { border: 1px solid var(--line-2); border-radius: 4px; padding: 0 18px; background: var(--sheet); } .fold + .fold { margin-top: 10px !important; } .fold[open] { padding-bottom: 18px; } .fold > * + * { margin-top: .7em; } .fold summary { font-family: var(--sans); }
 .callout.note { background: var(--sunk); border-color: transparent; }
 
 .code { border-radius: 5px; background: var(--code-bg); color: var(--code-ink); font-family: var(--sans); overflow: hidden; }

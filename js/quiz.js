@@ -18,9 +18,9 @@ export function quiz(questions, { id }) {
       let locked = false;
       const buttons = q.options.map((option, i) => {
         const mark = h('span', { class: 'mk', 'aria-hidden': 'true' }, 'ABCDE'[i]);
-        const verdict = h('span', { class: 'sr' });
+        const verdict = h('span', { class: 'sr told' });
         const why = h('span', { class: 'why', hidden: true }, rich(option.why));
-        const b = h('button', { type: 'button', class: 'opt' }, mark, h('span', {}, rich(option.t), verdict), why);
+        const b = h('button', { type: 'button', class: 'opt' }, mark, h('span', { class: 'sr' }, `Option ${'ABCDE'[i]}: `), h('span', {}, rich(option.t), verdict), why);
         b.addEventListener('click', () => {
           if (locked) return;
           locked = true; answered += 1;
@@ -31,7 +31,7 @@ export function quiz(questions, { id }) {
             if (o.ok || other === b) {
               other.classList.add(o.ok ? 'right' : 'wrong');
               other.querySelector('.mk').textContent = o.ok ? '✓' : '✕';
-              other.querySelector('.sr').textContent = o.ok ? ' Correct answer.' : ' Not right.';
+              other.querySelector('.told').textContent = o.ok ? ' Correct answer.' : ' Not right.';
               other.querySelector('.why').hidden = false;
             }
           });
@@ -60,7 +60,7 @@ export function exercise(ex, { id }) {
   const verdict = h('p', { class: 'verdict', role: 'status' });
   const hints = h('div', { class: 'hints' });
   let shown = 0;
-  const say = (text, good) => { verdict.textContent = text; verdict.className = `verdict ${good ? 'good' : 'bad'}`; };
+  const say = (text, good) => { verdict.replaceChildren(...rich(text)); verdict.className = `verdict ${good ? 'good' : 'bad'}`; };
   if (progress.get().exercises[key]) say('You have solved this one before.', true);
   const form = h('form', { onsubmit: (event) => {
     event.preventDefault();

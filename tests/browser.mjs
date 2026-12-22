@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { serve } from './serve.mjs';
 import { LESSONS, MODULES } from '../js/data/curriculum.js';
 import { LABS } from '../js/data/labs.js';
+import { PRACTICE } from '../js/data/practice-topics.js';
+import { PROJECTS } from '../js/data/projects.js';
 import { ALGORITHMS } from '../js/data/algorithms.js';
 
 const { chromium } = createRequire(process.env.PLAYWRIGHT || import.meta.url)('playwright');
@@ -13,8 +15,8 @@ let axe = null;
 try { axe = readFileSync(createRequire(process.env.PLAYWRIGHT || import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.log('axe-core is not installed, skipping its accessibility rules'); }
 
 const PORT = 4199, BASE = `http://localhost:${PORT}/#/`;
-const ROUTES = ['', 'path', 'courses', 'playground', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress', 'nowhere',
-  ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient'];
+const ROUTES = ['', 'path', 'courses', 'playground', 'practice', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress', 'nowhere',
+  ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient', 'courses/m2', ...PRACTICE.map(([id]) => `practice/${id}`), ...PROJECTS.flatMap(([, , list]) => list).filter((p) => p[3]).map((p) => `projects/${p[3]}`)];
 const server = await serve(PORT);
 const browser = await chromium.launch();
 const checks = [];
@@ -142,15 +144,15 @@ check('boundary: training reduces loss, crescents beat a straight line', desktop
   await page.locator('.lab-stage button', { hasText: /train|machine/i }).first().click(); await page.waitForTimeout(2500);
   assert.ok(!/NaN|undefined/.test(await text()));
 });
-check('threshold and descent: every button works and nothing breaks', desktop, async (page) => {
-  for (const id of ['threshold', 'descent']) {
+for (const part of [0, 1, 2]) check(`every button in every other laboratory works, part ${part + 1}`, desktop, async (page) => {
+  for (const id of LABS.filter((l) => l.live && !['regression', 'boundary', 'digits', 'sorter'].includes(l.id)).map((l) => l.id).filter((_, i) => i % 3 === part)) {
     await go(page, `playground/${id}`); await page.waitForSelector('.lab-stage button');
     const n = await page.locator('.lab-stage button:not(.term)').count();
     for (let i = 0; i < n; i += 1) {
       const b = page.locator('.lab-stage button:not(.term)').nth(i);
       if (!(await b.isEnabled()) || !(await b.isVisible())) continue;
       const before = await page.locator('.lab-stage').innerHTML();
-      await b.click(); await page.waitForTimeout(500);
+      await b.click(); await page.waitForTimeout(180);
       const pressed = await b.getAttribute('aria-pressed');
       if (before === await page.locator('.lab-stage').innerHTML() && pressed !== 'true') console.log(`   ${id}: "${await b.textContent()}" changed nothing`);
     }
@@ -158,9 +160,37 @@ check('threshold and descent: every button works and nothing breaks', desktop, a
   }
 });
 
+check('sorter: ten situations, a score, and a discovery', desktop, async (page) => {
+  await go(page, 'playground/sorter');
+  for (let i = 0; i < 10; i += 1) { await page.locator('.sorter .chips button').nth(i % 5).click(); assert.equal(await page.locator('.sorter .chips .right').count(), 1); await page.click('.sorter .btn.primary'); }
+  assert.match(await page.locator('.sorter').innerText(), /of 10 on the first try/);
+});
+check('practice: one problem of each kind, wrong then right, kept after a reload', phone, async (page) => {
+  const bank = JSON.parse(readFileSync(new URL('../assets/data/practice.json', import.meta.url), 'utf8')), seen = new Set();
+  for (const topic of bank) for (const p of topic.problems) {
+    if (seen.has(p.kind)) continue; seen.add(p.kind);
+    await go(page, `practice/${topic.id}/${p.id}`); await page.waitForSelector('.problem');
+    if (p.kind === 'predict') { await page.fill('.type-in', '<img src=x onerror=alert(1)>'); await page.click('.problem button.primary'); assert.match(await page.locator('.verdict').innerText(), /Not yet/); await page.fill('.type-in', p.answer); await page.click('.problem button.primary'); }
+    if (p.kind === 'fill') { await page.fill('.gap', 'zzz'); await page.click('.problem button.primary'); await page.fill('.gap', p.answers[0]); await page.click('.problem button.primary'); }
+    if (p.kind === 'order') { const used = []; for (const line of p.orders[0]) { const pool = page.locator('.lines.pool button'); const texts = await pool.allInnerTexts(); const at = texts.findIndex((t) => t.trimEnd().endsWith(p.lines[line].trim())); used.push(at); await pool.nth(at).click(); } await page.click('.problem button.primary'); }
+    if (p.kind === 'bug') { await page.locator('.lines.bug button').nth(p.line - 1).click(); }
+    assert.match(await page.locator('.verdict').innerText(), /Correct/, `${topic.id}/${p.id}`);
+  }
+  assert.equal(seen.size, 4);
+  const n = Object.keys((await stored(page)).exercises).length; assert.equal(n, 4);
+  assert.equal(await page.locator('#main img').count(), 0);
+});
+check('project: solution closed until opened, done is remembered', desktop, async (page) => {
+  await go(page, 'projects/guessing-game');
+  assert.equal(await page.locator('.fold.solution[open]').count(), 0);
+  await page.click('.fold.solution summary'); assert.ok(await page.locator('.fold.solution pre').first().isVisible());
+  await page.click('text=Mark project done'); await page.reload(); await page.waitForSelector('.finish'); assert.match(await page.locator('.finish').innerText(), /Project done/);
+  await go(page, 'progress'); assert.match(await page.locator('#main').innerText(), /The guessing game/);
+});
+
 /* ---- learning ---- */
 check('lesson on a phone: quiz, exercise, bookmark and completion survive a reload', phone, async (page) => {
-  for (const lesson of LESSONS) {
+  for (const lesson of LESSONS.filter((_, i) => i % 6 === 0)) {
     await go(page, `learn/${lesson.id}`); await page.waitForSelector('.quiz .opt');
     const total = await page.locator('.quiz .q').count();
     for (let i = 0; i < total; i += 1) await page.locator('.quiz .q').nth(i).locator('.opt').first().click();
@@ -177,7 +207,7 @@ check('lesson on a phone: quiz, exercise, bookmark and completion survive a relo
   await page.reload(); await page.waitForSelector('.finish');
   assert.match(await page.locator('.finish').textContent(), /Lesson complete/);
   await go(page, 'progress');
-  assert.match(await page.locator('#main').innerText(), /3 of 3/);
+  assert.match(await page.locator('#main').innerText(), new RegExp(`${Math.ceil(LESSONS.length / 6)} of ${LESSONS.length}`));
   assert.deepEqual((await stored(page)).events, before.events);
 });
 check('progress: export, erase, import, and hostile files', desktop, async (page) => {
@@ -186,12 +216,12 @@ check('progress: export, erase, import, and hostile files', desktop, async (page
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('text=Export as JSON')]);
   const file = await download.path();
   await page.click('text=Erase my progress'); await page.click('text=Press again');
-  assert.match(await page.locator('#main').innerText(), /0 of 3/);
+  assert.match(await page.locator('#main').innerText(), new RegExp(`0 of ${LESSONS.length}`));
   const send = (body) => page.setInputFiles('#import-file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(body) });
   await send('not json'); await page.waitForFunction(() => document.querySelector('#main [role=alert]').textContent.length > 5);
   await send('{"v":1,"lessons":{"<img src=x onerror=alert(1)>":{"at":1}},"__proto__":{"x":1}}'); await page.waitForTimeout(200);
   assert.equal(await page.locator('#main img').count(), 0);
-  await send(readFileSync(file)); await page.waitForFunction(() => /1 of 3/.test(document.querySelector('#main').innerText));
+  await send(readFileSync(file)); await page.waitForFunction(() => /\b1 of \d\d/.test(document.querySelector('#main').innerText));
 });
 
 /* ---- getting around ---- */

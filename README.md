@@ -20,13 +20,13 @@ Any static file server works, for example `python3 -m http.server`. Opening `ind
 One phase at a time. Each one is finished, tested and deployed before the next begins.
 
 - [x] **Phase 1. Foundation.** Architecture, design system, home page, navigation, routing, themes, Markdown lessons, progress, search, first laboratories, first three lessons, deployment
-- [ ] **Phase 2. Python and mathematics.** Python for ML, linear algebra, calculus, probability and statistics, with their laboratories
-- [ ] **Phase 3. Classical machine learning.** Workflows, regression in depth, classification, trees and ensembles, clustering, PCA
-- [ ] **Phase 4. Advanced machine learning.** Feature engineering, tuning, interpretability, time series, recommenders, responsible ML
-- [ ] **Phase 5. Deep learning.** Networks from scratch, backpropagation, convolution, sequences, attention
-- [ ] **Phase 6. Modern AI.** Transformers, language models, retrieval, agents, generative models
-- [ ] **Phase 7. Research and production.** MLOps, evaluation, reading and reproducing papers
-- [ ] **Phase 8. Projects and polish.** The twenty projects, career tools, offline use, a full audit
+- [x] **Phase 2. Python and mathematics.** 23 lessons on Python, NumPy, pandas, Matplotlib, linear algebra, calculus, probability and statistics, with 13 laboratories, 141 practice problems, 23 writing tasks and 4 projects
+- [ ] **Phase 3. Classical machine learning.** Workflows and preprocessing, regression in depth, classification, trees and ensembles, clustering, PCA. Projects: house prices (Bengaluru), student marks, Titanic, spam, Iris with several algorithms, language detection, customer groups
+- [ ] **Phase 4. Advanced machine learning.** Feature engineering, tuning, interpretability, time series, recommenders. Projects: loan approval and credit risk, customer churn, fraud, ride cancellation, film review sentiment, hate speech detection, film recommendations
+- [ ] **Phase 5. Deep learning.** Networks from scratch, PyTorch, images, sequences and text, attention, transformers. Projects: network from scratch, handwritten digits, cat or dog, mini-transformer
+- [ ] **Phase 6. Modern AI.** Language models, retrieval, agents, fine-tuning, generative models. Projects: semantic search, RAG, study assistant, news brief, resume and code reviewer, office assistant, LoRA fine-tuning
+- [ ] **Phase 7. Research and production.** Deployment, MLOps, reading and reproducing papers, ten specializations, 12-month roadmap, interviews. Projects: end-to-end pipeline and four research projects
+- [ ] **Phase 8. Polish.** A full audit of content, links, accessibility and speed
 
 ### What Phase 1 contains
 
@@ -37,6 +37,15 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] Glossary, search, algorithm pages, reading list, career page
 - [x] Progress on this device: streaks, spaced review, achievements, export and import
 - [x] Light and dark themes, keyboard use, reduced motion, 360px screens
+
+### What Phase 2 contains
+
+- [x] Module 1: what learning is, and recognising problem types
+- [x] Module 2: variables, input, control flow, lists, tuples, functions, dictionaries, sets, errors, files, classes; NumPy arrays, types, indexing, statistics, text and set functions, broadcasting, matrix operations; pandas Series and DataFrames, cleaning, missing data, types, renaming, duplicates, grouping, merging, reshaping, dates; Matplotlib and seaborn
+- [x] Module 3: vectors, matrices, eigenvectors, SVD, limits, derivatives, chain rule, gradients, Jacobian, Hessian, gradient descent, SGD, momentum, Adam, probability, Bayes, distributions, likelihood, confidence intervals, tests
+- [x] A program stepper that replays recordings of real Python, laboratories for arrays, cleaning, data exploration and mathematics
+- [x] Practice problems checked against recorded output, with a notebook of tested writing tasks for each topic
+- [x] Four projects with starter code, tests, hints and solutions that stay closed until opened
 
 Anything not built yet is labelled with its phase in the site. There are no placeholder buttons.
 
@@ -61,13 +70,15 @@ notebooks/            generated from the lessons
 tests/
 ```
 
+**Adding practice problems:** edit `training/practice/*.py` and run `python3 training/build_practice.py --update`. It runs every problem in Python and writes `assets/data/practice.json` and the notebooks.
+
 **Adding a lesson:** write a Markdown file in `content/`, add one entry to `LESSONS` in `js/data/curriculum.js`, run the tests. They check that every section, link, term, formula and quiz is sound.
 
 ## Tests
 
 ```
 npm test                            # the maths, the lessons, search, saved progress
-python3 tests/check_python.py       # runs the Python in every lesson and compares the printed output
+python3 tests/check_python.py       # needs numpy, pandas, scipy, scikit-learn, sympy, matplotlib, seaborn; runs the Python in every lesson and compares the printed output
 npm install && npx playwright install chromium && npm run test:browser
 ```
 
@@ -95,4 +106,4 @@ Drawings and progress never leave the device. Text is never inserted as HTML, im
 
 ## Credits
 
-Handwriting: E. Alpaydin and C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0. Fonts: Instrument Sans, Source Serif 4 and JetBrains Mono, SIL Open Font License. Formulas: KaTeX, MIT. Code: MIT, see `LICENSE`.
+Penguins: K. Gorman, published as *palmerpenguins* by A. Horst, A. Hill and K. Gorman (2020), CC0. Handwriting: E. Alpaydin and C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0. Fonts: Instrument Sans, Source Serif 4 and JetBrains Mono, SIL Open Font License. Formulas: KaTeX, MIT. Code: MIT, see `LICENSE`.

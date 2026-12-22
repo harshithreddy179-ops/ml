@@ -3,6 +3,7 @@ import { MODULES, LESSONS, moduleById, isLive } from './data/curriculum.js';
 import { GLOSSARY } from './data/glossary.js';
 import { LABS } from './data/labs.js';
 import { PROJECTS } from './data/projects.js';
+import { PRACTICE } from './data/practice-topics.js';
 import { ALGORITHMS } from './data/algorithms.js';
 
 export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
@@ -12,10 +13,11 @@ export function buildIndex() {
   const put = (kind, title, text, href, extra = '', weight = 0) => items.push({ kind, title, text, href, weight, t: fold(title), x: fold(`${text} ${extra}`) });
   LESSONS.forEach((l) => put('Lesson', l.title, l.summary, `#/learn/${l.id}`, moduleById(l.module).title, 6));
   LABS.filter((l) => l.live).forEach((l) => put('Lab', l.title, l.text, `#/playground/${l.id}`, l.topics, 5));
+  PRACTICE.forEach(([id, title, topics]) => put('Practice', `Practice: ${title}`, topics, `#/practice/${id}`, 'problems exercises', 2));
   ALGORITHMS.forEach((a) => put('Algorithm', a.title, a.short, `#/algorithms/${a.id}`, '', 3));
   GLOSSARY.forEach((g) => put('Term', g.term, g.plain, `#/glossary/${g.id}`, '', 4));
   MODULES.forEach((m) => put('Module', m.title, isLive(m) ? m.why : `Planned for phase ${m.phase}. ${m.why}`, `#/courses/${m.id}`, m.topics.join(' '), 1));
-  PROJECTS.forEach(([level, , list]) => list.forEach(([title, , text]) => put('Project', title, `Planned. ${text}`, '#/projects', level, 0)));
+  PROJECTS.forEach(([level, , list]) => list.forEach(([title, , text, id]) => put('Project', title, id ? text : `Planned. ${text}`, id ? `#/projects/${id}` : '#/projects', level, id ? 4 : 0)));
   return items;
 }
 

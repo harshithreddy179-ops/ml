@@ -1,5 +1,5 @@
 import { h } from '../dom.js';
-import { LABS, labById } from '../data/labs.js';
+import { LABS, LAB_GROUPS, labById } from '../data/labs.js';
 import { LESSONS } from '../data/curriculum.js';
 import { mount } from '../visualizations/index.js';
 import * as progress from '../progress.js';
@@ -17,6 +17,32 @@ const NOTES = {
     tries: ['On the bowl, find the learning rate that lands on the bottom in a single step.', 'With two valleys, find a learning rate large enough to jump out of the shallow one.', 'On the plateau, start far to the left. How many steps does it take to get going?'] },
   threshold: { lesson: 'what-is-machine-learning', algorithm: 'threshold-search', real: 'The machine tries every cut-off that could change the count. Decision trees do the same on each feature, with a smoother score than the number of mistakes.',
     tries: ['Let the machine search, then test on new mangoes several times. Is it always as good as on the first 16?', 'Try different mangoes. How far does the learned cut-off wander with only 16 examples?'] },
+  sorter: { lesson: 'types-of-ml-problems', real: 'The situations are invented, but each is a type of problem people really bring to a data team. Some could be framed in more than one way, and the note after each answer says so.',
+    tries: ['Before answering, say aloud what one row of the data would be.', 'For each “no learning needed”, write the rule.', 'Change one sentence of a situation so that the answer changes.'] },
+  tracer: { lesson: 'python-first-steps', real: 'Each program was run in real Python and recorded line by line. This page replays the recording. It does not run Python, so you cannot edit the programs here. The notebooks are for that.',
+    tries: ['In “Two names, one list”, predict what is printed before you reach the last line.', 'In “A function calls itself”, count how many frames are open at the deepest point.', 'Find the step where a name first points to a different object.'] },
+  slicer: { lesson: 'numpy-arrays', real: 'The page follows NumPy’s rules for whole numbers and slices on two axes. NumPy also accepts lists, masks, and more axes.',
+    tries: ['Get the last column as a flat array, then as a column with shape (4, 1).', 'Reverse the rows.', 'Write an index that raises an error, and one that returns nothing without an error.'] },
+  shapes: { lesson: 'numpy-broadcasting', real: 'The rule shown is the complete rule NumPy uses, limited here to two axes. The hollow copies are never really made, which is why broadcasting is fast.',
+    tries: ['Find the pair that fails, and explain it from the right-hand end.', 'Which pair stretches both arrays?', 'How would you change shape (3,) so that it can be added to each column?'] },
+  cleaner: { lesson: 'pandas-cleaning', real: 'The table is invented. Each button does in JavaScript what the pandas line underneath does in Python, on seven rows instead of seven million.',
+    tries: ['Drop duplicates first, then tidy the names. Why does Ravi stay?', 'Fill the gaps before blanking the age of 290. What happens to the filled value?', 'Which step would you never do without asking the person who owns the data?'] },
+  explorer: { lesson: 'matplotlib-charts', real: 'Real measurements of 344 penguins near Palmer Station, Antarctica, collected by Dr Kristen Gorman and published as palmerpenguins by Horst, Hill and Gorman (CC0). Birds with a missing value are left out of a chart that needs it.',
+    tries: ['Plot bill length against bill depth, then colour by species. What happens to the trend?', 'Which single measurement separates Gentoo penguins best?', 'Look at the histogram of flipper length. How many groups would you guess, before colouring?'] },
+  vectors: { lesson: 'vectors', real: 'Everything is computed exactly from the two arrows. Real data has hundreds of components instead of two, and the same formulas hold.',
+    tries: ['Find three different positions of a that all give a dot product of zero with b.', 'Double the length of a. What happens to the dot product, and to the cosine?', 'Make the dot product as large as possible without changing any length.'] },
+  matrix: { lesson: 'matrices', real: 'The page computes eigenvalues and singular values with exact formulas that work for 2 by 2 matrices. NumPy uses iterative methods that work for any size.',
+    tries: ['Build a rotation by hand. What are its eigenvalues?', 'Find a matrix with determinant zero that is not all zeros.', 'With the symmetric matrix, compare the eigenvector lines with the axes of the ellipse.'] },
+  slope: { lesson: 'derivatives', real: 'The dashed line uses the exact rule. The solid line is what a computer can measure. Frameworks such as PyTorch use exact rules, not small gaps.',
+    tries: ['On x², put the point at 0 and shrink the gap. Which way does the slope approach zero?', 'On max(0, x), put the point exactly at the corner.', 'On eˣ, compare the height with the slope at any point.'] },
+  hills: { lesson: 'optimizers', real: 'These are the true update rules, on formulas with two parameters. The noise in the stochastic method is added by hand to imitate the effect of small batches.',
+    tries: ['On the long valley, raise the learning rate until plain steps fly off. Where does theory say the limit is?', 'Start the saddle walk with θ₂ at exactly 0. Who escapes?', 'Find a learning rate at which momentum beats Adam, and one at which it loses.'] },
+  bayes: { lesson: 'probability-and-bayes', real: 'The percentages in the preset situations are illustrations, not measurements of any real test. The counting is exact, rounded to whole people.',
+    tries: ['Keep the test fixed and make the illness ten times as common.', 'With a rare illness, which dial helps more: finding the ill, or clearing the healthy?', 'Someone tests positive twice. What would you change to model the second test?'] },
+  distributions: { lesson: 'distributions', real: 'Curves use the exact formulas. Samples come from a pseudo-random generator in your browser.',
+    tries: ['Choose the exponential, then switch to averages of 30. What happened to the skew?', 'Draw only 10 values from a normal. Would you have guessed its shape?', 'Compare a binomial with n = 30, p = 0.1 and a Poisson with λ = 3.'] },
+  intervals: { lesson: 'estimation', real: 'Each survey is simulated from a normal population whose true average is known, which never happens in real life. That is what makes it possible to count the misses.',
+    tries: ['Compare 10 and 100 people per survey. How much narrower do the intervals get?', 'Use 3 people and always 1.96. How often does it fail?', 'Run it many times. Does the share settle near 95%?'] },
 };
 
 export default function playground({ args, onDestroy }) {
@@ -24,7 +50,7 @@ export default function playground({ args, onDestroy }) {
   const live = LABS.filter((l) => l.live), later = LABS.filter((l) => !l.live);
   return { title: 'Playground', el: h('div', { class: 'wrap page' },
     h('header', { class: 'page-head' }, h('h1', {}, 'Playground'), h('p', {}, 'Laboratories where the model is real and small enough to run in your browser. Break them. Nothing here can go wrong in a way that Reset does not fix.')),
-    h('ul', { class: 'labs' }, live.map((l) => h('li', {}, h('a', { href: `#/playground/${l.id}` }, preview(l.id), h('b', {}, l.title), h('span', {}, l.text))))),
+    LAB_GROUPS.map((group) => h('section', { class: 'lab-group' }, h('h2', {}, group), h('ul', { class: 'labs' }, live.filter((l) => l.group === group).map((l) => h('li', {}, h('a', { href: `#/playground/${l.id}` }, preview(l.id), h('b', {}, l.title), h('span', {}, l.text))))))),
     h('section', { class: 'later' }, h('h2', {}, 'Being built'), h('ul', {}, later.map((l) => h('li', {}, h('b', {}, l.title), h('span', {}, l.text), h('i', { class: 'tag' }, `Phase ${l.phase}`)))))) };
 }
 
@@ -44,5 +70,5 @@ function lab(id, onDestroy) {
     h('div', { class: 'lab-notes' },
       h('section', {}, h('h2', {}, 'Things to try'), h('ol', {}, note.tries.map((t) => h('li', {}, t)))),
       goals.length > 0 && h('section', {}, h('h2', {}, 'Discoveries'), list),
-      h('section', {}, h('h2', {}, 'How real is this?'), h('p', {}, note.real), h('div', { class: 'btn-row' }, lesson && h('a', { class: 'btn', href: `#/learn/${lesson.id}` }, 'Read the lesson'), h('a', { class: 'btn quiet', href: `#/algorithms/${note.algorithm}` }, 'See the code'))))) };
+      h('section', {}, h('h2', {}, 'How real is this?'), h('p', {}, note.real), h('div', { class: 'btn-row' }, lesson && h('a', { class: 'btn', href: `#/learn/${lesson.id}` }, 'Read the lesson'), note.algorithm ? h('a', { class: 'btn quiet', href: `#/algorithms/${note.algorithm}` }, 'See the code') : h('a', { class: 'btn quiet', target: '_blank', rel: 'noopener', href: `https://github.com/harshithreddy179-ops/ml/blob/main/js/visualizations/${id}.js` }, 'See the source'))))) };
 }

@@ -26,8 +26,8 @@ export function codeBlock({ lang, title, text }) {
     try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; announce('Code copied'); } catch { copy.textContent = 'Select and copy'; }
     setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
   });
-  return h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', {}, title || { python: 'Python', js: 'JavaScript', cpp: 'C++' }[lang] || 'Text'), copy),
-    h('pre', { tabindex: 0 }, h('code', {}, tokens(text, lang).map(([kind, t]) => (kind ? h('span', { class: kind }, t) : t)))));
+  return h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', {}, title || { python: 'Python', starter: 'Starter code', tests: 'Tests', js: 'JavaScript', cpp: 'C++' }[lang] || 'Text'), copy),
+    h('pre', { tabindex: 0 }, h('code', {}, tokens(text, lang === 'starter' || lang === 'tests' ? 'python' : lang).map(([kind, t]) => (kind ? h('span', { class: kind }, t) : t)))));
 }
 
 /** context: { id, onDestroy(fn) }. id namespaces quiz and exercise results. */
@@ -40,7 +40,7 @@ export function render(tree, context) {
       case 'table': return h('div', { class: 'table', tabindex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, n.head.map((c) => h('th', { scope: 'col' }, inlineNodes(c))))), h('tbody', {}, n.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, inlineNodes(c))))))));
       case 'mathblock': return math(n.text, true);
       case 'code': return codeBlock(n);
-      case 'callout': return h('aside', { class: `callout ${n.kind}` }, n.title && h('p', { class: 'callout-title' }, n.title), n.children.map(one));
+      case 'callout': if (n.kind === 'hint' || n.kind === 'solution') return h('details', { class: `fold ${n.kind}` }, h('summary', {}, n.title), n.children.map(one)); return h('aside', { class: `callout ${n.kind}` }, n.title && h('p', { class: 'callout-title' }, n.title), n.children.map(one));
       case 'lab': { const host = h('div', { class: 'viz-inline', 'data-lab': n.name }); context.onDestroy(mountWhenNear(n.name, host, { ...n.options, compact: true })); return host; }
       case 'quiz': return quiz(n.questions, context);
       case 'exercise': return exercise(n, context);

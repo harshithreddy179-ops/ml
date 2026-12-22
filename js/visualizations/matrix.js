@@ -20,10 +20,10 @@ export default function matrix({ start = 'shear', eigen: showEigen = false } = {
     const n = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6];
     const ring = Array.from({ length: 73 }, (_, i) => at([Math.cos((i * Math.PI) / 36), Math.sin((i * Math.PI) / 36)]));
     const e = lines ? eigen(m) : [];
-    add(layer, [s('g', { class: 'axes' }, n.filter((v) => Math.abs(v) <= 4).map((v) => [s('line', { x1: sx(v), x2: sx(v), y1: 0, y2: hgt }), s('line', { y1: sy(v), y2: sy(v), x1: 0, x2: w })])),
-      s('g', { class: 'moved' }, n.map((v) => [s('path', { d: `M${at([v, -6])}L${at([v, 6])}` }), s('path', { d: `M${at([-6, v])}L${at([6, v])}` })])),
+    add(layer, [s('clipPath', { id: 'matrix-clip' }, s('rect', { width: w, height: hgt })), s('g', { class: 'axes' }, n.filter((v) => Math.abs(v) <= 4).map((v) => [s('line', { x1: sx(v), x2: sx(v), y1: 0, y2: hgt }), s('line', { y1: sy(v), y2: sy(v), x1: 0, x2: w })])),
+      s('g', { class: 'moved', 'clip-path': 'url(#matrix-clip)' }, n.map((v) => [s('path', { d: `M${at([v, -6])}L${at([v, 6])}` }), s('path', { d: `M${at([-6, v])}L${at([6, v])}` })])),
       s('path', { class: `unit-square ${det(m) < 0 ? 'flipped' : ''}`, d: `M${at([0, 0])}L${at([1, 0])}L${at([1, 1])}L${at([0, 1])}Z` }), s('path', { class: 'ring', d: `M${ring.join('L')}Z` }),
-      e.map((q) => s('line', { class: 'eigen', x1: sx(-9 * q.vector[0]), y1: sy(-9 * q.vector[1]), x2: sx(9 * q.vector[0]), y2: sy(9 * q.vector[1]) })),
+      e.map((q) => s('line', { class: 'eigen', 'clip-path': 'url(#matrix-clip)', x1: sx(-9 * q.vector[0]), y1: sy(-9 * q.vector[1]), x2: sx(9 * q.vector[0]), y2: sy(9 * q.vector[1]) })),
       arrow(cx, cy, sx(m[0][0]), sy(m[1][0]), 'a'), arrow(cx, cy, sx(m[0][1]), sy(m[1][1]), 'b')]);
     [0, 1].forEach((k) => grips[k].put(sx(m[0][k]), sy(m[1][k]), `Column ${k + 1}: ${m[0][k].toFixed(2)}, ${m[1][k].toFixed(2)}. Arrow keys move it.`));
   } });

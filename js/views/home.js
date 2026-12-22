@@ -1,6 +1,7 @@
-import { h } from '../dom.js';
+import { h, plural } from '../dom.js';
 import { mount, mountWhenNear } from '../visualizations/index.js';
-import { LEVELS, MODULES, LESSONS, isLive, totalHours } from '../data/curriculum.js';
+import { LABS } from '../data/labs.js';
+import { LEVELS, MODULES, LESSONS, lessonsOf, isLive, isComplete, totalHours } from '../data/curriculum.js';
 import * as progress from '../progress.js';
 
 export default function home({ onDestroy }) {
@@ -35,12 +36,12 @@ export default function home({ onDestroy }) {
     h('section', { class: 'band' }, h('div', { class: 'wrap' },
       h('header', { class: 'band-head' }, h('h2', {}, `About ${hours} hours, from zero to research`), h('p', {}, `That is our planning estimate for all ${MODULES.length} modules, drawn to scale. At two hours a week it is ${Math.round(hours / 2 / 52)} years, so you should know that before you start. You can stop at any level and keep what you have. Modules without a tag are still being built.`)),
       ruler(hours),
-      h('div', { class: 'levels' }, LEVELS.map((level) => h('section', {}, h('h3', {}, level.title), h('ul', {}, MODULES.filter((m) => m.level === level.id).map((m) => h('li', {}, h('a', { href: `#/courses/${m.id}` }, m.title), isLive(m) && h('span', { class: 'tag live' }, 'Started'))))))),
+      h('div', { class: 'levels' }, LEVELS.map((level) => h('section', {}, h('h3', {}, level.title), h('ul', {}, MODULES.filter((m) => m.level === level.id).map((m) => h('li', {}, h('a', { href: `#/courses/${m.id}` }, m.title), isLive(m) && h('span', { class: 'tag live' }, isComplete(m) ? 'Open' : 'Started'))))))),
       h('p', { class: 'band-foot' }, h('a', { class: 'btn', href: '#/path' }, 'See the path and plan your weeks')))),
 
     h('section', { class: 'band band-ink' }, h('div', { class: 'wrap split' },
-      h('header', { class: 'band-head' }, h('h2', {}, 'Open today'), h('p', {}, 'Three complete lessons that belong together: what learning is, how it finds its way, and the first model that uses both. Each has a laboratory, code you can check, exercises and a quiz.')),
-      h('ol', { class: 'open-lessons' }, LESSONS.map((l) => h('li', {}, h('a', { href: `#/learn/${l.id}` }, h('b', {}, l.title), h('span', {}, l.summary), h('small', {}, progress.isDone(l.id) ? 'Completed' : `${l.minutes} minutes`))))))),
+      h('header', { class: 'band-head' }, h('h2', {}, 'Open today'), h('p', {}, `${LESSONS.length} lessons, ${LABS.filter((l) => l.live).length} laboratories and a bank of practice problems. Every printed result in a lesson came from really running the code. Start at the top, or wherever you are.`)),
+      h('ol', { class: 'open-lessons' }, MODULES.filter(isLive).map((m) => { const list = lessonsOf(m.id), left = list.filter((l) => !progress.isDone(l.id)); return h('li', {}, h('a', { href: `#/courses/${m.id}` }, h('b', {}, m.title), h('span', {}, m.why), h('small', {}, left.length ? `${plural(list.length, 'lesson')}` : 'Completed'))); })))),
 
     h('section', { class: 'band band-honest' }, h('div', { class: 'wrap split' },
       h('h2', {}, 'What this site will not tell you'),

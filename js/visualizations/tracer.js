@@ -9,7 +9,7 @@ const load = () => (file ??= fetch(new URL('../../assets/data/traces.json', impo
 export default async function tracer({ name = 'names', compact = false } = {}) {
   const all = await load(), sc = scope();
   let program = all[name], at = 0, timer = 0;
-  const code = h('div', { class: 'trace-code' }), memory = h('div', { class: 'trace-memory' }), out = h('pre', { class: 'trace-out', tabindex: 0 });
+  const code = h('div', { class: 'trace-code', tabindex: 0, role: 'group', 'aria-label': 'Program' }), memory = h('div', { class: 'trace-memory' }), out = h('pre', { class: 'trace-out', tabindex: 0 });
   const where = h('p', { class: 'trace-where', role: 'status' });
   const range = h('input', { type: 'range', min: 0, step: 1, 'aria-label': 'Step', oninput: () => { stop(); at = Number(range.value); draw(); } });
   const back = button('Back', () => { stop(); at = Math.max(0, at - 1); draw(); }), next = button('Next step', () => { stop(); at = Math.min(program.steps.length - 1, at + 1); draw(); }, 'primary');

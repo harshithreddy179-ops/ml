@@ -1,5 +1,5 @@
 import { h, s, $$, add } from '../dom.js';
-import { LEVELS, MODULES, PHASES, LESSONS, lessonsOf, isLive, plan, totalHours } from '../data/curriculum.js';
+import { LEVELS, MODULES, PHASES, LESSONS, lessonsOf, isLive, isComplete, plan, totalHours } from '../data/curriculum.js';
 import * as progress from '../progress.js';
 import { scope, segmented } from '../visualizations/kit.js';
 
@@ -26,7 +26,7 @@ export default function path({ onDestroy }) {
   const tree = h('div', { class: 'tree' }, wires, LEVELS.map((level) => h('section', { class: 'tier' }, h('h3', {}, level.title),
     h('div', { class: 'tier-nodes' }, MODULES.filter((m) => m.level === level.id).map((m) => {
       const state = mastery(m);
-      const node = h('button', { type: 'button', class: `node ${state}`, onclick: () => { chosen = m; show(); } }, h('span', { class: 'num' }, m.n), h('b', {}, m.title), h('small', {}, LABEL[state]));
+      const node = h('button', { type: 'button', class: `node ${state}`, onclick: () => { chosen = m; show(); } }, h('span', { class: 'num' }, m.n), h('b', {}, m.title), h('small', {}, state === 'done' && isComplete(m) ? 'done' : LABEL[state]));
       nodes.set(m.n, node);
       return node;
     })))));
@@ -44,7 +44,7 @@ export default function path({ onDestroy }) {
     detail.replaceChildren(
       h('h3', {}, chosen.title), h('p', {}, chosen.why),
       h('dl', { class: 'facts' }, h('dt', {}, 'Learn first'), h('dd', {}, chosen.needs.length ? chosen.needs.map((n) => MODULES[n - 1].title).join(', ') : 'Nothing'), h('dt', {}, 'It opens'), h('dd', {}, after.length ? after.map((m) => m.title).join(', ') : 'Your own work'), h('dt', {}, 'Effort'), h('dd', {}, `About ${chosen.hours} hours`)),
-      h('div', { class: 'btn-row' }, isLive(chosen) ? h('a', { class: 'btn primary', href: `#/learn/${lesson.id}` }, 'Open the lesson') : null, h('a', { class: 'btn', href: `#/courses/${chosen.id}` }, isLive(chosen) ? 'Module page' : `See what phase ${chosen.phase} will bring`)));
+      h('div', { class: 'btn-row' }, isLive(chosen) ? h('a', { class: 'btn primary', href: `#/learn/${lesson.id}` }, 'Open the next lesson') : null, h('a', { class: 'btn', href: `#/courses/${chosen.id}` }, isLive(chosen) ? 'Module page' : `See what phase ${chosen.phase} will bring`)));
     draw();
   }
   function draw() {
@@ -78,7 +78,7 @@ export default function path({ onDestroy }) {
 
 function where(next) {
   const st = progress.get(), done = Object.keys(st.lessons).length;
-  if (!next) return h('div', { class: 'where' }, h('p', {}, h('b', {}, 'You have finished every open lesson. '), 'Phase 2 will add the rest of modules 1 to 3. Until then, the laboratories and reviews are the best use of your time.'));
+  if (!next) return h('div', { class: 'where' }, h('p', {}, h('b', {}, 'You have finished every open lesson. '), 'New modules open phase by phase. Until then, projects, practice problems and reviews are the best use of your time.'));
   return h('div', { class: 'where' }, h('p', {}, h('b', {}, done ? `You have finished ${done} of ${LESSONS.length} open lessons. ` : 'You are at the very beginning. '), `Next is “${next.title}”. ${MODULES.find((m) => m.id === next.module).why}`), h('a', { class: 'btn primary', href: `#/learn/${next.id}` }, done ? 'Continue' : 'Start'));
 }
 
@@ -102,7 +102,7 @@ function planner() {
   const pick = segmented({ label: 'Pace', value: progress.get().pace, options: Object.entries(progress.PACES).map(([id, p]) => [id, `${p.label}: ${p.hours}`]), onchange: (id) => { progress.set({ pace: id }); draw(); } });
   draw();
   return h('section', { class: 'planner' }, h('h2', {}, 'Plan your weeks'), pick.el, out,
-    h('p', { class: 'fine' }, 'These are our own estimates of effort, counting from today, and most modules are not open yet. Two people who spend the same hours will not end up at the same level. What you can do without notes is the better measure.'));
+    h('p', { class: 'fine' }, 'These are our own estimates of effort, counting from today, and modules marked as planned are not open yet. Two people who spend the same hours will not end up at the same level. What you can do without notes is the better measure.'));
 }
 
 /** Spreads the open lessons, with practice time, over the first weeks. */

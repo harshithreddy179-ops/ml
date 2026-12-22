@@ -9,7 +9,7 @@ export const PACES = {
   intensive: { label: 'Intensive', hours: '10 or more hours a week', low: 10, high: 14 },
 };
 export const REVIEW_GAPS = [1, 3, 7, 16, 35]; // days until the next review, by box
-const XP = { lesson: 50, quiz: 10, exercise: 20, lab: 20 };
+const XP = { lesson: 50, quiz: 10, exercise: 20, lab: 20, project: 100 };
 
 export const blank = () => ({ v: 1, theme: 'system', pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, bookmarks: [], events: [], last: null });
 
@@ -131,6 +131,8 @@ export function finishQuiz(id, score, total, correctIds) {
   return { xp, due: next.due };
 }
 export function solveExercise(id) { state.exercises[id] = { at: Date.now() }; const xp = record('exercise', id); save(); return xp; }
+export const projectDone = (id) => state.events.some((e) => e.type === 'project' && e.id === id);
+export function finishProject(id) { const xp = record('project', id); save(); return xp; }
 export function labMilestone(id) {
   if (Object.hasOwn(state.labs, id)) return 0;
   state.labs[id] = { at: Date.now() };
@@ -160,6 +162,12 @@ export const LAB_GOALS = {
   'regression:diverged': ['Broke it on purpose', 'Raise the learning rate until the regression lab blows up'],
   'regression:byhand': ['Fitted by hand', 'Get within 5% of the best possible error using only the sliders'],
   'boundary:beat': ['Out-drew the machine', 'Match or beat the trained classifier’s accuracy by dragging the line yourself'],
+  'sorter:sorted': ['A good eye', 'Recognise eight of the ten situations on the first try'],
+  'cleaner:clean': ['Clean data', 'Repair every fault in the messy table'],
+  'vectors:right': ['At right angles', 'Find a dot product of exactly zero'],
+  'matrix:flat': ['Flattened the plane', 'Find a matrix that cannot be undone'],
+  'hills:race': ['Three ways down', 'Compare three optimizers from the same starting point'],
+  'bayes:trust': ['A test you can trust', 'For a condition no more common than 1%, make 90% of positive results correct'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {
@@ -167,6 +175,8 @@ export function badges(st = state) {
   const done = Object.keys(st.lessons).length;
   list.unshift({ title: 'First lesson', how: 'Complete any lesson', got: done >= 1 });
   list.push({ title: 'Came back for more', how: 'Pass a scheduled review of a quiz', got: Object.values(st.quizzes).some((q) => q.box >= 2) });
+  list.push({ title: 'Built something', how: 'Finish any project', got: st.events.some((e) => e.type === 'project') });
+  list.push({ title: 'Fifty problems', how: 'Solve fifty practice problems', got: Object.keys(st.exercises).filter((k) => k.startsWith('practice:')).length >= 50 });
   list.push({ title: 'Worked it out', how: 'Solve three exercises', got: Object.keys(st.exercises).length >= 3 });
   return list;
 }
