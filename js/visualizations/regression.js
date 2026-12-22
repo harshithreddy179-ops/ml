@@ -66,17 +66,15 @@ export default function regression({ dataset = 'trend', compact = false } = {}) 
 
   const el = h('div', { class: `regression${compact ? ' compact' : ''}` },
     h('div', { class: 'reg-main' },
-      h('div', { class: 'cell' }, h('div', { class: 'cell-head' }, h('h3', {}, 'The data'), equation), dataBox, picked),
+      h('div', { class: 'cell data-cell' }, h('div', { class: 'cell-head' }, h('h3', {}, 'The data'), equation), sets.el, dataBox, picked, h('div', { class: 'checks' }, squareBox.el, bestBox.el, scaleBox.el)),
       h('div', { class: 'cell' }, h('div', { class: 'cell-head' }, h('h3', {}, 'The loss surface'), h('p', {}, 'Each spot is one possible line. Darker is worse.')), bowlBox),
-      h('div', { class: 'cell' }, h('div', { class: 'cell-head' }, h('h3', {}, 'Loss over time'), h('p', {}, 'Log scale')), lossBox)),
+      h('div', { class: 'cell' }, h('div', { class: 'cell-head' }, h('h3', {}, 'Loss over time'), h('p', {}, 'Each line on the scale is ten times the one below.')), lossBox)),
     h('div', { class: 'reg-side' },
       reads.el, status,
-      h('div', { class: 'btn-row' }, run, one, button('Reset', () => load(), 'quiet')),
+      h('div', { class: 'btn-row run-row' }, run, one, button('Reset', () => load(), 'quiet')),
       rateSlider.el, limit,
       h('fieldset', {}, h('legend', {}, 'Or fit it by hand'), wSlider.el, bSlider.el),
-      h('div', { class: 'btn-row' }, exact, removeButton),
-      h('div', { class: 'checks' }, squareBox.el, bestBox.el, scaleBox.el),
-      sets.el));
+      h('div', { class: 'btn-row' }, exact, removeButton)));
 
   /* ---- behaviour ---- */
   const tooFew = () => (points.length === 0 ? 'There are no points left. Press on the chart to add some.' : 'One best line needs points at two different x values. Right now many lines fit equally well.');

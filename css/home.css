@@ -6,7 +6,7 @@
 .host-boundary { min-height: 560px; }
 @media (min-width: 1000px) {
   .hero-text { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 48px; }
-  .host-boundary .field { min-height: max(480px, calc(100dvh - 330px)); }
+  .host-boundary .arena { min-height: max(480px, calc(100dvh - 330px)); }
 }
 .band { padding-block: clamp(56px, 8vw, 120px); }
 .band .wrap, .band-story .wrap { margin-inline: auto; }

@@ -47,9 +47,9 @@ export default async function draw() {
   const forget = button('Undo what I taught it', () => { stopTeaching(); reader.set({ model: reader.original, taught: 0 }); status.textContent = 'Back to the original 650 numbers.'; }, 'quiet');
   const modes = h('div', { class: 'seg', role: 'group', 'aria-label': 'What to show' }, [['pixels', 'Pixels'], ['votes', 'Votes']].map(([id, text]) => h('button', { type: 'button', 'data-mode': id, onclick: () => { mode = id; glide(); } }, text)));
 
-  const firstOf = (d) => reader.images.find((x, i) => reader.labels[i] === d && predict(reader.original, x).digit === d && predict(reader.original, x).confidence > 0.9);
+  const clearest = (d) => reader.images.filter((x, i) => reader.labels[i] === d).map((x) => [predict(reader.original, x).probabilities[d], x]).sort((a, b) => b[0] - a[0])[0][1];
   const missed = reader.images.findIndex((x, i) => predict(reader.original, x).digit !== reader.labels[i]);
-  const picks = [[2, firstOf(2)], [4, firstOf(4)], [7, firstOf(7)], [9, firstOf(9)], [reader.labels[missed], reader.images[missed], true]];
+  const picks = [[2, clearest(2)], [4, clearest(4)], [7, clearest(7)], [9, clearest(9)], [reader.labels[missed], reader.images[missed], true]];
   const examples = h('div', { class: 'examples' }, h('p', {}, 'Or use real handwriting:'), picks.map(([d, pixels, wrong]) => h('button', { type: 'button', 'aria-label': wrong ? `Example: ${/^8/.test(d) ? 'an' : 'a'} ${d} it gets wrong` : `Example: a handwritten ${d}`, title: wrong ? 'One it gets wrong' : null, class: wrong ? 'tricky' : null, onclick: () => { strokes = []; reader.set({ pixels, strokes: null }); } }, inkShape(pixels, '#0c1430'))));
 
   const el = h('div', { class: 'draw' },

@@ -36,7 +36,7 @@ export default async function boundary({ hero = false } = {}) {
   const nudge = h('p', { class: 'nudge', 'aria-hidden': 'true' }, 'Drag me');
   const tipText = h('span');
   const tip = h('div', { class: 'probe', hidden: true }, lens, tipText);
-  const stage = h('div', { class: 'field' }, canvas, knobs, nudge, tip);
+  const stage = h('div', { class: 'arena' }, canvas, knobs, nudge, tip);
   const status = h('p', { class: 'status', role: 'status' });
   const reads = readouts({
     accuracy: [term('accuracy', 'Accuracy'), 'lead'], wrong: ['Mistakes'],

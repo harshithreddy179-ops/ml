@@ -18,7 +18,8 @@
 .reads .lead + div ~ div:nth-child(even) { padding-left: 0; }
 .reads .lead ~ div { padding-left: 0 !important; }
 .reads .lead ~ div:nth-child(odd) { padding-left: 14px !important; border-left: 1px solid var(--line); }
-.reads.wide { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 40px; border: 0; gap: 0 28px; }
+.reads.wide { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 40px; border: 0; gap: 0 28px; }
+.reads.wide > div:nth-child(even) { padding-left: 0; }
 .reads.wide > div { padding: 12px 0; border-top: 1.5px solid var(--ink); border-bottom: 0; }
 .reads.wide dd { font: 600 1.8rem/1.2 var(--sans); }
 .status { font-size: 1rem; line-height: 1.45; min-height: 4.4em; }
@@ -33,8 +34,8 @@ fieldset > legend { padding: 0; font-weight: 600; }
 
 /* Boundary */
 .boundary { display: grid; background: var(--sheet); border: 1.5px solid var(--ink); }
-.field { position: relative; aspect-ratio: 1 / 1.02; overflow: hidden; background: var(--sheet); }
-.field > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arena { position: relative; aspect-ratio: 1 / 1.02; overflow: hidden; background: var(--sheet); }
+.arena > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .panel { padding: 18px; display: grid; gap: 14px; align-content: start; border-top: 1.5px solid var(--ink); }
 .knob { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; opacity: 0; pointer-events: none; }
 .ready .knob { opacity: 1; pointer-events: auto; transition: opacity var(--calm); }
@@ -51,7 +52,7 @@ fieldset > legend { padding: 0; font-weight: 600; }
 .lens { width: 72px; height: 72px; flex: none; image-rendering: pixelated; background: var(--sheet); }
 @media (min-width: 760px) {
   .boundary { grid-template-columns: minmax(0, 1fr) 336px; }
-  .field { aspect-ratio: auto; min-height: 520px; }
+  .arena { aspect-ratio: auto; min-height: 520px; }
   .panel { border-top: 0; border-left: 1.5px solid var(--ink); }
 }
 .lesson-main .boundary { grid-template-columns: 1fr; }
@@ -59,6 +60,7 @@ fieldset > legend { padding: 0; font-weight: 600; }
 /* Regression */
 .regression { display: grid; gap: 28px; }
 .cell-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; margin-bottom: 4px; }
+.cell-head h3, .prose .cell-head h3 { margin: 0; }
 .cell-head p { font-size: .9375rem; color: var(--ink-2); }
 .cell-head .equation { color: var(--ink); font-weight: 600; font-size: 1rem; }
 .reg-main { display: grid; gap: 24px; align-content: start; }
@@ -68,7 +70,8 @@ fieldset > legend { padding: 0; font-weight: 600; }
 .work { font-size: .97rem; color: var(--ink); }
 .reg-side { display: grid; gap: 14px; align-content: start; }
 .reg-side fieldset { border-top: 1px solid var(--line); padding-top: 12px; }
-.checks { display: grid; }
+.checks { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.data-cell .seg { margin: 6px 0 10px; }
 .limit { margin-top: -8px; font-size: .9375rem; color: var(--ink-2); }
 .warn { color: var(--amber-text); font-weight: 600; }
 .residual { stroke: var(--amber); stroke-width: 1.6; }
@@ -96,11 +99,28 @@ fieldset > legend { padding: 0; font-weight: 600; }
 .ground { fill: var(--cobalt); fill-opacity: .1; }
 .tangent { stroke: var(--teal); stroke-width: 3; }
 .was { fill: var(--cobalt); fill-opacity: .55; }
+/* On a phone the controls sit right under the data, so the line can be watched while it trains. */
+@media (max-width: 899px) {
+  .regression:not(.compact) .reg-main { display: contents; }
+  .regression:not(.compact) .data-cell { order: 1; }
+  .regression:not(.compact) .reg-side { order: 2; }
+  .regression:not(.compact) .cell:not(.data-cell) { order: 3; }
+  .regression:not(.compact) .reg-side .run-row { order: -1; }
+  .regression:not(.compact) .data-box { height: 280px; }
+}
 @media (min-width: 900px) {
   .regression:not(.compact) { grid-template-columns: minmax(0, 1fr) 330px; gap: 40px; }
   .regression:not(.compact) .reg-main { grid-template-columns: 1fr 1fr; }
   .regression:not(.compact) .reg-main > :first-child { grid-column: 1 / -1; }
   .regression:not(.compact) .data-box { height: 420px; }
+}
+@media (max-width: 639px) {
+  .regression.compact .reg-main { display: contents; }
+  .regression.compact .data-cell { order: 1; }
+  .regression.compact .reg-side { order: 2; }
+  .regression.compact .cell:not(.data-cell) { order: 3; }
+  .regression.compact .run-row { order: -1; }
+  .regression.compact .data-box { height: 270px; }
 }
 @media (min-width: 640px) {
   .regression.compact .reg-main { grid-template-columns: 1fr 1fr; }
@@ -169,6 +189,8 @@ fieldset > legend { padding: 0; font-weight: 600; }
 .teach-keys button:hover:not(:disabled) { background: #fff; color: #0c1430; } .teach-keys button:disabled { opacity: .45; }
 .teach-note { font-size: .97rem; min-height: 1.5em; }
 @media (max-width: 480px) { .teach-keys { grid-template-columns: repeat(5, 1fr); } .teach-keys button:nth-child(6) { border-left: 0; } .teach-keys button:nth-child(n + 6) { border-top: 1px solid rgb(255 255 255 / .45); } .answer { font-size: 7.5rem; } }
+/* On a phone the answer follows the pad directly, so both fit on one screen. */
+@media (max-width: 759px) { .pad-box { max-width: min(100%, 36dvh); min-width: 240px; } .eye-box { max-width: 280px; } .draw-out { order: 1; } .draw-eye { order: 2; } }
 @media (min-width: 760px) { .draw { grid-template-columns: 1fr .8fr; } .draw-out { grid-column: 1 / -1; } }
 @media (min-width: 1160px) { .draw { grid-template-columns: minmax(0, 1.05fr) minmax(0, .8fr) minmax(0, 1.25fr); gap: 44px; } .draw-out { grid-column: auto; } }
 .lab-stage .draw { padding: clamp(18px, 3vw, 40px); background: #1f4bff; }

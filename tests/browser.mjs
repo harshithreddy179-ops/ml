@@ -40,6 +40,7 @@ for (const [label, options] of [['360px light', { ...phone, viewport: { width: 3
         const text = [...document.querySelector('#main').children].map((n) => { const c = n.cloneNode(true); c.querySelectorAll('pre, code').forEach((x) => x.remove()); return c.textContent; }).join('\n');
         for (const bad of ['undefined', 'NaN', '[object', 'falsefalse', 'nullnull', '#/learn']) if (text.includes(bad)) out.push(`shows "${bad.trim()}"`);
         if (document.querySelectorAll('#main h1').length !== 1) out.push('not exactly one h1');
+        for (const el of document.querySelectorAll('#main input:not([type=range])')) if (el.offsetHeight > 80) out.push(`input ${el.offsetHeight}px tall`);
         // 44px targets, except words inside running text and a 10 by 10 grid that cannot be wider than the phone.
         if (innerWidth < 500) for (const el of document.querySelectorAll('button, input:not([type=range]):not([type=file]), a.btn, .nav-link, summary')) {
           const r = el.getBoundingClientRect();

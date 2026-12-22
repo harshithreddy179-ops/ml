@@ -49,7 +49,7 @@ export default async function results() {
     const [t, d] = cell, list = rows.filter((r) => r.truth === t && r.digit === d).sort((a, b) => a.sure - b.sure);
     samples.replaceChildren(h('h3', {}, t === d ? `Read correctly as ${d}: ${list.length}` : `Written as ${t}, read as ${d}: ${list.length}`),
       h('p', {}, t === d ? 'Least certain first. Look at how much one digit can vary.' : 'Would you have got these right?'),
-      h('ul', {}, list.slice(0, 24).map((r) => h('li', {}, canvasFor(r, list.length < 7 ? 84 : 52), h('span', { class: 'num' }, `${Math.round(r.sure * 100)}%`)))));
+      h('ul', {}, list.slice(0, 24).map((r) => h('li', {}, canvasFor(r, list.length < 4 ? 104 : list.length < 7 ? 84 : 52), h('span', { class: 'num' }, `${Math.round(r.sure * 100)}%`)))));
   }
   function drawLimit() {
     const kept = rows.filter((r) => r.sure >= limit), wrong = rows.filter((r) => r.digit !== r.truth), right = kept.filter((r) => r.digit === r.truth).length;
