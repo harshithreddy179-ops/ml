@@ -24,7 +24,7 @@ const FEWER = ['what-are-we-learning', 'common-mistakes', 'try-it-yourself', 'ch
 /** Every internal address the site can produce must lead somewhere. */
 function resolves(href) {
   const [name = '', id, section] = href.replace('#/', '').split('/');
-  if (!id) return ['', 'path', 'courses', 'practice', 'playground', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress'].includes(name);
+  if (!id) return ['', 'start', 'path', 'courses', 'practice', 'playground', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress'].includes(name);
   if (name === 'learn') return Boolean(lessonById(id)) && (!section || parse(read(lessonById(id).file)).some((n) => n.id === section));
   if (name === 'courses') return Boolean(moduleById(id));
   if (name === 'playground') return Boolean(labById(id)?.live);
@@ -89,7 +89,7 @@ test('practice: every problem can be answered, and its lesson exists', () => PRA
   });
 }));
 test('laboratories: each live one has a loader, notes and a drawing', () => {
-  const notes = read('js/views/playground.js'), draw = read('js/views/previews.js');
+  const notes = read('js/data/lab-notes.js'), draw = read('js/views/previews.js');
   LABS.filter((l) => l.live).forEach((l) => { assert.ok(VIZ.includes(l.id), l.id); assert.match(notes, new RegExp(`^  '?${l.id}'?: \\{`, 'm')); assert.match(draw, new RegExp(`^  ${l.id}(\\(|:)`, 'm')); });
   for (const [, id] of notes.matchAll(/lesson: '([^']+)'/g)) assert.ok(lessonById(id), id);
 });

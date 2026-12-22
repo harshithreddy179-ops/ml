@@ -17,7 +17,7 @@ const LABEL = { planned: 'planned', open: 'open', started: 'in progress', done: 
 export default function path({ onDestroy }) {
   const sc = scope();
   onDestroy(sc.destroy);
-  const next = progress.nextLesson();
+  const at = progress.resume(), next = at?.lesson;
   const wires = s('svg', { class: 'wires', 'aria-hidden': 'true' });
   const detail = h('div', { class: 'tree-detail', 'aria-live': 'polite' });
   const nodes = new Map();
@@ -44,7 +44,7 @@ export default function path({ onDestroy }) {
     detail.replaceChildren(
       h('h3', {}, chosen.title), h('p', {}, chosen.why),
       h('dl', { class: 'facts' }, h('dt', {}, 'Learn first'), h('dd', {}, chosen.needs.length ? chosen.needs.map((n) => MODULES[n - 1].title).join(', ') : 'Nothing'), h('dt', {}, 'It opens'), h('dd', {}, after.length ? after.map((m) => m.title).join(', ') : 'Your own work'), h('dt', {}, 'Effort'), h('dd', {}, `About ${chosen.hours} hours`)),
-      h('div', { class: 'btn-row' }, isLive(chosen) ? h('a', { class: 'btn primary', href: `#/learn/${lesson.id}` }, 'Open the next lesson') : null, h('a', { class: 'btn', href: `#/courses/${chosen.id}` }, isLive(chosen) ? 'Module page' : `See what phase ${chosen.phase} will bring`)));
+      h('div', { class: 'btn-row' }, isLive(chosen) ? h('a', { class: 'btn primary', href: progress.lessonHref(lesson.id) }, 'Open the next lesson') : null, h('a', { class: 'btn', href: `#/courses/${chosen.id}` }, isLive(chosen) ? 'Module page' : `See what phase ${chosen.phase} will bring`)));
     draw();
   }
   function draw() {
@@ -68,7 +68,7 @@ export default function path({ onDestroy }) {
 
   const el = h('div', { class: 'wrap page' },
     h('header', { class: 'page-head' }, h('h1', {}, 'Learning path'), h('p', {}, 'Press a module to see what it rests on and what it leads to. The blue lines trace everything you would want to know first.')),
-    where(next),
+    where(at),
     h('p', { class: 'track' }, TRACK.map((t, i) => [i ? h('span', { 'aria-hidden': 'true' }, '→') : null, h('b', {}, t)])),
     h('div', { class: 'tree-wrap' }, tree, detail),
     planner());
@@ -76,10 +76,13 @@ export default function path({ onDestroy }) {
   return { el, title: 'Learning path' };
 }
 
-function where(next) {
-  const st = progress.get(), done = Object.keys(st.lessons).length;
-  if (!next) return h('div', { class: 'where' }, h('p', {}, h('b', {}, 'You have finished every open lesson. '), 'New modules open phase by phase. Until then, projects, practice problems and reviews are the best use of your time.'));
-  return h('div', { class: 'where' }, h('p', {}, h('b', {}, done ? `You have finished ${done} of ${LESSONS.length} open lessons. ` : 'You are at the very beginning. '), `Next is “${next.title}”. ${MODULES.find((m) => m.id === next.module).why}`), h('a', { class: 'btn primary', href: `#/learn/${next.id}` }, done ? 'Continue' : 'Start'));
+function where(at) {
+  const { done, all } = progress.tally(LESSONS);
+  if (!at) return h('div', { class: 'where' }, h('p', {}, h('b', {}, 'You have finished every open lesson. '), 'New modules open phase by phase. Until then, projects, practice problems and reviews are the best use of your time.'));
+  const { lesson, started, href } = at;
+  return h('div', { class: 'where' },
+    h('p', {}, h('b', {}, done ? `You have finished ${done} of ${all} open lessons. ` : started ? 'You have begun. ' : 'You are at the very beginning. '), `${started && progress.get().last === lesson.id ? 'You are reading' : 'Next is'} “${lesson.title}”. ${MODULES.find((m) => m.id === lesson.module).why}`),
+    h('div', { class: 'btn-row' }, h('a', { class: 'btn primary', href }, started ? 'Continue' : 'Start'), h('a', { class: 'btn quiet', href: '#/start' }, started ? 'Change your starting point' : 'Not a beginner?')));
 }
 
 const span = (weeks) => (weeks < 9 ? `${Math.max(1, Math.round(weeks))} weeks` : weeks < 100 ? `${Math.round(weeks / 4.35)} months` : `${(weeks / 52).toFixed(1)} years`);

@@ -57,15 +57,25 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] Laboratories that train the real algorithms in the page, checked against scikit-learn and SciPy
 - [x] Projects: house prices, student marks, Titanic, spam, language detection, Iris, customer groups
 
+### Getting around
+
+- [x] In a lesson, one sidebar holds its contents in five steps, the other lessons of the module and the site menu. On a phone, a bar under the top edge does the same
+- [x] The site remembers the section where you stopped, and Back returns to the line you left
+- [x] "Find your starting point": six descriptions, or up to eight questions that stop where something is missing
+- [x] Courses open in place to show their lessons. Courses, laboratories, algorithms, projects and the glossary have filters
+- [x] Previous and next on every lesson, module, laboratory, algorithm and project, and links from each lesson to what belongs to it
+- [x] Search covers pages too, and opens with where you stopped, reviews that are due and your bookmarks
+
 Anything not built yet is labelled with its phase in the site. There are no placeholder buttons.
 
 ## How it is put together
 
 ```
 index.html            the shell; everything else loads when needed
-css/                  tokens, base, layout, components, visualizations, pages
+css/                  tokens, base, layout, components, visualizations, pages, navigation
 js/
-  app.js  router.js   navigation, page loading and clean-up
+  app.js  router.js   the shell, page loading and clean-up
+  nav.js  places.js   contents, filters and pagers; where Back returns to
   dom.js              h() and s() build elements from text nodes; no HTML strings anywhere
   markdown.js         lesson format to a tree      render.js   tree to elements
   progress.js         saved progress, validation, reviews, achievements

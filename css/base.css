@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-md)/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.12; letter-spacing: -.018em; text-wrap: balance; }
 h1 { font-size: var(--t-2xl); }
@@ -17,7 +17,7 @@ code, pre, output, .num { font-family: var(--mono); font-variant-numeric: tabula
 code { font-size: .88em; overflow-wrap: anywhere; }
 table { border-collapse: collapse; width: 100%; }
 :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
-#main:focus, h1[tabindex='-1']:focus { outline: none; }
+#main:focus, :is(h1, h2, h3)[tabindex='-1']:focus { outline: none; }
 ::selection { background: var(--cobalt); color: var(--on-cobalt); }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

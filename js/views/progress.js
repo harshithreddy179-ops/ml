@@ -18,7 +18,7 @@ export default function view({ onDestroy }) {
   const el = h('div', { class: 'wrap page' });
   const draw = () => {
     const st = progress.get(), today = progress.dayKey();
-    const run = progress.streak(st.events), week = progress.daysThisWeek(st.events), due = progress.dueReviews(), next = progress.nextLesson();
+    const run = progress.streak(st.events), week = progress.daysThisWeek(st.events), due = progress.dueReviews(), at = progress.resume();
     const done = LESSONS.filter((l) => progress.isDone(l.id)).length;
     const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr', id: 'import-file', tabindex: -1, 'aria-label': 'Progress file', onchange: async () => {
       const chosen = file.files[0];
@@ -37,13 +37,13 @@ export default function view({ onDestroy }) {
     swap(el,
       h('header', { class: 'page-head' }, h('h1', {}, 'My progress'), h('p', {}, st.events.length ? 'What you have done, what is due, and what to do next.' : 'Nothing here yet. Finish a lesson, answer a quiz or make a discovery in a lab, and it will show up.')),
       !progress.canSave() && h('p', { class: 'where' }, 'This browser is not letting the site save anything. Export your progress before you close the tab.'),
-      h('div', { class: 'where' }, h('p', {}, due.length ? [h('b', {}, `${plural(due.length, 'quiz', 'quizzes')} due for review. `), 'Recalling something just as it starts to fade is what makes it stick.'] : next ? [h('b', {}, 'Next: '), next.title, '. ', next.summary] : [h('b', {}, 'Every open lesson is done. '), 'Reviews will appear here when they are due.']),
-        due.length ? h('a', { class: 'btn primary', href: `#/learn/${due[0].id}/check-your-understanding` }, 'Review now') : next && h('a', { class: 'btn primary', href: `#/learn/${next.id}` }, 'Continue')),
+      h('div', { class: 'where' }, h('p', {}, due.length ? [h('b', {}, `${plural(due.length, 'quiz', 'quizzes')} due for review. `), 'Recalling something just as it starts to fade is what makes it stick.'] : at ? [h('b', {}, at.started ? 'Continue with: ' : 'Next: '), at.lesson.title, '. ', at.lesson.summary] : [h('b', {}, 'Every open lesson is done. '), 'Reviews will appear here when they are due.']),
+        due.length ? h('a', { class: 'btn primary', href: `#/learn/${due[0].id}/check-your-understanding` }, 'Review now') : at && h('a', { class: 'btn primary', href: at.href }, at.started ? 'Continue' : 'Start')),
       h('dl', { class: 'reads wide' }, [['Lessons finished', `${done} of ${LESSONS.length}`], ['Experience', `${progress.totalXp(st.events)} XP`], ['Streak', plural(run, 'day')], ['This week', `${week} of ${plural(st.daysPerWeek, 'day')}`]].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', { class: 'num' }, v)))),
       h('div', { class: 'prog-grid' },
         h('section', {}, h('h2', {}, 'Lessons and quizzes'), h('ul', { class: 'prog-list' }, LESSONS.map((l) => {
           const q = st.quizzes[l.id];
-          return h('li', {}, h('a', { href: `#/learn/${l.id}` }, l.title), h('span', {}, progress.isDone(l.id) ? 'Finished' : 'Not finished', q ? ` · quiz ${q.score}/${q.total} · ${q.due <= today ? 'review due now' : `review on ${q.due}`}` : ' · quiz not taken'), h('div', { class: 'meter', role: 'img', 'aria-label': `Memory strength ${q ? q.box : 0} of 5` }, h('i', { style: { width: `${((q ? q.box : 0) / 5) * 100}%` } })));
+          return h('li', {}, h('a', { href: progress.lessonHref(l.id) }, l.title), h('span', {}, progress.isDone(l.id) ? 'Finished' : 'Not finished', q ? ` · quiz ${q.score}/${q.total} · ${q.due <= today ? 'review due now' : `review on ${q.due}`}` : ' · quiz not taken'), h('div', { class: 'meter', role: 'img', 'aria-label': `Memory strength ${q ? q.box : 0} of 5` }, h('i', { style: { width: `${((q ? q.box : 0) / 5) * 100}%` } })));
         })), h('p', { class: 'fine' }, 'The bar is memory strength. It grows only when you pass a review on or after its date.')),
         h('section', {}, h('h2', {}, 'Weekly goal'), h('p', {}, 'How many days a week do you want to learn something? Small and steady beats large and abandoned.'), segmented({ label: 'Days per week', value: String(st.daysPerWeek), options: [1, 2, 3, 4, 5, 6, 7].map((n) => [String(n), String(n)]), onchange: (n) => progress.set({ daysPerWeek: Number(n) }) }).el, h('div', { class: 'meter', role: 'img', 'aria-label': `${week} of ${st.daysPerWeek} days` }, h('i', { style: { width: `${Math.min(1, week / st.daysPerWeek) * 100}%` } })),
           h('h2', {}, 'Bookmarks'), st.bookmarks.length ? h('ul', {}, st.bookmarks.map(lessonById).filter(Boolean).map((l) => h('li', {}, h('a', { href: `#/learn/${l.id}` }, l.title)))) : h('p', {}, 'None yet. There is a bookmark button at the top of every lesson.')),

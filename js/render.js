@@ -5,6 +5,7 @@ import { statements } from './markdown.js';
 import { term } from './terms.js';
 import { tokens } from './highlight.js';
 import { quiz, exercise } from './quiz.js';
+import { labById } from './data/labs.js';
 import { mountWhenNear } from './visualizations/index.js';
 
 export function inlineNodes(nodes) {
@@ -42,7 +43,7 @@ export function render(tree, context) {
       case 'mathblock': { const parts = statements(n.text); return parts.length > 1 ? h('div', { class: 'math-row' }, parts.map((p) => math(p, true))) : math(n.text, true); }
       case 'code': return codeBlock(n);
       case 'callout': if (n.kind === 'hint' || n.kind === 'solution') return h('details', { class: `fold ${n.kind}` }, h('summary', {}, n.title), n.children.map(one)); return h('aside', { class: `callout ${n.kind}` }, n.title && h('p', { class: 'callout-title' }, n.title), n.children.map(one));
-      case 'lab': { const host = h('div', { class: 'viz-inline', 'data-lab': n.name }); context.onDestroy(mountWhenNear(n.name, host, { ...n.options, compact: true })); return host; }
+      case 'lab': { const host = h('div', { class: 'viz-inline', 'data-lab': n.name }); context.onDestroy(mountWhenNear(n.name, host, { ...n.options, compact: true })); return [host, labById(n.name)?.live && h('p', { class: 'lab-link' }, h('a', { href: `#/playground/${n.name}` }, 'Open this laboratory on its own page, with things to try'))]; }
       case 'quiz': return quiz(n.questions, context);
       case 'exercise': return exercise(n, context);
       default: return null;

@@ -3,6 +3,7 @@ import { codeBlock, inlineNodes } from '../render.js';
 import { inline } from '../markdown.js';
 import { problemCard } from '../practice.js';
 import { lessonById } from '../data/curriculum.js';
+import { backLink } from '../nav.js';
 import * as progress from '../progress.js';
 import notFound from './not-found.js';
 
@@ -47,7 +48,7 @@ function page(topic, wanted, next) {
   show(at);
   const lesson = lessonById(topic.lesson), file = `notebooks/practice-${topic.id}.ipynb`;
   return { title: `Practice: ${topic.title}`, el: h('div', { class: 'wrap page practice' },
-    h('header', { class: 'page-head' }, h('a', { class: 'crumb', href: '#/practice' }, 'All practice'), h('h1', {}, topic.title), lesson && h('p', {}, 'Stuck? The lesson is ', h('a', { href: `#/learn/${lesson.id}` }, lesson.title), '.')),
+    h('header', { class: 'page-head' }, backLink('#/practice', 'All practice'), h('h1', {}, topic.title), lesson && h('p', {}, 'Stuck? The lesson is ', h('a', { href: `#/learn/${lesson.id}` }, lesson.title), '.')),
     dots, stage,
     h('section', { class: 'writing' }, h('h2', {}, 'Now write it yourself'),
       h('p', {}, 'Reading code is half of the skill. These tasks come with tests that tell you when you are right. The notebook runs free of charge in Google Colab, or on your own computer.'),

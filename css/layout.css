@@ -34,7 +34,7 @@
 .menu::backdrop { background: rgb(5 9 22 / .55); }
 .menu[open] { animation: slide-in var(--calm) var(--ease); }
 @keyframes slide-in { from { transform: translateX(40px); opacity: 0; } }
-.menu .nav-link { min-height: 48px; font-size: 1.1rem; }
+.menu .sidebar-foot { padding-top: 18px; }
 .menu-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 
 @media (min-width: 1000px) {
@@ -43,7 +43,7 @@
   .main { padding-bottom: 0; }
   .sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; padding: 18px 14px 14px; border-right: 1px solid var(--line); background: var(--paper); overflow-y: auto; scrollbar-width: thin; }
   .sidebar .brand { padding-left: 12px; margin-bottom: 14px; }
-  .sidebar-foot { margin-top: auto; padding-top: 18px; display: grid; gap: 8px; }
+  .sidebar-foot { padding-top: 14px; }
 }
 
 .search-open { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--tap); padding: 0 12px; margin-bottom: 18px; background: var(--sheet); border: 1px solid var(--line-2); border-radius: var(--r); color: var(--ink-2); font-size: .97rem; text-align: left; }

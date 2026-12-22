@@ -78,6 +78,8 @@ export const ALGORITHMS = [
     good: ['Shows structure that a flat shadow hides', 'Works from distances alone'], bad: ['Sizes and distances on the map mislead', 'Changes with the seed and the perplexity', 'Cannot place new points'],
     use: 'Looking at data. Never as proof that groups exist.', lab: 'embed', lesson: 'tsne-and-umap', source: 'js/algorithms/components.js' },
 ];
+/** What a learner may want to do, as the filter offers it: [text to look for in `task`, label]. */
+export const TASKS = [['a number', 'Predict a number'], ['a category', 'Predict a category'], ['groups', 'Find groups'], ['dimensions', 'Reduce dimensions'], ['Train', 'Train a model']];
 export const PLANNED = [
   [4, ['Matrix factorization', 'ARIMA', 'Bayesian optimization']],
   [5, ['Neural networks', 'Convolution', 'LSTM', 'Self-attention']],

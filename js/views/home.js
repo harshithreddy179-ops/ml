@@ -6,8 +6,7 @@ import * as progress from '../progress.js';
 
 export default function home({ onDestroy }) {
   const host = (name, options, now) => { const box = h('div', { class: `host-${name}` }); onDestroy((now ? mount : mountWhenNear)(name, box, options)); return box; };
-  const next = progress.nextLesson();
-  const started = Object.keys(progress.get().lessons).length > 0;
+  const at = progress.resume();
   const hours = totalHours();
 
   const el = h('div', { class: 'home' },
@@ -17,8 +16,9 @@ export default function home({ onDestroy }) {
         h('div', {},
           h('p', {}, 'A free university for machine learning, from the first idea to research. You learn by moving things. The line below is a real model, sorting real handwriting. Drag it.'),
           h('div', { class: 'btn-row' },
-            h('a', { class: 'btn primary big', href: `#/learn/${(next || LESSONS[0]).id}` }, started && next ? 'Continue learning' : 'Start learning'),
-            h('a', { class: 'btn big', href: '#/playground' }, 'Explore the laboratory')))),
+            at ? h('a', { class: 'btn primary big', href: at.href }, at.started ? `Continue: ${at.lesson.title}` : 'Start learning') : h('a', { class: 'btn primary big', href: '#/projects' }, 'Build a project'),
+            h('a', { class: 'btn big', href: '#/playground' }, 'Explore the laboratory')),
+          (!at || !at.started) && h('p', { class: 'hero-hint' }, h('a', { href: '#/start' }, 'Know some of this already? Find your starting point')))),
       host('boundary', { hero: true }, true)),
 
     h('section', { class: 'band band-draw' }, h('div', { class: 'wrap' },

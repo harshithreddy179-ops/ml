@@ -6,11 +6,21 @@ import { PROJECTS } from './data/projects.js';
 import { PRACTICE } from './data/practice-topics.js';
 import { ALGORITHMS } from './data/algorithms.js';
 
+const PAGES = [
+  ['Home', '#/', 'The front page', 'start'], ['Find your starting point', '#/start', 'Six descriptions and a few questions that tell you where to begin', 'placement test level beginner where to begin'],
+  ['Learning path', '#/path', 'How the modules depend on each other, and a planner for your weeks', 'map tree plan schedule roadmap order'], ['Courses', '#/courses', 'Every module with its lessons', 'syllabus curriculum list contents'],
+  ['Practice problems', '#/practice', 'Short problems by topic', 'exercises questions'], ['Playground', '#/playground', 'All laboratories', 'labs experiments interactive'],
+  ['Algorithms', '#/algorithms', 'What each one does, when to use it, and its code', 'reference list compare'], ['Projects', '#/projects', 'Things to build, from first steps to research', 'portfolio build ideas'],
+  ['Glossary', '#/glossary', 'Every term in plain words', 'definitions dictionary meaning'], ['Research', '#/research', 'How to read papers, and which to read first', 'papers'],
+  ['Career roadmap', '#/career', 'What the foundations get you, and what they do not', 'job interview salary work'], ['My progress', '#/progress', 'Finished lessons, reviews, bookmarks, export and import', 'xp streak achievements backup reset goal'],
+];
+
 export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
 
 export function buildIndex() {
   const items = [];
   const put = (kind, title, text, href, extra = '', weight = 0) => items.push({ kind, title, text, href, weight, t: fold(title), x: fold(`${text} ${extra}`) });
+  PAGES.forEach(([title, href, text, extra]) => put('Page', title, text, href, extra, 3));
   LESSONS.forEach((l) => put('Lesson', l.title, l.summary, `#/learn/${l.id}`, moduleById(l.module).title, 6));
   LABS.filter((l) => l.live).forEach((l) => put('Lab', l.title, l.text, `#/playground/${l.id}`, l.topics, 5));
   PRACTICE.forEach(([id, title, topics]) => put('Practice', `Practice: ${title}`, topics, `#/practice/${id}`, 'problems exercises', 2));

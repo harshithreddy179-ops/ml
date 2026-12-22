@@ -15,7 +15,7 @@ let axe = null;
 try { axe = readFileSync(createRequire(process.env.PLAYWRIGHT || import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.log('axe-core is not installed, skipping its accessibility rules'); }
 
 const PORT = 4199, BASE = `http://localhost:${PORT}/#/`;
-const ROUTES = ['', 'path', 'courses', 'playground', 'practice', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress', 'nowhere',
+const ROUTES = ['', 'start', 'path', 'courses', 'playground', 'practice', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress', 'nowhere',
   ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient', 'courses/m2', ...PRACTICE.map(([id]) => `practice/${id}`), ...PROJECTS.flatMap(([, , list]) => list).filter((p) => p[3]).map((p) => `projects/${p[3]}`)];
 const server = await serve(PORT);
 const browser = await chromium.launch();
@@ -240,6 +240,61 @@ check('search by keyboard, term popovers, deep links, back button, focus', deskt
   assert.equal(await page.locator('.pop:visible').count(), 0);
   await go(page, ''); await page.reload(); await page.waitForSelector('#main h1'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+});
+check('a lesson on a laptop: contents, tabs, next lesson, back to the same line, and continuing later', { viewport: { width: 1366, height: 700 } }, async (page) => {
+  const y = () => page.evaluate(() => Math.round(scrollY)), here = () => page.locator('#side-panel [aria-current]').innerText();
+  await go(page, 'learn/gradient-descent'); await page.waitForSelector('.quiz .opt');
+  assert.equal(await here(), 'What are we learning?');
+  await page.click('#side-panel a:has-text("Common mistakes")'); await page.waitForTimeout(700);
+  assert.equal(await here(), 'Common mistakes');
+  assert.ok(await page.locator('#side-panel .passed').count() > 5, 'passed sections are marked');
+  const landed = await y(); await page.evaluate(() => scrollBy(0, 260)); await page.waitForTimeout(200);
+  await page.click('#side-panel a:has-text("Common mistakes")'); assert.equal(await y(), landed, 'pressing the same link again goes back to it');
+  await page.evaluate(() => scrollBy(0, 200)); await page.waitForTimeout(3400); // long enough to count as the place where the reader stopped
+  const left = await y();
+  await page.click('#side-tabs button:text-is("Module")'); assert.equal(await page.locator('#side-panel [aria-current=page]').count(), 1);
+  await page.click('#side-tabs button:text-is("Menu")'); assert.ok(await page.locator('#side-links a:text-is("Glossary")').isVisible());
+  await page.click('#side-turn .next'); await page.waitForFunction(() => location.hash === '#/learn/optimizers'); await page.waitForSelector('.quiz .opt'); assert.equal(await y(), 0);
+  await page.goBack(); await page.waitForFunction(() => location.hash.startsWith('#/learn/gradient-descent')); await page.waitForTimeout(700);
+  assert.ok(Math.abs(await y() - left) < 4, `back at ${await y()}, left at ${left}`);
+  await go(page, ''); await page.reload(); await page.waitForSelector('.hero');
+  assert.match(await page.locator('.hero-text .btn.primary').innerText(), /^Continue: /);
+  await page.locator('.hero-text .btn.primary').click(); await page.waitForSelector('.quiz .opt'); await page.waitForTimeout(700);
+  assert.equal(await here(), 'Common mistakes');
+  await go(page, 'progress'); await go(page, 'learn/gradient-descent'); await page.waitForSelector('.resume'); await page.click('.resume a'); await page.waitForTimeout(500); assert.equal(await here(), 'Common mistakes');
+});
+check('a lesson on a phone: parts, contents panel, no sideways scroll', phone, async (page) => {
+  await go(page, 'learn/linear-regression'); await page.waitForSelector('.quiz .opt');
+  assert.deepEqual(await page.locator('.steps a').allInnerTexts(), ['Idea', 'Maths', 'Code', 'Practice', 'Recap']);
+  await page.tap('.steps a:text-is("Practice")'); await page.waitForTimeout(700);
+  assert.equal(await page.locator('.steps [aria-current=step]').innerText(), 'Practice');
+  const top = await page.locator('#s-common-mistakes').evaluate((e) => e.getBoundingClientRect().top); assert.ok(top > 100 && top < 170, `the heading is at ${top}`);
+  await page.tap('.steps button'); await page.locator('dialog[open] .toc a:has-text("The mathematics")').tap(); await page.waitForTimeout(500);
+  assert.equal(await page.locator('dialog[open]').count(), 0); assert.equal(await page.locator('.steps [aria-current=step]').innerText(), 'Maths');
+  await page.tap('.steps button'); await page.locator('dialog[open] .module-nav a').last().tap(); await page.waitForFunction(() => location.hash === '#/learn/regularization');
+});
+check('filters: narrow a list, say when nothing fits, and are still set after Back', desktop, async (page) => {
+  for (const [route, item, word] of [['playground', '.labs li', 'curve'], ['algorithms', '.algos li', 'tree'], ['projects', '.projects li', 'python'], ['glossary', '.terms article', 'gradient'], ['courses', '.module-row', 'pandas']]) {
+    await go(page, route); await page.waitForSelector(item);
+    const all = await page.locator(`${item}:visible`).count(); await page.fill('.filter input', word);
+    const some = await page.locator(`${item}:visible`).count(); assert.ok(some > 0 && some < all, `${route}: ${some} of ${all}`);
+    await page.locator(`${item}:visible`).first().locator(route === 'courses' ? 'xpath=ancestor::li[1]' : 'xpath=.').locator(route === 'courses' ? 'ol a:visible' : 'a').first().click(); await page.waitForFunction((r) => location.hash !== `#/${r}`, route);
+    await page.goBack(); await page.waitForSelector('.filter'); assert.equal(await page.inputValue('.filter input'), word); assert.equal(await page.locator(`${item}:visible`).count(), some);
+    await page.fill('.filter input', 'zzzz'); assert.ok(await page.locator('.none').isVisible()); await page.click('.none button'); assert.equal(await page.locator(`${item}:visible`).count(), all);
+    await page.locator('.picks button').nth(1).click(); const group = await page.locator(`${item}:visible`).count(); assert.ok(group > 0 && group < all, `${route}: ${group} of ${all} in one group`);
+  }
+});
+check('starting point: answers decide where to begin', phone, async (page) => {
+  const { RUNGS } = await import('../js/data/placement.js');
+  const answer = async (right) => { const q = await page.locator('.placement-stage h3').innerText(); const { options } = RUNGS.flatMap((r) => r.questions).find((x) => x.q === q); await page.locator('.placement-stage .opt').nth(right ? options.findIndex((o) => o[1]) : options.length).tap(); await page.locator('.placement-stage .after button').tap(); };
+  await go(page, 'start');
+  for (let i = 0; i < 4; i += 1) await answer(true);
+  await answer(true); await answer(false);
+  assert.match(await page.locator('.placement-stage').innerText(), /Begin with the mathematics/); assert.equal(await page.locator('.ladder .done').count(), 2);
+  await page.tap('.placement-stage button:text-is("Answer again")');
+  for (let i = 0; i < 8; i += 1) await answer(true);
+  assert.match(await page.locator('.placement-stage').innerText(), /past the foundations/);
+  await page.tap('.placement-stage .btn.primary'); await page.waitForFunction(() => location.hash.startsWith('#/learn/'));
 });
 check('menu and theme on a phone; the choice is kept', phone, async (page) => {
   await go(page, ''); await page.click('button[aria-label="Open menu"]');

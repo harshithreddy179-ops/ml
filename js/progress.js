@@ -11,7 +11,7 @@ export const PACES = {
 export const REVIEW_GAPS = [1, 3, 7, 16, 35]; // days until the next review, by box
 const XP = { lesson: 50, quiz: 10, exercise: 20, lab: 20, project: 100 };
 
-export const blank = () => ({ v: 1, theme: 'system', pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, bookmarks: [], events: [], last: null });
+export const blank = () => ({ v: 1, theme: 'system', pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, places: {}, bookmarks: [], events: [], last: null });
 
 export const dayKey = (time = Date.now()) => {
   const d = new Date(time);
@@ -70,6 +70,7 @@ export function validate(raw) {
   copy(raw.lessons, out.lessons, (x) => isObject(x) && time(x.at) && { at: x.at });
   copy(raw.exercises, out.exercises, (x) => isObject(x) && time(x.at) && { at: x.at });
   copy(raw.labs, out.labs, (x) => isObject(x) && time(x.at) && { at: x.at });
+  copy(raw.places, out.places, (x) => typeof x === 'string' && ID.test(x) && x);
   copy(raw.quizzes, out.quizzes, (x) =>
     isObject(x) && time(x.at) && int(x.score, 0, 100) && int(x.total, 1, 100) && x.score <= x.total && int(x.box, 1, 5) && DAY.test(x.due) &&
     { at: x.at, score: x.score, total: x.total, box: x.box, due: x.due });
@@ -120,7 +121,7 @@ function record(type, id) {
 }
 
 export const isDone = (id) => Object.hasOwn(state.lessons, id);
-export function completeLesson(id) { state.lessons[id] = { at: Date.now() }; const xp = record('lesson', id); save(); return xp; }
+export function completeLesson(id) { state.lessons[id] = { at: Date.now() }; delete state.places[id]; const xp = record('lesson', id); save(); return xp; }
 export function uncompleteLesson(id) { delete state.lessons[id]; save(); }
 export function finishQuiz(id, score, total, correctIds) {
   const next = schedule(state.quizzes[id], score === total);
@@ -156,6 +157,24 @@ export function importJson(text) {
 export function resetAll() { state = { ...blank(), theme: state.theme }; save(); }
 export const dueReviews = (today = dayKey()) => LESSONS.filter((l) => state.quizzes[l.id] && state.quizzes[l.id].due <= today);
 export const nextLesson = () => LESSONS.find((l) => !isDone(l.id)) || null;
+
+/** Remembers the section a reader has reached. The first section is not worth remembering. */
+export function keepPlace(id, section) {
+  if (isDone(id) || (state.places[id] || null) === section) return;
+  if (section) state.places[id] = section; else delete state.places[id];
+  save();
+}
+/** The address of a lesson, at the section where the reader stopped. */
+export const lessonHref = (id) => `#/learn/${id}${state.places[id] ? `/${state.places[id]}` : ''}`;
+/** Where to go on: the lesson opened last if it is unfinished, otherwise the next unfinished one after it. */
+export function resume() {
+  const at = Math.max(0, LESSONS.findIndex((l) => l.id === state.last));
+  const lesson = [...LESSONS.slice(at), ...LESSONS.slice(0, at)].find((l) => !isDone(l.id));
+  if (!lesson) return null;
+  return { lesson, started: state.last !== null, section: state.places[lesson.id] || null, href: lessonHref(lesson.id) };
+}
+/** How much of a list of lessons is finished. */
+export const tally = (lessons) => ({ done: lessons.filter((l) => isDone(l.id)).length, all: lessons.length });
 
 export const LAB_GOALS = {
   'regression:converged': ['Rolled to the bottom', 'Train the regression lab until gradient descent settles at the best line'],

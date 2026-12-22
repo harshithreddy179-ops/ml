@@ -32,6 +32,7 @@
   .ruler .here::before { opacity: 1; background: var(--cobalt); border-color: var(--cobalt); }
   .ruler a { display: block; padding: 10px 10px 0 12px; } .ruler b { display: block; margin-top: 4px; line-height: 1.2; }
   .ruler span { display: none; }
+  .ruler li { container-type: inline-size; } @container (max-width: 100px) { .ruler a { padding-inline: 7px 0; } .ruler b { font-size: .8125rem; font-stretch: 75%; } }
 }
 .levels { display: grid; gap: 30px 44px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin-top: 34px; }
 .levels h3 { font-size: 1.05rem; padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); }
