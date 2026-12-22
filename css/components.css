@@ -83,15 +83,18 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 24px; border: 2px s
 .prose li::marker { color: var(--cobalt-text); font-weight: 600; }
 .prose :not(pre) > code:not(.viz-host *) { padding: .1em .35em; background: var(--sunk); border-radius: 3px; }
 .prose strong { font-weight: 650; }
-.prose .table { overflow-x: auto; }
+.prose .table { overflow-x: auto; } .table .head { display: none; }
 .prose table { font: 400 var(--t-sm)/1.45 var(--sans); }
 .prose th { text-align: left; font-weight: 600; border-bottom: 1.5px solid var(--ink); padding: 8px 14px 8px 0; }
 .prose td { border-bottom: 1px solid var(--line); padding: 9px 14px 9px 0; vertical-align: top; }
+.table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .table.stack :is(table, tbody, tr) { display: block; }
+.table.stack tr { padding: 12px 0; border-top: 1px solid var(--line-2); } .table.stack td { display: grid; grid-template-columns: minmax(7em, 38%) 1fr; gap: 0 14px; padding: 4px 0; border: 0; } .table.stack td > span:only-child { grid-column: 1 / -1; }
+.table.stack .head { display: block; color: var(--ink-2); } .table.stack td:first-child { font-weight: 600; } .table.stack td:first-child .head { font-weight: 400; }
 .math-block { overflow-x: auto; overflow-y: hidden; padding: 10px 0; }
 .math-row { display: flex; flex-wrap: wrap; gap: 0 44px; align-items: center; } .math-row .math-block { max-width: 100%; margin-block: 0; }
-.math-block .katex-display { margin: 0; text-align: left; }
+.math-block .katex-display { margin: 0; text-align: left; } .math-row .math-block { padding-right: 4px; } .math-block.broken .katex-display > .katex { white-space: normal; line-height: 1.9; padding-left: 1.4em; text-indent: -1.4em; } .math-block.broken .katex-base { text-indent: 0; }
 .math-block .katex-display > .katex { text-align: left; }
-.math { white-space: nowrap; }
+.math { white-space: nowrap; } .math.long { white-space: normal; } /* a long formula in a sentence may go on below, after a sign */
 .math:not([data-ready]) { font-family: var(--mono); font-size: .86em; }
 
 .callout { padding: 18px 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: 5px; }
@@ -113,10 +116,31 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 24px; border: 2px s
 :is(.code, .lines, .trace-code) .k { color: #93a9ff; } :is(.code, .lines, .trace-code) .s { color: #f7b678; } :is(.code, .lines, .trace-code) .c { color: #9aa2bd; font-style: italic; } :is(.code, .lines, .trace-code) .n { color: #6fdcc3; } :is(.code, .lines, .trace-code) .f { color: #fff; font-weight: 600; }
 .output { border: 1px solid var(--line); border-radius: 5px; background: var(--sheet); }
 .output p { padding: 10px 18px 0; font: 500 var(--t-xs) var(--sans); color: var(--ink-3); }
-.output pre { margin: 0; padding: 6px 18px 14px; overflow-x: auto; font-size: .875rem; line-height: 1.55; }
+.output pre { margin: 0; padding: 6px 18px 14px; overflow-x: auto; font-size: .875rem; line-height: 1.55; } .free, .even { display: block; } .free { padding-left: 3ch; text-indent: -3ch; white-space: pre-wrap; overflow-wrap: anywhere; }
 .code + .output { margin-top: 10px; }
 
+.ln { --shown: min(var(--in), var(--cap, 60ch)); --hang: calc(var(--shown) + 3ch); --edge: 18px; display: block; margin-inline: -18px; padding: 0 18px 0 calc(var(--edge) + var(--hang)); text-indent: calc(-1 * var(--hang)); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ln .in { display: inline-block; width: var(--shown); overflow: hidden; vertical-align: top; white-space: pre; text-indent: 0; }
+@media (max-width: 520px) { .code { --cap: 13ch; } }
+.ln .tail { display: inline-block; text-indent: 0; }
+.numbered .ln { --edge: calc(18px + 3ch); position: relative; transition: opacity var(--quick) var(--ease), background-color var(--quick) var(--ease); }
+.numbered .ln::before { content: attr(data-n); position: absolute; left: 0; width: calc(10px + 2ch); text-align: right; text-indent: 0; color: #8790ad; font-size: .9em; line-height: 1.8; }
+.dimmed .ln { opacity: .42; } .dimmed .ln.lit { opacity: 1; background: rgb(147 169 255 / .2); }
+
+/* Explanations: symbols under a formula, notes under a program */
+.explain { border: 1px solid var(--line); border-radius: 5px; background: var(--sheet); font: 400 1rem/1.5 var(--sans); }
+.explain > summary { padding: 0 18px; font: 600 var(--t-sm) var(--sans); color: var(--ink-2); } .explain[open] > summary { color: var(--ink); }
+.prose :is(.output, .code, .math-block, .math-row) + .explain { margin-top: 10px; }
+.symbols dl { padding: 0 18px 8px; } .symbols dl > div { display: grid; grid-template-columns: minmax(9.5em, 13em) 1fr; gap: 2px 18px; padding: 9px 0; border-top: 1px solid var(--line); }
+.symbols dt { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; } .symbols dt > span:last-child:not(:first-child) { color: var(--ink-2); font-size: var(--t-sm); } .symbols dd { margin: 0; }
+.prose .line-notes ol { padding: 0 18px 6px 10px; list-style: none; } .prose .line-notes li { display: grid; grid-template-columns: 58px 1fr; gap: 0 10px; align-items: start; margin: 0; border-top: 1px solid var(--line); } .line-notes li p { padding: 10px 0; }
+.line-notes button { min-height: var(--tap); padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--cobalt-text); font: 600 .9rem var(--mono); } .line-notes button:hover { text-decoration: underline; } .line-notes button[aria-pressed='true'] { background: var(--cobalt); color: var(--on-cobalt); }
+@media (hover: hover) { .line-notes li:hover { background: var(--cobalt-wash); } }
+@media (max-width: 520px) { .symbols dl > div { grid-template-columns: 1fr; } }
+.fold.check summary { display: grid; gap: 2px; padding-block: 12px; } .fold.check summary small { font: 600 var(--t-xs) var(--sans); color: var(--cobalt-text); }
+
 /* Quiz and exercises */
+.grade { display: flex; align-items: center; gap: 9px; font: 600 var(--t-sm) var(--sans); color: var(--ink-2); } .grade i { display: flex; gap: 3px; } .grade b { width: 14px; height: 6px; border: 1.5px solid var(--cobalt); } .grade :is(.g-1 b:nth-child(-n + 1), .g-2 b:nth-child(-n + 2), .g-3 b) { background: var(--cobalt); }
 .quiz { display: grid; gap: 34px; font-family: var(--sans); }
 .q { border: 0; padding: 0; margin: 0; }
 .q legend { padding: 0; margin-bottom: 14px; font-weight: 600; font-size: 1.12rem; line-height: 1.4; }

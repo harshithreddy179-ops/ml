@@ -1,12 +1,13 @@
 // Turns the Markdown tree into DOM nodes.
 import { h, announce } from './dom.js';
 import { math } from './math.js';
-import { statements } from './markdown.js';
+import { inline, statements } from './markdown.js';
 import { term } from './terms.js';
 import { tokens } from './highlight.js';
 import { quiz, exercise } from './quiz.js';
 import { labById } from './data/labs.js';
 import { mountWhenNear } from './visualizations/index.js';
+import { get } from './progress.js';
 
 export function inlineNodes(nodes) {
   return nodes.map((n) => {
@@ -21,28 +22,77 @@ export function inlineNodes(nodes) {
   });
 }
 
-export function codeBlock({ lang, title, text }) {
-  if (lang === 'output') return h('div', { class: 'output' }, h('p', {}, title || 'Prints'), h('pre', { tabindex: 0 }, text));
+/** Coloured code, one element per line. A line that is too long goes on below, set in from where it began, so nobody has to scroll sideways. */
+function codeLines(text, lang) {
+  const lines = [[]], depth = text.split('\n').map((l) => l.search(/\S|$/));
+  const split = (piece, where) => piece.split(where).flatMap((x, i) => (i ? [h('wbr'), x] : [x]));
+  const pieceOf = (kind, piece, first) => {
+    if (kind === 'c' && !first) return h('span', { class: 'c tail' }, piece); // a remark behind the code moves down as a whole
+    const parts = kind === 's' ? (piece.includes('://') ? split(piece, /(?<=\/)/) : [piece]) : split(piece, /(?<=[([{,])(?!$)|(?=\.(?:$|[a-z_]))/); // good places to break
+    return kind ? h('span', { class: kind }, parts) : parts;
+  };
+  for (const [kind, part] of tokens(text, lang)) part.split('\n').forEach((piece, i) => { if (i) lines.push([]); if (piece) lines.at(-1).push(pieceOf(kind, piece, !lines.at(-1).flat().some((x) => typeof x !== 'string' || x.trim()))); });
+  return lines.map((parts, i) => {
+    const flat = parts.flat(), start = typeof flat[0] === 'string' ? flat[0].length - flat[0].trimStart().length : 0;
+    if (start) flat.splice(0, 1, h('span', { class: 'in' }, flat[0].slice(0, start)), flat[0].slice(start)); // the space in front: a phone shows less of it
+    return h('span', { class: 'ln', 'data-n': i + 1, style: { '--in': `${depth[i]}ch` } }, flat.length ? flat : h('br'));
+  });
+}
+
+/** Printed lines. Sentences go on below when they are too long, columns stay columns. */
+const printed = (text) => text.split('\n').map((l) => h('span', { class: /\S\s{2,}\S/.test(l) ? 'even' : 'free' }, l || h('br')));
+
+/** A table that does not fit becomes a list of cards, one per row, with the column names in front of the values. */
+const stack = (box) => { box.classList.remove('stack'); box.classList.toggle('stack', box.scrollWidth > box.clientWidth + 1); };
+const tableWidths = new WeakMap();
+const tableWatcher = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((entries) => entries.forEach(({ target, contentRect: { width } }) => { if (tableWidths.get(target) !== width) { tableWidths.set(target, width); stack(target); } }));
+function table({ head, rows }) {
+  const cell = (c, i) => h('td', {}, head[i]?.length > 0 && h('span', { class: 'head' }, inlineNodes(head[i])), h('span', {}, inlineNodes(c)));
+  const box = h('div', { class: 'table', tabindex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, head.map((c) => h('th', { scope: 'col' }, inlineNodes(c))))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map(cell))))));
+  tableWatcher?.observe(box);
+  return box;
+}
+
+export function codeBlock({ lang, title, text, numbered }) {
+  if (lang === 'output') return h('div', { class: 'output' }, h('p', {}, title || 'Prints'), h('pre', { tabindex: 0 }, printed(text)));
   const copy = h('button', { type: 'button' }, 'Copy');
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; announce('Code copied'); } catch { copy.textContent = 'Select and copy'; }
     setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
   });
   return h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', {}, title || { python: 'Python', starter: 'Starter code', tests: 'Tests', js: 'JavaScript', cpp: 'C++' }[lang] || 'Text'), copy),
-    h('pre', { tabindex: 0 }, h('code', {}, tokens(text, lang === 'starter' || lang === 'tests' ? 'python' : lang).map(([kind, t]) => (kind ? h('span', { class: kind }, t) : t)))));
+    lang === 'text' ? h('pre', { tabindex: 0 }, h('code', {}, printed(text))) : h('pre', { class: numbered ? 'numbered' : null }, h('code', {}, codeLines(text, lang === 'starter' || lang === 'tests' ? 'python' : lang))));
+}
+
+/** Explanations that a reader can switch off for the whole site: open for everybody until then. */
+const explain = (kind, title, ...body) => h('details', { class: `explain ${kind}`, open: get().explain }, h('summary', {}, title), body);
+
+/** What each step of a program does. Pointing at a row, or pressing its number, lights the lines it speaks about. */
+function lineNotes({ title, notes }, code) {
+  const lines = [...code.querySelectorAll('.ln')]; let held = null;
+  const light = (note) => { code.classList.toggle('dimmed', Boolean(note)); lines.forEach((l, i) => l.classList.toggle('lit', Boolean(note) && i + 1 >= note.from && i + 1 <= note.to)); };
+  const rows = notes.map((note) => {
+    const one = note.from === note.to, name = one ? String(note.from) : `${note.from}–${note.to}`;
+    const key = h('button', { type: 'button', 'aria-pressed': 'false', 'aria-label': one ? `Show line ${name} in the code` : `Show lines ${note.from} to ${note.to} in the code`, onclick: () => { held = held === note ? null : note; rows.forEach((r) => r.key.setAttribute('aria-pressed', String(r.note === held))); light(held); } }, name);
+    return { note, key, el: h('li', { onpointerenter: (e) => { if (e.pointerType === 'mouse') light(note); }, onpointerleave: (e) => { if (e.pointerType === 'mouse') light(held); } }, key, h('p', {}, inlineNodes(note.children))) };
+  });
+  return explain('line-notes', title || 'The code, line by line', h('ol', {}, rows.map((r) => r.el)));
 }
 
 /** context: { id, onDestroy(fn) }. id namespaces quiz and exercise results. */
 export function render(tree, context) {
+  const programs = new Map();
   const one = (n) => {
     switch (n.type) {
       case 'heading': return h(`h${n.level}`, { id: `s-${n.id}`, tabindex: -1 }, inlineNodes(n.children));
       case 'paragraph': return h('p', {}, inlineNodes(n.children));
       case 'list': return h(n.ordered ? 'ol' : 'ul', {}, n.items.map((item) => h('li', {}, inlineNodes(item))));
-      case 'table': return h('div', { class: 'table', tabindex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, n.head.map((c) => h('th', { scope: 'col' }, inlineNodes(c))))), h('tbody', {}, n.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, inlineNodes(c))))))));
+      case 'table': return table(n);
       case 'mathblock': { const parts = statements(n.text); return parts.length > 1 ? h('div', { class: 'math-row' }, parts.map((p) => math(p, true))) : math(n.text, true); }
-      case 'code': return codeBlock(n);
-      case 'callout': if (n.kind === 'hint' || n.kind === 'solution') return h('details', { class: `fold ${n.kind}` }, h('summary', {}, n.title), n.children.map(one)); return h('aside', { class: `callout ${n.kind}` }, n.title && h('p', { class: 'callout-title' }, n.title), n.children.map(one));
+      case 'code': { const el = codeBlock(n); programs.set(n, el); return el; }
+      case 'lines': return lineNotes(n, programs.get(n.code));
+      case 'symbols': return explain('symbols', n.title || 'The formula, symbol by symbol', h('dl', {}, n.rows.map((row) => h('div', {}, h('dt', {}, inlineNodes(row[0]), row.length > 2 && h('span', {}, inlineNodes(row[1]))), h('dd', {}, inlineNodes(row.at(-1)))))));
+      case 'callout': if (['hint', 'solution', 'check'].includes(n.kind)) return h('details', { class: `fold ${n.kind}` }, h('summary', {}, n.kind === 'check' && h('small', {}, 'Pause and think'), h('span', {}, inlineNodes(inline(n.title)))), n.children.map(one)); return h('aside', { class: `callout ${n.kind}` }, n.title && h('p', { class: 'callout-title' }, n.title), n.children.map(one));
       case 'lab': { const host = h('div', { class: 'viz-inline', 'data-lab': n.name }); context.onDestroy(mountWhenNear(n.name, host, { ...n.options, compact: true })); return [host, labById(n.name)?.live && h('p', { class: 'lab-link' }, h('a', { href: `#/playground/${n.name}` }, 'Open this laboratory on its own page, with things to try'))]; }
       case 'quiz': return quiz(n.questions, context);
       case 'exercise': return exercise(n, context);

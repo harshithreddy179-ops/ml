@@ -29,6 +29,9 @@ export default async function lesson({ args, onDestroy, contents, alive }) {
   const showMark = () => { const on = progress.get().bookmarks.includes(meta.id); mark.replaceChildren(icon('bookmark'), on ? 'Bookmarked' : 'Bookmark'); mark.setAttribute('aria-pressed', String(on)); };
   showMark();
 
+  const full = h('input', { type: 'checkbox', checked: progress.get().explain, onchange: () => { progress.set({ explain: full.checked }); $$('.explain', body).forEach((x) => { x.open = full.checked; }); } });
+  const depth = tree.some((n) => n.type === 'symbols' || n.type === 'lines') && h('label', { class: 'check depth' }, full, h('span', {}, 'Explain every symbol and every line of code'));
+
   const next = LESSONS[LESSONS.indexOf(meta) + 1];
   const finish = h('div', { class: 'finish' });
   const showFinish = () => {
@@ -58,7 +61,7 @@ export default async function lesson({ args, onDestroy, contents, alive }) {
         h('p', {}, h('a', { href: `#/courses/${module.id}` }, `Module ${module.n}: ${module.title}`), ` · lesson ${mates.indexOf(meta) + 1} of ${mates.length} · about ${meta.minutes} minutes`),
         h('h1', {}, meta.title), h('p', { class: 'lede' }, meta.summary),
         h('p', { class: 'builds' }, needs.length ? ['Builds on ', needs.map((l, i) => [i ? (i === needs.length - 1 ? ' and ' : ', ') : '', h('a', { href: `#/learn/${l.id}` }, l.title), progress.isDone(l.id) && [' ', h('small', { role: 'img', 'aria-label': '(completed)' }, '✓')]]), '.'] : 'Needs nothing before it. You can start here.'),
-        mark),
+        depth, mark),
       stopped && h('p', { class: 'resume' }, h('span', {}, 'Last time you stopped at “', stopped.text, '”.'), h('a', { class: 'btn', href: `#/learn/${meta.id}/${stopped.id}` }, 'Continue there')),
       bar.el,
       meta.formulas.length > 0 && h('details', { class: 'lesson-inline-rail' }, h('summary', {}, 'Formulas to keep'), formulas()),

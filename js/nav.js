@@ -21,6 +21,15 @@ export function moduleList(id) {
     lessonsOf(module.id).map((l) => h('a', { class: 'nav-link small', href: `#/learn/${l.id}`, 'aria-current': l.id === id ? 'page' : null }, l.title, progress.isDone(l.id) ? h('small', { role: 'img', 'aria-label': 'completed' }, '✓') : null)));
 }
 
+/** How well a module is known, as a ladder. Every rung is counted from real work and leads to the next piece of it. */
+export function masteryLadder(module) {
+  const rungs = progress.mastery(lessonsOf(module.id), projectsOf(module.id));
+  return h('ol', { class: 'mastery' }, rungs.map(([name, done, all, unit, href], i) => {
+    const full = done === all, body = [h('span', { class: 'mk', 'aria-hidden': 'true' }, full ? '✓' : i + 1), h('b', {}, name), h('span', { class: 'meter', 'aria-hidden': 'true' }, h('i', { style: { width: `${(done / all) * 100}%` } })), h('small', {}, `${done} of ${plural(all, unit, unit === 'quiz' ? 'quizzes' : undefined)}`)];
+    return h('li', { class: full ? 'done' : null }, href ? h('a', { href }, body) : h('div', {}, body));
+  }));
+}
+
 /** One step back, one step forward. `to` turns an item into [title, address]. */
 export function pager(label, list, item, to) {
   const at = list.indexOf(item);

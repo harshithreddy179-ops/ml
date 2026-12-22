@@ -11,7 +11,7 @@ export const PACES = {
 export const REVIEW_GAPS = [1, 3, 7, 16, 35]; // days until the next review, by box
 const XP = { lesson: 50, quiz: 10, exercise: 20, lab: 20, project: 100 };
 
-export const blank = () => ({ v: 1, theme: 'system', pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, places: {}, bookmarks: [], events: [], last: null });
+export const blank = () => ({ v: 1, theme: 'system', explain: true, pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, places: {}, bookmarks: [], events: [], last: null });
 
 export const dayKey = (time = Date.now()) => {
   const d = new Date(time);
@@ -58,6 +58,7 @@ export function validate(raw) {
   if (raw.v !== 1) throw new Error('This progress file is from a version this site does not understand.');
   const out = blank();
   if (['system', 'light', 'dark'].includes(raw.theme)) out.theme = raw.theme;
+  if (typeof raw.explain === 'boolean') out.explain = raw.explain;
   if (Object.hasOwn(PACES, raw.pace)) out.pace = raw.pace;
   if (int(raw.daysPerWeek, 1, 7)) out.daysPerWeek = raw.daysPerWeek;
   const copy = (from, to, clean) => {
@@ -154,7 +155,7 @@ export function importJson(text) {
   state = validate(raw);
   save();
 }
-export function resetAll() { state = { ...blank(), theme: state.theme }; save(); }
+export function resetAll() { state = { ...blank(), theme: state.theme, explain: state.explain }; save(); }
 export const dueReviews = (today = dayKey()) => LESSONS.filter((l) => state.quizzes[l.id] && state.quizzes[l.id].due <= today);
 export const nextLesson = () => LESSONS.find((l) => !isDone(l.id)) || null;
 
@@ -172,6 +173,20 @@ export function resume() {
   const lesson = [...LESSONS.slice(at), ...LESSONS.slice(0, at)].find((l) => !isDone(l.id));
   if (!lesson) return null;
   return { lesson, started: state.last !== null, section: state.places[lesson.id] || null, href: lessonHref(lesson.id) };
+}
+const PASS = 0.8; // share of a quiz that counts as remembered
+/** Four rungs of knowing a module, each counted from what this learner did: [name, done, all, unit, where to go on]. */
+export function mastery(lessons, projects) {
+  const passed = (l) => { const q = state.quizzes[l.id]; return Boolean(q) && q.score / q.total >= PASS; };
+  const solved = (l) => Math.min(l.tasks, Object.keys(state.exercises).filter((k) => k.startsWith(`${l.id}:`)).length);
+  const read = lessons.filter((l) => isDone(l.id)).length, recalled = lessons.filter(passed).length, tasks = lessons.reduce((t, l) => t + l.tasks, 0), built = projects.filter(([, , , id]) => projectDone(id)).length;
+  const open = (test, href) => { const x = lessons.find((l) => !test(l)); return x ? href(x) : null; };
+  return [
+    ['Read it', read, lessons.length, 'lesson', open((l) => isDone(l.id), (l) => lessonHref(l.id))],
+    ['Remember it', recalled, lessons.length, 'quiz', open(passed, (l) => `#/learn/${l.id}/check-your-understanding`)],
+    ['Use it', lessons.reduce((t, l) => t + solved(l), 0), tasks, 'exercise', open((l) => solved(l) >= l.tasks, (l) => `#/learn/${l.id}/try-it-yourself`)],
+    ...(projects.length ? [['Build with it', built, projects.length, 'project', projects.filter(([, , , id]) => !projectDone(id)).map(([, , , id]) => `#/projects/${id}`)[0] || null]] : []),
+  ];
 }
 /** How much of a list of lessons is finished. */
 export const tally = (lessons) => ({ done: lessons.filter((l) => isDone(l.id)).length, all: lessons.length });
@@ -195,6 +210,22 @@ export const LAB_GOALS = {
   'folds:leak': ['Skill from nothing', 'Score over 75% on labels that are coin tosses'],
   'cutoff:cheap': ['Cheapest threshold', 'In the lesson on thresholds, find the cut-off that costs least'],
   'words:disguise': ['Good disguise', 'Slip a spam word past the filter'],
+  'credit:fair': ['Shared fairly', 'In the credit lab, average over all 24 orders'],
+  'shuffle:twin': ['Twins', 'Spoil both of two columns that say the same thing'],
+  'tuning:race': ['A fair race', 'Compare all three searches with the same budget'],
+  'promises:kept': ['Promises kept', 'Repair a model that is too sure of itself'],
+  'seasons:still': ['Standing still', 'Turn twenty years of rising carbon dioxide into a series that stays level'],
+  'backtest:best': ['Tested by time', 'Find the forecaster with the smallest average miss'],
+  'tastes:known': ['It knows you a little', 'Rate at least five films and let the recommender learn'],
+  'encode:borrow': ['Borrowed strength', 'Make the prices of tiny cities more reliable by smoothing'],
+  'craft:bent': ['A better column', 'Solve a curved problem with a straight-line model and only the columns it needs'],
+  'junk:sorted': ['Sorted out', 'Keep a model useful among forty columns of noise'],
+  'winner:sober': ['A sober second look', 'Test the luckiest of many settings on fresh rows'],
+  'mistakes:read': ['A reader of mistakes', 'Compare groups of sentences, then read five that the model got wrong'],
+  'echo:walk': ['The edge of memory', 'Turn a series into a random walk'],
+  'lags:table': ['A series is a table', 'Beat “the same as last week” by a fifth'],
+  'alike:centred': ['Fair comparison', 'Compare two people with and without their averages'],
+  'order:best': ['In the right order', 'Bring a list of films into the best possible order'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {

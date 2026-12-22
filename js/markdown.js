@@ -4,7 +4,9 @@
 // Extras beyond ordinary Markdown:
 //   $x^2$ and $$ blocks         mathematics
 //   [[gradient]] [[gradient|slopes]]   glossary terms
-//   ::: idea Title ... :::      callouts (idea, analogy, mistake, note)
+//   ::: idea Title ... :::      callouts (idea, analogy, mistake, note), and folds (check, hint, solution)
+//   ::: symbols ... :::         one row per symbol of the formula above: $w$ | said as | what it means
+//   ::: lines ... :::           one row per step of the Python above: text in the first line … text in the last line | explanation
 //   @lab regression {"dataset":"trend"}  a live laboratory
 //   ```quiz / ```exercise       JSON blocks
 
@@ -48,6 +50,17 @@ export function inline(text) {
 }
 
 const cells = (row) => row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => inline(c.trim().replace(/\\\|/g, '|')));
+/** Finds the lines of code that each explanation speaks about. Rows quote the code, so an edited program cannot drift away from its notes. */
+export function lineNotes(code, rows) {
+  const all = code.split('\n'); let from = 0;
+  const find = (part, start) => { const near = all.findIndex((l, i) => i >= start && l.includes(part)), at = near < 0 ? all.findIndex((l) => l.includes(part)) : near; if (at < 0) throw new Error(`No line of the code contains “${part}”`); return at; };
+  return rows.map((row) => {
+    const cut = row.indexOf(' | '); if (cut < 0) throw new Error(`No explanation in “${row}”`);
+    const [first, last] = row.slice(0, cut).split(' … ').map((q) => q.trim()), a = find(first, from), b = last ? find(last, a) : a;
+    if (b < a) throw new Error(`“${last}” comes before “${first}”`);
+    from = b + 1; return { from: a + 1, to: b + 1, children: inline(row.slice(cut + 3).trim()) };
+  });
+}
 const json = (text, what) => { try { return JSON.parse(text); } catch (e) { throw new Error(`Bad ${what} block: ${e.message}`); } };
 
 export function parse(source) {
@@ -74,6 +87,16 @@ export function parse(source) {
           i += 1;
         }
         out.push({ type: 'mathblock', text: body.join('\n').trim() });
+      } else if ((hit = /^:::\s*(symbols|lines)\b\s*(.*)$/.exec(line))) {
+        const rows = [];
+        for (i += 1; i < lines.length && !/^:::\s*$/.test(lines[i]); i += 1) if (lines[i].trim()) rows.push(lines[i].trim());
+        if (i === lines.length) throw new Error(`A ::: ${hit[1]} block was never closed`);
+        i += 1;
+        if (hit[1] === 'symbols') { out.push({ type: 'symbols', title: hit[2].trim(), rows: rows.map(cells) }); continue; }
+        const code = out.findLast((n) => n.type === 'code' && n.lang === 'python');
+        if (!code) throw new Error('A ::: lines block needs Python above it');
+        code.numbered = true;
+        out.push({ type: 'lines', title: hit[2].trim(), code, notes: lineNotes(code.text, rows) });
       } else if ((hit = /^:::\s*(\w+)\s*(.*)$/.exec(line))) {
         i += 1;
         out.push({ type: 'callout', kind: hit[1], title: hit[2].trim(), children: block(/^:::\s*$/) });
@@ -111,7 +134,7 @@ export function walk(nodes, visit) {
   for (const node of nodes) {
     if (Array.isArray(node)) { walk(node, visit); continue; }
     visit(node);
-    for (const key of ['children', 'items', 'head', 'rows']) if (node[key]) walk(node[key], visit);
+    for (const key of ['children', 'items', 'head', 'rows', 'notes']) if (node[key]) walk(node[key], visit);
   }
 }
 

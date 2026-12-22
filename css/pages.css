@@ -88,3 +88,5 @@ i.tag { font-style: normal; }
 .turn { margin-top: 16px; justify-content: space-between; }
 .writing { max-width: 780px; margin-top: 72px; } .writing > p { margin: 10px 0 18px; } .task { margin-top: 34px; } .task h3 { margin-bottom: 4px; } .task summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-weight: 600; }
 .projects .open b a { font-size: 1.15rem; } .project .page-head .btn-row { margin-top: 18px; } .project > .prose, .project > .finish { max-width: 780px; }
+
+.depth { margin: 0 20px 14px 0; font-size: 1rem; }

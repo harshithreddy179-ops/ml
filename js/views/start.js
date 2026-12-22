@@ -43,8 +43,8 @@ function placement() {
     const passed = RUNGS.slice(0, rung).map((r) => r.know), here = RUNGS[rung];
     const title = h('h3', { tabindex: -1 }, here ? `Begin with ${here.begin}` : 'You are past the foundations');
     swap(stage, title,
-      h('p', {}, passed.length ? `You can already ${passed.length > 1 ? `${passed.slice(0, -1).join(', ')} and ${passed.at(-1)}` : passed[0]}. ` : '', here ? here.advice : 'Begin with the way models are tested here, then follow your interest. Any module is open to you.'),
-      h('div', { class: 'btn-row' }, begin(here ? here.lesson : 'cross-validation'), h('button', { type: 'button', class: 'btn quiet', onclick: () => { rung = 0; n = 0; slips = 0; ask(true); } }, 'Answer again')));
+      h('p', {}, passed.length ? `You can already ${passed.length > 1 ? `${passed.slice(0, -1).join(', ')} and ${passed.at(-1)}` : passed[0]}. ` : '', here ? here.advice : 'Begin with better columns, the skill that moves a score most, then follow your interest. Any module is open to you.'),
+      h('div', { class: 'btn-row' }, begin(here ? here.lesson : 'crafting-features'), h('button', { type: 'button', class: 'btn quiet', onclick: () => { rung = 0; n = 0; slips = 0; ask(true); } }, 'Answer again')));
     title.focus();
   };
   ask(false);

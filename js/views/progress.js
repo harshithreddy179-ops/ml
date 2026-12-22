@@ -1,6 +1,7 @@
 import { h, swap, plural, toast } from '../dom.js';
 import * as progress from '../progress.js';
-import { LESSONS, lessonById } from '../data/curriculum.js';
+import { LESSONS, MODULES, lessonById, lessonsOf } from '../data/curriculum.js';
+import { masteryLadder } from '../nav.js';
 import { PRACTICE } from '../data/practice-topics.js';
 import { projectById } from '../data/projects.js';
 import { segmented } from '../visualizations/kit.js';
@@ -20,6 +21,7 @@ export default function view({ onDestroy }) {
     const st = progress.get(), today = progress.dayKey();
     const run = progress.streak(st.events), week = progress.daysThisWeek(st.events), due = progress.dueReviews(), at = progress.resume();
     const done = LESSONS.filter((l) => progress.isDone(l.id)).length;
+    const begun = MODULES.filter((m) => lessonsOf(m.id).some((l) => progress.isDone(l.id) || st.quizzes[l.id] || Object.keys(st.exercises).some((k) => k.startsWith(`${l.id}:`))));
     const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr', id: 'import-file', tabindex: -1, 'aria-label': 'Progress file', onchange: async () => {
       const chosen = file.files[0];
       if (!chosen) return;
@@ -40,6 +42,7 @@ export default function view({ onDestroy }) {
       h('div', { class: 'where' }, h('p', {}, due.length ? [h('b', {}, `${plural(due.length, 'quiz', 'quizzes')} due for review. `), 'Recalling something just as it starts to fade is what makes it stick.'] : at ? [h('b', {}, at.started ? 'Continue with: ' : 'Next: '), at.lesson.title, '. ', at.lesson.summary] : [h('b', {}, 'Every open lesson is done. '), 'Reviews will appear here when they are due.']),
         due.length ? h('a', { class: 'btn primary', href: `#/learn/${due[0].id}/check-your-understanding` }, 'Review now') : at && h('a', { class: 'btn primary', href: at.href }, at.started ? 'Continue' : 'Start')),
       h('dl', { class: 'reads wide' }, [['Lessons finished', `${done} of ${LESSONS.length}`], ['Experience', `${progress.totalXp(st.events)} XP`], ['Streak', plural(run, 'day')], ['This week', `${week} of ${plural(st.daysPerWeek, 'day')}`]].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', { class: 'num' }, v)))),
+      begun.length > 0 && h('section', { class: 'standing' }, h('h2', {}, 'How well you know each module'), h('p', { class: 'fine' }, 'A quiz counts as remembered from 80% on. Every step is a link to what is still missing.'), begun.map((m) => h('div', {}, h('h3', {}, h('a', { href: `#/courses/${m.id}` }, m.title)), masteryLadder(m)))),
       h('div', { class: 'prog-grid' },
         h('section', {}, h('h2', {}, 'Lessons and quizzes'), h('ul', { class: 'prog-list' }, LESSONS.map((l) => {
           const q = st.quizzes[l.id];

@@ -2,7 +2,7 @@ import { h, plural } from '../dom.js';
 import { LEVELS, MODULES, PHASES, moduleById, lessonsOf, isLive, isComplete } from '../data/curriculum.js';
 import { labById } from '../data/labs.js';
 import { labsOf } from '../data/lab-notes.js';
-import { backLink, filterBar, linkList, pager, projectLink, projectsOf } from '../nav.js';
+import { backLink, filterBar, linkList, masteryLadder, pager, projectLink, projectsOf } from '../nav.js';
 import * as progress from '../progress.js';
 import notFound from './not-found.js';
 
@@ -67,8 +67,8 @@ function detail(id) {
   const extra = [...projectsOf(id).map(projectLink), ...[...new Set(list.flatMap((l) => labsOf(l.id)))].map(labById).filter((l) => l.live).map((l) => ['Laboratory', l.title, l.text, `#/playground/${l.id}`])];
   return { title: m.title, el: h('div', { class: 'wrap page' },
     h('header', { class: 'page-head' }, backLink('#/courses', 'All courses'), h('h1', {}, m.title), h('p', {}, m.why),
-      all > 0 && h('div', { class: 'module-now' }, next && h('a', { class: 'btn primary', href: progress.lessonHref(next.id) }, done ? 'Continue: ' : 'Start: ', next.title),
-        h('div', { class: 'share' }, h('div', { class: 'meter', 'aria-hidden': 'true' }, h('i', { style: { width: `${(done / all) * 100}%` } })), h('p', {}, `${done} of ${plural(all, 'lesson')} finished`)))),
+      next && h('div', { class: 'module-now' }, h('a', { class: 'btn primary', href: progress.lessonHref(next.id) }, done ? 'Continue: ' : 'Start: ', next.title))),
+    all > 0 && masteryLadder(m),
     h('div', { class: 'module' },
       h('div', {},
         h('h2', {}, isComplete(m) ? 'Lessons' : all ? 'Open lessons' : 'No lessons yet'),

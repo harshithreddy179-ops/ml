@@ -53,6 +53,8 @@ export function quiz(questions, { id }) {
   return box;
 }
 
+export const GRADES = ['Warm-up', 'Step up', 'Stretch'];
+
 /** A question with a numeric answer, checked within a tolerance. Hints open one at a time. */
 export function exercise(ex, { id }) {
   const key = `${id}:${ex.id}`;
@@ -81,5 +83,5 @@ export function exercise(ex, { id }) {
     if (shown >= ex.hints.length) e.target.disabled = true;
   } }, 'Hint'));
   const solution = h('details', {}, h('summary', {}, 'Show the working'), h('div', { class: 'hint' }, ex.solution.map((line) => h('p', {}, rich(line)))));
-  return h('div', { class: 'exercise' }, h('label', { for: `ex-${ex.id}` }, rich(ex.q)), form, verdict, hints, solution);
+  return h('div', { class: 'exercise' }, ex.level && h('p', { class: 'grade' }, h('i', { 'aria-hidden': 'true', class: `g-${ex.level}` }, [1, 2, 3].map(() => h('b'))), GRADES[ex.level - 1]), h('label', { for: `ex-${ex.id}` }, rich(ex.q)), form, verdict, hints, solution);
 }
