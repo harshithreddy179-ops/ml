@@ -226,6 +226,14 @@ export const LAB_GOALS = {
   'lags:table': ['A series is a table', 'Beat “the same as last week” by a fifth'],
   'alike:centred': ['Fair comparison', 'Compare two people with and without their averages'],
   'order:best': ['In the right order', 'Bring a list of films into the best possible order'],
+  'neuron:xor': ['Two layers', 'Solve “exactly one” with three neurons'],
+  'network:spiral': ['Unwound', 'Train a network that separates the two arms of the spiral'],
+  'network:few': ['Small and sufficient', 'Solve the crescents with three hidden neurons or fewer'],
+  'network:off': ['Looked inside', 'Switch off a single neuron of a trained network'],
+  'bends:fit': ['Bent into shape', 'Fit a curve by hand with five neurons or fewer'],
+  'blame:check': ['Checked by hand', 'Compare a gradient with a real nudge'],
+  'signal:through': ['A clear line', 'Find a start at which a deep ReLU network passes signal and slopes'],
+  'doctor:all': ['Training doctor', 'Recognise all eight training runs from their curves'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {
