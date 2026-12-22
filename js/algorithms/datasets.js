@@ -70,6 +70,12 @@ export function shapePoints(kind, seed, count) {
   return Array.from({ length: count }, (_, i) => { const [x, y] = SHAPES[kind].at(random, i % 2); return { x: clamp(x, 0.2, 9.8), y: clamp(y, 0.2, 9.8), label: i % 2 }; });
 }
 
+/** Two arms wound around each other: easy to see, hard to separate. */
+export function spiralPoints(seed, count) {
+  const random = rng(seed);
+  return Array.from({ length: count }, (_, i) => { const k = i % 2, d = 0.5 + 4 * Math.sqrt(random()), a = d * 1.15 + k * Math.PI; return { x: 5 + d * Math.cos(a) + 0.13 * gaussian(random), y: 5 + d * Math.sin(a) + 0.13 * gaussian(random), label: k }; });
+}
+
 /** Unlabelled groups in the same square. `true` is kept so that results can be checked, never shown to the algorithms. */
 export const GROUPS = {
   three: { name: 'Three groups', k: 3, make: (r, i) => cloud(r, i % 3, [[2.6, 7.1], [7.3, 7.4], [5, 2.6]], [0.75, 0.75, 0.75]) },
