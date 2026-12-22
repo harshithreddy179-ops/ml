@@ -83,9 +83,9 @@ print(counts.most_common(2))
 print(counts["to"], counts["question"])
 
 by_length = defaultdict(list)
-for word in set(text.split()):
+for word in sorted(set(text.split())):
     by_length[len(word)].append(word)
-print({k: sorted(v) for k, v in by_length.items()})
+print(dict(by_length))
 ```
 
 ```output
@@ -99,8 +99,8 @@ from collections import | Take two ready-made tools from Python’s library
 counts = Counter | `split()` cuts the text into words at the spaces. `Counter` counts them
 print(counts.most_common(2)) | The two most frequent words with their counts
 print(counts["to"] | A word that never appeared counts 0, without an error
-by_length = … append(word) | `defaultdict(list)` supplies an empty list for every new key. Here words are grouped by their length
-print({k: | Shown with the words of each group in alphabetical order
+by_length = … append(word) | `defaultdict(list)` supplies an empty list for every new key. Here words are grouped by their length. `set` drops the repeats, and `sorted` puts the words in alphabetical order
+print(dict(by_length)) | An ordinary dictionary prints more neatly
 :::
 
 ## Why lookups are fast
