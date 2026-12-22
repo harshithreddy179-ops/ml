@@ -234,6 +234,17 @@ export const LAB_GOALS = {
   'blame:check': ['Checked by hand', 'Compare a gradient with a real nudge'],
   'signal:through': ['A clear line', 'Find a start at which a deep ReLU network passes signal and slopes'],
   'doctor:all': ['Training doctor', 'Recognise all eight training runs from their curves'],
+  'convolution:blind': ['Blind on purpose', 'Find a filter that sees nothing in the stripes'],
+  'cnn:shift': ['Same digit, other place', 'Fool the network without filters by moving a digit'],
+  'wordmap:own': ['Your own sum', 'Calculate with the meaning of three words of your choice'],
+  'memory:gates': ['Gatekeeper', 'Solve all four gate tasks by hand'],
+  'dates:cover': ['Proof by hiding', 'Change an answer by covering the letters it looked at'],
+  'positions:distance': ['Only the distance counts', 'Move query and key together and watch the score stay the same'],
+  'boxes:fit': ['Steady hand', 'Draw a box that overlaps the true one by 90%'],
+  'boxes:tidy': ['Tidy', 'Leave exactly one box for every object'],
+  'attention:own': ['Your own sentence', 'Watch a word of your own sentence look around'],
+  'attention:sharp': ['All eyes on one word', 'Give one word more than 95% of the attention, by hand'],
+  'heads:grammar': ['Grammar detective', 'Find heads for three different rules of grammar in the grid'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {

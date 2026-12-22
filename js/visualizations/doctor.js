@@ -35,7 +35,7 @@ export default async function doctor({ patient = 0 } = {}) {
     for (const b of choices.children) if (b.dataset.id === k) b.classList.add(right ? 'right' : 'wrong');
     if (!right) { say.textContent = `Not “${CASES[k][0].toLowerCase()}”. ${k === 'healthy' ? 'Compare the last loss with 2.3, the loss of blind guessing.' : id() === 'healthy' ? 'Is anything really wrong here?' : hint(k)}`; return; }
     solved.add(id()); ghost = true; draw(); say.textContent = `Right${tries === 1 ? ', at the first try' : ''}. ${c[3]}`;
-    for (const b of choices.children) b.disabled = true;
+    for (const b of choices.children) { b.disabled = true; b.hidden = b.dataset.id !== k; }
     swap(after, c[1] && h('div', { class: 'fix' }, h('p', {}, h('b', {}, 'Wrong'), h('code', {}, c[1])), h('p', {}, h('b', {}, 'Right'), h('code', {}, c[2]))), h('p', {}, `What to do: ${c[4]}`), solved.size < ORDER.length && h('div', { class: 'btn-row' }, button('Next patient', () => { at = ORDER.findIndex((q, i) => !solved.has(q) && i !== at); open(); }, 'primary')));
     ward(); if (solved.size === ORDER.length && labMilestone('doctor:all')) toast('Training doctor', 'You recognised all eight runs from their curves.');
   }
