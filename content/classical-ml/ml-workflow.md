@@ -2,6 +2,12 @@
 
 The order in which a machine learning project is done: from a question, to a table, to a score you can believe. Along the way you will meet **features**, **labels**, and the three piles that every dataset is split into.
 
+After this lesson you can:
+
+- tell a feature from a label,
+- split a table into three parts, and say what each part is for,
+- judge a score by its baseline and by its own uncertainty.
+
 ## Why does it matter?
 
 Most failed projects do not fail inside the algorithm. They fail because the question was vague, because the test was too easy, or because nobody checked what doing nothing would have scored. All three mistakes are free to avoid.
@@ -11,6 +17,10 @@ Most failed projects do not fail inside the algorithm. They fail because the que
 A **[[feature]]** is something you know at the moment of prediction. A **[[label]]** is the thing you want to know. One row is one example.
 
 Then comes the most important habit in the field: hide some rows before you begin.
+
+::: check You compared ten models on the validation set. Why is the winner’s score there not an honest number to report?
+Because you picked it *for* that score. Among ten models some are lucky on exactly these rows, and the winner is often one of the lucky ones. The test set took no part in the choice, so luck cannot have been selected there.
+:::
 
 - The **[[training-set|training set]]** is what the model learns from.
 - The **[[validation-set|validation set]]** is what *you* learn from. You compare models on it and choose.
@@ -37,11 +47,25 @@ $$
 R(f) = \mathbb{E}_{(x,y)}\big[\,\text{loss}(f(x),\,y)\,\big]
 $$
 
+::: symbols
+$f$ | f | the model
+$\text{loss}(f(x),\,y)$ | the loss of f of x and y | how wrong the model is on one example
+$\mathbb{E}_{(x,y)}$ | the expectation over x and y | the average over all examples that could ever come, not only the ones in your table
+$R(f)$ | the risk of f | the error you will have to live with once the model is in use
+:::
+
 You cannot compute it. A test set of $n$ rows estimates it. For accuracy $p$ the estimate has a standard error of
 
 $$
 \text{SE} = \sqrt{\frac{p(1-p)}{n}}
 $$
+
+::: symbols
+$\text{SE}$ | the standard error | how much the accuracy would vary from one test set to the next
+$p$ | p | the accuracy, as a number between 0 and 1
+$1-p$ | one minus p | the share of errors
+$n$ | n | the number of test rows
+:::
 
 With 100 test rows and an accuracy of 80%, that is $\sqrt{0.8\cdot0.2/100} = 0.04$. The honest statement is “about 80%, give or take 8 points”. A model that scores 82% on the same rows is not clearly better.
 
@@ -75,6 +99,13 @@ print("overlap:", set(train) & set(valid) | set(train) & set(test) | set(valid) 
 [19, 9, 14, 11] [4, 17, 18, 7]
 overlap: set()
 ```
+
+::: lines
+rows = | Twenty examples, represented by their row numbers
+random.seed(3) … random.shuffle(rows) | Mix them. The seed makes the mixing repeatable
+train, valid, test = | Twelve, four and four rows
+print("overlap:" | `&` finds what two sets share, and `|` puts sets together. An empty set means that no row stands in two parts
+:::
 
 Shuffle, cut, and check that nothing is in two piles. That is all a split is.
 
@@ -116,6 +147,15 @@ tree, depth 20  train 0.918  validation 0.809
 test, opened once: 0.799
 ```
 
+::: lines
+df = … y = | Three features that were known before the ship sank, and the label: 1 for survived, 0 for not
+rest_X, test_X … train_X, valid_X | Two cuts. First 20% go aside as the test set. Then a quarter of the rest becomes the validation set. That makes 60, 20 and 20 percent
+print("always no | The first baseline: how often is “no” the right answer?
+print("women survive | The second one, a rule without any learning
+for depth in … print(f"tree | Four trees that may ask 1, 3, 6 or 20 questions in a row. `score` gives the accuracy
+final = … print("test, opened | The choice is made. Train once more on everything outside the test set, and only then open it
+:::
+
 Read the training column, then the validation column. A deeper tree always looks better on the rows it has studied. That gap is the subject of [the next lessons](#/learn/overfitting).
 
 ## Common mistakes
@@ -132,12 +172,18 @@ Each time you change the model because of the test score, a little of the test s
 ## Try it yourself
 
 ```exercise
-{"id":"baseline","q":"In a table of 500 transactions, 20 are fraud. What accuracy, in percent, does a program get that always answers “not fraud”?","answer":96,"tolerance":0.01,"slips":[{"value":4,"say":"That is the share it gets wrong."},{"value":0.96,"say":"Give the answer in percent."}],"hints":["It is right for every row that is not fraud.","480 of 500"],"solution":["480/500 = 96%. And it finds no fraud at all, so accuracy is the wrong measure here."]}
+{"id":"baseline","level":1,"q":"In a table of 500 transactions, 20 are fraud. What accuracy, in percent, does a program get that always answers “not fraud”?","answer":96,"tolerance":0.01,"slips":[{"value":4,"say":"That is the share it gets wrong."},{"value":0.96,"say":"Give the answer in percent."}],"hints":["It is right for every row that is not fraud.","480 of 500"],"solution":["480/500 = 96%. And it finds no fraud at all, so accuracy is the wrong measure here."]}
 ```
 
 ```exercise
-{"id":"se","q":"A model has 90% accuracy on 900 test rows. What is the standard error of that accuracy, in percentage points?","answer":1,"tolerance":0.01,"slips":[{"value":0.01,"say":"Correct as a fraction. In percentage points, multiply by 100."},{"value":0.0001,"say":"You forgot the square root."}],"hints":["$\\sqrt{p(1-p)/n}$ with $p = 0.9$.","0.09 / 900 = 0.0001"],"solution":["$\\sqrt{0.9\\cdot0.1/900} = \\sqrt{0.0001} = 0.01$, so 1 percentage point."]}
+{"id":"se","level":2,"q":"A model has 90% accuracy on 900 test rows. What is the standard error of that accuracy, in percentage points?","answer":1,"tolerance":0.01,"slips":[{"value":0.01,"say":"Correct as a fraction. In percentage points, multiply by 100."},{"value":0.0001,"say":"You forgot the square root."}],"hints":["$\\sqrt{p(1-p)/n}$ with $p = 0.9$.","0.09 / 900 = 0.0001"],"solution":["$\\sqrt{0.9\\cdot0.1/900} = \\sqrt{0.0001} = 0.01$, so 1 percentage point."]}
 ```
+
+```exercise
+{"id":"rows","level":3,"q":"How many test rows do you need so that an accuracy of 80% has a standard error of only half a percentage point?","answer":6400,"tolerance":1,"slips":[{"value":1600,"say":"That gives a standard error of one whole point."},{"value":32,"say":"Square the standard error before dividing."}],"hints":["Turn the formula round: $n = p(1-p)/\\text{SE}^2$.","Half a point is 0.005."],"solution":["$n = 0.8 \\times 0.2 / 0.005^2 = 0.16 / 0.000025 = 6400$ rows.","To halve the error you need four times the rows. That is why leaderboards that differ in the third decimal place rarely mean much."]}
+```
+
+**A larger challenge.** In the notebook, repeat both splits with twenty different values of `random_state`, and collect the validation accuracy of the tree with depth 3. How far apart are the best and the worst? What would you have believed if you had seen only the best one?
 
 ## Check your understanding
 

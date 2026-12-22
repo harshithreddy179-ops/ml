@@ -2,6 +2,12 @@
 
 How to turn a real table into numbers a model can use: filling gaps, putting columns on the same scale, and turning words into columns. And how to do it without letting the test set whisper to the model.
 
+After this lesson you can:
+
+- fill gaps, scale numbers, and turn words into columns,
+- say which models need scaling, and why,
+- keep the test set out of every calculation with a pipeline.
+
 ## Why does it matter?
 
 Models see only numbers. They do not know that 1,500 square feet and 3 bedrooms are measured in different units, or that “Pune” is not larger than “Delhi”. If you do not say so, they will draw the wrong conclusion with great confidence.
@@ -19,6 +25,10 @@ One judge scores from 0 to 10, another from 0 to 100. Add the scores and the sec
 :::
 
 There is one rule above all others: **everything you learn from data, you learn from the training part only.** The median, the mean, the list of cities. If you compute them on the whole table, the test rows have taken part in the training.
+
+::: check The training ages have a median of 28, the test ages one of 35. A test row has no age. What do you fill in?
+The training median, 28. The number for filling gaps is part of the model, and the model learned it from the training rows. Think of the day the model is in use: a single new row arrives, and it has no median of its own.
+:::
 
 ## See it happen
 
@@ -38,6 +48,13 @@ Nothing was changed in the model. The score came from choosing columns while loo
 $$
 z = \frac{x-\mu_{\text{train}}}{\sigma_{\text{train}}}
 $$
+
+::: symbols
+$x$ | x | a value in the column
+$\mu_{\text{train}}$ | mu train | the mean of this column in the training rows
+$\sigma_{\text{train}}$ | sigma train | its standard deviation in the training rows
+$z$ | z | how many standard deviations the value lies above or below the mean
+:::
 
 The new column has mean 0 and standard deviation 1. Which models care?
 
@@ -91,6 +108,14 @@ print(cities, encode("Pune"), encode("Mumbai"))    # an unknown city becomes all
 ['Agra', 'Delhi', 'Pune'] [0, 0, 1] [0, 0, 0]
 ```
 
+::: lines
+def fit_scaler … return mean, sd | Learns two numbers from a column: its mean and its standard deviation
+train = … mean, sd = fit_scaler(train) | Four training houses and two test houses. The two numbers come from the training houses only
+for v in train]) … for v in test]) | The same two numbers are used for both
+cities = | The different cities, in alphabetical order
+encode = | For each known city: is it this one? 1 for yes and 0 for no
+:::
+
 The value 4,000 lands more than 12 standard deviations away. That is not a mistake in the scaling. It is a warning about the house.
 
 ## The same thing with a library
@@ -128,6 +153,16 @@ columns after preparation: 14
 train 0.811  test 0.789
 ```
 
+::: lines
+df = … print(df.isna() | Load the table and count the gaps: 177 ages and 2 ports are missing
+numbers, words = | Which columns get which treatment
+prepare = … ("words" | Numbers: fill gaps with the median, note where they were, then scale. Words: one column for each category. A category that never occurred in training becomes all zeros
+model = make_pipeline | Preparation and model tied together into one object
+train, test = … model.fit(train | A single `fit` learns the medians, the means, the categories and the weights, all from the training rows
+print("columns after | Seven columns have become fourteen
+print("train" | For the test rows, `score` uses the numbers learned before
+:::
+
 Seven columns went in and more came out, because every category received its own. `add_indicator=True` added the “age was missing” column.
 
 ## Common mistakes
@@ -144,12 +179,18 @@ Seven columns went in and more came out, because every category received its own
 ## Try it yourself
 
 ```exercise
-{"id":"z","q":"Training incomes have mean 40 and standard deviation 8 (in thousands). What does an income of 52 become after standardization?","answer":1.5,"tolerance":0.001,"slips":[{"value":12,"say":"You subtracted the mean. Now divide by the spread."},{"value":6.5,"say":"Subtract the mean before dividing."}],"hints":["(value − mean) / spread"],"solution":["$(52-40)/8 = 1.5$"]}
+{"id":"z","level":1,"q":"Training incomes have mean 40 and standard deviation 8 (in thousands). What does an income of 52 become after standardization?","answer":1.5,"tolerance":0.001,"slips":[{"value":12,"say":"You subtracted the mean. Now divide by the spread."},{"value":6.5,"say":"Subtract the mean before dividing."}],"hints":["(value − mean) / spread"],"solution":["$(52-40)/8 = 1.5$"]}
 ```
 
 ```exercise
-{"id":"onehot","q":"A table has 3 number columns and 2 category columns, with 4 and 6 different values. How many columns are there after one-hot encoding, keeping all categories?","answer":13,"tolerance":0.01,"slips":[{"value":5,"say":"Each category value gets its own column."},{"value":10,"say":"Do not forget the 3 number columns."},{"value":27,"say":"The columns add up. They do not multiply."}],"hints":["Numbers stay as they are.","3 + 4 + 6"],"solution":["3 + 4 + 6 = 13"]}
+{"id":"onehot","level":2,"q":"A table has 3 number columns and 2 category columns, with 4 and 6 different values. How many columns are there after one-hot encoding, keeping all categories?","answer":13,"tolerance":0.01,"slips":[{"value":5,"say":"Each category value gets its own column."},{"value":10,"say":"Do not forget the 3 number columns."},{"value":27,"say":"The columns add up. They do not multiply."}],"hints":["Numbers stay as they are.","3 + 4 + 6"],"solution":["3 + 4 + 6 = 13"]}
 ```
+
+```exercise
+{"id":"scaled","level":3,"q":"Typical spreads are 400 sq ft and 1 bedroom. Divide by them first: how far apart are a house with 1,000 sq ft and 2 bedrooms, and one with 1,600 sq ft and 4 bedrooms?","answer":2.5,"tolerance":0.01,"slips":[{"value":600,"say":"That is the raw distance, and the bedrooms do not count in it at all. Divide each difference by its spread first."},{"value":3.5,"say":"Combine the two differences with Pythagoras."}],"hints":["The differences are 600 sq ft and 2 bedrooms.","Scaled, they are 1.5 and 2."],"solution":["Scaled differences: $600/400 = 1.5$ and $2/1 = 2$.","$\\sqrt{1.5^2 + 2^2} = \\sqrt{6.25} = 2.5$. Now both columns have a say."]}
+```
+
+**A larger challenge.** In the notebook, cause a leak on purpose: fit the median and the scaler on the whole table, and compare the test score with the honest one. The difference will be tiny. Then let the labels be coin tosses, and pick the best 10 of 1,000 random columns before splitting. Why is one leak nearly harmless and the other one fatal?
 
 ## Check your understanding
 

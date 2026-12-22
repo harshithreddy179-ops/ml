@@ -2,6 +2,12 @@
 
 How to test a model several times on different parts of the same data, and how to choose a number that says whether it is any good.
 
+After this lesson you can:
+
+- run a five-fold cross-validation by hand,
+- report a score together with its spread,
+- notice when random folds make a score too good.
+
 ## Why does it matter?
 
 A single split is one roll of the dice. With a few hundred rows, a lucky split can make a weak model look strong. **[[cross-validation|Cross-validation]]** uses every row for testing exactly once, and also tells you how much the score wobbles.
@@ -15,6 +21,10 @@ Each cook prepares the dish with the same recipe and is judged by a different gu
 :::
 
 That last point is easy to miss. Cross-validation scores the *procedure*, including every repair and every choice you made. Afterwards you train once more on all the data.
+
+::: check After five folds you have five trained models. Which one do you use?
+None of them. They were instruments for measuring the recipe. Follow the same recipe once more with *all* the rows, and use that model. The average of the five scores is your estimate of how good it is, and usually a slightly cautious one, because it has seen more data than they had.
+:::
 
 ## See it happen
 
@@ -30,6 +40,14 @@ With folds $F_1,\dots,F_k$ and a model $\hat f^{(-j)}$ trained without fold $j$:
 $$
 \text{CV} = \frac1k\sum_{j=1}^{k} \frac{1}{|F_j|}\sum_{i\in F_j}\text{loss}\big(\hat f^{(-j)}(x_i),\,y_i\big)
 $$
+
+::: symbols
+$F_j$ | fold j | the rows that are left out in round $j$
+$\|F_j\|$ | the size of fold j | how many rows those are
+$\hat f^{(-j)}$ | f hat without j | the model of round $j$, trained on all the other folds
+$\sum_{i\in F_j}$ | sum over i in fold j | add up over the rows in this fold
+$\frac1k\sum_{j=1}^{k}$ | the average over j | then average the $k$ rounds
+:::
 
 The usual choice is $k=5$ or $10$. The extreme $k=n$ is called leave-one-out. Report the average together with the spread of the folds. The folds share training rows, so the spread is only a rough guide to the true uncertainty.
 
@@ -87,6 +105,15 @@ mean 0.8 sd 0.151
 every row tested once: True
 ```
 
+::: lines
+rng = … y = | 60 invented examples with two features. The label depends on both, and on a little chance
+def nearest_mean … return | A tiny model: find the centre of each class in the training rows, then give every new row the label of the closer centre
+order = … folds = | Mix the row numbers and cut them into five parts
+for j in range(5): … scores.append | In round `j`, part `j` is the test. The other four are joined for training. Note the share of right answers
+print(np.round(scores … print("mean" | Five accuracies, their average, and how much they vary. `ddof=1` divides by $n - 1$
+print("every row tested once:" | Put the folds together again and check that every row number occurs once
+:::
+
 ## The same thing with a library
 
 ```python Compare two models on the same folds
@@ -115,6 +142,13 @@ neighbours [0.793 0.809 0.781 0.775 0.775] 0.787
 difference [-0.039 -0.051 -0.011  0.022  0.034]
 ```
 
+::: lines
+df = … y = | Five features of the passengers, and who survived
+folds = | Five folds with the same share of survivors in each. The fixed seed gives both models the same folds
+a = … b = | Five accuracies for each model. The scaler is fitted again in every round
+print("difference" | Fold by fold: a positive number means that the neighbours did better there
+:::
+
 Logistic regression wins three folds and loses two. That is not enough to call a winner.
 
 Because the scaler sits inside the pipeline, it is fitted again in every round, on that round’s training rows.
@@ -132,12 +166,18 @@ Scaling, filling gaps or choosing features on the whole table means that every f
 ## Try it yourself
 
 ```exercise
-{"id":"fits","q":"You try 12 settings with 5-fold cross-validation, then train the winner on all the data. How many models are trained in total?","answer":61,"tolerance":0.01,"slips":[{"value":60,"say":"Plus the final one."},{"value":17,"say":"Every setting needs all five folds."}],"hints":["12 × 5, and then one more."],"solution":["12 × 5 + 1 = 61"]}
+{"id":"rows","level":1,"q":"There are 1,000 rows and 10 folds. On how many rows is each model trained?","answer":900,"tolerance":0.01,"slips":[{"value":100,"say":"That is the size of one test part."},{"value":1000,"say":"One part is always left out."}],"hints":["Nine of ten parts."],"solution":["900"]}
 ```
 
 ```exercise
-{"id":"rows","q":"There are 1,000 rows and 10 folds. On how many rows is each model trained?","answer":900,"tolerance":0.01,"slips":[{"value":100,"say":"That is the size of one test part."},{"value":1000,"say":"One part is always left out."}],"hints":["Nine of ten parts."],"solution":["900"]}
+{"id":"fits","level":2,"q":"You try 12 settings with 5-fold cross-validation, then train the winner on all the data. How many models are trained in total?","answer":61,"tolerance":0.01,"slips":[{"value":60,"say":"Plus the final one."},{"value":17,"say":"Every setting needs all five folds."}],"hints":["12 × 5, and then one more."],"solution":["12 × 5 + 1 = 61"]}
 ```
+
+```exercise
+{"id":"both","level":3,"q":"You have 1,200 rows. First you put 20% aside as a test set. On the rest you run 5-fold cross-validation. On how many rows is each of the five models trained?","answer":768,"tolerance":0.5,"slips":[{"value":960,"say":"That is everything outside the test set. In each round one fold of it is left out."},{"value":192,"say":"That is the size of one fold."},{"value":720,"say":"The folds are cut from the 960 rows that remain, not from all 1,200."}],"hints":["After the first cut, 960 rows are left.","Four fifths of them."],"solution":["The test set takes 240 rows, so 960 are left.","Each model is trained on four of five folds: $960 \\times 4/5 = 768$."]}
+```
+
+**A larger challenge.** In the notebook, repeat the comparison with twenty different shuffles of the folds. In how many of them does the logistic regression have the higher average? Is that a better argument than a single run, and what does it still not tell you?
 
 ## Check your understanding
 

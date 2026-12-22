@@ -22,7 +22,7 @@ const SECTIONS = ['what-are-we-learning', 'why-does-it-matter', 'the-idea-in-pla
 const FEWER = ['what-are-we-learning', 'common-mistakes', 'try-it-yourself', 'check-your-understanding', 'summary', 'further-reading'];
 
 /** Modules whose lessons do not yet follow the format for beginners. */
-const WAITING = ['m4', 'm5', 'm6', 'm7', 'm8'];
+const WAITING = ['m6', 'm7', 'm8'];
 
 /** Does a line of the working really arrive at the answer that the page accepts? */
 function reaches(ex) {

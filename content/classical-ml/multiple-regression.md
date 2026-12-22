@@ -2,6 +2,12 @@
 
 [Linear regression](#/learn/linear-regression) with one input gave a line. Now there are several inputs at once. You will also learn three ways to measure the error, and what a weight does and does not mean.
 
+After this lesson you can:
+
+- predict from several inputs at once,
+- say what a weight means, and what it does not,
+- choose between MAE, MSE and R².
+
 ## Why does it matter?
 
 Prices, demand, energy use: nearly everything depends on several things together. And a table of weights is one of the few models that people in court, in a hospital or on a board can read.
@@ -20,6 +26,10 @@ A bill has a fixed charge and several lines, each a quantity times a rate. Regre
 
 The words “all the others stay the same” matter. Bigger flats have more bedrooms. In a table of flats, the weight for bedrooms can even be negative: among flats *of the same size*, the one with more bedrooms has smaller rooms.
 
+::: check A model says: salary = 20 + 3 × years of school + 1 × years at work. Someone leaves work for a year of school. Is the gain 3?
+Compared with a colleague who went on working, it is only 2. School rises by one, which adds 3. But the year at work is missing, which costs 1. The weight answers a question about changing *one* thing. Life usually changes several.
+:::
+
 ## See it happen
 
 In this laboratory there is one input, so that you can see the errors. Compare how a single far-off point pulls the squared error and the absolute error.
@@ -37,11 +47,22 @@ $$
 \hat y = Xw
 $$
 
+::: symbols
+$X$ | capital X | the table: one row for each example, one column for each feature, and a column of ones for the base
+$w$ | w | the list of weights, one for each column
+$\hat y$ | y hat | the list of all predictions
+:::
+
 and the weights with the smallest squared error solve the **[[normal-equations|normal equations]]**:
 
 $$
 X^\top X\,w = X^\top y
 $$
+
+::: symbols
+$X^\top y$ | X transpose y | every column dotted with the answers: how strongly each feature goes along with the price
+$X^\top X$ | X transpose X | every column dotted with every column: how strongly the features go along with each other
+:::
 
 Where does that come from? The [gradient](#/learn/gradients) of $\lVert Xw-y\rVert^2$ is $2X^\top(Xw-y)$. Set it to zero. In words: the errors must be at right angles to every column, so nothing in any feature could still explain them.
 
@@ -50,6 +71,13 @@ Where does that come from? The [gradient](#/learn/gradients) of $\lVert Xw-y\rVe
 $$
 \text{MSE}=\frac1n\sum e_i^2\qquad \text{MAE}=\frac1n\sum|e_i|\qquad R^2 = 1-\frac{\sum e_i^2}{\sum(y_i-\bar y)^2}
 $$
+
+::: symbols
+$e_i$ | e i | the error of example $i$: prediction minus truth
+$\|e_i\|$ | the size of e i | the error without its sign
+$\bar y$ | y bar | the average of the true answers
+$\sum(y_i-\bar y)^2$ | the squares around the mean | the squared error you would make by always answering with the average
+:::
 
 - **[[mean-absolute-error|MAE]]** is in the units of the answer and stays calm when a few errors are huge.
 - **[[mean-squared-error|MSE]]** punishes large errors. Its root, RMSE, is back in the original units.
@@ -94,6 +122,13 @@ R2   0.957
 errors at right angles to every column: True
 ```
 
+::: lines
+size = … price = | 200 invented flats. The true weights are 0.06 for each square foot and −0.8 for each year, and the base is 12
+X = … w = | A column of ones for the base, then solve the normal equations
+error = … print("R2 | The errors of all flats at once, and the three measures
+print("errors at right angles | Every column dotted with the errors gives zero, up to rounding
+:::
+
 The recovered weights are close to 12, 0.06 and −0.8, the numbers that made the data.
 
 ## The same thing with a library
@@ -120,6 +155,14 @@ bedrooms weight    3.5   MAE 25.7   R2 0.41
 bedrooms weight    4.4   MAE 24.9   R2 0.45
 ```
 
+::: lines
+df = pd.read_csv … y = | Simulated flats. Rows with a gap or an impossible size are left out
+for cols in | The same model with one, two and four features
+A, B, a, b = | Capital letters hold the features, small letters the prices. `A` and `a` are for training
+model = … p = | Learn from the training flats, and predict the others
+print(f"bedrooms | The weight for bedrooms stands first in the list, because its column does
+:::
+
 These flats are simulated, but the effect is real and common. Alone, a bedroom seems to be worth a great deal. Once size is in the model, little of that is left, because bedrooms were only standing in for size. The remaining error is mostly the neighbourhood, which this model has not been told. You will add it in the [house price project](#/projects/house-prices).
 
 ## Common mistakes
@@ -135,12 +178,18 @@ These flats are simulated, but the effect is real and common. Alone, a bedroom s
 ## Try it yourself
 
 ```exercise
-{"id":"predict","q":"A model says: price = 20 + 0.05 × size − 1.5 × age. What is the price for size 1,200 and age 10?","answer":65,"tolerance":0.001,"slips":[{"value":95,"say":"The age term is subtracted."},{"value":45,"say":"Add the base of 20."}],"hints":["0.05 × 1200 = 60"],"solution":["20 + 60 − 15 = 65"]}
+{"id":"predict","level":1,"q":"A model says: price = 20 + 0.05 × size − 1.5 × age. What is the price for size 1,200 and age 10?","answer":65,"tolerance":0.001,"slips":[{"value":95,"say":"The age term is subtracted."},{"value":45,"say":"Add the base of 20."}],"hints":["0.05 × 1200 = 60"],"solution":["20 + 60 − 15 = 65"]}
 ```
 
 ```exercise
-{"id":"r2","q":"The sum of squared errors is 30, and the sum of squares around the mean is 120. What is R²?","answer":0.75,"tolerance":0.001,"slips":[{"value":0.25,"say":"That is the share left unexplained."},{"value":4,"say":"Divide the errors by the total, not the reverse."}],"hints":["1 − 30/120"],"solution":["1 − 0.25 = 0.75"]}
+{"id":"r2","level":2,"q":"The sum of squared errors is 30, and the sum of squares around the mean is 120. What is R²?","answer":0.75,"tolerance":0.001,"slips":[{"value":0.25,"say":"That is the share left unexplained."},{"value":4,"say":"Divide the errors by the total, not the reverse."}],"hints":["1 − 30/120"],"solution":["1 − 0.25 = 0.75"]}
 ```
+
+```exercise
+{"id":"compare","level":3,"q":"Model A makes the errors 4, −4, 4 and −4. Model B makes the errors 0, 0, 0 and 12. By how much is the RMSE of B larger than that of A?","answer":2,"tolerance":0.001,"slips":[{"value":-1,"say":"That compares the MAE: 4 for A and 3 for B. RMSE squares the errors first."},{"value":20,"say":"That compares the MSE, 36 and 16. Take the roots first."}],"hints":["MSE of A: (16 + 16 + 16 + 16) / 4.","MSE of B: 144 / 4."],"solution":["RMSE of A: $\\sqrt{16} = 4$. RMSE of B: $\\sqrt{36} = 6$. The difference is $6 - 4 = 2$.","By MAE it is the other way round: 4 for A and only 3 for B. Which model is better depends on whether one large miss hurts more than many small ones."]}
+```
+
+**A larger challenge.** In the notebook, add a column of random numbers to the simulated flats, then a second one, and go on up to fifty. Plot R² on the training rows and on the test rows against the number of useless columns. Which line would have fooled you?
 
 ## Check your understanding
 

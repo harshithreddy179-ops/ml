@@ -2,6 +2,12 @@
 
 How to bend a straight model into curves with **polynomial features**, and how to stop it from bending too much with a penalty on large weights: **[[ridge]]** and **[[lasso]]**.
 
+After this lesson you can:
+
+- bend a straight model with powers of $x$,
+- calm it down with a penalty, and say how ridge and lasso differ,
+- let cross-validation choose the strength of the penalty.
+
 ## Why does it matter?
 
 [[regularization|Regularization]] is the most widely used cure for overfitting. The same penalty as in ridge appears in neural networks under the name *weight decay*. And lasso does something no other simple method does: it tells you which features you can throw away.
@@ -45,11 +51,25 @@ $$
 \text{lasso:}\quad \min_w \lVert Xw-y\rVert^2+\lambda\sum_j |w_j|
 $$
 
+::: symbols
+$\min_w$ | the minimum over w | choose the weights that make the whole expression as small as possible
+$\lVert Xw-y\rVert^2$ | the squared length of X w minus y | the sum of all squared errors
+$\lambda$ | lambda | the rent for weight. With 0 there is no penalty at all
+$\sum_j w_j^2$ | the sum of the squared weights | what ridge charges
+$\sum_j \|w_j\|$ | the sum of the sizes | what lasso charges
+:::
+
 Ridge has an exact solution. The penalty adds λ to the diagonal:
 
 $$
 w = (X^\top X+\lambda I)^{-1}X^\top y
 $$
+
+::: symbols
+$I$ | the identity matrix | ones on the diagonal and zeros elsewhere, so $\lambda I$ adds $\lambda$ to every number on the diagonal
+$(\ldots)^{-1}$ | the inverse of | the matrix that undoes the one in the brackets
+$X^\top y$ | X transpose y | how strongly each feature goes along with the answers
+:::
 
 This also repairs [[collinearity]], because $X^\top X+\lambda I$ can always be inverted.
 
@@ -59,9 +79,21 @@ $$
 w = \frac{S(\rho,\ \lambda/2)}{z},\qquad S(\rho,t)=\operatorname{sign}(\rho)\,\max(|\rho|-t,\,0)
 $$
 
+::: symbols
+$\rho$ | rho | how strongly this feature goes along with what the others leave unexplained
+$z$ | z | the sum of the squares in its column
+$S(\rho,t)$ | S of rho and t | pull $\rho$ towards zero by $t$. If it gets there, it stays at zero
+$\operatorname{sign}(\rho)$ | the sign of rho | $+1$ for positive, $-1$ for negative numbers
+$\max(\ldots,\,0)$ | the larger of the two | never less than zero
+:::
+
 where $\rho$ is what the weight would explain by itself. $S$ is called **soft thresholding**: pull towards zero by $t$, and stop at zero.
 
 The slopes tell the same story. The slope of $w^2$ is $2w$, which fades as $w$ shrinks, so ridge loses interest. The slope of $|w|$ is 1 all the way down, so lasso keeps pushing until the weight is gone.
+
+::: check You set λ to an enormous value. What does the model predict?
+The average, for everybody. Every weight is now far too expensive, so all of them end up at zero, or very close to it with ridge. Only the base is free. So λ = 0 is plain regression, a huge λ is “always the average”, and the useful models lie in between.
+:::
 
 ## A worked example
 
@@ -111,6 +143,15 @@ ridge [ 1.89 -1.18  0.09 -0.06  0.32 -0.07]
 lasso [ 2.77 -1.7   0.    0.    0.01  0.  ]
 ```
 
+::: lines
+X = … y = | 60 examples with six features. Three of them do nothing, and one is weak
+def ridge … return np.linalg.solve | The formula. `np.eye` makes the identity matrix
+def lasso … w = np.zeros | All weights start at zero
+for _ in range(sweeps): … rho, z = | Go round the weights again and again. Take one of them out, and look at what is left for it to explain
+w[j] = np.sign | Soft thresholding, as in the formula above
+np.set_printoptions … print("lasso" | The same data, three answers. `+ 0.0` only turns −0 into 0
+:::
+
 Lasso set the useless features to exactly zero. It paid a price: the useful weights are smaller than the truth, and the weak real feature may be lost as well.
 
 ## The same thing with a library
@@ -129,18 +170,31 @@ x = rng.uniform(-1, 1, (30, 1))
 y = np.sin(3 * x[:, 0]) + rng.normal(0, 0.25, 30)
 grid = np.logspace(-4, 2, 40)
 
-for name, last in [("plain", LinearRegression()), ("ridge", RidgeCV(alphas=grid)), ("lasso", LassoCV(alphas=grid, max_iter=200_000, cv=5))]:
+print("       error  largest weight  weights used")
+for name, last in [("plain", LinearRegression()),
+                   ("ridge", RidgeCV(alphas=grid)),
+                   ("lasso", LassoCV(alphas=grid, max_iter=200_000, cv=5))]:
     model = make_pipeline(PolynomialFeatures(12, include_bias=False), StandardScaler(), last)
     error = -cross_val_score(model, x, y, cv=5, scoring="neg_mean_squared_error").mean()
     w = model.fit(x, y)[-1].coef_
-    print(f"{name}  error {error:9.3f}   largest weight {np.abs(w).max():10.1f}   weights used {np.sum(np.abs(w) > 1e-8)}")
+    print(f"{name}  {error:5.3f}  {np.abs(w).max():14.1f}  {np.sum(np.abs(w) > 1e-8):12}")
 ```
 
 ```output
-plain  error     0.673   largest weight       60.7   weights used 12
-ridge  error     0.333   largest weight        1.3   weights used 12
-lasso  error     0.073   largest weight        1.4   weights used 5
+       error  largest weight  weights used
+plain  0.673            60.7            12
+ridge  0.333             1.3            12
+lasso  0.073             1.4             5
 ```
+
+::: lines
+x = … y = | 30 noisy points on a wave
+grid = | 40 strengths from 0.0001 to 100. Each is the same factor larger than the one before
+for name, last in … ("lasso", | Three ways to end the same pipeline. `RidgeCV` and `LassoCV` try every strength and keep the best one
+model = make_pipeline | Powers of `x` up to 12, then scaling, then the model
+error = | The average over five folds. scikit-learn reports errors as negative numbers, so that larger is always better, and the minus turns that round
+w = … print(f"{name} | Train on all points and look at the weights
+:::
 
 The same twelve powers of $x$ are available to all three models. Only the penalty differs.
 
@@ -157,12 +211,18 @@ A feature measured in kilometres needs a weight a thousand times larger than the
 ## Try it yourself
 
 ```exercise
-{"id":"ridge1","q":"One feature with $\\sum x^2 = 4$ and $\\sum xy = 12$. What is the ridge weight for $\\lambda = 2$?","answer":2,"tolerance":0.001,"slips":[{"value":3,"say":"That is without a penalty."},{"value":1,"say":"λ is added to the bottom. It is not subtracted from the top."}],"hints":["$\\sum xy\\,/\\,(\\sum x^2+\\lambda)$"],"solution":["$12/(4+2) = 2$"]}
+{"id":"ridge1","level":1,"q":"One feature with $\\sum x^2 = 4$ and $\\sum xy = 12$. What is the ridge weight for $\\lambda = 2$?","answer":2,"tolerance":0.001,"slips":[{"value":3,"say":"That is without a penalty."},{"value":1,"say":"λ is added to the bottom. It is not subtracted from the top."}],"hints":["$\\sum xy\\,/\\,(\\sum x^2+\\lambda)$"],"solution":["$12/(4+2) = 2$"]}
 ```
 
 ```exercise
-{"id":"lasso1","q":"Same numbers, but lasso with $\\lambda = 8$. What is the weight?","answer":2,"tolerance":0.001,"slips":[{"value":1,"say":"The threshold is λ/2 = 4, not 8."},{"value":3,"say":"That is without a penalty."}],"hints":["Subtract λ/2 from 12, then divide by 4."],"solution":["$(12-4)/4 = 2$"]}
+{"id":"lasso1","level":2,"q":"Same numbers, but lasso with $\\lambda = 8$. What is the weight?","answer":2,"tolerance":0.001,"slips":[{"value":1,"say":"The threshold is λ/2 = 4, not 8."},{"value":3,"say":"That is without a penalty."}],"hints":["Subtract λ/2 from 12, then divide by 4."],"solution":["$(12-4)/4 = 2$"]}
 ```
+
+```exercise
+{"id":"gone","level":3,"q":"For one feature, $z = 4$ and $\\rho = 3$. What is the smallest $\\lambda$ for which lasso sets its weight to exactly zero?","answer":6,"tolerance":0.001,"slips":[{"value":3,"say":"The threshold is λ/2, not λ."},{"value":12,"say":"z only divides the result. It does not decide whether the result is zero."}],"hints":["The weight is zero when $|\\rho|$ is not larger than $\\lambda/2$.","$\\lambda/2 = 3$"],"solution":["The weight becomes zero as soon as $\\lambda/2 \\ge 3$, so at $\\lambda = 6$.","With ridge the weight would be $3/(4+6) = 0.3$. It shrinks for ever and never reaches zero."]}
+```
+
+**A larger challenge.** In the notebook, plot all six weights against $\lambda$, from 0.1 to 1,000 on a logarithmic axis, once for ridge and once for lasso. In which order do the lasso weights disappear? This picture is called a regularization path.
 
 ## Check your understanding
 

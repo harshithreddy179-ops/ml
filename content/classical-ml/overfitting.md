@@ -2,6 +2,12 @@
 
 Why a model that is perfect on its training data can be useless, and why a model that is too simple is useless in a different way. These are **[[overfitting]]** and **[[underfitting]]**, and behind them stand **[[model-bias|bias]]** and **[[model-variance|variance]]**.
 
+After this lesson you can:
+
+- recognise underfitting and overfitting from two numbers,
+- explain bias and variance with a stiff and a flexible model,
+- say when more data will help, and when it will not.
+
 ## Why does it matter?
 
 Every setting that makes a model more flexible, such as degree, depth, or number of neurons, moves it along the same road from too simple to too eager. Knowing where you stand tells you what to do next. Guessing wrong wastes weeks.
@@ -28,6 +34,10 @@ Move **Degree** from 0 to 13 and watch the two numbers.
 3. Keep degree 13 and add training points. The curve calms down. **More data cures overfitting. It does nothing for underfitting.**
 4. Switch to **Thirty samples**, and compare degree 1 with degree 12.
 
+::: check The training error is 30% and the validation error is 31%. Is this overfitting?
+No, it is the opposite. The gap is small, but both errors are high: the model cannot even describe the rows it has studied. More data will not help. It needs more freedom, or better features.
+:::
+
 ## The mathematics
 
 Suppose $y = f(x) + \varepsilon$, where the noise $\varepsilon$ has variance $\sigma^2$. Train on many different samples and average the squared error at one point $x$. It splits into exactly three parts:
@@ -35,6 +45,15 @@ Suppose $y = f(x) + \varepsilon$, where the noise $\varepsilon$ has variance $\s
 $$
 \mathbb{E}\big[(y-\hat f(x))^2\big] = \underbrace{\big(\mathbb{E}[\hat f(x)]-f(x)\big)^2}_{\text{bias}^2} + \underbrace{\operatorname{Var}\big(\hat f(x)\big)}_{\text{variance}} + \underbrace{\sigma^2}_{\text{noise}}
 $$
+
+::: symbols
+$f(x)$ | f of x | the truth at this point, which nobody sees
+$\hat f(x)$ | f hat of x | what a model predicts there after training on one particular sample
+$\mathbb{E}[\hat f(x)]$ | the expectation of f hat | the average prediction over many training samples
+$\operatorname{Var}(\hat f(x))$ | the variance of f hat | how much these predictions differ from each other
+$\sigma^2$ | sigma squared | the variance of the noise
+$\underbrace{\quad\;}$ | a brace below | only gives a name to the part above it
+:::
 
 - **Bias**: how far off the model is *on average*. In the laboratory, the distance from the orange average to the dashed truth.
 - **Variance**: how much single fits disagree. The thickness of the bundle of blue curves.
@@ -83,6 +102,14 @@ degree  9  train 0.043  validation 0.255
 degree 14  train 0.029  validation 576.027
 ```
 
+::: lines
+truth = … xv = | The truth is a wave. There are 20 noisy points to learn from, and 500 fresh ones to check with
+P = np.vander | A table with the powers of `x` as columns. With it, a linear model can draw curves
+w, *_ = np.linalg.lstsq | The weights with the smallest squared error on the training points. `*_` collects results that we do not need
+train = … valid = | The mean squared error on the points it studied, and on the fresh ones
+print(f"degree | Read the two columns downwards: one only falls, the other turns round
+:::
+
 The noise alone has variance $0.25^2 = 0.0625$. A training error far below that is not skill. It is memory.
 
 ## The same thing with a library
@@ -115,6 +142,13 @@ naive Bayes, stiff
    1400 rows  train 1.000  validation 0.964
 ```
 
+::: lines
+X, y = load_digits | 1,797 small pictures of handwritten digits
+for name, model in | One stiff model and one very flexible one. Both get a lesson of their own later
+sizes, train, valid = learning_curve | Train on 100, 400 and 1,400 rows, five times each, and score on rows that were left out
+for n, a, b in zip … print( | `mean(1)` averages the five repetitions
+:::
+
 For the stiff model the two columns close in on each other well below the other model. More rows will not lift them much; a better model would. For the flexible one there is a gap, and it closes as rows are added.
 
 ## Common mistakes
@@ -136,12 +170,18 @@ It can always be made low. A model with enough freedom fits random labels perfec
 ## Try it yourself
 
 ```exercise
-{"id":"mse","q":"At one point a model has bias −3, variance 4, and the noise has variance 2. What is its expected squared error?","answer":15,"tolerance":0.001,"slips":[{"value":3,"say":"Bias enters squared."},{"value":13,"say":"Do not forget the noise."},{"value":-3,"say":"Square the bias first: it becomes 9."}],"hints":["bias² + variance + noise"],"solution":["$(-3)^2 + 4 + 2 = 15$"]}
+{"id":"advice","level":1,"q":"Training error 2%, validation error 14%. Answer 1 for “use a more flexible model” or 2 for “add data or a penalty”.","answer":2,"tolerance":0.01,"slips":[{"value":1,"say":"It already fits the training data almost perfectly. More freedom would make the gap wider."}],"hints":["Which of the two errors is the problem?"],"solution":["2. The gap is large, so the model overfits."]}
 ```
 
 ```exercise
-{"id":"advice","q":"Training error 2%, validation error 14%. Answer 1 for “use a more flexible model” or 2 for “add data or a penalty”.","answer":2,"tolerance":0.01,"slips":[{"value":1,"say":"It already fits the training data almost perfectly. More freedom would make the gap wider."}],"hints":["Which of the two errors is the problem?"],"solution":["2. The gap is large, so the model overfits."]}
+{"id":"mse","level":2,"q":"At one point a model has bias −3, variance 4, and the noise has variance 2. What is its expected squared error?","answer":15,"tolerance":0.001,"slips":[{"value":3,"say":"Bias enters squared."},{"value":13,"say":"Do not forget the noise."},{"value":-3,"say":"Square the bias first: it becomes 9."}],"hints":["bias² + variance + noise"],"solution":["$(-3)^2 + 4 + 2 = 15$"]}
 ```
+
+```exercise
+{"id":"average","level":3,"q":"A flexible model has bias² = 1, variance 8 and noise 2. You train four of them on independent samples and average their predictions, which divides the variance by 4. What is the expected squared error now?","answer":5,"tolerance":0.001,"slips":[{"value":2.75,"say":"Only the variance shrinks. Averaging removes neither the bias nor the noise."},{"value":11,"say":"That is the error of a single model."},{"value":3,"say":"Do not forget the noise."}],"hints":["What is a quarter of the variance?","1 + 2 + 2"],"solution":["The variance becomes $8/4 = 2$. Bias and noise stay as they are.","$1 + 2 + 2 = 5$, down from 11. A random forest is built on exactly this idea."]}
+```
+
+**A larger challenge.** In the notebook, repeat the experiment with polynomials, but with 200 training points instead of 20. Which degree wins now, and what has become of degree 14? Draw the validation error against the degree for both sizes in one picture.
 
 ## Check your understanding
 
