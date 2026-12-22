@@ -2,6 +2,12 @@
 
 How to describe a quantity that varies: its shape, its centre, its spread, and how it moves together with another. And why the bell curve turns up everywhere.
 
+After this lesson you can:
+
+- read a mean and a standard deviation, and say what they hide,
+- judge how unusual a value is with the rule of 68, 95 and 99.7 percent,
+- say what a correlation of zero means, and what it does not.
+
 ## Why does it matter?
 
 Every dataset is a sample from something larger. Choosing a loss function is choosing a distribution for the errors, though few people say so. Squared error, for example, assumes that errors follow a bell curve.
@@ -37,6 +43,15 @@ $$
 \mathbb{E}[X] = \sum_x x\,P(x)\qquad\text{or}\qquad \int x\,p(x)\,dx
 $$
 
+::: symbols
+$X$ | X | a number that depends on chance, such as the next throw of a die
+$\mathbb{E}[X]$ | the expectation of X | its mean in the long run
+$\sum_x x\,P(x)$ | sum over all x | every possible value times its probability, all added up
+$\int x\,p(x)\,dx$ | the integral of x times p of x | the same for quantities without gaps, such as time: a sum of very many, very thin slices
+:::
+
+For a fair die that is $\tfrac16(1 + 2 + 3 + 4 + 5 + 6) = 3.5$. No throw ever shows 3.5, but the average of many throws comes close to it.
+
 It is linear: $\mathbb{E}[aX + b] = a\,\mathbb{E}[X] + b$, and $\mathbb{E}[X+Y] = \mathbb{E}[X]+\mathbb{E}[Y]$ even when $X$ and $Y$ are dependent.
 
 **Variance**: the average squared distance from the mean.
@@ -45,7 +60,15 @@ $$
 \operatorname{Var}(X) = \mathbb{E}\big[(X-\mu)^2\big] = \mathbb{E}[X^2]-\mu^2
 $$
 
+::: symbols
+$\operatorname{Var}(X)$ | the variance of X | how spread out the values are
+$\mu$ | mu | the mean, $\mathbb{E}[X]$
+$(X-\mu)^2$ | X minus mu, squared | how far a value lies from the mean. Squaring makes both sides count and stresses the far ones
+:::
+
 Its square root $\sigma$ is the [[standard-deviation|standard deviation]], in the original units.
+
+For *independent* quantities, variances add: $\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$. Standard deviations do not. That is where all the square roots in statistics come from.
 
 **The normal, or Gaussian:**
 
@@ -53,13 +76,31 @@ $$
 p(x) = \frac{1}{\sigma\sqrt{2\pi}}\;e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}
 $$
 
+::: symbols
+$p(x)$ | p of x | the height of the bell at the place $x$
+$\mu,\; \sigma$ | mu, sigma | where its centre is, and how wide it is
+$\frac{x-\mu}{\sigma}$ | x minus mu, over sigma | how many standard deviations $x$ lies away from the centre
+$e^{-\frac12(\ldots)^2}$ | e to the minus one half of that squared | 1 in the centre, and falling faster and faster to both sides
+$\frac{1}{\sigma\sqrt{2\pi}}$ | one over sigma root two pi | a factor that makes the whole area exactly 1
+:::
+
 About 68% lies within $1\sigma$ of the mean, 95% within $2\sigma$, 99.7% within $3\sigma$. For a continuous quantity, $p(x)$ is a **density**. It can exceed 1. Only areas under it are probabilities.
+
+::: check Test scores follow a bell curve with mean 70 and standard deviation 10. How many of 1,000 people score above 90?
+About 25. A score of 90 is two standard deviations above the mean. 95% lie within two, so 5% lie outside, half of them above and half below. That makes 2.5% of 1,000.
+:::
 
 **[[covariance|Covariance]] and [[correlation]].** Do two quantities rise together?
 
 $$
 \operatorname{Cov}(X,Y) = \mathbb{E}\big[(X-\mu_X)(Y-\mu_Y)\big],\qquad \rho = \frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}
 $$
+
+::: symbols
+$\operatorname{Cov}(X,Y)$ | the covariance of X and Y | positive when both tend to be above their means at the same time, negative when one is up while the other is down
+$\rho$ | rho | the correlation: the covariance with the units divided away
+$\sigma_X,\; \sigma_Y$ | sigma X, sigma Y | the two standard deviations
+:::
 
 $\rho$ lies between −1 and 1. It measures only *straight-line* agreement. For $y = x^2$ on a symmetric range it is 0, although $y$ is completely determined by $x$.
 
@@ -105,6 +146,14 @@ print("y = x squared:", corr(x, [v * v for v in x]))
 y = x squared: 0.0
 ```
 
+::: lines
+def mean(v): … return sum(v) | Add up and divide by how many
+def cov(a, b): … return sum((x - ma) | For every pair: how far is each from its own mean? Multiply the two distances, then average the products
+def corr(a, b): … return cov | The covariance, divided by both spreads
+hours = … print(cov(hours | More hours, more points. A correlation of 0.981 is close to a perfect straight line
+x = … print("y = x squared:" | Here `y` depends completely on `x`, but not along a straight line, so the correlation is 0
+:::
+
 The variance is the covariance of a thing with itself.
 
 ## The same thing with a library
@@ -135,6 +184,15 @@ predicted sd  0.365
  [ 18.75 146.  ]]
 ```
 
+::: lines
+waits = | 100,000 rows with 30 invented waiting times each. Their mean is 2 minutes
+print("single waits | `skew` measures how lopsided the values are: 0 is symmetric, 2 is very lopsided
+means = … print("means of 30 | The mean of each row. The spread is much smaller, and most of the lopsidedness is gone
+print("predicted sd | The spread of single values divided by $\sqrt{30}$
+inside = … print(inside | `cdf` gives the area to the left of a place. The differences are the areas within 1, 2 and 3 standard deviations
+print(np.cov | A small table: variances on the diagonal, the covariance beside it
+:::
+
 `np.cov` divides by $n-1$, so it prints 18.75 where our function gave 15. Using $n-1$ corrects for having estimated the mean from the same data. For large $n$ it hardly matters.
 
 ## Common mistakes
@@ -150,12 +208,18 @@ Incomes, city sizes and file sizes have long tails. There, one value can outweig
 ## Try it yourself
 
 ```exercise
-{"id":"sem","q":"Single values have a standard deviation of 12. What is the standard deviation of averages of 36 independent values?","answer":2,"tolerance":0.001,"slips":[{"value":0.333,"say":"Divide by the square root of 36, not by 36."},{"value":12,"say":"Averages vary less than single values."}],"hints":["The spread shrinks by the square root of the sample size.","12 / 6"],"solution":["$12/\\sqrt{36} = 2$."]}
+{"id":"z","level":1,"q":"Heights have mean 165 cm and standard deviation 8 cm. How many standard deviations above the mean is 181 cm?","answer":2,"tolerance":0.001,"slips":[{"value":16,"say":"That is the difference in centimetres."}],"hints":["Subtract the mean, then divide by σ."],"solution":["$(181-165)/8 = 2$. If heights are normal, only about 2.3% of people are taller. This number is called a z-score, and it is the same calculation as feature scaling."]}
 ```
 
 ```exercise
-{"id":"z","q":"Heights have mean 165 cm and standard deviation 8 cm. How many standard deviations above the mean is 181 cm?","answer":2,"tolerance":0.001,"slips":[{"value":16,"say":"That is the difference in centimetres."}],"hints":["Subtract the mean, then divide by σ."],"solution":["$(181-165)/8 = 2$. If heights are normal, only about 2.3% of people are taller. This number is called a z-score, and it is the same calculation as feature scaling."]}
+{"id":"sem","level":2,"q":"Single values have a standard deviation of 12. What is the standard deviation of averages of 36 independent values?","answer":2,"tolerance":0.001,"slips":[{"value":0.333,"say":"Divide by the square root of 36, not by 36."},{"value":12,"say":"Averages vary less than single values."}],"hints":["The spread shrinks by the square root of the sample size.","12 / 6"],"solution":["$12/\\sqrt{36} = 2$."]}
 ```
+
+```exercise
+{"id":"adding","level":3,"q":"Two independent sources of error are added. One has a standard deviation of 3, the other of 4. What is the standard deviation of the sum?","answer":5,"tolerance":0.001,"slips":[{"value":7,"say":"Standard deviations do not add. Variances do."},{"value":25,"say":"That is the variance of the sum. Take the square root."}],"hints":["The variances are 9 and 16.","Add the variances, then take the square root."],"solution":["The variances add: $3^2 + 4^2 = 25$.","The standard deviation is $\\sqrt{25} = 5$, less than $3 + 4$, because the errors sometimes cancel."]}
+```
+
+**A larger challenge.** In the notebook, draw 10,000 values with `rng.pareto(1.5, 10_000)`, a distribution with a very long tail, and plot the mean of the first $n$ values against $n$. Do the same for a normal distribution. Which one settles down, and what does “provided its variance is finite” mean for the other?
 
 ## Check your understanding
 

@@ -4,6 +4,12 @@ How a program improves a setting when it cannot try every value. The method is c
 
 You need to be comfortable with a graph and with basic algebra. Everything about slopes is explained here.
 
+After this lesson you can:
+
+- explain gradient descent to a friend with nothing but a hill in fog,
+- calculate a few steps by hand,
+- tell from the way the loss moves whether the steps are too small or too large.
+
 ## Why does it matter?
 
 In the [first lesson](#/learn/what-is-machine-learning) you found the best cut-off by trying all of them. Suppose instead a model has 1,000 settings, and you try just 10 values for each. That is $10^{1000}$ combinations. There are roughly $10^{80}$ atoms in the observable universe.
@@ -48,11 +54,22 @@ $$
 \text{slope} \approx \frac{f(x+h) - f(x)}{h}
 $$
 
+::: symbols
+$f(x)$ | f of x | the height of the curve at the place $x$
+$h$ | h | a small distance to the right
+$\approx$ | is about | not exact yet, because the two points are still a little apart
+:::
+
 Shrink the gap $h$ towards zero and this settles on the exact slope at one point. That is the derivative, written $f'(x)$. For $f(x) = x^2$ it can be worked out completely:
 
 $$
 \frac{(x+h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h \ \longrightarrow\ 2x
 $$
+
+::: symbols
+$(x+h)^2$ | x plus h, squared | multiplied out, this is $x^2 + 2xh + h^2$, and the two $x^2$ cancel
+$\longrightarrow$ | goes to | when $h$ shrinks to nothing, only $2x$ is left
+:::
 
 So at $x = 3$ the slope is 6: moving a tiny amount right raises the height six times as much. At $x = 0$ the slope is 0, and that is the bottom.
 
@@ -62,13 +79,28 @@ $$
 x \leftarrow x - \eta \, f'(x)
 $$
 
+::: symbols
+$\leftarrow$ | becomes | work out the right side first, then give the result the name on the left. In Python this is a plain `=`
+$\eta$ | eta | the learning rate
+$f'(x)$ | f prime of x | the slope at the place where you stand
+:::
+
 The Greek letter $\eta$, “eta”, is the learning rate. Notice that steps shrink by themselves as the ground levels out, because the slope is part of the step.
+
+::: check The slope under your feet is −3 and the learning rate is 0.1. Which way do you go, and how far?
+To the right, by 0.3. The rule says $x - 0.1 \times (-3) = x + 0.3$. A negative slope means that the ground falls towards the right, and subtracting a negative number sends you there.
+:::
 
 **Many parameters.** With parameters $\theta_1, \theta_2, \dots$ there is one slope for each, found by wiggling that parameter while holding the others still. These are called partial derivatives. The full list of them is the [[gradient]], $\nabla L$. The rule keeps the same shape:
 
 $$
 \theta \leftarrow \theta - \eta \, \nabla L(\theta)
 $$
+
+::: symbols
+$\theta$ | theta | all the parameters of the model, in one list
+$\nabla L(\theta)$ | the gradient of L at theta | one slope for each parameter
+:::
 
 **Why exactly 2?** In the lab, the bowl is $f(x) = \tfrac12x^2 + 0.4$, with slope $x$. One step gives
 
@@ -116,6 +148,12 @@ step 5: x = 0.1250, height = 0.015625
 step 6: x = 0.0625, height = 0.003906
 ```
 
+::: lines
+def f(x): … return 2 * x | The curve and its slope
+x = 4.0 … learning_rate = | Where we start, and how large the steps are
+for step in range(1, 7): … print(f"step | Six times: work out the slope here, step the other way, and show the place and its height
+:::
+
 When you derive a slope by hand, check it. Measure the height slightly to each side and compare:
 
 ```python Checking a slope numerically
@@ -137,6 +175,12 @@ x = -2.0: by hand  1.07000, measured  1.07000
 x =  0.5: by hand -0.50500, measured -0.50500
 x =  3.0: by hand  4.67000, measured  4.67000
 ```
+
+::: lines
+def numeric_slope … return (f(x + h) | Measure the height slightly to the right and slightly to the left, and divide the difference by the distance between them
+def g(x): … return 0.36*x**3 | A curve with two valleys, and its slope, worked out by hand
+for x in … print(f"x = | Compare both at three places. `:8.5f` means eight characters wide with five decimals
+:::
 
 This is called gradient checking. It catches most mistakes in hand-written derivatives, and it will save you hours when you build a neural network.
 
@@ -164,6 +208,12 @@ from  3.5: x = 2.132, height = 2.115
 from -3.5: x = -2.328, height = 0.551
 ```
 
+::: lines
+def g(x): … return np.array([0.36 | The same curve. SciPy always hands over a list of parameters, so `x[0]` is the first and only one
+for start in … result = minimize | `x0` is the starting point and `jac` the slope. BFGS is a method that also learns the curvature on its way
+print(f"from | `result.x` is the place it found, `result.fun` the height there
+:::
+
 Same function, same optimiser, two different answers. A better optimiser does not remove the problem of [[local-minimum|local minima]]. It still only knows the ground it has walked on.
 
 ## Do local minima ruin everything?
@@ -187,14 +237,18 @@ The gradient points *uphill*. If your loss climbs from the very first step even 
 ## Try it yourself
 
 ```exercise
-{"id":"one-step","q":"Let $f(x) = x^2 - 6x$, so the slope is $2x - 6$. Start at $x = 1$ with a learning rate of 0.5. Where are you after one step?","answer":3,"tolerance":0.001,"slips":[{"value":-1,"say":"You went uphill. The rule subtracts the slope, and here the slope is negative."},{"value":-3,"say":"You are close. Subtract the move from where you started, x = 1."}],"hints":["Work out the slope at $x = 1$ first.","The slope is $2 \\times 1 - 6 = -4$. Now apply $x - \\eta \\times \\text{slope}$."],"solution":["Slope at 1: $2(1) - 6 = -4$.","New position: $1 - 0.5 \\times (-4) = 1 + 2 = 3$.","The slope at 3 is $2(3)-6 = 0$, so one step landed exactly on the minimum. That happens only when the learning rate matches the curvature perfectly."]}
+{"id":"by-hand","level":1,"q":"Let $f(x) = x^2$, so the slope is $2x$. Start at $x = 5$ with a learning rate of 0.1. Where are you after one step?","answer":4,"tolerance":0.001,"slips":[{"value":6,"say":"Subtract the move. The slope is positive, so downhill is to the left."},{"value":1,"say":"That is the size of the move. Take it away from 5."}],"hints":["The slope at 5 is 10.","5 − 0.1 × 10"],"solution":["The slope at 5 is $2 \\times 5 = 10$.","$5 - 0.1 \\times 10 = 4$."]}
 ```
 
 ```exercise
-{"id":"limit","q":"For $f(x) = 5x^2$ the slope is $10x$. Above what learning rate does gradient descent diverge?","answer":0.2,"tolerance":0.0005,"slips":[{"value":2,"say":"2 is the limit for the lab’s bowl, whose slope is x. This bowl curves ten times as sharply."},{"value":0.1,"say":"At 0.1 the factor is 0, so one step lands exactly at the bottom. How much further can you go?"}],"hints":["Write one step as a multiplication: $x_{new} = (1 - 10\\eta)x$.","It diverges when $1 - 10\\eta$ goes below $-1$."],"solution":["One step gives $x_{new} = x - \\eta \\cdot 10x = (1 - 10\\eta)x$.","The distance grows when $1 - 10\\eta < -1$, which means $\\eta > 0.2$."]}
+{"id":"one-step","level":2,"q":"Let $f(x) = x^2 - 6x$, so the slope is $2x - 6$. Start at $x = 1$ with a learning rate of 0.5. Where are you after one step?","answer":3,"tolerance":0.001,"slips":[{"value":-1,"say":"You went uphill. The rule subtracts the slope, and here the slope is negative."},{"value":-3,"say":"You are close. Subtract the move from where you started, x = 1."}],"hints":["Work out the slope at $x = 1$ first.","The slope is $2 \\times 1 - 6 = -4$. Now apply $x - \\eta \\times \\text{slope}$."],"solution":["Slope at 1: $2(1) - 6 = -4$.","New position: $1 - 0.5 \\times (-4) = 1 + 2 = 3$.","The slope at 3 is $2(3)-6 = 0$, so one step landed exactly on the minimum. That happens only when the learning rate matches the curvature perfectly."]}
 ```
 
-A larger challenge: run the lab’s two-valley function from 50 starting points between −4 and 4, and plot which valley each one reaches. Where is the boundary, and what is the slope there?
+```exercise
+{"id":"limit","level":3,"q":"For $f(x) = 5x^2$ the slope is $10x$. Above what learning rate does gradient descent diverge?","answer":0.2,"tolerance":0.0005,"slips":[{"value":2,"say":"2 is the limit for the lab’s bowl, whose slope is x. This bowl curves ten times as sharply."},{"value":0.1,"say":"At 0.1 the factor is 0, so one step lands exactly at the bottom. How much further can you go?"}],"hints":["Write one step as a multiplication: $x_{new} = (1 - 10\\eta)x$.","It diverges when $1 - 10\\eta$ goes below $-1$."],"solution":["One step gives $x_{new} = x - \\eta \\cdot 10x = (1 - 10\\eta)x$.","The distance grows when $1 - 10\\eta < -1$, which means $\\eta > 0.2$."]}
+```
+
+**A larger challenge.** Run the lab’s two-valley function from 50 starting points between −4 and 4, and plot which valley each one reaches. Where is the boundary, and what is the slope there?
 
 ## Check your understanding
 

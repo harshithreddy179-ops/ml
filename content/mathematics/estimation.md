@@ -2,6 +2,12 @@
 
 How to go from a sample back to the truth behind it, and how to say honestly how unsure you are: maximum likelihood, confidence intervals and hypothesis tests.
 
+After this lesson you can:
+
+- say what a 95% interval promises, and what it does not,
+- work out how far you can trust an accuracy measured on 200 examples,
+- test whether one model is really better than another.
+
 ## Why does it matter?
 
 Model A scores 91% and model B scores 92% on 200 test examples. Is B better? Quite possibly it is luck. Anyone who reads or writes results in machine learning needs a way to tell.
@@ -36,7 +42,19 @@ $$
 \hat\theta = \arg\min_\theta\ -\sum_{i=1}^{n}\ln p(x_i;\theta)
 $$
 
+::: symbols
+$\theta$ | theta | the setting we want to know, such as how often a coin lands heads
+$\hat\theta$ | theta hat | our estimate of it
+$p(x_i;\theta)$ | p of x i, with setting theta | how probable the value number $i$ would be if this were the setting
+$\ln$ | the natural logarithm of | turns a long product into a sum, and tiny numbers into handy ones
+$\arg\min_\theta$ | arg min over theta | the setting that makes the following as small as possible
+:::
+
 This is where the familiar losses come from:
+
+::: check A coin lands heads three times in three tosses. What is the maximum likelihood estimate, and do you believe it?
+The estimate is 1: a coin that always lands heads makes this result certain. You should not believe it. The method takes the data at its word, and three tosses are not much of a word. This is why an estimate needs an interval beside it.
+:::
 
 - Errors with a bell curve: minus log-likelihood is the **squared error** plus a constant.
 - Yes or no with probability $\hat p$: it is exactly the **[[log-loss|log loss]]**.
@@ -46,6 +64,14 @@ This is where the familiar losses come from:
 $$
 \bar x \pm 1.96\,\frac{s}{\sqrt n}
 $$
+
+::: symbols
+$\bar x$ | x bar | the mean of your sample
+$\pm$ | plus or minus | go this far to both sides
+$1.96$ | one point nine six | so many standard errors to each side cover 95% of a bell curve
+$s$ | s | the standard deviation of the values in your sample
+$n$ | n | how many values you have
+:::
 
 For small samples 1.96 is replaced by a larger number from Student’s $t$ distribution: 2.26 for ten values, 4.30 for three.
 
@@ -58,6 +84,12 @@ A model gets 184 of 200 test examples right: $\hat p = 0.92$.
 $$
 \text{SE} = \sqrt{\frac{0.92\times0.08}{200}} \approx 0.0192,\qquad 0.92 \pm 1.96\times0.0192 \approx [0.882,\ 0.958]
 $$
+
+::: symbols
+$\text{SE}$ | the standard error | how much this accuracy would vary from one set of 200 examples to the next
+$0.92\times0.08$ | p times one minus p | for a yes-or-no result, the variance is the share of yes times the share of no
+$200$ | n | the number of test examples
+:::
 
 So the true accuracy is plausibly anywhere from 88% to 96%. A rival with 91% on another 200 examples is not shown to be worse. To shrink the interval to ±1 point you would need about $0.92\cdot0.08\cdot(1.96/0.01)^2 \approx 2{,}830$ examples.
 
@@ -73,7 +105,8 @@ def nll(p):
 
 grid = [i / 100 for i in range(1, 100)]
 best = min(grid, key=nll)
-print("most likely p:", best, " fair coin is", round(math.exp(nll(0.5) - nll(best)), 2), "times less likely")
+print("most likely p:", best)
+print("a fair coin is", round(math.exp(nll(0.5) - nll(best)), 2), "times less likely")
 
 # Bootstrap: resample your own data to see how much an estimate wobbles
 random.seed(0)
@@ -83,9 +116,19 @@ print("95% interval:", scores[125], "to", scores[4874])
 ```
 
 ```output
-most likely p: 0.7  fair coin is 2.28 times less likely
+most likely p: 0.7
+a fair coin is 2.28 times less likely
 95% interval: 0.885 to 0.955
 ```
+
+::: lines
+def nll(p): … return -(heads | Minus the log-likelihood of the ten tosses. The less surprising the tosses would be for this `p`, the smaller it is
+grid = … best = | Try 0.01, 0.02, up to 0.99, and keep the best
+print("most likely p:" … print("a fair coin | `exp` undoes the logarithm, so that we can compare probabilities
+correct = | The 200 test examples: 184 right and 16 wrong
+scores = sorted | 5,000 times: draw 200 of them with repetition, and note the accuracy. Then sort the results
+print("95% interval:" | Cut off the lowest and the highest 2.5%
+:::
 
 The [[bootstrap]] draws new samples from your own sample, with repetition, and watches the estimate move. It needs no formula and works for medians, F1 scores and anything else you can compute. It agrees with the calculation above.
 
@@ -117,6 +160,15 @@ p-value 0.375
 mean 5.18, 95% interval 4.84 to 5.52
 ```
 
+::: lines
+a = … b = | One true or false for each test example: did the model get it right? B often agrees with A, as real models do
+print("accuracy" | The mean of true and false is the share of true
+only_a, only_b = | The examples that only one of the two gets right
+print("p-value" | If both were equally good, each disagreement would be a coin toss. How often would five tosses split at least as unevenly as 1 to 4?
+x = … low, high = | An interval for a mean from only five values. `sem` is the standard error
+print(f"mean | The interval is wide, because five values say little
+:::
+
 Both models saw the same examples, so compare them example by example. Cases where both are right, or both wrong, say nothing about which is better. If the models were equal, the disagreements would split like fair coin tosses. This is an exact form of McNemar’s test.
 
 ## Common mistakes
@@ -132,12 +184,18 @@ It says: if there were no effect, a result this extreme would appear 3% of the t
 ## Try it yourself
 
 ```exercise
-{"id":"width","q":"A survey of 100 people gives an interval 8 units wide. About how many people do you need for one 2 units wide?","answer":1600,"tolerance":1,"slips":[{"value":400,"say":"The width shrinks with the square root. Four times narrower needs more than four times the people."}],"hints":["The width goes like $1/\\sqrt n$.","Four times narrower means 4² times the data."],"solution":["$100\\times4^2 = 1600$. Precision is expensive."]}
+{"id":"mle","level":1,"q":"Five waiting times are 2, 4, 1, 6 and 7 minutes. For an exponential distribution, the maximum likelihood estimate of the rate is $1/\\bar x$. What is it?","answer":0.25,"tolerance":0.001,"slips":[{"value":4,"say":"That is the mean waiting time. The rate is one over it."}],"hints":["First find the mean.","20 / 5 = 4 minutes."],"solution":["$\\bar x = 4$, so $\\hat\\lambda = 1/4 = 0.25$ events per minute."]}
 ```
 
 ```exercise
-{"id":"mle","q":"Five waiting times are 2, 4, 1, 6 and 7 minutes. For an exponential distribution, the maximum likelihood estimate of the rate is $1/\\bar x$. What is it?","answer":0.25,"tolerance":0.001,"slips":[{"value":4,"say":"That is the mean waiting time. The rate is one over it."}],"hints":["First find the mean.","20 / 5 = 4 minutes."],"solution":["$\\bar x = 4$, so $\\hat\\lambda = 1/4 = 0.25$ events per minute."]}
+{"id":"width","level":2,"q":"A survey of 100 people gives an interval 8 units wide. About how many people do you need for one 2 units wide?","answer":1600,"tolerance":1,"slips":[{"value":400,"say":"The width shrinks with the square root. Four times narrower needs more than four times the people."}],"hints":["The width goes like $1/\\sqrt n$.","Four times narrower means 4² times the data."],"solution":["$100\\times4^2 = 1600$. Precision is expensive."]}
 ```
+
+```exercise
+{"id":"twenty","level":3,"q":"You test 20 useless ideas, each at the 5% level. What is the probability, in percent, that at least one of them looks “significant”?","answer":64.15,"tolerance":0.3,"slips":[{"value":100,"say":"Adding up 20 times 5% would make it certain, and it is not. Work out the chance that none of them does."},{"value":5,"say":"That is the chance for a single idea."},{"value":35.85,"say":"That is the chance that none looks significant. We want the opposite."}],"hints":["The chance that one useless idea does *not* look significant is 0.95.","The chance that none of the 20 does is $0.95^{20}$."],"solution":["None of them: $0.95^{20} \\approx 0.3585$.","At least one: $1 - 0.3585 = 0.6415$, about 64.15%. Whoever tries twenty things and reports only the winner will usually have something to report."]}
+```
+
+**A larger challenge.** In the notebook, use the bootstrap to find a 95% interval for the *median* body mass of each penguin species. Do the intervals of Adelie and Chinstrap overlap? What may you conclude from that, and what not?
 
 ## Check your understanding
 

@@ -2,6 +2,12 @@
 
 Why nobody trains large models with plain [[gradient-descent|gradient descent]], and what they use instead: small batches, [[momentum]] and Adam.
 
+After this lesson you can:
+
+- explain why a rough gradient from a few examples is good enough,
+- say what momentum and Adam add to a plain step,
+- count the update steps of a training run.
+
 ## Why does it matter?
 
 One honest gradient over a million examples costs a million predictions, for one small step. And in a long narrow valley, plain steps bounce from wall to wall. Both problems have simple cures, and every deep learning library ships them.
@@ -37,6 +43,14 @@ $$
 \theta \leftarrow \theta - \eta\, g,\qquad g = \frac{1}{|B|}\sum_{i\in B}\nabla L_i(\theta)
 $$
 
+::: symbols
+$B$ | the batch | a few examples, picked at random
+$\|B\|$ | the size of B | how many there are
+$\nabla L_i(\theta)$ | the gradient for example i | where this single example would like the parameters to go
+$\sum_{i\in B}$ | sum over i in B | add this up for every example in the batch
+$g$ | g | the average of those wishes
+:::
+
 On average $g$ is the true gradient. Its noise shrinks only like $1/\sqrt{|B|}$, so four times the work halves the noise. One pass over all the data is an **epoch**.
 
 **Momentum** keeps a running sum $v$ of past gradients:
@@ -45,13 +59,30 @@ $$
 v \leftarrow \beta v + g,\qquad \theta \leftarrow \theta - \eta\,v
 $$
 
+::: symbols
+$v$ | v | the running sum, or the speed of the ball
+$\beta$ | beta | how much of the old speed is kept, for example 0.9
+:::
+
 With $\beta = 0.9$ and a steady slope, $v$ grows to $1/(1-0.9) = 10$ times $g$. That is why momentum needs a smaller learning rate.
+
+::: check Across a narrow valley the gradient flips between +5 and −5 with every step. What does momentum make of that?
+The pushes cancel. In $v$, each −5 meets the +5 from the step before, so little is left of either, and the ball stops bouncing between the walls. Along the valley the pushes are small, but they always point the same way, so they add up.
+:::
 
 **Adam** averages the gradient ($m$) and its square ($s$), corrects both for having started at zero, and divides:
 
 $$
 m \leftarrow \beta_1 m + (1-\beta_1)g,\quad s \leftarrow \beta_2 s + (1-\beta_2)g^2,\quad \theta \leftarrow \theta - \eta\,\frac{\hat m}{\sqrt{\hat s}+\epsilon}
 $$
+
+::: symbols
+$m$ | m | a running average of the gradients: the direction
+$s$ | s | a running average of their squares: the usual size
+$\beta_1,\; \beta_2$ | beta one, beta two | how much of the old averages is kept, usually 0.9 and 0.999
+$\hat m,\; \hat s$ | m hat, s hat | the same averages, corrected for having started at zero
+$\epsilon$ | epsilon | a tiny number such as $10^{-8}$, so that nobody divides by zero
+:::
 
 where $\hat m = m/(1-\beta_1^t)$ and $\hat s = s/(1-\beta_2^t)$. Because of the division, the first step has a size of about $\eta$, however large the gradient is.
 
@@ -71,7 +102,7 @@ Plain descent would be at $-0.6$. If the gradient had alternated between $+2$ an
 
 ## Build it from scratch
 
-```python Four optimizers on the long valley
+```python Three optimizers on the long valley
 import numpy as np
 
 def gradient(p):
@@ -104,6 +135,16 @@ momentum {0.02: 56, 0.05: 48}
 adam {0.1: 85, 0.3: 55}
 ```
 
+::: lines
+def gradient(p): … return np.array | The slopes in a valley that is 15 times as steep across as along
+def run( … p, v, s = | Everybody starts at the same place, with no speed yet
+if kind == "plain": … p = p - lr * g | Straight down the slope
+elif kind == "momentum": … p = p - lr * v | Keep 85% of the old speed, and add the new push
+elif kind == "adam": … p = p - lr * (v | Two running averages, both corrected for their start at zero, and then the division
+if np.linalg.norm(p) … return t | Close enough to the lowest point: report how many steps it took
+for kind, rates in … print(kind | Every optimizer with several learning rates
+:::
+
 At a learning rate of 0.05 momentum is three times as fast. Yet plain descent, tuned to 0.2, beats them all on this small valley. Momentum and Adam earn their place when the valley is hundreds of times longer than it is wide, or when every gradient is noisy.
 
 So compare the best of each, not one learning rate for all. An optimizer comparison that tunes only its favourite is worthless, and published papers have made that mistake.
@@ -130,6 +171,13 @@ for epoch in range(1, 4):
 3 [ 2.98 -2.    0.5 ] [0.99]
 ```
 
+::: lines
+rng = … y = | 20,000 invented examples. The true weights are 3, −2 and 0.5, and the true bias is 1. A little noise hides them
+model = SGDRegressor | A linear model that learns from one example at a time. `eta0` is the first learning rate, and `invscaling` lowers it as training goes on
+for epoch in … model.partial_fit | Each call is one pass through the data
+print(epoch | The weights and the bias found so far
+:::
+
 One pass over the data is almost enough here, because each pass already contains 20,000 small steps.
 
 ## Common mistakes
@@ -145,12 +193,18 @@ If the file is sorted by class, each batch sees one class and the model swings f
 ## Try it yourself
 
 ```exercise
-{"id":"steps","q":"You have 50,000 examples, a batch size of 128, and train for 3 epochs. The last batch of an epoch may be smaller. How many update steps is that?","answer":1173,"tolerance":0.5,"slips":[{"value":391,"say":"That is one epoch."},{"value":1171.875,"say":"Round up within each epoch: the last, smaller batch is still a step."},{"value":1172,"say":"Round up within each epoch, then multiply by 3."}],"hints":["50000 / 128 = 390.625.","391 steps per epoch."],"solution":["$\\lceil 50000/128\\rceil = 391$ steps per epoch.","$3\\times391 = 1173$."]}
+{"id":"epoch","level":1,"q":"You have 1,000 training examples and a batch size of 50. How many update steps does one epoch have?","answer":20,"tolerance":0.001,"slips":[{"value":50,"say":"That is the number of examples in one batch."},{"value":1000,"say":"There is one update for each batch, not for each example."}],"hints":["One update for each batch. How many batches are there?"],"solution":["$1000 / 50 = 20$ batches, so 20 steps."]}
 ```
 
 ```exercise
-{"id":"terminal","q":"With momentum $\\beta = 0.8$ and a constant gradient of 1, what value does $v$ approach?","answer":5,"tolerance":0.01,"slips":[{"value":0.8,"say":"Add up all the terms: 1 + 0.8 + 0.64 + ..."},{"value":10,"say":"That is for β = 0.9."}],"hints":["When it settles, $v = 0.8v + 1$.","Solve for v."],"solution":["$v = 0.8v + 1$ gives $0.2v = 1$, so $v = 5 = 1/(1-\\beta)$."]}
+{"id":"steps","level":2,"q":"You have 50,000 examples, a batch size of 128, and train for 3 epochs. The last batch of an epoch may be smaller. How many update steps is that?","answer":1173,"tolerance":0.5,"slips":[{"value":391,"say":"That is one epoch."},{"value":1171.875,"say":"Round up within each epoch: the last, smaller batch is still a step."},{"value":1172,"say":"Round up within each epoch, then multiply by 3."}],"hints":["50000 / 128 = 390.625.","391 steps per epoch."],"solution":["$\\lceil 50000/128\\rceil = 391$ steps per epoch.","$3\\times391 = 1173$."]}
 ```
+
+```exercise
+{"id":"terminal","level":3,"q":"With momentum $\\beta = 0.8$ and a constant gradient of 1, what value does $v$ approach?","answer":5,"tolerance":0.01,"slips":[{"value":0.8,"say":"Add up all the terms: 1 + 0.8 + 0.64 + ..."},{"value":10,"say":"That is for β = 0.9."}],"hints":["When it settles, $v = 0.8v + 1$.","Solve for v."],"solution":["$v = 0.8v + 1$ gives $0.2v = 1$, so $v = 5 = 1/(1-\\beta)$."]}
+```
+
+**A larger challenge.** In the notebook, make every gradient noisy by adding `rng.normal(0, 1, 2)`. Run each optimizer twenty times with its own best learning rate. Who ends up closest to the lowest point after 300 steps? Then halve the learning rate after every 100 steps, and compare again.
 
 ## Check your understanding
 

@@ -2,6 +2,12 @@
 
 What a vector is, how to measure its length and direction, and the single operation that nearly every model is made of: the [[dot-product|dot product]].
 
+After this lesson you can:
+
+- read a list of numbers as an arrow, and an arrow as a list of numbers,
+- calculate a length, a dot product and a cosine by hand,
+- say what a large, a zero and a negative dot product mean.
+
 ## Why does it matter?
 
 A student, a photo and a sentence all reach a model in the same form: a list of numbers. Once things are lists of numbers, “how similar are these two?” becomes arithmetic. Search engines, recommenders and language models ask that question billions of times a day.
@@ -41,13 +47,35 @@ $$
 \lVert a\rVert = \sqrt{a_1^2 + a_2^2 + \dots + a_n^2}
 $$
 
+::: symbols
+$a$ | a | the vector, a list of $n$ numbers
+$a_1, a_2, \dots, a_n$ | a one, a two, up to a n | the numbers in the list, one by one
+$\lVert a\rVert$ | the norm of a | its length, written between double bars
+$\sqrt{\;\;}$ | the square root of | the number which, multiplied by itself, gives what stands under the sign
+:::
+
+For $a = [3, 4]$ that is $\sqrt{9 + 16} = \sqrt{25} = 5$.
+
 **Dot product.** Multiply matching items and add:
 
 $$
 a\cdot b = \sum_{i=1}^{n} a_i b_i = \lVert a\rVert\,\lVert b\rVert\cos\varphi
 $$
 
+::: symbols
+$a\cdot b$ | a dot b | the dot product: two vectors go in, one number comes out
+$\sum_{i=1}^{n} a_i b_i$ | sum over i from 1 to n | multiply the first items, then the second items and so on, and add all the products
+$\varphi$ | phi | the angle between the two arrows
+$\cos\varphi$ | the cosine of phi | a number between −1 and 1 that depends only on that angle
+:::
+
+For $[3, 1]$ and $[1, 3]$ it is $3 \times 1 + 1 \times 3 = 6$.
+
 The left form is how you compute it. The right form says what it means, where $\varphi$ is the angle between the arrows. The cosine is 1 when they point the same way, 0 at right angles and −1 when opposed.
+
+::: check Without calculating: what is the dot product of [2, 0] and [0, 5]?
+Zero. The first arrow goes straight to the right and the second straight up, so they stand at right angles. The calculation agrees: $2 \times 0 + 0 \times 5 = 0$. Making one of them longer changes nothing.
+:::
 
 Divide by both lengths and only the direction is left. That is [[cosine-similarity|cosine similarity]]:
 
@@ -92,6 +120,15 @@ print(round(cosine(asha, ravi), 3), round(cosine(asha, meena), 3))
 0.976 0.416
 ```
 
+::: lines
+import math | Needed for the square root
+def dot … return sum | `zip` makes pairs, each pair is multiplied, and `sum` adds the products. `assert` stops the program if the lists have different lengths
+def norm … return math.sqrt | A vector dotted with itself is the sum of its squares. The root of that is the length
+def cosine … return dot | The formula, word for word
+asha, ravi, meena = | The three people of the worked example
+print(dot(asha … print(round | The same numbers as by hand
+:::
+
 A linear model’s prediction is a dot product as well: `dot(weights, features) + bias`.
 
 ## The same thing with a library
@@ -116,6 +153,13 @@ Robot heart  0.600
 Farm life    0.000
 ```
 
+::: lines
+films = … F = | Four invented films. Each row of `F` says how much science fiction, romance and countryside is in one film
+wish = | Somebody who wants science fiction and nothing else
+scores = | `F @ wish` is four dot products at once. Divided by the lengths, they become cosines
+for i in np.argsort | `argsort` gives the positions in sorted order. The minus sign puts the largest first
+:::
+
 Replace the hand-made numbers by ones a neural network has learned and you have [[embedding|embeddings]] and semantic search. The last step does not change.
 
 ## Common mistakes
@@ -131,14 +175,18 @@ A long document has a large dot product with everything. If you care about direc
 ## Try it yourself
 
 ```exercise
-{"id":"right","q":"For which value of $k$ are $a = [2, k, 1]$ and $b = [3, -1, 4]$ at right angles?","answer":10,"tolerance":0.001,"slips":[{"value":-10,"say":"Check the sign of the middle product. It is −k."},{"value":5,"say":"Add all three products: 6 − k + 4."}],"hints":["Right angles mean a dot product of zero.","$2\\cdot3 - k + 1\\cdot4 = 0$."],"solution":["$a\\cdot b = 6 - k + 4 = 10 - k$.","This is zero when $k = 10$."]}
+{"id":"dot","level":1,"q":"What is the dot product of $[2, 3, 1]$ and $[4, 0, 5]$?","answer":13,"tolerance":0.001,"slips":[{"value":15,"say":"Multiply matching items and add the products. 3 × 0 is 0."},{"value":16,"say":"3 × 0 is 0, not 3."}],"hints":["Three products: 2 × 4, 3 × 0 and 1 × 5.","Add them."],"solution":["$2 \\times 4 + 3 \\times 0 + 1 \\times 5 = 8 + 0 + 5 = 13$."]}
 ```
 
 ```exercise
-{"id":"distance","q":"How far apart are the points $[1, 2]$ and $[4, 6]$?","answer":5,"tolerance":0.01,"slips":[{"value":7,"say":"That is the sum of the differences, as if walking along streets. It is called Manhattan distance. Here we want the straight line."},{"value":25,"say":"Take the square root."}],"hints":["Subtract first: [3, 4].","$\\sqrt{3^2 + 4^2}$"],"solution":["$[4,6]-[1,2] = [3,4]$ and $\\sqrt{9+16} = 5$."]}
+{"id":"distance","level":2,"q":"How far apart are the points $[1, 2]$ and $[4, 6]$?","answer":5,"tolerance":0.01,"slips":[{"value":7,"say":"That is the sum of the differences, as if walking along streets. It is called Manhattan distance. Here we want the straight line."},{"value":25,"say":"Take the square root."}],"hints":["Subtract first: [3, 4].","$\\sqrt{3^2 + 4^2}$"],"solution":["$[4,6]-[1,2] = [3,4]$ and $\\sqrt{9+16} = 5$."]}
 ```
 
-A larger challenge: draw 1,000 pairs of random vectors with 2, 10, 100 and 1,000 components and plot the histogram of their cosines. What happens, and why might it be good news for storing many different meanings in one space?
+```exercise
+{"id":"right","level":3,"q":"For which value of $k$ are $a = [2, k, 1]$ and $b = [3, -1, 4]$ at right angles?","answer":10,"tolerance":0.001,"slips":[{"value":-10,"say":"Check the sign of the middle product. It is −k."},{"value":5,"say":"Add all three products: 6 − k + 4."}],"hints":["Right angles mean a dot product of zero.","$2\\cdot3 - k + 1\\cdot4 = 0$."],"solution":["$a\\cdot b = 6 - k + 4 = 10 - k$.","This is zero when $k = 10$."]}
+```
+
+**A larger challenge.** Draw 1,000 pairs of random vectors with 2, 10, 100 and 1,000 components and plot the histogram of their cosines. What happens, and why might it be good news for storing many different meanings in one space?
 
 ## Check your understanding
 

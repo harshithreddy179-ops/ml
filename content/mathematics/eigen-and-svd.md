@@ -2,6 +2,12 @@
 
 Which directions a matrix leaves alone, and how to take *any* matrix apart into a turn, a stretch and another turn. These two ideas stand behind PCA, recommender systems and file compression.
 
+After this lesson you can:
+
+- find the directions that a matrix stretches without turning,
+- read the singular values of a table, and say how many patterns it holds,
+- explain how a picture can be stored with a tenth of its numbers.
+
 ## Why does it matter?
 
 Data with 500 columns rarely contains 500 independent facts. Finding the few directions that carry most of the information is an eigenvector problem. You will use it in the lesson on [principal components](#/learn/pca) to flatten many dimensions into two, and it is the reason a photograph can shrink to a tenth of its size and still be recognised.
@@ -33,15 +39,33 @@ $$
 Av = \lambda v,\qquad v \ne 0
 $$
 
+::: symbols
+$A$ | A | the matrix, the movement we are looking at
+$v$ | v | an eigenvector: a direction that is not turned
+$\lambda$ | lambda | its eigenvalue, a plain number: how many times longer the arrow gets
+$v \ne 0$ | v is not zero | the arrow without any length does not count
+:::
+
 Rewrite it as $(A-\lambda I)v = 0$. A nonzero $v$ can be sent to zero only by a matrix that flattens space, so $\det(A-\lambda I) = 0$. For 2 by 2 matrices that is a quadratic equation.
 
 **Symmetric matrices are the friendly case.** If $A = A^\top$, all eigenvalues are real and the eigenvectors can be chosen at right angles to each other. Covariance matrices and Hessians are symmetric, so this is the case you will meet most.
+
+::: check Without any formula: which directions does $\begin{bmatrix}3&0\\0&5\end{bmatrix}$ leave alone?
+Look at the columns. The arrow $[1, 0]$ lands on $[3, 0]$ and the arrow $[0, 1]$ on $[0, 5]$. So the two axes are the eigenvectors, and the eigenvalues are 3 and 5. When everything beside the diagonal is zero, you can read the answer off.
+:::
 
 **[[svd|Singular value decomposition]].** Eigenvectors need a square matrix, and some matrices have none that are real. The SVD exists for *every* matrix, of any shape:
 
 $$
 A = U\,\Sigma\,V^\top
 $$
+
+::: symbols
+$V^\top$ | V transpose | the first turn. It lines up the most important input direction with the first axis
+$\Sigma$ | capital sigma | a table that is zero except on its diagonal. The singular values stand there: the stretch
+$U$ | U | the second turn
+$\sigma_1\ge\sigma_2$ | sigma one is at least sigma two | the singular values are listed from large to small
+:::
 
 Read from the right: $V^\top$ turns, $\Sigma$ stretches along the axes, $U$ turns again. The stretch factors $\sigma_1\ge\sigma_2\ge\dots\ge 0$ are the [[singular-value|singular values]]. In the picture, the unit circle becomes an ellipse, and the singular values are the half-lengths of its axes.
 
@@ -80,6 +104,14 @@ step 4: v = [0.7158, 0.6983], stretch = 2.9982
 step 8: v = [0.7072, 0.7070], stretch = 3.0000
 ```
 
+::: lines
+A = … v = | The matrix of the worked example, and an arrow to start with
+w = | Matrix times vector, written out
+size = | The length of the new arrow. `hypot` is Pythagoras
+v = [x / size | Shorten the arrow to length 1, otherwise it would grow for ever. Only its direction interests us
+if step in | Show four of the eight steps
+:::
+
 It settles on $[0.7071, 0.7071]$, which is $[1,1]$ scaled to length 1, with a stretch of 3.
 
 ## The same thing with a library
@@ -110,6 +142,16 @@ True
 4000 numbers replaced by 282, relative error 6.1%
 ```
 
+::: lines
+values, vectors = np.linalg.eigh | The eigenvalues from small to large, and the eigenvectors in the columns
+print(np.allclose | Tests $Av = \lambda v$ for the second pair
+rng = … ratings = | A hundred invented people rate forty films. Everything comes from only two hidden tastes, plus a little chance
+U, s, Vt = np.linalg.svd | Takes the table apart. `s` holds the singular values
+print(s[:4] | Two are large, and the rest is noise
+approx = | Puts the table together again from the two strongest parts only
+error = … print(f"4000 | How large is what we lost, compared with the whole table?
+:::
+
 The table has 40 columns, yet only two singular values are large. The SVD found the two hidden tastes without being told they exist.
 
 ## Common mistakes
@@ -125,14 +167,18 @@ NumPy returns eigenvectors as **columns**: the first is `vectors[:, 0]`. And `ei
 ## Try it yourself
 
 ```exercise
-{"id":"eig","q":"What is the larger eigenvalue of $\\begin{bmatrix}4&2\\\\2&1\\end{bmatrix}$?","answer":5,"tolerance":0.001,"slips":[{"value":4,"say":"The diagonal gives the eigenvalues only when everything else is zero."},{"value":0,"say":"That is the smaller one."}],"hints":["Solve $(4-\\lambda)(1-\\lambda) - 4 = 0$.","It simplifies to $\\lambda^2 - 5\\lambda = 0$."],"solution":["$\\lambda^2 - 5\\lambda = \\lambda(\\lambda-5) = 0$, so the eigenvalues are 5 and 0.","The 0 tells you the matrix flattens the plane. Indeed its rows are multiples of each other."]}
+{"id":"tripled","level":1,"q":"The matrix $\\begin{bmatrix}5&1\\\\2&4\\end{bmatrix}$ does not turn the arrow $[1, 1]$. What is the eigenvalue that belongs to it?","answer":6,"tolerance":0.001,"slips":[{"value":5,"say":"Multiply the whole first row by the arrow: 5 × 1 + 1 × 1."},{"value":12,"say":"Do not add the two numbers of the result. Ask how many times longer the arrow has become."}],"hints":["Multiply the matrix by [1, 1].","The result is [6, 6]."],"solution":["$A[1,1] = [5 + 1,\\; 2 + 4] = [6, 6]$.","That is 6 times $[1, 1]$, so the eigenvalue is 6."]}
 ```
 
 ```exercise
-{"id":"kept","q":"The singular values of a matrix are 8, 6, 0 and 0. Keeping only the first, what share of the squared size is lost? Answer as a percentage.","answer":36,"tolerance":0.1,"slips":[{"value":64,"say":"That is the share kept."},{"value":42.86,"say":"Square the singular values first."}],"hints":["The total squared size is $8^2 + 6^2$.","36 out of 100."],"solution":["$8^2 + 6^2 = 100$. Dropping the 6 loses $36$, which is 36%."]}
+{"id":"kept","level":2,"q":"The singular values of a matrix are 8, 6, 0 and 0. Keeping only the first, what share of the squared size is lost? Answer as a percentage.","answer":36,"tolerance":0.1,"slips":[{"value":64,"say":"That is the share kept."},{"value":42.86,"say":"Square the singular values first."}],"hints":["The total squared size is $8^2 + 6^2$.","36 out of 100."],"solution":["$8^2 + 6^2 = 100$. Dropping the 6 loses $36$, which is 36%."]}
 ```
 
-A larger challenge: load a grey photo as a matrix, keep the 5, 20 and 50 largest singular values, and look at the results. How many numbers does each version need?
+```exercise
+{"id":"eig","level":3,"q":"What is the larger eigenvalue of $\\begin{bmatrix}4&2\\\\2&1\\end{bmatrix}$?","answer":5,"tolerance":0.001,"slips":[{"value":4,"say":"The diagonal gives the eigenvalues only when everything else is zero."},{"value":0,"say":"That is the smaller one."}],"hints":["Solve $(4-\\lambda)(1-\\lambda) - 4 = 0$.","It simplifies to $\\lambda^2 - 5\\lambda = 0$."],"solution":["$\\lambda^2 - 5\\lambda = \\lambda(\\lambda-5) = 0$, so the eigenvalues are 5 and 0.","The 0 tells you the matrix flattens the plane. Indeed its rows are multiples of each other."]}
+```
+
+**A larger challenge.** Load a grey photo as a matrix, keep the 5, 20 and 50 largest singular values, and look at the results. How many numbers does each version need?
 
 ## Check your understanding
 
