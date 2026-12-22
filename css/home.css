@@ -1,0 +1,50 @@
+.hero { padding-top: clamp(22px, 3.2vw, 44px); }
+.hero-text { padding-inline: var(--gutter); display: grid; gap: 20px; margin-bottom: clamp(20px, 2.6vw, 34px); }
+.hero h1 { font-size: var(--t-hero); font-weight: 700; font-stretch: 76%; line-height: .9; letter-spacing: -.028em; max-width: 11ch; }
+.hero-text p { font: 400 1.18rem/1.5 var(--serif); color: var(--ink-2); max-width: 46ch; margin-bottom: 18px; }
+.host-boundary .boundary { border-inline: 0; }
+.host-boundary { min-height: 560px; }
+@media (min-width: 1000px) {
+  .hero-text { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 48px; }
+  .host-boundary .field { min-height: max(480px, calc(100dvh - 330px)); }
+}
+.band { padding-block: clamp(56px, 8vw, 120px); }
+.band .wrap, .band-story .wrap { margin-inline: auto; }
+.band-head { max-width: 780px; margin-bottom: clamp(26px, 3.4vw, 48px); }
+.band-head h2, .split > h2 { font-size: clamp(2rem, 1.3rem + 2.9vw, 3.9rem); font-weight: 700; font-stretch: 80%; line-height: .98; letter-spacing: -.024em; }
+.band-head p { margin-top: 16px; font: 400 1.18rem/1.55 var(--serif); color: var(--ink-2); max-width: 60ch; }
+.band-draw { background: #1f4bff; color: #fff; } .band-draw .band-head p { color: #fff; }
+.host-digits { min-height: 560px; } .host-digits[aria-busy] { background: none; }
+.band-story { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; border-bottom: 1px solid var(--line); }
+.host-story { min-height: 520vh; }
+.band-four { background: var(--sunk); }
+
+.ruler { display: grid; }
+.ruler li { border-top: 1.5px solid var(--ink); }
+.ruler a { display: grid; grid-template-columns: 5.2em 1fr; gap: 2px 12px; padding: 12px 0; color: inherit; text-decoration: none; }
+.ruler i { font-style: normal; font-size: .9375rem; color: var(--ink-2); grid-row: 1 / 3; } .ruler span { color: var(--ink-2); font-size: .97rem; grid-column: 2; }
+.ruler a:hover b { color: var(--cobalt-text); text-decoration: underline; }
+.ruler .here { border-color: var(--cobalt); border-top-width: 6px; }
+@media (min-width: 1000px) {
+  .ruler { display: flex; margin-bottom: 56px; }
+  .ruler li { flex: var(--grow) 1 0; border-top: 0; border-left: 1.5px solid var(--ink); position: relative; }
+  .ruler li::before { content: ''; display: block; height: 20px; background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 12px); opacity: .55; border-top: 2px solid var(--ink); }
+  .ruler .here::before { opacity: 1; background: var(--cobalt); border-color: var(--cobalt); }
+  .ruler a { display: block; padding: 10px 10px 0 12px; } .ruler b { display: block; margin-top: 4px; line-height: 1.2; }
+  .ruler span { display: none; }
+}
+.levels { display: grid; gap: 30px 44px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin-top: 34px; }
+.levels h3 { font-size: 1.05rem; padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); }
+.levels li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
+.levels a { flex: 1; padding: 10px 0; min-height: 44px; color: var(--ink); text-decoration: none; } .levels a:hover { color: var(--cobalt-text); text-decoration: underline; }
+.band-foot { margin-top: 36px; }
+
+.split { display: grid; gap: 28px; } @media (min-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 72px; } }
+.split .band-head { margin: 0; }
+.band-ink { background: #0c1430; color: #f7f5ee; } .band-ink .band-head p { color: #c9cde0; } .band-ink :focus-visible { outline-color: #93a9ff; }
+.open-lessons li { border-top: 1px solid rgb(255 255 255 / .3); } .open-lessons li:last-child { border-bottom: 1px solid rgb(255 255 255 / .3); }
+.open-lessons a { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 22px 0; color: inherit; text-decoration: none; transition: padding var(--calm) var(--ease); }
+.open-lessons b { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; line-height: 1.15; } .open-lessons span { grid-column: 1; color: #c9cde0; } .open-lessons small { grid-column: 2; grid-row: 1; font-size: .97rem; color: #ffb35c; white-space: nowrap; padding-top: 5px; }
+.open-lessons a:hover { padding-left: 14px; } .open-lessons a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+.band-honest p { font: 400 1.25rem/1.55 var(--serif); max-width: 56ch; } .band-honest p + p { margin-top: 1em; }
+.band-made { border-top: 1px solid var(--line); } .made dt { font-weight: 600; } .made dd { color: var(--ink-2); margin-bottom: 20px; max-width: 62ch; }

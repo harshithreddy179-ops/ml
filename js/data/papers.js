@@ -1,0 +1,10 @@
+// Reading list. Titles, authors and years checked against the linked pages in December 2026.
+export const PAPERS = [
+  { title: 'How to Read a Paper', by: 'S. Keshav', year: '', href: 'https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf', why: 'Two pages that will save you months. Read this one first.', ready: 'Readable today' },
+  { title: 'A Few Useful Things to Know About Machine Learning', by: 'Pedro Domingos', year: '2012', href: 'https://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf', why: 'The folk wisdom of the field, written down: why generalization is the goal, and why more data often beats a cleverer algorithm.', ready: 'After module 4' },
+  { title: 'Adam: A Method for Stochastic Optimization', by: 'Diederik P. Kingma, Jimmy Ba', year: '2014', href: 'https://arxiv.org/abs/1412.6980', why: 'Gradient descent that adapts the step size for each parameter. You already know the problem it solves.', ready: 'After module 13' },
+  { title: 'Deep Residual Learning for Image Recognition', by: 'Kaiming He and others', year: '2015', href: 'https://arxiv.org/abs/1512.03385', why: 'A simple shortcut connection that made very deep networks trainable. A model of clear experimental writing.', ready: 'After module 15' },
+  { title: 'Understanding Deep Learning Requires Rethinking Generalization', by: 'Chiyuan Zhang and others', year: '2016', href: 'https://arxiv.org/abs/1611.03530', why: 'Networks that generalize well can also memorise random labels. A lesson in designing an experiment that breaks a comfortable belief.', ready: 'After module 13' },
+  { title: 'Attention Is All You Need', by: 'Ashish Vaswani and others', year: '2017', href: 'https://arxiv.org/abs/1706.03762', why: 'The transformer. Most of module 17 exists so that you can read this comfortably.', ready: 'After module 17' },
+  { title: 'LoRA: Low-Rank Adaptation of Large Language Models', by: 'Edward J. Hu and others', year: '2021', href: 'https://arxiv.org/abs/2106.09685', why: 'Adapting a huge model by training a small number of extra weights. Linear algebra earning its keep.', ready: 'After module 20' },
+];

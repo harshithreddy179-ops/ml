@@ -1,0 +1,102 @@
+/* Design tokens. Every colour, size and duration in the site comes from here. */
+@font-face { font-family: 'Instrument Sans'; src: url('../assets/fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Source Serif'; src: url('../assets/fonts/source-serif.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Source Serif'; src: url('../assets/fonts/source-serif-italic.woff2') format('woff2'); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+
+  --paper: #f7f5ee;
+  --sheet: #fffefb;
+  --sunk: #efece1;
+  --ink: #0c1430;
+  --ink-2: #454e6b;
+  --ink-3: #646c86;
+  --line: #d9d5c6;
+  --line-2: #b9b5a6;
+  --grid: rgb(12 20 48 / .055);
+
+  --cobalt: #1f4bff;        /* class A, primary actions */
+  --cobalt-text: #173fe0;   /* cobalt when it is text */
+  --cobalt-wash: #e4e9ff;
+  --amber: #d9600a;         /* class B, highlights */
+  --amber-text: #a84500;
+  --amber-wash: #fdebd9;
+  --teal: #0c8a72;          /* third series, "good" */
+  --teal-text: #08705c;
+  --teal-wash: #dcf1ea;
+  --on-cobalt: #ffffff;
+
+  --code-bg: #0c1430;
+  --code-ink: #e8e9f2;
+
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --t-xs: .8125rem;
+  --t-sm: .9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  --t-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  --t-hero: clamp(2.7rem, 1.3rem + 5.2vw, 6rem);
+
+  --r: 3px;
+  --tap: 44px;
+  --side: 248px;
+  --gutter: clamp(16px, 3.6vw, 56px);
+  --quick: 140ms;
+  --calm: 320ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0a0f1f;
+  --sheet: #10172c;
+  --sunk: #070b18;
+  --ink: #edebe2;
+  --ink-2: #b3b8cc;
+  --ink-3: #8d94ae;
+  --line: #242d4a;
+  --line-2: #3d4869;
+  --grid: rgb(200 212 255 / .055);
+  --cobalt: #5b7cff;
+  --cobalt-text: #93a9ff;
+  --cobalt-wash: #18234d;
+  --amber: #d9791f;
+  --amber-text: #f2a35a;
+  --amber-wash: #38220f;
+  --teal: #1f9e86;
+  --teal-text: #58cdb4;
+  --teal-wash: #0e2f2b;
+  --on-cobalt: #070b18;
+  --code-bg: #060a16;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #0a0f1f;
+    --sheet: #10172c;
+    --sunk: #070b18;
+    --ink: #edebe2;
+    --ink-2: #b3b8cc;
+    --ink-3: #8d94ae;
+    --line: #242d4a;
+    --line-2: #3d4869;
+    --grid: rgb(200 212 255 / .055);
+    --cobalt: #5b7cff;
+    --cobalt-text: #93a9ff;
+    --cobalt-wash: #18234d;
+    --amber: #d9791f;
+    --amber-text: #f2a35a;
+    --amber-wash: #38220f;
+    --teal: #1f9e86;
+    --teal-text: #58cdb4;
+    --teal-wash: #0e2f2b;
+    --on-cobalt: #070b18;
+    --code-bg: #060a16;
+  }
+}

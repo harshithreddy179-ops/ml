@@ -1,0 +1,35 @@
+// Laboratories load only when something on screen needs them.
+const LOADERS = {
+  regression: () => import('./regression.js'),
+  boundary: () => import('./boundary.js'),
+  descent: () => import('./descent.js'),
+  threshold: () => import('./threshold.js'),
+  fourways: () => import('./fourways.js'),
+  digits: () => import('./draw.js'),
+  story: () => import('./story.js'),
+  results: () => import('./results.js'),
+};
+export const VIZ_NAMES = Object.keys(LOADERS);
+
+/** Puts a laboratory into `host`. Returns a function that removes it cleanly. */
+export function mount(name, host, options) {
+  let live = true, lab = null;
+  host.classList.add('viz-host');
+  host.setAttribute('aria-busy', 'true');
+  LOADERS[name]().then((module) => module.default(options)).then((made) => {
+    if (!live) { made.destroy(); return; }
+    lab = made;
+    host.replaceChildren(lab.el);
+  }).catch((error) => {
+    console.error(error);
+    if (live) host.replaceChildren(Object.assign(document.createElement('p'), { className: 'boot', textContent: 'This laboratory could not load. Check your connection and reload the page.' }));
+  }).finally(() => host.removeAttribute('aria-busy'));
+  return () => { live = false; lab?.destroy(); };
+}
+/** Same, but waits until the reader is close to it. */
+export function mountWhenNear(name, host, options) {
+  let undo = null;
+  const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { watch.disconnect(); undo = mount(name, host, options); } }, { rootMargin: '500px' });
+  watch.observe(host);
+  return () => { watch.disconnect(); undo?.(); };
+}

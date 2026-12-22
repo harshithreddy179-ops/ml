@@ -1,0 +1,17 @@
+{
+  "name": "mindcraft",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MINDCRAFT, a free interactive machine learning university. Static site, no build step.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:python": "python3 tests/check_python.py",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

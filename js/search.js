@@ -1,0 +1,44 @@
+// One index over everything: lessons, topics, laboratories, algorithms, projects and glossary terms.
+import { MODULES, LESSONS, moduleById, isLive } from './data/curriculum.js';
+import { GLOSSARY } from './data/glossary.js';
+import { LABS } from './data/labs.js';
+import { PROJECTS } from './data/projects.js';
+import { ALGORITHMS } from './data/algorithms.js';
+
+export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+
+export function buildIndex() {
+  const items = [];
+  const put = (kind, title, text, href, extra = '', weight = 0) => items.push({ kind, title, text, href, weight, t: fold(title), x: fold(`${text} ${extra}`) });
+  LESSONS.forEach((l) => put('Lesson', l.title, l.summary, `#/learn/${l.id}`, moduleById(l.module).title, 6));
+  LABS.filter((l) => l.live).forEach((l) => put('Lab', l.title, l.text, `#/playground/${l.id}`, l.topics, 5));
+  ALGORITHMS.forEach((a) => put('Algorithm', a.title, a.short, `#/algorithms/${a.id}`, '', 3));
+  GLOSSARY.forEach((g) => put('Term', g.term, g.plain, `#/glossary/${g.id}`, '', 4));
+  MODULES.forEach((m) => put('Module', m.title, isLive(m) ? m.why : `Planned for phase ${m.phase}. ${m.why}`, `#/courses/${m.id}`, m.topics.join(' '), 1));
+  PROJECTS.forEach(([level, , list]) => list.forEach(([title, , text]) => put('Project', title, `Planned. ${text}`, '#/projects', level, 0)));
+  return items;
+}
+
+/** Every word must match somewhere. Title matches beat body matches; earlier and whole-word matches beat later ones. */
+export function query(items, text, limit = 12) {
+  const words = fold(text).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const scored = [];
+  for (const item of items) {
+    let total = item.weight;
+    for (const word of words) {
+      const at = item.t.indexOf(word);
+      if (at === 0) total += 40;
+      else if (at > 0) total += /[\s(-]/.test(item.t[at - 1]) ? 28 : 12;
+      else {
+        const inside = item.x.indexOf(word);
+        if (inside < 0) { total = -1; break; }
+        total += inside === 0 || /[\s(-]/.test(item.x[inside - 1]) ? 8 : 2;
+      }
+    }
+    if (total < 0) continue;
+    if (item.t === words.join(' ')) total += 60;
+    scored.push([total, item]);
+  }
+  return scored.sort((a, b) => b[0] - a[0] || a[1].title.length - b[1].title.length).slice(0, limit).map(([, item]) => item);
+}
