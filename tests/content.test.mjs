@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { parse, walk, inline, statements } from '../js/markdown.js';
+import { parse, walk, inline, statements, lineNotes } from '../js/markdown.js';
 import { LESSONS, MODULES, LEVELS, lessonById, moduleById, plan, totalHours } from '../js/data/curriculum.js';
 import { GLOSSARY, termById } from '../js/data/glossary.js';
 import { ALGORITHMS } from '../js/data/algorithms.js';
@@ -20,6 +20,18 @@ const PRACTICE_BANK = JSON.parse(readFileSync(new URL('../assets/data/practice.j
 const SECTIONS = ['what-are-we-learning', 'why-does-it-matter', 'the-idea-in-plain-words', 'see-it-happen', 'the-mathematics', 'a-worked-example', 'build-it-from-scratch', 'the-same-thing-with-a-library', 'common-mistakes', 'try-it-yourself', 'check-your-understanding', 'summary', 'further-reading'];
 
 const FEWER = ['what-are-we-learning', 'common-mistakes', 'try-it-yourself', 'check-your-understanding', 'summary', 'further-reading'];
+
+/** Modules whose lessons do not yet follow the format for beginners. */
+const WAITING = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+
+/** Does a line of the working really arrive at the answer that the page accepts? */
+function reaches(ex) {
+  const text = ex.solution.join(' ').replace(/\{,\}|(?<=\d),(?=\d{3}\b)|\\,/g, '').replace(/[−–]\s*(?=\d)/g, '-');
+  const near = (x) => Math.abs(x - ex.answer) <= ex.tolerance * (1 + 1e-9);
+  const numbers = [...text.matchAll(/-?\d+(?:\.\d+)?/g)].map(([x]) => Number(x));
+  const fractions = [...text.matchAll(/\\[dt]?frac\{(-?[\d.]+)\}\{([\d.]+)\}/g)].map(([, a, b]) => a / b);
+  return [...numbers, ...fractions].some((x) => near(x) || near(-x));
+}
 
 /** Every internal address the site can produce must lead somewhere. */
 function resolves(href) {
@@ -50,7 +62,7 @@ function check(tree, where) {
         q.options.forEach((o) => { assert.ok(o.why, `${where} ${q.id}: every option is explained`); text(o.t); text(o.why); });
       }
     }
-    if (n.type === 'exercise') { assert.ok(Number.isFinite(n.answer) && n.tolerance > 0 && n.hints.length && n.solution.length); [n.q, ...n.hints, ...n.solution].forEach(text); (n.slips || []).forEach((s) => assert.ok(Math.abs(s.value - n.answer) > n.tolerance)); }
+    if (n.type === 'exercise') { assert.ok(Number.isFinite(n.answer) && n.tolerance > 0 && n.hints.length && n.solution.length); assert.ok(reaches(n), `${where} ${n.id}: the working never arrives at ${n.answer}`); [n.q, ...n.hints, ...n.solution].forEach(text); (n.slips || []).forEach((s) => assert.ok(Math.abs(s.value - n.answer) > n.tolerance)); }
   };
   walk(tree, visit);
 }
@@ -63,11 +75,22 @@ for (const lesson of LESSONS) {
     (lesson.kind ? FEWER : SECTIONS).forEach((s) => assert.ok(ids.includes(s), `missing section ${s}`));
     assert.equal(new Set(ids).size, ids.length, 'section names are unique');
     lesson.formulas.forEach(([, tex]) => typeset(tex, lesson.id));
+    const tasks = tree.filter((n) => n.type === 'exercise');
+    assert.equal(lesson.tasks, tasks.length, 'the number of exercises in curriculum.js');
+    assert.equal(new Set(tasks.map((x) => x.id)).size, tasks.length, 'exercise names are unique');
+    if (!WAITING.includes(lesson.module)) {
+      assert.deepEqual(tasks.map((x) => x.level), [1, 2, 3], 'three exercises, from warm-up to stretch');
+      assert.match(source, /After this lesson you can:\n\n- /, 'says what you will be able to do');
+      assert.ok(tree.some((n) => n.kind === 'check'), 'stops for a moment of thinking');
+      if (tree.some((n) => n.type === 'mathblock')) assert.ok(tree.some((n) => n.type === 'symbols'), 'explains the symbols');
+      if (tree.some((n) => n.lang === 'python')) assert.ok(tree.some((n) => n.type === 'lines'), 'explains the code line by line');
+    }
     const quiz = tree.find((n) => n.type === 'quiz').questions.map((q) => q.options.findIndex((o) => o.ok));
     assert.ok(new Set(quiz).size > 1, 'the right answer is not always in the same place');
     assert.ok(!lesson.practice || PRACTICE_BANK.some((t) => t.id === lesson.practice));
     if (/```python/.test(source)) assert.ok(existsSync(new URL(`notebooks/${lesson.id}.ipynb`, root)), 'has a notebook');
     assert.ok(!source.includes('—'), 'house style: no em dashes');
+    if (!WAITING.includes(lesson.module)) walk(tree, (n) => n.lang === 'output' && n.text.split('\n').forEach((l) => assert.ok(l.length <= 64 || !/\S\s{2,}\S/.test(l), `printed columns fit the page: ${l}`)));
   });
 }
 const PROJECT_SECTIONS = ['the-problem', 'what-you-need', 'the-data', 'what-you-will-have-at-the-end', 'step-by-step', 'the-mathematics', 'starter-code', 'hints', 'common-mistakes', 'take-it-further'];
@@ -123,6 +146,15 @@ test('search: finds the right thing first, and every result leads somewhere', ()
   const first = (q) => query(index, q)[0]?.title;
   assert.match(first('gradient'), /gradient/i); assert.equal(first('learning rate'), 'Learning rate'); assert.match(first('linear reg'), /Linear regression/); assert.match(first('bayes'), /Bayes/);
   assert.deepEqual(query(index, 'zzzz'), []); assert.deepEqual(query(index, '   '), []);
+});
+
+test('notes on symbols and on lines of code', () => {
+  const [symbols] = parse('::: symbols Names\n$w$ | w | the weight\n$\\|w\\|$ | length\n:::');
+  assert.equal(symbols.title, 'Names'); assert.deepEqual(symbols.rows.map((r) => r.length), [3, 2]); assert.equal(symbols.rows[1][0][0].text, '|w|');
+  const code = 'a = 1\nfor i in range(3):\n    a += i\nprint(a)';
+  assert.deepEqual(lineNotes(code, ['a = 1 | start', 'for i … a += | add', 'print | show']).map((n) => [n.from, n.to]), [[1, 1], [2, 3], [4, 4]]);
+  assert.throws(() => lineNotes(code, ['b = 2 | gone']), /No line of the code/); assert.throws(() => lineNotes(code, ['a = 1 no bar']), /No explanation/);
+  assert.throws(() => parse('::: lines\nx | y\n:::'), /needs Python above/); assert.throws(() => parse('::: symbols\n$x$ | x'), /never closed/);
 });
 
 test('displayed formulas split only at outermost gaps', () => {

@@ -22,7 +22,7 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] **Phase 1. Foundation.** Architecture, design system, home page, navigation, routing, themes, Markdown lessons, progress, search, first laboratories, first three lessons, deployment
 - [x] **Phase 2. Python and mathematics.** 23 lessons on Python, NumPy, pandas, Matplotlib, linear algebra, calculus, probability and statistics, with 13 laboratories, 141 practice problems, 23 writing tasks and 4 projects
 - [x] **Phase 3. Classical machine learning.** 23 lessons on workflows, regression, classification, eight core algorithms and unsupervised learning, with 13 laboratories, 12 algorithm pages and 7 projects
-- [ ] **Phase 4. Advanced machine learning.** Feature engineering, tuning, interpretability, time series, recommenders. Projects: loan approval and credit risk, customer churn, fraud, ride cancellation, film review sentiment, hate speech detection, film recommendations
+- [x] **Phase 4. Advanced machine learning.** 17 lessons on feature engineering, explaining models, tuning, calibration, rare cases, time series and recommenders, with 16 laboratories, 6 algorithm pages and 7 projects
 - [ ] **Phase 5. Deep learning.** Networks from scratch, PyTorch, images, sequences and text, attention, transformers. Projects: network from scratch, handwritten digits, cat or dog, mini-transformer
 - [ ] **Phase 6. Modern AI.** Language models, retrieval, agents, fine-tuning, generative models. Projects: semantic search, RAG, study assistant, news brief, resume and code reviewer, office assistant, LoRA fine-tuning
 - [ ] **Phase 7. Research and production.** Deployment, MLOps, reading and reproducing papers, ten specializations, 12-month roadmap, interviews. Projects: end-to-end pipeline and four research projects
@@ -57,6 +57,23 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] Laboratories that train the real algorithms in the page, checked against scikit-learn and SciPy
 - [x] Projects: house prices, student marks, Titanic, spam, language detection, Iris, customer groups
 
+### What Phase 4 contains
+
+- [x] Module 9: crafting, encoding and selecting features, permutation importance, Shapley values
+- [x] Module 10: grid and random search, nested cross-validation, Bayesian optimization, calibration, rare cases and costs, error analysis, partial dependence
+- [x] Module 11: trend and season, autocorrelation, stationarity, ARIMA, backtesting, forecasting with lagged features
+- [x] Module 12: collaborative filtering, matrix factorization, ranking measures, newcomers
+- [x] Projects: loan approval, customer churn, ride cancellation, card fraud, film review sentiment, hate speech detection, film recommendations
+
+### Written for beginners
+
+- [x] Formulas come with a table that names every symbol, how to say it and what it means
+- [x] Programs are explained line by line. Pointing at an explanation lights its lines
+- [x] Lessons stop for a moment of thinking, and end with three exercises: warm-up, step up, stretch
+- [x] Each module shows a mastery ladder: read it, remember it, use it, build with it
+- [x] On a phone, long lines of code, tables and formulas fold instead of scrolling sideways
+- [ ] The lessons of modules 1 to 8 in the same format
+
 ### Getting around
 
 - [x] In a lesson, one sidebar holds its contents in five steps, the other lessons of the module and the site menu. On a phone, a bar under the top edge does the same
@@ -85,7 +102,7 @@ js/
   data/               curriculum, glossary, laboratories, projects, papers
   vendor/katex/       KaTeX, loaded only on pages with formulas
 content/              lessons in Markdown
-training/             the script that trains the digit reader
+training/             scripts that train the digit reader and build the datasets
 notebooks/            generated from the lessons
 tests/
 ```
@@ -98,7 +115,7 @@ tests/
 
 ```
 npm test                            # the maths, the lessons, search, saved progress
-python3 tests/check_python.py       # needs numpy, pandas, scipy, scikit-learn, sympy, matplotlib, seaborn; runs the Python in every lesson and compares the printed output
+python3 tests/check_python.py       # needs numpy, pandas, scipy, scikit-learn, sympy, matplotlib, seaborn, statsmodels, shap, optuna, implicit; runs the Python in every lesson and compares the printed output
 npm install && npx playwright install chromium && npm run test:browser
 ```
 
@@ -108,8 +125,8 @@ The browser tests open every page at 360px and 1280px in both themes and look fo
 
 - Every model on the site is computed in your browser. Nothing is a recording.
 - The digit reader has 650 numbers, trained in Python by `training/train_digits.py`. It reads 440 of 450 held-out digits correctly (97.8%). Those digits come from the same 13 writers as the training set, so expect less on yours. It cannot say "this is not a digit".
-- The regression and mango datasets are invented, and so are the Bengaluru house prices and the shoppers. The pages say so. The Titanic, message, student and language data are real.
-- The classical algorithms are written for this site. `tests/classical.test.mjs` holds them against scikit-learn and SciPy (`tests/make_reference.py` writes the reference).
+- The regression and mango datasets are invented, and so are the Bengaluru house prices and the shoppers. Loans, churn, rides, card payments, shop sales, films with their ratings, and the comments about invented groups are simulated by `training/make_simulations.py`. The pages say so. The Titanic, message, student, language, film review and carbon dioxide data are real.
+- The classical algorithms are written for this site. `tests/classical.test.mjs` holds them against scikit-learn, SciPy, statsmodels and SHAP (`tests/make_reference.py` writes the reference).
 - Hours in the learning path are planning estimates, not measurements.
 
 ## Known limits
@@ -127,4 +144,4 @@ Drawings and progress never leave the device. Text is never inserted as HTML, im
 
 ## Credits
 
-Penguins: K. Gorman, published as *palmerpenguins* by A. Horst, A. Hill and K. Gorman (2020), CC0. Handwriting: E. Alpaydin and C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0. Messages: T. Almeida and J. Gómez Hidalgo, *SMS Spam Collection*, UCI, CC BY 4.0, filtered and shortened. Student marks: P. Cortez and A. Silva, *Student Performance*, UCI, CC BY 4.0. Languages: the Universal Declaration of Human Rights in twelve languages, United Nations. Titanic passengers: the copy distributed with seaborn. `training/make_datasets.py` turns the originals into the files in `assets/data`. Fonts: Instrument Sans, Source Serif 4 and JetBrains Mono, SIL Open Font License. Formulas: KaTeX, MIT. Code: MIT, see `LICENSE`.
+Penguins: K. Gorman, published as *palmerpenguins* by A. Horst, A. Hill and K. Gorman (2020), CC0. Handwriting: E. Alpaydin and C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0. Messages: T. Almeida and J. Gómez Hidalgo, *SMS Spam Collection*, UCI, CC BY 4.0, filtered and shortened. Student marks: P. Cortez and A. Silva, *Student Performance*, UCI, CC BY 4.0. Languages: the Universal Declaration of Human Rights in twelve languages, United Nations. Titanic passengers: the copy distributed with seaborn. Film reviews: B. Pang and L. Lee, *Seeing stars* (2005), sentence polarity dataset, CC BY 4.0, 4,000 sentences. Carbon dioxide: C. D. Keeling and T. P. Whorf, Mauna Loa Observatory, as distributed with statsmodels. `training/make_datasets.py` turns the originals into the files in `assets/data`. Fonts: Instrument Sans, Source Serif 4 and JetBrains Mono, SIL Open Font License. Formulas: KaTeX, MIT. Code: MIT, see `LICENSE`.

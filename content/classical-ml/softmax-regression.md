@@ -145,7 +145,7 @@ Many library losses expect raw scores and apply softmax themselves. Give them pr
 ## Try it yourself
 
 ```exercise
-{"id":"equal","q":"Four classes have the scores 7, 7, 7 and 7. What probability does softmax give the first?","answer":0.25,"tolerance":0.001,"slips":[{"value":7,"say":"Probabilities cannot exceed 1."},{"value":1,"say":"All four are equal, and they share 1."}],"hints":["Only differences matter, and there are none."],"solution":["1/4"]}
+{"id":"equal","q":"Four classes have the scores 7, 7, 7 and 7. What probability does softmax give the first?","answer":0.25,"tolerance":0.001,"slips":[{"value":7,"say":"Probabilities cannot exceed 1."},{"value":1,"say":"All four are equal, and they share 1."}],"hints":["Only differences matter, and there are none."],"solution":["All four get the same share: $1/4 = 0.25$."]}
 ```
 
 ```exercise

@@ -146,7 +146,7 @@ check('boundary: training reduces loss, crescents beat a straight line', desktop
 });
 for (const part of [0, 1, 2]) check(`every button in every other laboratory works, part ${part + 1}`, desktop, async (page) => {
   for (const id of LABS.filter((l) => l.live && !['regression', 'boundary', 'digits', 'sorter'].includes(l.id)).map((l) => l.id).filter((_, i) => i % 3 === part)) {
-    await go(page, `playground/${id}`); await page.waitForSelector('.lab-stage button');
+    await go(page, `playground/${id}`); await page.waitForSelector('.lab-stage :is(button, input)');
     const n = await page.locator('.lab-stage button:not(.term)').count();
     for (let i = 0; i < n; i += 1) {
       const b = page.locator('.lab-stage button:not(.term)').nth(i);
@@ -254,7 +254,7 @@ check('a lesson on a laptop: contents, tabs, next lesson, back to the same line,
   const left = await y();
   await page.click('#side-tabs button:text-is("Module")'); assert.equal(await page.locator('#side-panel [aria-current=page]').count(), 1);
   await page.click('#side-tabs button:text-is("Menu")'); assert.ok(await page.locator('#side-links a:text-is("Glossary")').isVisible());
-  await page.click('#side-turn .next'); await page.waitForFunction(() => location.hash === '#/learn/optimizers'); await page.waitForSelector('.quiz .opt'); assert.equal(await y(), 0);
+  await page.click('#side-turn .next'); await page.waitForFunction(() => location.hash === '#/learn/optimizers' && document.querySelector('#main h1')?.textContent.startsWith('Small batches')); await page.waitForSelector('.quiz .opt'); assert.equal(await y(), 0);
   await page.goBack(); await page.waitForFunction(() => location.hash.startsWith('#/learn/gradient-descent')); await page.waitForTimeout(700);
   assert.ok(Math.abs(await y() - left) < 4, `back at ${await y()}, left at ${left}`);
   await go(page, ''); await page.reload(); await page.waitForSelector('.hero');
@@ -272,6 +272,25 @@ check('a lesson on a phone: parts, contents panel, no sideways scroll', phone, a
   await page.tap('.steps button'); await page.locator('dialog[open] .toc a:has-text("The mathematics")').tap(); await page.waitForTimeout(500);
   assert.equal(await page.locator('dialog[open]').count(), 0); assert.equal(await page.locator('.steps [aria-current=step]').innerText(), 'Maths');
   await page.tap('.steps button'); await page.locator('dialog[open] .module-nav a').last().tap(); await page.waitForFunction(() => location.hash === '#/learn/regularization');
+});
+check('help for beginners: explanations, lit lines, folding tables, and one switch that is remembered', phone, async (page) => {
+  await go(page, 'learn/imbalanced-data'); await page.waitForSelector('.quiz .opt');
+  const all = await page.locator('.explain').count(), open = () => page.locator('.explain[open]').count();
+  assert.ok(all >= 4); assert.equal(await open(), all);
+  const row = page.locator('.line-notes button').nth(2), [from, to = from] = (await row.innerText()).split('–').map(Number);
+  await row.tap(); assert.equal(await page.locator('.ln.lit').count(), to - from + 1); await row.tap(); assert.equal(await page.locator('.ln.lit').count(), 0);
+  assert.ok(await page.locator('.table.stack .head').count() > 0, 'a wide table became cards');
+  assert.deepEqual(await page.locator('.exercise .grade').allInnerTexts(), ['Warm-up', 'Step up', 'Stretch']);
+  await page.locator('.depth input').tap(); assert.equal(await open(), 0);
+  await go(page, 'learn/calibration'); await page.waitForSelector('.quiz .opt'); assert.equal(await open(), 0, 'the choice counts for every lesson');
+});
+check('mastery ladder: counts what was really done and leads to the next step', desktop, async (page) => {
+  const counts = async () => (await page.locator('.mastery small').allInnerTexts()).map((x) => Number(x.split(' ')[0]));
+  await go(page, 'courses/m9'); assert.deepEqual(await counts(), [0, 0, 0]);
+  await page.locator('.mastery a').nth(2).click(); await page.waitForSelector('.exercise');
+  const task = JSON.parse(readFileSync(new URL('../content/advanced-ml/crafting-features.md', import.meta.url), 'utf8').match(/```exercise\n(.*)\n/)[1]);
+  const field = page.locator('.exercise input').first(); await field.fill(String(task.answer)); await field.press('Enter'); await page.waitForSelector('.verdict.good');
+  await page.locator('.finish button').first().click(); await go(page, 'courses/m9'); assert.deepEqual(await counts(), [1, 0, 1]);
 });
 check('filters: narrow a list, say when nothing fits, and are still set after Back', desktop, async (page) => {
   for (const [route, item, word] of [['playground', '.labs li', 'curve'], ['algorithms', '.algos li', 'tree'], ['projects', '.projects li', 'python'], ['glossary', '.terms article', 'gradient'], ['courses', '.module-row', 'pandas']]) {

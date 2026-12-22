@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blank, validate, streak, daysThisWeek, schedule, addDays, dayKey, totalXp } from '../js/progress.js';
+import * as progress from '../js/progress.js';
+import { lessonsOf } from '../js/data/curriculum.js';
+
+const { blank, validate, streak, daysThisWeek, schedule, addDays, dayKey, totalXp } = progress;
 
 const at = (y, m, d) => new Date(y, m - 1, d, 15).getTime();
 test('validate: rejects what is not progress', () => {
@@ -28,3 +31,17 @@ test('review schedule: grows on success, resets on a slip, ignores cramming', ()
   assert.deepEqual(schedule({ box: 5, due: '2026-01-02' }, false, '2026-01-02'), { box: 1, due: '2026-01-03' });
 });
 test('dates: month ends and leap days', () => { assert.equal(addDays('2028-02-28', 1), '2028-02-29'); assert.equal(addDays('2026-12-31', 1), '2027-01-01'); assert.match(dayKey(), /^\d{4}-\d\d-\d\d$/); });
+test('explanations stay open until somebody says otherwise', () => {
+  assert.equal(blank().explain, true); assert.equal(validate({ v: 1, explain: false }).explain, false); assert.equal(validate({ v: 1, explain: 'no' }).explain, true);
+});
+test('mastery: every rung counts real work and points at what is missing', () => {
+  const lessons = lessonsOf('m9'), project = ['A', 'm9', 'text', 'spam-filter'], [first] = lessons, tasks = lessons.reduce((n, l) => n + l.tasks, 0);
+  const counts = () => progress.mastery(lessons, [project]).map(([, done, all]) => [done, all]);
+  assert.deepEqual(counts(), [[0, lessons.length], [0, lessons.length], [0, tasks], [0, 1]]);
+  progress.completeLesson(first.id); progress.finishQuiz(first.id, 2, 4, []);
+  assert.deepEqual(counts().slice(0, 2), [[1, lessons.length], [0, lessons.length]], 'half a quiz is not remembered');
+  progress.finishQuiz(first.id, 4, 4, []);
+  assert.equal(counts()[1][0], 1); assert.equal(progress.mastery(lessons, [project])[1][4], `#/learn/${lessons[1].id}/check-your-understanding`);
+  progress.finishProject('spam-filter'); assert.deepEqual(counts()[3], [1, 1]); assert.equal(progress.mastery(lessons, [project])[3][4], null);
+  assert.equal(progress.mastery(lessons, []).length, 3, 'no project, no fourth rung');
+});

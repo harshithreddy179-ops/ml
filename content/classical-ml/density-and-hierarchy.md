@@ -148,7 +148,7 @@ DBSCAN uses the same $\varepsilon$ everywhere. If one group is dense and another
 ## Try it yourself
 
 ```exercise
-{"id":"core","q":"With ε = 2 and min_samples = 3, the points are 0, 1, 3, 5 and 9 on a line. How many are core points?","answer":2,"tolerance":0.01,"slips":[{"value":1,"say":"Check both 1 and 3. The distance limit includes exactly 2."},{"value":3,"say":"5 reaches only 3 and itself."},{"value":4,"say":"A core needs three points in reach, counting itself."}],"hints":["1 reaches 0, 1 and 3.","3 reaches 1, 3 and 5."],"solution":["Two: 1 and 3. The points 0 and 5 reach only two each, and 9 only itself."]}
+{"id":"core","q":"With ε = 2 and min_samples = 3, the points are 0, 1, 3, 5 and 9 on a line. How many are core points?","answer":2,"tolerance":0.01,"slips":[{"value":1,"say":"Check both 1 and 3. The distance limit includes exactly 2."},{"value":3,"say":"5 reaches only 3 and itself."},{"value":4,"say":"A core needs three points in reach, counting itself."}],"hints":["1 reaches 0, 1 and 3.","3 reaches 1, 3 and 5."],"solution":["There are 2 core points, namely the points 1 and 3.","The points 0 and 5 reach only one neighbour besides themselves, and 9 reaches nobody."]}
 ```
 
 ```exercise

@@ -144,7 +144,7 @@ If a line splits the classes without a single error, the model can always lower 
 ## Try it yourself
 
 ```exercise
-{"id":"sig","q":"The weighted sum is $z = 0$. What probability does the model give?","answer":0.5,"tolerance":0.001,"slips":[{"value":0,"say":"Zero evidence means undecided, not impossible."},{"value":1,"say":"$e^0 = 1$, but the formula is $1/(1+1)$."}],"hints":["$1/(1+e^{0})$"],"solution":["$1/2$"]}
+{"id":"sig","q":"The weighted sum is $z = 0$. What probability does the model give?","answer":0.5,"tolerance":0.001,"slips":[{"value":0,"say":"Zero evidence means undecided, not impossible."},{"value":1,"say":"$e^0 = 1$, but the formula is $1/(1+1)$."}],"hints":["Any number to the power 0 is 1, so $e^{0} = 1$."],"solution":["$1/(1+e^{0}) = 1/(1+1) = 0.5$. No evidence either way, so the model is undecided."]}
 ```
 
 ```exercise
