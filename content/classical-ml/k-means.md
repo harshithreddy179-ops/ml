@@ -2,6 +2,12 @@
 
 How to find groups in data that has no labels, with the most used [[clustering]] algorithm: **[[k-means|K-means]]**. And how to choose the number of groups without fooling yourself.
 
+After this lesson you can:
+
+- run K-means by hand on a few points,
+- choose a number of groups, and say what that number does not prove,
+- notice when it has stopped too early.
+
 ## Why does it matter?
 
 Labels are expensive, and data is not. Grouping customers, compressing colours, finding typical days in the use of electricity: none of these come with an answer sheet. K-means is fast enough for millions of rows, and simple enough to explain to anyone.
@@ -34,7 +40,18 @@ $$
 J=\sum_{i=1}^{n}\lVert x_i-\mu_{c(i)}\rVert^2
 $$
 
+::: symbols
+$J$ | the inertia | one number for how tightly the groups sit around their centres
+$c(i)$ | c of i | the group that point $i$ belongs to
+$\mu_{c(i)}$ | mu c of i | the centre of that group
+$\lVert x_i-\mu_{c(i)}\rVert^2$ | the squared distance | from the point to its own centre
+:::
+
 Neither rule can raise it. Rule 1 chooses the nearest centre for each point. Rule 2 works because the average is the point with the smallest sum of squared distances. There are only finitely many ways to assign points, so it must stop.
+
+::: check Why does a centre move to the average of its points, and not to their median?
+Because the average is the place with the smallest sum of *squared* distances, and that is what J adds up. If J added plain distances instead, the median would be the right place, coordinate by coordinate. That variant exists. It is called K-medians, and it is calmer when there are outliers.
+:::
 
 But it stops at *a* low point, not always *the* lowest. Two habits help:
 
@@ -49,6 +66,12 @@ But it stops at *a* low point, not always *the* lowest. Two habits help:
 $$
 s=\frac{b-a}{\max(a,b)}
 $$
+
+::: symbols
+$a$ | a | the average distance to the other points of its own group
+$b$ | b | the average distance to the points of the nearest *other* group
+$\max(a,b)$ | the larger of the two | keeps the result between −1 and 1
+:::
 
 Close to 1 means well placed, 0 means on the border, negative means probably in the wrong group.
 
@@ -82,14 +105,27 @@ results = []
 for run in range(8):
     centres, owner, J, steps = kmeans(X, X[rng.choice(len(X), 4, replace=False)])
     results.append(J)
-print("inertia of eight runs:", np.round(results, 1))
-print("group sizes in the last one:", np.bincount(owner), " rounds:", steps)
+print("inertia of eight runs:")
+print(np.round(results))
+print("group sizes in the last one:", np.bincount(owner))
+print("rounds until it stopped:", steps)
 ```
 
 ```output
-inertia of eight runs: [646.4 617.1 640.  256.4 608.  614.  611.  620.1]
-group sizes in the last one: [  9  48  43 100]  rounds: 3
+inertia of eight runs:
+[646. 617. 640. 256. 608. 614. 611. 620.]
+group sizes in the last one: [  9  48  43 100]
+rounds until it stopped: 3
 ```
+
+::: lines
+X = np.vstack | Four invented groups in a row, around 0, 4, 12 and 16
+d = … owner = | Rule 1: find the nearest centre for every point
+new = | Rule 2: every centre moves to the average of its points. A centre without points stays where it is
+if np.allclose … break | Nothing has moved, so we are done
+results = … results.append(J) | Eight runs, each starting from four points picked at random
+print("inertia … print(np.round(results)) | Very different results for the same data
+:::
 
 Only one of the eight starts found the good arrangement. The others stopped with two centres sharing one group while two groups shared one centre. The inertia tells you which run to keep.
 
@@ -104,26 +140,34 @@ from sklearn.preprocessing import StandardScaler
 
 df = pd.read_csv("https://raw.githubusercontent.com/harshithreddy179-ops/ml/main/assets/data/penguins.csv").dropna()
 X = StandardScaler().fit_transform(df[["bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g"]])
+print("K  inertia  silhouette")
 for k in range(2, 7):
     m = KMeans(k, n_init=10, random_state=0).fit(X)
-    print(f"K = {k}   inertia {m.inertia_:6.0f}   silhouette {silhouette_score(X, m.labels_):.3f}")
+    print(f"{k}  {m.inertia_:7.0f}  {silhouette_score(X, m.labels_):10.3f}")
 
 m = KMeans(3, n_init=10, random_state=0).fit(X)
 print(pd.crosstab(df["species"], m.labels_))
 ```
 
 ```output
-K = 2   inertia    553   silhouette 0.531
-K = 3   inertia    371   silhouette 0.446
-K = 4   inertia    294   silhouette 0.399
-K = 5   inertia    229   silhouette 0.374
-K = 6   inertia    200   silhouette 0.364
+K  inertia  silhouette
+2      553       0.531
+3      371       0.446
+4      294       0.399
+5      229       0.374
+6      200       0.364
 col_0        0    1   2
 species                
 Adelie     124    0  22
 Chinstrap    5    0  63
 Gentoo       0  119   0
 ```
+
+::: lines
+X = StandardScaler() | Four measurements of each penguin, scaled
+for k in … print(f"{k} | `n_init=10` starts ten times and keeps the best. Read downwards: the inertia always falls, the silhouette does not
+m = KMeans(3 … print(pd.crosstab | Compare the groups with the species, which the algorithm has never seen
+:::
 
 The silhouette prefers two groups, though there are three species: two of them have similar bodies. It is not wrong. It answers “which grouping is most compact?”, which is not the same as “how many species?”.
 
@@ -142,12 +186,18 @@ K-means finds $K$ groups in anything, even in pure noise. Before you give the gr
 ## Try it yourself
 
 ```exercise
-{"id":"centre","q":"A group holds the points (1, 2), (3, 6) and (5, 4). What is the second coordinate of its new centre?","answer":4,"tolerance":0.001,"slips":[{"value":3,"say":"That is the first coordinate."},{"value":12,"say":"Divide the sum by 3."}],"hints":["Average 2, 6 and 4."],"solution":["12/3 = 4"]}
+{"id":"centre","level":1,"q":"A group holds the points (1, 2), (3, 6) and (5, 4). What is the second coordinate of its new centre?","answer":4,"tolerance":0.001,"slips":[{"value":3,"say":"That is the first coordinate."},{"value":12,"say":"Divide the sum by 3."}],"hints":["Average 2, 6 and 4."],"solution":["12/3 = 4"]}
 ```
 
 ```exercise
-{"id":"sil","q":"A point has an average distance of 2 to its own group and 5 to the nearest other one. What is its silhouette?","answer":0.6,"tolerance":0.001,"slips":[{"value":1.5,"say":"Divide by the larger of the two."},{"value":-0.6,"say":"It is b minus a."}],"hints":["(5 − 2) / 5"],"solution":["0.6"]}
+{"id":"sil","level":2,"q":"A point has an average distance of 2 to its own group and 5 to the nearest other one. What is its silhouette?","answer":0.6,"tolerance":0.001,"slips":[{"value":1.5,"say":"Divide by the larger of the two."},{"value":-0.6,"say":"It is b minus a."}],"hints":["(5 − 2) / 5"],"solution":["0.6"]}
 ```
+
+```exercise
+{"id":"stuck","level":3,"q":"The points 1, 2, 9, 10 and 30 lie on a line. K-means with two groups can stop at {1, 2} and {9, 10, 30}, with an inertia of about 281. What is the inertia of the arrangement {1, 2, 9, 10} and {30}?","answer":65,"tolerance":0.01,"slips":[{"value":16.25,"say":"The inertia is the sum of the squared distances, not their average."},{"value":22,"say":"Square the distances before you add them."}],"hints":["The centre of 1, 2, 9 and 10 is 5.5. The single point 30 is its own centre.","The distances are 4.5, 3.5, 3.5 and 4.5."],"solution":["$4.5^2 + 3.5^2 + 3.5^2 + 4.5^2 = 20.25 + 12.25 + 12.25 + 20.25 = 65$, and the point 30 adds 0.","That is far below 281, yet from the first arrangement no single step leads there. And notice what the better one does: it spends a whole group on one outlier."]}
+```
+
+**A larger challenge.** In the notebook, write the start of K-means++: pick the first centre at random, and each further one with a probability proportional to its squared distance from the nearest centre so far (`rng.choice(len(X), p=...)`). In how many of 100 runs does it find the good arrangement, compared with plain random starts?
 
 ## Check your understanding
 

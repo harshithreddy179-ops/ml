@@ -2,6 +2,12 @@
 
 How to draw a map of data with many dimensions so that similar things lie side by side. The two best-known tools are **[[tsne|t-SNE]]** and **[[umap|UMAP]]**. You will also learn what such maps do *not* say, which matters more.
 
+After this lesson you can:
+
+- read a map of high-dimensional data without being fooled by it,
+- say what perplexity means,
+- measure how well the neighbours were kept.
+
 ## Why does it matter?
 
 These colourful maps are everywhere: cells in biology, words in language models, songs on a streaming service. They are among the most useful pictures in machine learning, and the most often misread.
@@ -35,11 +41,23 @@ $$
 p_{j\mid i}\propto e^{-\lVert x_i-x_j\rVert^2/2\sigma_i^2}
 $$
 
+::: symbols
+$p_{j\mid i}$ | p j given i | how strongly point $i$ regards point $j$ as a neighbour
+$\lVert x_i-x_j\rVert^2$ | the squared distance | between the two in the full space, with all its dimensions
+$\sigma_i$ | sigma i | the width of the bell around point $i$
+$\propto$ | is proportional to | afterwards the values are divided by their sum, so that they add up to 1
+:::
+
 Every point gets its own width $\sigma_i$, chosen so that it has a certain effective number of neighbours. This number is the **[[perplexity]]**, usually 5 to 50. On the map, use a curve with heavier tails:
 
 $$
 q_{ij}\propto\frac{1}{1+\lVert y_i-y_j\rVert^2}
 $$
+
+::: symbols
+$y_i,\; y_j$ | y i and y j | the places of the two points on the map. These are not labels
+$q_{ij}$ | q i j | how strongly the two are neighbours on the map
+:::
 
 Then move the points $y_i$ by gradient descent, to make the two sets of probabilities agree:
 
@@ -47,7 +65,17 @@ $$
 \text{KL}(P\,\Vert\,Q)=\sum_{i\ne j}p_{ij}\ln\frac{p_{ij}}{q_{ij}}
 $$
 
+::: symbols
+$P,\; Q$ | P and Q | all neighbourhoods in the full space, and all neighbourhoods on the map
+$\text{KL}(P\,\Vert\,Q)$ | the K L divergence of P and Q | how badly the map imitates the real neighbourhoods. 0 means perfectly
+$\ln\frac{p_{ij}}{q_{ij}}$ | the logarithm of the ratio | 0 when both agree about this pair
+:::
+
 This measure is lopsided on purpose. Placing true neighbours far apart is expensive ($p$ large, $q$ small). Placing strangers fairly close is cheap. So neighbourhoods are kept, and large distances are not.
+
+::: check You run t-SNE twice, and the two pictures look different. Is something broken?
+No. It starts from a random heap, and many arrangements keep the neighbourhoods equally well, for example the same map turned or mirrored. What should stay the same is who sits next to whom. Compare that, and not the pictures.
+:::
 
 **Why the heavy tails?** In 64 dimensions a point can have many neighbours all at the same distance. On a plane there is no room. The heavier tail allows moderately distant points to sit much further out, which leaves space between groups.
 
@@ -98,6 +126,14 @@ in the crowd         sigma 0.19   perplexity 20.0
 in the sparse group  sigma 2.67   perplexity 20.0
 ```
 
+::: lines
+def shares … return p / p.sum() | Squared distances go in, and shares that add up to 1 come out
+def perplexity … return 2 ** | 2 to the power of the [[entropy]]: the effective number of neighbours
+def find_sigma … return mid | Too few effective neighbours? Make the bell wider. Too many? Narrower. Each round halves the range in which the answer lies
+crowd = … X = | A dense group and a sparse one, with 100 points each
+for name, i in … print(f"{name | One point from each group, both with a perplexity of 20
+:::
+
 The dense and the sparse group get very different widths. On the map, both will appear about equally large. So **the size of a group on the map says nothing about its size in reality.**
 
 ## The same thing with a library
@@ -119,6 +155,11 @@ t-SNE, perplexity 5   trustworthiness 0.990
 t-SNE, perplexity 30  trustworthiness 0.993
 ```
 
+::: lines
+X, y = … X = X[:900] | 900 pictures of digits
+for name, method in … print(f"{name | Three maps of the same data. `fit_transform` gives each digit two coordinates, and `trustworthiness` compares the neighbours on the map with the real ones
+:::
+
 Trustworthiness is 1 if all neighbours on the map are neighbours in reality. UMAP is a separate package: `pip install umap-learn`, then `umap.UMAP(n_neighbors=15, min_dist=0.1).fit_transform(X)`.
 
 ## Common mistakes
@@ -135,12 +176,18 @@ Two groups at opposite ends of the map are not necessarily more different than t
 ## Try it yourself
 
 ```exercise
-{"id":"perp","q":"A point gives equal shares to 8 neighbours and zero to all others. What is its perplexity?","answer":8,"tolerance":0.01,"slips":[{"value":3,"say":"That is the entropy in bits. Perplexity is 2 to that power."}],"hints":["The entropy of 8 equal shares is 3 bits.","2³"],"solution":["8. Perplexity counts effective neighbours."]}
+{"id":"tail","level":1,"q":"On the map, two points are at distance 3. What is $1/(1+d^2)$?","answer":0.1,"tolerance":0.001,"slips":[{"value":0.25,"say":"Square the distance first."}],"hints":["1 / (1 + 9)"],"solution":["0.1"]}
 ```
 
 ```exercise
-{"id":"tail","q":"On the map, two points are at distance 3. What is $1/(1+d^2)$?","answer":0.1,"tolerance":0.001,"slips":[{"value":0.25,"say":"Square the distance first."}],"hints":["1 / (1 + 9)"],"solution":["0.1"]}
+{"id":"perp","level":2,"q":"A point gives equal shares to 8 neighbours and zero to all others. What is its perplexity?","answer":8,"tolerance":0.01,"slips":[{"value":3,"say":"That is the entropy in bits. Perplexity is 2 to that power."}],"hints":["The entropy of 8 equal shares is 3 bits.","2³"],"solution":["8. Perplexity counts effective neighbours."]}
 ```
+
+```exercise
+{"id":"uneven","level":3,"q":"A point gives the shares $\\tfrac12$, $\\tfrac14$ and $\\tfrac14$ to three neighbours. What is its perplexity? Give two decimals.","answer":2.83,"tolerance":0.01,"slips":[{"value":1.5,"say":"That is the entropy in bits. Raise 2 to that power."},{"value":3,"say":"That would be right for three equal shares."}],"hints":["$\\log_2 \\tfrac12 = -1$ and $\\log_2 \\tfrac14 = -2$.","The entropy is $\\tfrac12 \\cdot 1 + \\tfrac14 \\cdot 2 + \\tfrac14 \\cdot 2$."],"solution":["The entropy is $0.5 + 0.5 + 0.5 = 1.5$ bits.","$2^{1.5} = 2.83$. A little less than three neighbours, because one of them dominates."]}
+```
+
+**A larger challenge.** In the notebook, shuffle every column of the digits separately. That destroys all structure, but every pixel keeps its values. Map the result with the perplexities 5, 30 and 100. What do you see, and how would you convince a colleague that those groups are not real?
 
 ## Check your understanding
 

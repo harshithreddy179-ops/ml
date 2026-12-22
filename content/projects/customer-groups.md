@@ -104,7 +104,8 @@ X = prepare(df)
 for k in range(2, 8):
     print(k, "groups, stability", np.mean([stability(X, k, s) for s in range(10)]).round(2))
 labels = KMeans(4, n_init=10, random_state=0).fit_predict(X)
-print(df.assign(group=labels).groupby("group").median().round(2).to_string())
+middle = df.assign(group=labels).groupby("group").median()
+print(middle.T.round(2).to_string())
 ```
 
 ```output
@@ -114,12 +115,12 @@ print(df.assign(group=labels).groupby("group").median().round(2).to_string())
 5 groups, stability 0.98
 6 groups, stability 0.86
 7 groups, stability 0.75
-       visits_per_month  average_basket  share_on_offer  share_after_6pm  days_since_last
-group                                                                                    
-0                   7.1           426.0            0.26             0.15              4.0
-1                   1.0          4018.5            0.12             0.70             43.5
-2                   4.0           687.0            0.69             0.44              8.0
-3                   2.1           790.0            0.13             0.19             11.0
+group                  0        1       2       3
+visits_per_month    7.10     1.00    4.00    2.10
+average_basket    426.00  4018.50  687.00  790.00
+share_on_offer      0.26     0.12    0.69    0.13
+share_after_6pm     0.15     0.70    0.44    0.19
+days_since_last     4.00    43.50    8.00   11.00
 ```
 :::
 

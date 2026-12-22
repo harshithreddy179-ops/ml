@@ -39,8 +39,13 @@ function codeLines(text, lang) {
   });
 }
 
-/** Printed lines. Sentences go on below when they are too long, columns stay columns. */
-const printed = (text) => text.split('\n').map((l) => h('span', { class: /\S\s{2,}\S/.test(l) ? 'even' : 'free' }, l || h('br')));
+/** Printed lines. Sentences go on below when they are too long. Columns stay columns, and shrink a little on a phone (--cols).
+ *  Columns are lines with wide gaps, where something begins or ends in the same place as in the line above or below. */
+function printed(text, wrap = (x) => x) {
+  const lines = text.split('\n'), cells = lines.map((l) => [...l.matchAll(/\s{2,}(\S+)/g)].filter((m) => m.index).flatMap((m) => { const end = m.index + m[0].length; return [end - m[1].length, -end]; }));
+  const even = lines.map((l, i) => [i - 1, i + 1].some((j) => cells[j]?.some((c) => cells[i].includes(c))));
+  return h('pre', { tabindex: 0, style: { '--cols': Math.max(1, ...lines.filter((l, i) => even[i]).map((l) => [...l].length)) } }, wrap(lines.map((l, i) => h('span', { class: even[i] ? 'even' : 'free' }, l || h('br')))));
+}
 
 /** A table that does not fit becomes a list of cards, one per row, with the column names in front of the values. */
 const stack = (box) => { box.classList.remove('stack'); box.classList.toggle('stack', box.scrollWidth > box.clientWidth + 1); };
@@ -54,14 +59,14 @@ function table({ head, rows }) {
 }
 
 export function codeBlock({ lang, title, text, numbered }) {
-  if (lang === 'output') return h('div', { class: 'output' }, h('p', {}, title || 'Prints'), h('pre', { tabindex: 0 }, printed(text)));
+  if (lang === 'output') return h('div', { class: 'output' }, h('p', {}, title || 'Prints'), printed(text));
   const copy = h('button', { type: 'button' }, 'Copy');
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; announce('Code copied'); } catch { copy.textContent = 'Select and copy'; }
     setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
   });
   return h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', {}, title || { python: 'Python', starter: 'Starter code', tests: 'Tests', js: 'JavaScript', cpp: 'C++' }[lang] || 'Text'), copy),
-    lang === 'text' ? h('pre', { tabindex: 0 }, h('code', {}, printed(text))) : h('pre', { class: numbered ? 'numbered' : null }, h('code', {}, codeLines(text, lang === 'starter' || lang === 'tests' ? 'python' : lang))));
+    lang === 'text' ? printed(text, (lines) => h('code', {}, lines)) : h('pre', { class: numbered ? 'numbered' : null }, h('code', {}, codeLines(text, lang === 'starter' || lang === 'tests' ? 'python' : lang))));
 }
 
 /** Explanations that a reader can switch off for the whole site: open for everybody until then. */

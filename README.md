@@ -72,7 +72,7 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] Lessons stop for a moment of thinking, and end with three exercises: warm-up, step up, stretch
 - [x] Each module shows a mastery ladder: read it, remember it, use it, build with it
 - [x] On a phone, long lines of code, tables and formulas fold instead of scrolling sideways
-- [ ] The lessons of modules 1 to 8 in the same format
+- [x] The lessons of modules 1 to 8 in the same format
 
 ### Getting around
 

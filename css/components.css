@@ -116,7 +116,11 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 24px; border: 2px s
 :is(.code, .lines, .trace-code) .k { color: #93a9ff; } :is(.code, .lines, .trace-code) .s { color: #f7b678; } :is(.code, .lines, .trace-code) .c { color: #9aa2bd; font-style: italic; } :is(.code, .lines, .trace-code) .n { color: #6fdcc3; } :is(.code, .lines, .trace-code) .f { color: #fff; font-weight: 600; }
 .output { border: 1px solid var(--line); border-radius: 5px; background: var(--sheet); }
 .output p { padding: 10px 18px 0; font: 500 var(--t-xs) var(--sans); color: var(--ink-3); }
-.output pre { margin: 0; padding: 6px 18px 14px; overflow-x: auto; font-size: .875rem; line-height: 1.55; } .free, .even { display: block; } .free { padding-left: 3ch; text-indent: -3ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.output pre { margin: 0; padding: 6px 18px 14px; overflow-x: auto; line-height: 1.55; }
+/* Printed columns shrink until they fit, but not below a readable size. What is still too wide scrolls, with a shadow at the edge that hides more. */
+.output, .code:has(> [style*='--cols']) { container-type: inline-size; } pre[style*='--cols'] { font-size: clamp(.7rem, calc((100cqi - 38px) / (var(--cols) * .602)), .875rem); }
+.output pre { --edge: color-mix(in srgb, var(--ink) 26%, transparent); background: linear-gradient(90deg, var(--sheet) 40%, transparent) left / 44px 100% no-repeat local, linear-gradient(270deg, var(--sheet) 40%, transparent) right / 44px 100% no-repeat local, linear-gradient(90deg, var(--edge), transparent) left / 10px 100% no-repeat scroll, linear-gradient(270deg, var(--edge), transparent) right / 10px 100% no-repeat scroll; }
+.free, .even { display: block; } .free { padding-left: 3ch; text-indent: -3ch; white-space: pre-wrap; overflow-wrap: anywhere; }
 .code + .output { margin-top: 10px; }
 
 .ln { --shown: min(var(--in), var(--cap, 60ch)); --hang: calc(var(--shown) + 3ch); --edge: 18px; display: block; margin-inline: -18px; padding: 0 18px 0 calc(var(--edge) + var(--hang)); text-indent: calc(-1 * var(--hang)); white-space: pre-wrap; overflow-wrap: anywhere; }

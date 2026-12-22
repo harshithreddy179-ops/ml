@@ -2,6 +2,12 @@
 
 How to find what does not fit: the strange payment, the failing pump, the typing error. This is **[[anomaly-detection|anomaly detection]]**, and it usually has to work without examples of what you are looking for.
 
+After this lesson you can:
+
+- find an extreme value that hides itself in the mean,
+- find rows whose values are odd only in combination,
+- judge a detector by the rows that somebody has time to check.
+
 ## Why does it matter?
 
 The rows that matter most are often the rarest. There may be three known cases of a fault in a million readings, far too few to train a classifier, and the next fault may be of a new kind. But you have plenty of examples of *normal*. So learn normal, and report what is far from it.
@@ -36,6 +42,12 @@ $$
 z^*=\frac{x-\text{median}}{1.4826\cdot\text{MAD}}
 $$
 
+::: symbols
+$\text{median}$ | the median | the value in the middle of the sorted list
+$\text{MAD}$ | the median absolute deviation | sort the distances from the median, and take the one in the middle
+$1.4826$ | a fixed factor | makes the MAD comparable with a standard deviation when the data is bell-shaped
+:::
+
 The constant makes it agree with the ordinary $z$ for bell-shaped data.
 
 **Several features together.** 190 cm is not strange, and 50 kg is not strange, but the combination is. The **[[mahalanobis-distance|Mahalanobis distance]]** measures distance after removing the correlations:
@@ -44,11 +56,23 @@ $$
 d(x)=\sqrt{(x-\mu)^\top\Sigma^{-1}(x-\mu)}
 $$
 
+::: symbols
+$x-\mu$ | x minus mu | how far the row is from the mean, feature by feature
+$\Sigma^{-1}$ | sigma inverse | the inverse of the covariance matrix. It takes out the units and the correlations
+$d(x)$ | d of x | the distance, measured in “how unusual is this direction”
+:::
+
 **Isolation forest.** Build random trees: pick a random feature and a random cut, and repeat until each point is alone. If $h(x)$ is the average depth at which $x$ is isolated, and $c(n)$ the depth expected for $n$ ordinary points, the score is
 
 $$
 s(x)=2^{-h(x)/c(n)}
 $$
+
+::: symbols
+$h(x)$ | h of x | how many cuts it takes on average until the row is alone
+$c(n)$ | c of n | how many cuts an ordinary row among $n$ would need
+$s(x)$ | s of x | the score. Few cuts give a value near 1
+:::
 
 Near 1 means very easy to isolate. Around 0.5 or lower means ordinary.
 
@@ -60,6 +84,10 @@ Seven readings: 10, 11, 9, 10, 12, 10, 40.
 - The median is 10. The distances from it are 0, 1, 1, 0, 2, 0 and 30, with median 1. So $z^*(40)=30/1.48=20$.
 
 Same data, one calculation blind and the other not.
+
+::: check In one of 1,000 rows somebody typed 1,000,000 instead of 100. What happens to the mean, and what to the median?
+The mean jumps up by about 1,000. The median does not move at all, or only to the value next to it. Everything that is built on the median goes on working until nearly half of the data is broken.
+:::
 
 ## Build it from scratch
 
@@ -97,6 +125,14 @@ z*  [ 0.   0.7 -0.7  0.   1.3  0.  20.2]
 [175.  61.] average cuts: 11.4
 ```
 
+::: lines
+x = … mad = | The seven readings and their MAD
+print("z  " … print("z* " | The reading 40 gets 2.4 from one formula and 20.2 from the other
+def cuts_until_alone … return depth | Cut at random, keep only the rows on the same side as row `i`, and count the cuts until it is alone
+height = … X[0] = | 200 invented people. Taller ones are heavier. The first is 188 cm tall and weighs 52 kg
+for i in … print(X[i] | The average over 300 random attempts for three people
+:::
+
 ## The same thing with a library
 
 ```python Finding planted errors in flats
@@ -113,16 +149,25 @@ print("planted errors:", int(wrong.sum()), "among", len(df))
 
 forest = -IsolationForest(n_estimators=300, random_state=0).fit(X).score_samples(X)
 local = -LocalOutlierFactor(20).fit(X).negative_outlier_factor_
+print("planted errors among the 10 strangest rows")
 for name, score in [("isolation forest", forest), ("local outlier factor", local)]:
     top = np.argsort(-score)[:10]
-    print(f"{name:21} errors among its 10 strangest rows: {int(wrong.to_numpy()[top].sum())}")
+    print(name, int(wrong.to_numpy()[top].sum()))
 ```
 
 ```output
 planted errors: 6 among 798
-isolation forest      errors among its 10 strangest rows: 6
-local outlier factor  errors among its 10 strangest rows: 6
+planted errors among the 10 strangest rows
+isolation forest 6
+local outlier factor 6
 ```
+
+::: lines
+df = … wrong = | We know the answer here, because the flats are simulated and the errors were planted
+X = StandardScaler() | Size per bedroom, price per square foot, distance to the metro and age, all scaled
+forest = … local = | Two scores for each row, turned round so that a large number means strange
+for name, score in … print(name | Sort by the score, and look at the ten strangest rows
+:::
 
 Notice the features: size *per bedroom* and price *per square foot*. A size of 110 is only a small number, but 37 per bedroom is impossible. Choosing how to look is half the work.
 
@@ -139,12 +184,18 @@ If 0.1% of rows are strange, a silent detector is 99.9% accurate. Ask instead: o
 ## Try it yourself
 
 ```exercise
-{"id":"z","q":"The median is 50 and the MAD is 4. How large is the sturdy z-score of 80? Give one decimal.","answer":5.1,"tolerance":0.06,"slips":[{"value":7.5,"say":"Multiply the MAD by 1.4826 first."}],"hints":["30 / (1.4826 × 4)"],"solution":["30 / 5.93 = 5.1"]}
+{"id":"p50","level":1,"q":"You check the 50 rows with the highest scores and find 12 real cases. What is the precision at 50, in percent?","answer":24,"tolerance":0.01,"slips":[{"value":12,"say":"Give it as a share of the 50."}],"hints":["12 / 50"],"solution":["24%"]}
 ```
 
 ```exercise
-{"id":"p50","q":"You check the 50 rows with the highest scores and find 12 real cases. What is the precision at 50, in percent?","answer":24,"tolerance":0.01,"slips":[{"value":12,"say":"Give it as a share of the 50."}],"hints":["12 / 50"],"solution":["24%"]}
+{"id":"z","level":2,"q":"The median is 50 and the MAD is 4. How large is the sturdy z-score of 80? Give one decimal.","answer":5.1,"tolerance":0.06,"slips":[{"value":7.5,"say":"Multiply the MAD by 1.4826 first."}],"hints":["30 / (1.4826 × 4)"],"solution":["30 / 5.93 = 5.1"]}
 ```
+
+```exercise
+{"id":"lift","level":3,"q":"Among 10,000 rows there are 20 real anomalies. The 50 rows with the highest scores contain 12 of them. How many times as many is that as you would expect among 50 rows picked at random?","answer":120,"tolerance":0.5,"slips":[{"value":0.1,"say":"That is how many you would expect at random. Compare 12 with it."},{"value":24,"say":"That is the precision in percent. Compare it with the share of anomalies in the whole table, 0.2%."}],"hints":["The share of anomalies in the table is 20 / 10,000 = 0.2%.","Among 50 random rows you would expect 50 × 0.002 = 0.1."],"solution":["At random: $50 \\times 0.002 = 0.1$ anomalies.","$12 / 0.1 = 120$ times as many. This number is called the *lift*. A precision of 24% can be excellent."]}
+```
+
+**A larger challenge.** In the notebook, plant your own errors in the penguins: swap bill length and bill depth in five rows. Which method finds them: a z-score for each column, the Mahalanobis distance, or the isolation forest? Measure the precision among the ten strangest rows for each of them.
 
 ## Check your understanding
 

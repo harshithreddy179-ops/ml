@@ -2,6 +2,12 @@
 
 Soft clustering. Instead of “this point belongs to group 2”, a **[[gaussian-mixture|Gaussian mixture]]** says “70% group 2, 30% group 1”. It is fitted with the **[[em-algorithm|EM algorithm]]**, one of the great ideas of statistics.
 
+After this lesson you can:
+
+- say “70% this group, 30% that one”, and mean it,
+- carry out an E step and an M step by hand,
+- choose the number of groups with BIC.
+
 ## Why does it matter?
 
 Groups in the real world overlap and are rarely round. A mixture can stretch and tilt its groups, tells you how unsure it is, and gives a probability to every place. That makes it useful for spotting what is unusual. And the pattern behind EM, guessing the hidden part and then improving the model, returns in speech recognition and in modern generative models.
@@ -35,11 +41,25 @@ $$
 p(x)=\sum_{k=1}^{K}\pi_k\,\mathcal N(x\mid\mu_k,\Sigma_k)
 $$
 
+::: symbols
+$p(x)$ | p of x | the density: how crowded the place $x$ is, according to the model
+$\pi_k$ | pi k | the share of group $k$. It has nothing to do with 3.14
+$\mathcal N(x\mid\mu_k,\Sigma_k)$ | the normal density | the bell-shaped cloud of group $k$
+$\mu_k$ | mu k | its centre
+$\Sigma_k$ | capital sigma k | its covariance matrix: how wide the cloud is in each direction, and how it is tilted. This is not a sum sign
+:::
+
 **E step.** The responsibility of group $k$ for point $i$ is [Bayes’ theorem](#/learn/probability-and-bayes):
 
 $$
 r_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,\Sigma_k)}{\sum_j\pi_j\,\mathcal N(x_i\mid\mu_j,\Sigma_j)}
 $$
+
+::: symbols
+$r_{ik}$ | r i k | the responsibility: how much of point $i$ belongs to group $k$. For every point they add up to 1
+$\pi_k\,\mathcal N(x_i\mid\mu_k,\Sigma_k)$ | above the line | how well group $k$ explains this point
+$\sum_j\ldots$ | below the line | the same for all groups together
+:::
 
 **M step.** With $n_k=\sum_i r_{ik}$, the effective number of points in the group:
 
@@ -51,15 +71,30 @@ $$
 \Sigma_k=\frac1{n_k}\sum_i r_{ik}\,(x_i-\mu_k)(x_i-\mu_k)^\top
 $$
 
+::: symbols The M step, symbol by symbol
+$n_k$ | n k | how many points the group has, counted in fractions
+$\frac1{n_k}\sum_i r_{ik}\,x_i$ | the weighted average | the mean of the points, where each one counts as much as it belongs to the group
+:::
+
 These are the ordinary formulas for mean and covariance, with weights. Each round can only raise the likelihood of the data, or leave it unchanged.
 
 K-means is the special case with round clouds of equal, vanishing size. Then the shares become 0 or 1.
+
+::: check A point lies exactly halfway between two equal clouds. What do K-means and the mixture say about it?
+K-means has to put it into one of the two groups, practically by chance, and tells you nothing about its doubt. The mixture says 50% and 50%. That is the truth: from this position alone, nobody can know.
+:::
 
 **How many groups?** The likelihood always rises with $K$. The **[[bic|BIC]]** charges for each of the $p$ adjustable numbers:
 
 $$
 \text{BIC}=p\ln n-2\ln\hat L
 $$
+
+::: symbols
+$p$ | p | how many adjustable numbers the model has
+$n$ | n | how many points there are
+$\hat L$ | L hat | the likelihood: how probable the data is under the fitted model. A better fit makes $-2\ln\hat L$ smaller
+:::
 
 Lower is better.
 
@@ -84,10 +119,12 @@ rng = np.random.default_rng(0)
 x = np.concatenate([rng.normal(160, 6, 300), rng.normal(178, 7, 200)])     # heights of two hidden groups
 
 mu, sd, share = np.array([150.0, 190.0]), np.array([10.0, 10.0]), np.array([0.5, 0.5])
+print("step  likelihood   means        spreads    shares")
 for step in range(201):
     dens = share * np.exp(-0.5 * ((x[:, None] - mu) / sd) ** 2) / (sd * np.sqrt(2 * np.pi))
     if step in (0, 1, 5, 20, 200):
-        print(f"step {step:3}  log-likelihood {np.log(dens.sum(1)).sum():9.2f}  means {mu.round(1)}  spreads {sd.round(1)}  shares {share.round(2)}")
+        total = np.log(dens.sum(1)).sum()
+        print(f"{step:4}  {total:10.2f}   {mu[0]:.1f} {mu[1]:.1f}  {sd[0]:4.1f} {sd[1]:4.1f}  {share[0]:.2f} {share[1]:.2f}")
     r = dens / dens.sum(1, keepdims=True)                                   # E: who explains each point?
     n = r.sum(0)                                                            # M: refit with those shares
     mu = (r * x[:, None]).sum(0) / n
@@ -96,12 +133,22 @@ for step in range(201):
 ```
 
 ```output
-step   0  log-likelihood  -2249.28  means [150. 190.]  spreads [10. 10.]  shares [0.5 0.5]
-step   1  log-likelihood  -1877.88  means [159.9 178.1]  spreads [6.4 6.7]  shares [0.61 0.39]
-step   5  log-likelihood  -1877.62  means [159.8 178.1]  spreads [6.2 6.6]  shares [0.6 0.4]
-step  20  log-likelihood  -1877.53  means [159.6 177.9]  spreads [6.1 6.8]  shares [0.59 0.41]
-step 200  log-likelihood  -1877.49  means [159.3 177.5]  spreads [5.9 7. ]  shares [0.58 0.42]
+step  likelihood   means        spreads    shares
+   0    -2249.28   150.0 190.0  10.0 10.0  0.50 0.50
+   1    -1877.88   159.9 178.1   6.4  6.7  0.61 0.39
+   5    -1877.62   159.8 178.1   6.2  6.6  0.60 0.40
+  20    -1877.53   159.6 177.9   6.1  6.8  0.59 0.41
+ 200    -1877.49   159.3 177.5   5.9  7.0  0.58 0.42
 ```
+
+::: lines
+x = np.concatenate | 500 heights from two hidden groups. The program is not told who belongs where
+mu, sd, share = | A deliberately bad first guess
+dens = | Share times bell curve, for every point and both groups
+if step in … print(f"{step | The logarithm of the likelihood, and what the model believes at that moment
+r = dens | The E step: who explains each point, and how much?
+n = r.sum(0) … share = n | The M step: weighted means, weighted spreads and new shares
+:::
 
 The likelihood never falls. The means approach 160 and 178, although nobody told the program who belongs where.
 
@@ -121,8 +168,10 @@ for k in range(1, 7):
     print(k, "groups, BIC", round(GaussianMixture(k, covariance_type="tied", n_init=5, random_state=0).fit(X).bic(X), 1))
 
 gm = GaussianMixture(3, covariance_type="tied", n_init=5, random_state=0).fit(X)
-print("agreement with the species:  mixture", round(adjusted_rand_score(df["species"], gm.predict(X)), 2),
-      "  K-means", round(adjusted_rand_score(df["species"], KMeans(3, n_init=10, random_state=0).fit_predict(X)), 2))
+km = KMeans(3, n_init=10, random_state=0).fit(X)
+print("agreement with the species")
+print("mixture", round(adjusted_rand_score(df["species"], gm.predict(X)), 2))
+print("K-means", round(adjusted_rand_score(df["species"], km.labels_), 2))
 sure = gm.predict_proba(X).max(1)
 print("points it is less than 90% sure of:", int((sure < 0.9).sum()), "of", len(X))
 ```
@@ -134,9 +183,19 @@ print("points it is less than 90% sure of:", int((sure < 0.9).sum()), "of", len(
 4 groups, BIC 2442.0
 5 groups, BIC 2459.3
 6 groups, BIC 2470.5
-agreement with the species:  mixture 0.96   K-means 0.8
+agreement with the species
+mixture 0.96
+K-means 0.8
 points it is less than 90% sure of: 10 of 333
 ```
+
+::: lines
+X = StandardScaler() | The four measurements of the penguins, scaled
+for k in … print(k, "groups | Mixtures with one to six groups, and the price of each
+gm = … km = | The mixture with three groups, and K-means for comparison
+print("agreement … print("K-means" | How well do the groups match the species? 1 would be perfect
+sure = … print("points it is | The largest responsibility of each point says how sure the model is of it
+:::
 
 BIC narrowly prefers four groups to three. A difference this small is no verdict, and here we know better: there are three species. `tied` means that all groups share one shape. With less freedom there are fewer numbers to estimate, and here that fits: the three species differ in place more than in shape.
 
@@ -153,12 +212,18 @@ If a cloud shrinks onto a single point, its density there grows without limit, a
 ## Try it yourself
 
 ```exercise
-{"id":"resp","q":"For one point, share × density is 0.03 for group A and 0.01 for group B. What is the responsibility of A?","answer":0.75,"tolerance":0.001,"slips":[{"value":0.03,"say":"Divide by the sum over the groups."},{"value":3,"say":"That is the ratio. Turn it into a share."}],"hints":["0.03 / (0.03 + 0.01)"],"solution":["0.75"]}
+{"id":"resp","level":1,"q":"For one point, share × density is 0.03 for group A and 0.01 for group B. What is the responsibility of A?","answer":0.75,"tolerance":0.001,"slips":[{"value":0.03,"say":"Divide by the sum over the groups."},{"value":3,"say":"That is the ratio. Turn it into a share."}],"hints":["0.03 / (0.03 + 0.01)"],"solution":["0.75"]}
 ```
 
 ```exercise
-{"id":"mean","q":"Two points, 10 and 20, have responsibilities 0.2 and 0.8 for a group. What is the new mean of the group?","answer":18,"tolerance":0.001,"slips":[{"value":15,"say":"Weight the points by their responsibilities."}],"hints":["(0.2 × 10 + 0.8 × 20) / (0.2 + 0.8)"],"solution":["2 + 16 = 18"]}
+{"id":"mean","level":2,"q":"Two points, 10 and 20, have responsibilities 0.2 and 0.8 for a group. What is the new mean of the group?","answer":18,"tolerance":0.001,"slips":[{"value":15,"say":"Weight the points by their responsibilities."}],"hints":["(0.2 × 10 + 0.8 × 20) / (0.2 + 0.8)"],"solution":["2 + 16 = 18"]}
 ```
+
+```exercise
+{"id":"bic","level":3,"q":"There are 400 points. Model A has 20 adjustable numbers and a log-likelihood of −1,200. Model B has 25 and −1,190. By how much is the BIC of the better model lower? Use $\\ln 400 = 5.99$.","answer":9.96,"tolerance":0.06,"slips":[{"value":20,"say":"That is only the difference in fit. B also pays for five more numbers."},{"value":29.96,"say":"That is the price of five more numbers. B also fits better, by 20."}],"hints":["A: 20 × 5.99 + 2400.","B: 25 × 5.99 + 2380."],"solution":["A: $119.8 + 2400 = 2519.8$. B: $149.8 + 2380 = 2529.8$.","A is lower by $29.96 - 20 = 9.96$. The extra group of B improves the fit, but not enough to pay for its five numbers."]}
+```
+
+**A larger challenge.** In the notebook, let the two hidden groups move closer together: 160 and 170, then 160 and 165. From which distance on can EM no longer find them, although the program still prints two confident means? Does BIC warn you?
 
 ## Check your understanding
 
