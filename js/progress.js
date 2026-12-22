@@ -168,6 +168,14 @@ export const LAB_GOALS = {
   'matrix:flat': ['Flattened the plane', 'Find a matrix that cannot be undone'],
   'hills:race': ['Three ways down', 'Compare three optimizers from the same starting point'],
   'bayes:trust': ['A test you can trust', 'For a condition no more common than 1%, make 90% of positive results correct'],
+  'classifiers:beyond': ['Beyond a line', 'Paint data that defeats a straight line, then find a model that learns it'],
+  'tree:grown': ['A working tree', 'Grow a tree that is right on at least 85% of new points'],
+  'kmeans:stuck': ['A bad start', 'Catch K-means settling in a poor arrangement'],
+  'pca:found': ['First component', 'Find the best line by hand'],
+  'overfit:tamed': ['Tamed', 'Keep a curve of degree 10 or more calm with a penalty'],
+  'folds:leak': ['Skill from nothing', 'Score over 75% on labels that are coin tosses'],
+  'cutoff:cheap': ['Cheapest threshold', 'In the lesson on thresholds, find the cut-off that costs least'],
+  'words:disguise': ['Good disguise', 'Slip a spam word past the filter'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {

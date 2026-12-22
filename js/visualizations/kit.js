@@ -55,11 +55,13 @@ export function slider({ label, min, max, step = 'any', value, format = (v) => v
   return { el: h('div', { class: 'slider' }, h('label', { for: id }, label), out, input), set, input };
 }
 
-export function segmented({ label, options, value, onchange }) {
+/** `show` prints the label above the buttons, for choices whose names do not explain themselves. */
+export function segmented({ label, options, value, onchange, show = false }) {
   const buttons = options.map(([id, text]) => h('button', { type: 'button', 'data-value': id, onclick: () => { set(id); onchange(id); } }, text));
   const set = (id) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === id)));
   set(value);
-  return { el: h('div', { class: 'seg', role: 'group', 'aria-label': label }, buttons), set };
+  const group = h('div', { class: 'seg', role: 'group', 'aria-label': label }, buttons);
+  return { el: show ? h('div', { class: 'pick' }, h('p', { class: 'lab-name', 'aria-hidden': 'true' }, label), group) : group, set };
 }
 
 export function checkbox(label, checked, onchange) {

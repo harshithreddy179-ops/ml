@@ -114,3 +114,18 @@ export function walk(nodes, visit) {
     for (const key of ['children', 'items', 'head', 'rows']) if (node[key]) walk(node[key], visit);
   }
 }
+
+/** Splits a displayed formula at its outermost wide gaps, so that a phone can put the parts under each other. */
+export function statements(tex) {
+  if (tex.includes('\\begin')) return [tex];
+  const parts = ['']; let depth = 0;
+  for (let i = 0; i < tex.length; i += 1) {
+    if (depth === 0 && tex.startsWith('\\qquad', i)) { parts.push(''); i += 5; continue; }
+    if (tex.startsWith('\\left', i) && !/[a-z]/i.test(tex[i + 5])) depth += 1;
+    if (tex.startsWith('\\right', i) && !/[a-z]/i.test(tex[i + 6])) depth -= 1;
+    if (tex[i] === '\\') { parts[parts.length - 1] += tex.slice(i, i + 2); i += 1; continue; }
+    if (tex[i] === '{') depth += 1; if (tex[i] === '}') depth -= 1;
+    parts[parts.length - 1] += tex[i];
+  }
+  return parts.map((p) => p.trim().replace(/,$/, '')).filter(Boolean);
+}

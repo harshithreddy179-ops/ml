@@ -1,6 +1,7 @@
 // Turns the Markdown tree into DOM nodes.
 import { h, announce } from './dom.js';
 import { math } from './math.js';
+import { statements } from './markdown.js';
 import { term } from './terms.js';
 import { tokens } from './highlight.js';
 import { quiz, exercise } from './quiz.js';
@@ -38,7 +39,7 @@ export function render(tree, context) {
       case 'paragraph': return h('p', {}, inlineNodes(n.children));
       case 'list': return h(n.ordered ? 'ol' : 'ul', {}, n.items.map((item) => h('li', {}, inlineNodes(item))));
       case 'table': return h('div', { class: 'table', tabindex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, n.head.map((c) => h('th', { scope: 'col' }, inlineNodes(c))))), h('tbody', {}, n.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, inlineNodes(c))))))));
-      case 'mathblock': return math(n.text, true);
+      case 'mathblock': { const parts = statements(n.text); return parts.length > 1 ? h('div', { class: 'math-row' }, parts.map((p) => math(p, true))) : math(n.text, true); }
       case 'code': return codeBlock(n);
       case 'callout': if (n.kind === 'hint' || n.kind === 'solution') return h('details', { class: `fold ${n.kind}` }, h('summary', {}, n.title), n.children.map(one)); return h('aside', { class: `callout ${n.kind}` }, n.title && h('p', { class: 'callout-title' }, n.title), n.children.map(one));
       case 'lab': { const host = h('div', { class: 'viz-inline', 'data-lab': n.name }); context.onDestroy(mountWhenNear(n.name, host, { ...n.options, compact: true })); return host; }
