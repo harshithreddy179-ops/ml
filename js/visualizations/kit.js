@@ -139,3 +139,28 @@ export function fade(hex, alpha) {
   const v = parseInt(hex.slice(1), 16);
   return `rgba(${v >> 16}, ${(v >> 8) & 255}, ${v & 255}, ${alpha})`;
 }
+
+/** An SVG that redraws itself: `draw(layer, w, hgt)` fills an emptied group. Extra nodes stay on top. */
+export function board(sc, { label, height, draw, over = [], role = 'group' }) {
+  const layer = s('g'), svg = s('svg', { class: 'plot', role, 'aria-label': label }, layer, over);
+  const box = h('div', { class: 'plot-box', style: { height: `${height}px` } }, svg);
+  let w = 0, hgt = 0;
+  const redraw = () => { if (!w) return; svg.setAttribute('viewBox', `0 0 ${w} ${hgt}`); layer.replaceChildren(); draw(layer, w, hgt); };
+  sc.sized(box, (a, b) => { w = a; hgt = b; redraw(); });
+  return { box, svg, redraw, get size() { return [w, hgt]; } };
+}
+/** A round handle that can be dragged or moved with the arrow keys. */
+export function handle(sc, { label, cls = '', move, nudge }) {
+  const node = s('g', { class: `theta ${cls}`, role: 'button', tabindex: 0, 'aria-label': label }, s('circle', { class: 'hit', r: 22 }), s('circle', { class: 'core', r: 8 }));
+  const wire = (box) => { draggable(sc, node, box, { move }); sc.on(node, 'keydown', (e) => { const d = ARROWS[e.key]; if (d) { e.preventDefault(); nudge(d[0] * (e.shiftKey ? 5 : 1), d[1] * (e.shiftKey ? 5 : 1)); } }); };
+  return { node, wire, put(x, y, text) { node.setAttribute('transform', `translate(${x} ${y})`); if (text) node.setAttribute('aria-label', text); } };
+}
+/** An arrow from one pixel position to another. */
+export const arrow = (x1, y1, x2, y2, cls) => {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 2) return null;
+  const ux = (x2 - x1) / len, uy = (y2 - y1) / len, k = Math.min(11, len * 0.5);
+  return s('path', { class: `arrow ${cls}`, d: `M${x1} ${y1}L${x2} ${y2}M${x2 - k * ux - k * 0.55 * uy} ${y2 - k * uy + k * 0.55 * ux}L${x2} ${y2}L${x2 - k * ux + k * 0.55 * uy} ${y2 - k * uy - k * 0.55 * ux}` });
+};
+/** The usual arrangement: picture on the left, controls on the right. */
+export const layout = (picture, ...side) => h('div', { class: 'descent' }, h('div', { class: 'cell' }, picture), h('div', { class: 'side' }, side));
