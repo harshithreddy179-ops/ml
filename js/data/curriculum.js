@@ -200,10 +200,142 @@ export const LESSONS = [
     formulas: [['Maximum likelihood', '\\hat\\theta=\\arg\\min_\\theta-\\sum\\ln p(x_i;\\theta)'], ['95% interval', '\\bar x\\pm1.96\\,\\dfrac{s}{\\sqrt n}']],
   },
   {
+    id: 'ml-workflow', module: 'm4', file: 'content/classical-ml/ml-workflow.md',
+    title: 'The workflow, and three piles of data', minutes: 35,
+    summary: 'From a vague question to a score you can believe, by hiding some rows first.',
+    formulas: [['Uncertainty of an accuracy', '\\sqrt{p(1-p)/n}']],
+  },
+  {
+    id: 'preparing-features', module: 'm4', file: 'content/classical-ml/preparing-features.md',
+    title: 'Preparing features without cheating', minutes: 45,
+    summary: 'Fill gaps, scale numbers, encode words, and never let the test rows help.',
+    formulas: [['Standardise', 'z=\\dfrac{x-\\mu_{\\text{train}}}{\\sigma_{\\text{train}}}']],
+  },
+  {
+    id: 'overfitting', module: 'm4', file: 'content/classical-ml/overfitting.md',
+    title: 'Too simple, too eager', minutes: 45,
+    summary: 'Overfitting, underfitting, and the two kinds of error behind them.',
+    formulas: [['Expected error', '\\text{bias}^2+\\text{variance}+\\text{noise}']],
+  },
+  {
+    id: 'cross-validation', module: 'm4', file: 'content/classical-ml/cross-validation.md',
+    title: 'Testing five times instead of once', minutes: 40,
+    summary: 'Use every row for testing exactly once, and choose the number that matters.',
+    formulas: [['Average over folds', '\\frac1k\\sum_j\\text{score}_j']],
+  },
+  {
     id: 'linear-regression', module: 'm5', file: 'content/classical-ml/linear-regression.md',
     title: 'Linear regression: the smallest learning machine', minutes: 45,
     summary: 'Fit a line three ways: by hand, by gradient descent, and with one exact formula.',
     formulas: [['The model', '\\hat{y} = wx + b'], ['Mean squared error', '\\text{MSE} = \\dfrac{1}{n}\\sum_{i=1}^{n}(\\hat{y}_i - y_i)^2'], ['Gradients', '\\dfrac{\\partial L}{\\partial w} = \\dfrac{2}{n}\\sum(\\hat{y}_i-y_i)x_i'], ['', '\\dfrac{\\partial L}{\\partial b} = \\dfrac{2}{n}\\sum(\\hat{y}_i-y_i)'], ['Exact answer', 'w^* = \\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}']],
+  },
+  {
+    id: 'multiple-regression', module: 'm5', file: 'content/classical-ml/multiple-regression.md',
+    title: 'Many inputs, three ways to be wrong', minutes: 45,
+    summary: 'Several features at once, what a weight means, and MSE, MAE and R².',
+    formulas: [['Normal equations', 'X^\\top Xw=X^\\top y'], ['R-squared', '1-\\dfrac{\\sum(\\hat y-y)^2}{\\sum(y-\\bar y)^2}']],
+  },
+  {
+    id: 'regularization', module: 'm5', file: 'content/classical-ml/regularization.md',
+    title: 'Curves on a budget: ridge and lasso', minutes: 50,
+    summary: 'Bend a line into a curve, then charge rent for large weights.',
+    formulas: [['Ridge', 'w=(X^\\top X+\\lambda I)^{-1}X^\\top y'], ['Soft threshold', 'S(\\rho,t)=\\operatorname{sign}(\\rho)\\max(|\\rho|-t,0)']],
+  },
+  {
+    id: 'logistic-regression', module: 'm6', file: 'content/classical-ml/logistic-regression.md',
+    title: 'Logistic regression', minutes: 45,
+    summary: 'Add up evidence, squeeze it into a probability, draw a border.',
+    formulas: [['Sigmoid', '\\sigma(z)=\\dfrac{1}{1+e^{-z}}'], ['Gradient', '(\\hat p-y)\\,x']],
+  },
+  {
+    id: 'softmax-regression', module: 'm6', file: 'content/classical-ml/softmax-regression.md',
+    title: 'More than two classes: softmax', minutes: 40,
+    summary: 'One score per class, turned into shares of one whole. It reads handwriting.',
+    formulas: [['Softmax', '\\hat p_k=\\dfrac{e^{z_k}}{\\sum_j e^{z_j}}'], ['Cross-entropy', '-\\ln\\hat p_{\\text{true}}']],
+  },
+  {
+    id: 'precision-and-recall', module: 'm6', file: 'content/classical-ml/precision-and-recall.md',
+    title: 'Four ways an answer can end', minutes: 40,
+    summary: 'Confusion matrix, precision, recall and F1, and why accuracy hides what matters.',
+    formulas: [['Precision', '\\dfrac{TP}{TP+FP}'], ['Recall', '\\dfrac{TP}{TP+FN}'], ['F1', '\\dfrac{2PR}{P+R}']],
+  },
+  {
+    id: 'roc-and-thresholds', module: 'm6', file: 'content/classical-ml/roc-and-thresholds.md',
+    title: 'Every threshold at once', minutes: 45,
+    summary: 'The ROC curve, AUC, and choosing a threshold by what mistakes cost.',
+    formulas: [['AUC', 'P(s_+>s_-)'], ['Best threshold', '\\dfrac{c_{FP}}{c_{FP}+c_{FN}}']],
+  },
+  {
+    id: 'k-nearest-neighbours', module: 'm7', file: 'content/classical-ml/k-nearest-neighbours.md',
+    title: 'Ask the neighbours', minutes: 40,
+    summary: 'The classifier without training, and why distance fails in many dimensions.',
+    formulas: [['Share of neighbours', '\\hat p=\\frac1k\\sum_{i\\in N_k}\\mathbf 1[y_i=c]']],
+  },
+  {
+    id: 'naive-bayes', module: 'm7', file: 'content/classical-ml/naive-bayes.md',
+    title: 'Naive Bayes: adding up evidence', minutes: 45,
+    summary: 'Count words, add logarithms, catch spam.',
+    formulas: [['Score', '\\ln P(c)+\\sum_j\\ln P(x_j\\mid c)'], ['Smoothed count', '\\dfrac{\\text{count}+1}{\\text{total}+V}']],
+  },
+  {
+    id: 'decision-trees', module: 'm7', file: 'content/classical-ml/decision-trees.md',
+    title: 'Decision trees', minutes: 45,
+    summary: 'Let a program invent its own flowchart, one good question at a time.',
+    formulas: [['Entropy', '-\\sum_c p_c\\log_2p_c'], ['Gini', '1-\\sum_c p_c^2']],
+  },
+  {
+    id: 'random-forests', module: 'm7', file: 'content/classical-ml/random-forests.md',
+    title: 'Random forests: a crowd of trees', minutes: 45,
+    summary: 'Why averaging unreliable trees gives a reliable model.',
+    formulas: [['Variance of an average', '\\rho\\sigma^2+\\dfrac{1-\\rho}{B}\\sigma^2']],
+  },
+  {
+    id: 'gradient-boosting', module: 'm7', file: 'content/classical-ml/gradient-boosting.md',
+    title: 'Gradient boosting and XGBoost', minutes: 50,
+    summary: 'Small trees, one after another, each repairing what is left.',
+    formulas: [['One round', 'F_{m+1}=F_m+\\eta\\,h'], ['XGBoost leaf', 'w^*=-\\dfrac{G}{H+\\lambda}']],
+  },
+  {
+    id: 'support-vector-machines', module: 'm7', file: 'content/classical-ml/support-vector-machines.md',
+    title: 'Support vector machines and kernels', minutes: 50,
+    summary: 'The widest street between two classes, and how to bend it.',
+    formulas: [['Street width', '\\dfrac{2}{\\lVert w\\rVert}'], ['Hinge loss', '\\max(0,1-yf(x))'], ['RBF kernel', 'e^{-\\gamma\\lVert a-b\\rVert^2}']],
+  },
+  {
+    id: 'k-means', module: 'm8', file: 'content/classical-ml/k-means.md',
+    title: 'K-means: groups without labels', minutes: 45,
+    summary: 'Two rules, repeated until nothing moves, and how to choose the number of groups.',
+    formulas: [['Inertia', '\\sum_i\\lVert x_i-\\mu_{c(i)}\\rVert^2'], ['Silhouette', '\\dfrac{b-a}{\\max(a,b)}']],
+  },
+  {
+    id: 'density-and-hierarchy', module: 'm8', file: 'content/classical-ml/density-and-hierarchy.md',
+    title: 'Crowds, chains and family trees', minutes: 45,
+    summary: 'DBSCAN finds groups of any shape. Hierarchical clustering keeps every level.',
+    formulas: [['Core point', '|N_\\varepsilon(p)|\\ge\\text{min\\_samples}']],
+  },
+  {
+    id: 'gaussian-mixtures', module: 'm8', file: 'content/classical-ml/gaussian-mixtures.md',
+    title: 'Soft groups: Gaussian mixtures', minutes: 50,
+    summary: 'Points that belong partly to several groups, found by the EM algorithm.',
+    formulas: [['Responsibility', 'r_{ik}=\\dfrac{\\pi_k\\mathcal N_k(x_i)}{\\sum_j\\pi_j\\mathcal N_j(x_i)}']],
+  },
+  {
+    id: 'pca', module: 'm8', file: 'content/classical-ml/pca.md',
+    title: 'PCA: the best shadow', minutes: 50,
+    summary: 'Describe data with fewer numbers and lose as little as possible.',
+    formulas: [['Direction', 'Cu=\\lambda u'], ['Rebuild', '\\hat x=\\mu+UU^\\top(x-\\mu)']],
+  },
+  {
+    id: 'tsne-and-umap', module: 'm8', file: 'content/classical-ml/tsne-and-umap.md',
+    title: 'Maps of many dimensions: t-SNE and UMAP', minutes: 45,
+    summary: 'How these maps are made, and what they do not say.',
+    formulas: [['Map similarity', 'q_{ij}\\propto\\dfrac{1}{1+\\lVert y_i-y_j\\rVert^2}']],
+  },
+  {
+    id: 'anomaly-detection', module: 'm8', file: 'content/classical-ml/anomaly-detection.md',
+    title: 'Finding what does not fit', minutes: 45,
+    summary: 'Learn what is normal, then report what is far from it.',
+    formulas: [['Sturdy z-score', '\\dfrac{x-\\text{median}}{1.4826\\,\\text{MAD}}'], ['Isolation score', 's=2^{-h(x)/c(n)}']],
   },
 ];
 
@@ -211,7 +343,7 @@ export const moduleById = (id) => MODULES.find((x) => x.id === id);
 export const lessonById = (id) => LESSONS.find((x) => x.id === id);
 export const lessonsOf = (moduleId) => LESSONS.filter((l) => l.module === moduleId);
 /** Phases whose modules are finished, so nothing in them is still to come. */
-export const DONE_PHASES = [1, 2];
+export const DONE_PHASES = [1, 2, 3];
 export const isComplete = (mod) => DONE_PHASES.includes(mod.phase);
 export const isLive = (mod) => lessonsOf(mod.id).length > 0;
 export const totalHours = () => MODULES.reduce((sum, x) => sum + x.hours, 0);

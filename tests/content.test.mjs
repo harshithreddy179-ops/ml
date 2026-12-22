@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { parse, walk, inline } from '../js/markdown.js';
+import { parse, walk, inline, statements } from '../js/markdown.js';
 import { LESSONS, MODULES, LEVELS, lessonById, moduleById, plan, totalHours } from '../js/data/curriculum.js';
 import { GLOSSARY, termById } from '../js/data/glossary.js';
 import { ALGORITHMS } from '../js/data/algorithms.js';
@@ -123,4 +123,10 @@ test('search: finds the right thing first, and every result leads somewhere', ()
   const first = (q) => query(index, q)[0]?.title;
   assert.match(first('gradient'), /gradient/i); assert.equal(first('learning rate'), 'Learning rate'); assert.match(first('linear reg'), /Linear regression/); assert.match(first('bayes'), /Bayes/);
   assert.deepEqual(query(index, 'zzzz'), []); assert.deepEqual(query(index, '   '), []);
+});
+
+test('displayed formulas split only at outermost gaps', () => {
+  assert.deepEqual(statements('a=1,\\qquad b=\\{2\\}'), ['a=1', 'b=\\{2\\}']);
+  assert.deepEqual(statements('\\text{x\\qquad y}'), ['\\text{x\\qquad y}']);
+  for (const l of LESSONS) walk(parse(read(l.file)), (n) => { if (n.type === 'mathblock') for (const p of statements(n.text)) typeset(p, l.id); });
 });

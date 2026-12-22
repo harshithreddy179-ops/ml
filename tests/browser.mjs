@@ -150,6 +150,7 @@ for (const part of [0, 1, 2]) check(`every button in every other laboratory work
     const n = await page.locator('.lab-stage button:not(.term)').count();
     for (let i = 0; i < n; i += 1) {
       const b = page.locator('.lab-stage button:not(.term)').nth(i);
+      if (await b.count() === 0) break; // pressing an earlier button may have removed some
       if (!(await b.isEnabled()) || !(await b.isVisible())) continue;
       const before = await page.locator('.lab-stage').innerHTML();
       await b.click(); await page.waitForTimeout(180);

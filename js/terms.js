@@ -14,7 +14,7 @@ export function closeTerm(refocus) {
   if (refocus) button.focus();
 }
 
-const PROPER = /^(NumPy|Matplotlib|Bayes|Jacobian|Hessian|Simpson|Adam|Gauss|Markov|PyTorch|Shapley|LoRA|Q-learning|[A-Z]{2,})/;
+const PROPER = /^(NumPy|Matplotlib|Bayes|Jacobian|Hessian|Simpson|Adam|Gauss|Markov|PyTorch|Shapley|LoRA|Q-learning|K-means|Gini|Gaussian|Mahalanobis|F1|t-SNE|Z-score|EM |[A-Z]{2,})/;
 /** How a term reads in the middle of a sentence. */
 const spoken = (entry) => { const t = entry.term.replace(/ \(.*\)$/, ''); return PROPER.test(t) ? t : t[0].toLowerCase() + t.slice(1); };
 export function term(id, label) {
