@@ -92,3 +92,13 @@ rows = np.vstack(parts)[rng.permutation(500)]
 shoppers = pd.DataFrame(rows, columns=["visits_per_month", "average_basket", "share_on_offer", "share_after_6pm", "days_since_last"])
 shoppers.round({"visits_per_month": 1, "average_basket": 0, "share_on_offer": 2, "share_after_6pm": 2, "days_since_last": 0}).to_csv(OUT / "shoppers.csv", index=False)
 print({p.name: p.stat().st_size for p in OUT.glob("*.csv")})
+
+# Film reviews: single sentences labelled by the stars of the review they came from (Pang and Lee 2005, CC BY 4.0).
+rng = np.random.default_rng(1)
+rows = []
+with zipfile.ZipFile(SRC / "sentence_polarity.zip") as z:
+    for kind in ["pos", "neg"]:
+        lines = [" ".join(q.split()) for q in z.read(f"sentence_polarity/rt-polarity.{kind}").decode("utf-8").splitlines()]
+        lines = [q for q in dict.fromkeys(lines) if 40 <= len(q) <= 220]
+        rows += [(int(kind == "pos"), lines[i]) for i in rng.choice(len(lines), 2000, replace=False)]
+pd.DataFrame([rows[i] for i in rng.permutation(len(rows))], columns=["positive", "text"]).to_csv(OUT / "reviews.csv", index=False)

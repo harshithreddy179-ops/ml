@@ -135,6 +135,18 @@ export function axes({ x, y, w, hgt, pad, xTicks, yTicks, xLabel, yLabel, fx = n
     yLabel && s('text', { class: 'axis-name', x: pad.l, y: pad.t - 9 }, yLabel));
 }
 
+/** Finds a free spot for the name of each point { x, y, text, size, gap }: right, left, above or below. Returns text attributes. */
+export function beside(points, w, hgt) {
+  const taken = points.map((p) => [p.x - p.gap, p.y - p.gap, p.x + p.gap, p.y + p.gap]);
+  const shared = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  return points.map((p, i) => {
+    const wide = p.text.length * p.size * 0.56, far = p.gap + 4, mid = p.y + p.size * 0.35;
+    const spots = [[p.x + far, mid, 'start', p.x + far], [p.x - far, mid, 'end', p.x - far - wide], [p.x, p.y - far, 'middle', p.x - wide / 2], [p.x, p.y + far + p.size * 0.75, 'middle', p.x - wide / 2]]
+      .map(([x, y, anchor, left]) => { const box = [left, y - p.size * 0.8, left + wide, y + p.size * 0.2]; return { x, y, 'text-anchor': anchor, box, cost: taken.reduce((t, b, k) => t + (k === i ? 0 : shared(box, b)), 0) + 40 * (Math.max(0, -box[0]) + Math.max(0, box[2] - w) + Math.max(0, -box[1]) + Math.max(0, box[3] - hgt)) }; });
+    const { box, cost, ...at } = spots.reduce((a, b) => (b.cost < a.cost - 1 ? b : a)); taken.push(box); return at;
+  });
+}
+
 export const css = (node, name) => getComputedStyle(node).getPropertyValue(name).trim();
 /** A hex colour token with transparency, for canvas work. */
 export function fade(hex, alpha) {

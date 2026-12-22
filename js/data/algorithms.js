@@ -77,10 +77,33 @@ export const ALGORITHMS = [
     tex: '\\min_Y\\ \\sum_{i\\neq j}p_{ij}\\ln\\frac{p_{ij}}{q_{ij}}', idea: 'A seating plan that keeps friends together, and promises nothing about the distance between tables.',
     good: ['Shows structure that a flat shadow hides', 'Works from distances alone'], bad: ['Sizes and distances on the map mislead', 'Changes with the seed and the perplexity', 'Cannot place new points'],
     use: 'Looking at data. Never as proof that groups exist.', lab: 'embed', lesson: 'tsne-and-umap', source: 'js/algorithms/components.js' },
+  { id: 'exponential-smoothing', title: 'Exponential smoothing', task: 'Forecast', short: 'Keep a level, a slope and a season, and correct all three a little with every new value.',
+    tex: '\\ell_t=\\alpha\\,(y_t-s_{t-m})+(1-\\alpha)(\\ell_{t-1}+b_{t-1})', idea: 'Your idea of a normal day changes a little every day. Yesterday counts most, last year hardly at all.',
+    good: ['Fits in a second, even on short series', 'Easy to explain: level, slope, season', 'Hard to beat on ordinary business data'], bad: ['Knows nothing but the past of the series', 'One season length at a time', 'A single odd value can shift the level'],
+    use: 'Sales, visitors, demand: whenever you have one series with a season. Use it as the rule that a larger model has to beat.', lab: 'backtest', lesson: 'backtesting', source: 'js/algorithms/series.js' },
+  { id: 'arima', title: 'ARIMA', task: 'Forecast', short: 'Explain each value by echoes of earlier values and earlier surprises, after taking differences.',
+    tex: '\\Delta^d y_t=c+\\sum_{i=1}^{p}\\phi_i\\,\\Delta^d y_{t-i}+\\varepsilon_t+\\sum_{j=1}^{q}\\theta_j\\,\\varepsilon_{t-j}', idea: 'A shout in the mountains comes back more quietly each time. Measure the echo, and you can say what comes next.',
+    good: ['A forecast with an honest band of doubt', 'Every number has a meaning', 'Works with a hundred values'], bad: ['Straight-line echoes only', 'Needs a series that stands still after differencing', 'Far ahead it knows only the usual level'],
+    use: 'One series, a few hundred values, a short look ahead.', lab: 'echo', lesson: 'arima', source: 'js/algorithms/series.js' },
+  { id: 'collaborative-filtering', title: 'Collaborative filtering', task: 'Recommend', short: 'Find people who agreed with you, or things that the same people liked, and ask them.',
+    tex: '\\hat r_{ui}=\\bar r_u+\\frac{\\sum_v s_{uv}(r_{vi}-\\bar r_v)}{\\sum_v|s_{uv}|}', idea: 'You do not ask everybody for a restaurant tip. You ask the friend whose taste you share.',
+    good: ['Needs no description of the things', 'Every suggestion can be explained: people who liked this also liked that', 'Learns something new with each rating'], bad: ['Silent about new people and new things', 'Few common ratings make similarities unreliable', 'Favours what is already popular'],
+    use: 'A first recommender, and small or medium shops with many customers per article.', lab: 'alike', lesson: 'collaborative-filtering', source: 'js/algorithms/ranking.js' },
+  { id: 'matrix-factorization', title: 'Matrix factorization', task: 'Recommend', short: 'Give every person and every thing a few hidden numbers, so that their product explains the ratings.',
+    tex: '\\min\\sum_{(u,i)}\\big(r_{ui}-\\mu-b_u-b_i-p_u^\\top q_i\\big)^2+\\lambda\\big(\\lVert p_u\\rVert^2+\\lVert q_i\\rVert^2\\big)', idea: 'Two dials on every person, two on every film. Turn them a little whenever a pair fits badly.',
+    good: ['Works where two people have nothing in common', 'Small: two thin tables instead of one huge one', 'The hidden numbers can be drawn as a map'], bad: ['Newcomers start in the middle and know nobody', 'The scales have no names', 'Too many tastes learn the noise'],
+    use: 'Ratings or clicks from many people. Its embeddings are the first stage of most large systems.', lab: 'tastes', lesson: 'matrix-factorization', source: 'js/algorithms/factors.js' },
+  { id: 'bayesian-optimization', title: 'Bayesian optimization', task: 'Train a model', short: 'Search for good settings by guessing the landscape and going where success is most likely or doubt is largest.',
+    tex: '\\text{EI}(x)=(\\mu-s^*)\\,\\Phi(u)+\\sigma\\,\\varphi(u)', idea: 'Drilling for water: near a wet hole there is probably more, and that far corner nobody has tried.',
+    good: ['Few tries needed', 'Uses every result, good or bad', 'Works for anything you can measure, also outside computing'], bad: ['Little gain when tries are cheap', 'Loses its edge beyond about twenty settings', 'Tries that run at the same time cannot learn from each other'],
+    use: 'When a single training run takes minutes or hours. Otherwise use random search.', lab: 'tuning', lesson: 'bayesian-optimization', source: 'js/algorithms/search.js' },
+  { id: 'shapley-values', title: 'Shapley values', task: 'Explain a model', short: 'Share out one prediction fairly among the columns by averaging over every order in which they could join.',
+    tex: '\\phi_j=\\frac{1}{d!}\\sum_{\\pi}\\big[v(S_\\pi\\cup\\{j\\})-v(S_\\pi)\\big]', idea: 'Let the singers of a choir walk on stage in every possible order, and note how much the applause grows for each.',
+    good: ['The shares add up to the prediction exactly', 'The only method that keeps all promises of fairness at once', 'Explains single cases, not only averages'], bad: ['Exact values cost time that doubles with every column', 'Related columns split the credit in confusing ways', 'Explains the model, not the world'],
+    use: 'To answer “why this result for this person?”, and to find out what a model has really learned.', lab: 'credit', lesson: 'shap', source: 'js/algorithms/shapley.js' },
 ];
 /** What a learner may want to do, as the filter offers it: [text to look for in `task`, label]. */
-export const TASKS = [['a number', 'Predict a number'], ['a category', 'Predict a category'], ['groups', 'Find groups'], ['dimensions', 'Reduce dimensions'], ['Train', 'Train a model']];
+export const TASKS = [['a number', 'Predict a number'], ['a category', 'Predict a category'], ['groups', 'Find groups'], ['dimensions', 'Reduce dimensions'], ['Forecast', 'Forecast'], ['Recommend', 'Recommend'], ['Train', 'Train a model'], ['Explain', 'Explain a model']];
 export const PLANNED = [
-  [4, ['Matrix factorization', 'ARIMA', 'Bayesian optimization']],
   [5, ['Neural networks', 'Convolution', 'LSTM', 'Self-attention']],
 ];

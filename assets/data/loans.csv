@@ -1,0 +1,3001 @@
+income,years_in_job,amount,months,purpose,missed_payments,other_debt,region,defaulted
+29400,3.8,490000,36,vehicle,1,0.31,north,0
+54300,1.4,637000,48,vehicle,0,0.38,north,0
+34900,6.4,105000,60,vehicle,1,0.13,north,0
+82300,4.8,305000,36,business,1,0.39,north,0
+27000,0.4,178000,36,home repair,1,0.18,north,0
+38700,1.5,168000,48,medical,2,0.16,south,0
+65700,4.6,156000,24,home repair,0,0.45,north,0
+25400,4.4,95000,24,home repair,1,0.11,north,0
+38800,4.4,116000,36,education,2,0.18,south,0
+39400,22.2,162000,24,vehicle,2,0.15,south,0
+32900,7.4,265000,48,education,1,0.11,north,0
+42900,5.4,86000,48,medical,1,0.08,north,0
+57900,3.5,485000,36,home repair,1,0.42,south,0
+52900,8.7,160000,36,business,0,0.09,north,0
+39100,0.1,327000,36,business,0,0.44,north,1
+33400,7.8,111000,60,business,0,0.21,south,0
+45100,0.6,97000,12,medical,0,0.1,south,0
+84200,13.1,398000,48,vehicle,0,0.38,north,0
+52800,8.7,284000,36,education,1,0.18,south,0
+65800,13.9,61000,48,home repair,1,0.07,north,0
+74900,1.4,271000,24,home repair,0,0.13,south,0
+23300,9.9,74000,24,education,2,0.14,north,0
+24500,3.4,263000,60,education,0,0.2,north,0
+16700,,322000,48,home repair,0,0.29,north,0
+68800,1.9,200000,24,home repair,3,0.25,north,0
+16600,9.8,164000,60,business,1,0.13,north,0
+46100,9.0,179000,36,education,3,0.39,north,1
+51600,5.7,192000,24,business,0,0.26,south,0
+19400,22.2,120000,12,education,0,0.1,south,0
+34800,4.1,259000,60,vehicle,0,0.44,north,0
+41700,9.8,138000,36,home repair,0,0.16,north,1
+65400,1.8,69000,12,home repair,0,0.61,north,0
+23500,2.2,240000,48,medical,1,0.06,north,1
+42200,3.7,593000,60,home repair,0,0.08,south,0
+64300,10.3,382000,48,business,1,0.3,north,0
+50000,10.0,180000,60,education,3,0.32,north,0
+39200,7.2,127000,24,education,0,0.3,south,0
+82500,,146000,24,business,3,0.1,north,0
+40300,10.8,453000,48,home repair,0,0.28,south,0
+46300,3.8,318000,36,vehicle,0,0.13,north,0
+40200,3.9,118000,60,education,1,0.09,north,0
+62900,12.8,231000,48,vehicle,0,0.11,north,0
+41000,3.8,502000,36,vehicle,1,0.19,north,0
+62900,2.4,211000,48,business,0,0.44,north,0
+38100,8.9,217000,36,home repair,1,0.24,south,0
+60700,5.6,143000,36,vehicle,1,0.09,south,0
+32700,2.6,72000,36,business,0,0.09,north,1
+48400,3.7,345000,24,medical,0,0.09,north,0
+54700,2.8,299000,24,home repair,2,0.07,north,0
+43900,1.6,315000,48,home repair,1,0.01,south,0
+78000,3.7,439000,36,business,0,0.14,north,0
+43500,10.4,193000,36,home repair,0,0.09,south,0
+70400,4.7,158000,36,home repair,1,0.2,north,0
+113400,,265000,36,medical,1,0.09,north,0
+53300,9.7,96000,24,home repair,0,0.06,south,0
+29000,9.9,61000,12,education,1,0.14,north,0
+24500,5.6,162000,36,business,1,0.07,north,0
+63200,14.9,137000,24,education,0,0.45,north,0
+39400,4.6,118000,60,education,0,0.36,north,0
+53300,1.4,214000,24,home repair,0,0.09,north,0
+43200,10.5,314000,36,medical,0,0.12,north,0
+65700,9.6,136000,12,education,0,0.38,south,0
+80300,6.7,59000,24,vehicle,0,0.13,north,0
+28100,,71000,12,vehicle,2,0.08,north,0
+41200,3.4,115000,60,education,0,0.07,south,0
+40800,0.9,176000,24,medical,0,0.07,north,0
+25900,4.8,199000,60,business,0,0.12,north,0
+62500,1.7,272000,60,vehicle,1,0.26,north,0
+34100,11.9,700000,36,business,2,0.09,south,0
+57000,3.4,110000,36,business,0,0.04,north,0
+111100,1.7,377000,36,medical,0,0.03,south,0
+85000,0.8,181000,12,education,1,0.21,north,0
+76800,10.2,224000,24,education,0,0.22,north,0
+38800,4.0,166000,12,business,0,0.12,north,0
+27400,7.9,392000,60,business,0,0.11,north,0
+63800,12.5,341000,12,vehicle,0,0.14,south,0
+40700,1.5,507000,60,business,0,0.28,north,1
+37100,1.3,733000,12,vehicle,2,0.11,south,1
+39400,3.1,92000,36,home repair,1,0.28,north,0
+48800,4.4,195000,60,vehicle,4,0.06,north,0
+138100,7.9,360000,36,home repair,0,0.13,north,0
+31500,4.7,387000,48,education,0,0.31,south,0
+32000,7.6,293000,24,home repair,0,0.05,south,0
+51100,1.2,138000,12,vehicle,1,0.22,north,0
+53000,1.8,736000,36,home repair,0,0.23,north,0
+27100,3.6,122000,36,business,0,0.42,north,0
+16300,3.0,379000,36,vehicle,0,0.53,south,1
+35800,,164000,24,education,2,0.25,north,0
+42300,8.8,179000,48,education,2,0.15,north,0
+32600,6.6,364000,36,business,1,0.21,north,0
+29600,0.5,128000,24,medical,0,0.43,north,0
+23700,5.6,344000,36,vehicle,0,0.21,south,0
+30200,2.8,225000,36,business,0,0.33,south,0
+43900,2.6,113000,24,home repair,0,0.24,north,0
+17300,4.4,203000,12,medical,0,0.14,south,1
+28100,12.4,245000,12,education,0,0.19,south,0
+42300,3.2,319000,36,home repair,2,0.05,south,0
+34000,21.6,413000,24,home repair,1,0.27,south,0
+25000,10.8,91000,48,business,2,0.07,north,0
+30600,3.5,130000,48,education,0,0.28,south,0
+45700,3.2,133000,48,medical,0,0.11,north,0
+65200,3.2,88000,36,medical,0,0.3,north,0
+17300,13.8,685000,36,education,1,0.1,south,0
+48800,13.1,157000,24,business,0,0.24,south,0
+29100,8.5,173000,36,business,0,0.52,south,0
+50500,4.1,161000,12,home repair,0,0.13,north,0
+62600,13.3,121000,48,business,1,0.14,north,0
+31100,3.4,360000,24,business,1,0.02,north,0
+24900,4.6,226000,24,vehicle,0,0.07,south,0
+43700,3.0,137000,36,medical,0,0.22,north,0
+63700,4.6,170000,60,home repair,1,0.11,north,0
+36000,5.8,263000,24,medical,0,0.03,north,0
+24300,12.2,248000,48,vehicle,0,0.1,north,0
+26200,0.8,347000,36,education,2,0.01,south,0
+42500,7.8,445000,60,education,1,0.26,south,0
+77300,8.3,152000,24,business,1,0.08,north,0
+36500,6.9,113000,24,business,0,0.05,north,0
+39600,9.6,154000,12,home repair,0,0.13,north,0
+42300,2.4,222000,24,business,0,0.05,north,0
+43100,3.7,141000,48,home repair,1,0.22,north,1
+29900,3.3,247000,48,medical,1,0.1,north,0
+37500,1.7,97000,36,medical,1,0.1,north,0
+50400,3.1,199000,36,medical,0,0.22,north,0
+37300,2.7,249000,24,medical,0,0.02,south,0
+46200,0.0,122000,36,business,0,0.11,north,0
+22700,14.4,322000,60,vehicle,0,0.09,south,0
+35700,5.0,550000,48,home repair,0,0.23,north,0
+33200,21.6,32000,36,home repair,0,0.12,north,0
+73200,4.4,126000,24,vehicle,0,0.17,north,0
+87700,8.0,181000,48,business,0,0.27,north,0
+41500,0.9,322000,60,education,2,0.25,south,0
+93400,7.7,110000,48,education,0,0.1,north,0
+40100,8.9,223000,48,vehicle,0,0.21,north,0
+40200,2.0,478000,36,vehicle,1,0.42,north,0
+19900,8.8,242000,36,education,0,0.07,south,0
+39500,4.0,145000,48,vehicle,0,0.39,south,0
+29100,5.5,142000,36,home repair,3,0.17,south,0
+47700,9.1,234000,36,vehicle,0,0.27,north,0
+44400,5.2,265000,36,vehicle,0,0.1,south,0
+32000,21.4,254000,24,home repair,0,0.15,south,0
+27700,7.1,203000,24,medical,0,0.05,north,0
+44900,5.4,55000,24,vehicle,0,0.06,north,0
+44400,5.8,122000,24,vehicle,1,0.11,north,0
+36200,2.4,166000,36,education,0,0.05,south,0
+48300,5.3,222000,36,home repair,1,0.15,south,0
+32500,6.6,278000,36,vehicle,0,0.22,south,0
+31700,1.9,137000,24,home repair,0,0.11,south,1
+99600,5.3,307000,12,medical,0,0.07,north,0
+57800,17.5,516000,36,business,0,0.21,south,0
+44100,3.8,272000,36,vehicle,3,0.27,north,1
+30300,16.0,322000,48,home repair,2,0.06,north,0
+37700,4.3,155000,48,vehicle,0,0.1,north,0
+54600,5.1,110000,24,vehicle,0,0.06,north,0
+67100,11.2,268000,36,vehicle,1,0.12,north,0
+134800,3.2,252000,60,education,0,0.1,north,0
+41300,7.4,378000,24,education,0,0.03,north,0
+49400,9.7,163000,48,business,1,0.1,north,0
+30700,7.3,107000,36,medical,4,0.11,south,0
+47900,9.2,108000,48,home repair,0,0.25,north,0
+30400,6.2,228000,48,vehicle,0,0.33,south,0
+28800,,60000,60,medical,0,0.32,north,0
+56900,0.6,432000,60,medical,0,0.2,south,0
+49100,,151000,48,medical,4,0.09,north,1
+82300,7.3,194000,36,home repair,1,0.1,north,0
+28900,0.7,164000,60,vehicle,0,0.24,south,0
+52200,5.2,500000,24,vehicle,0,0.23,north,0
+62300,,87000,24,home repair,1,0.12,north,0
+15700,2.5,299000,48,home repair,0,0.08,south,0
+25900,2.1,250000,24,vehicle,1,0.14,north,1
+65100,3.5,396000,24,medical,0,0.31,north,0
+48700,9.5,326000,60,medical,0,0.04,north,0
+20600,3.0,103000,24,business,1,0.21,north,0
+33600,2.3,73000,36,home repair,1,0.03,north,0
+22800,2.5,52000,60,business,2,0.39,south,0
+29300,2.6,159000,48,home repair,0,0.13,south,0
+72300,0.9,256000,60,vehicle,1,0.33,south,0
+28200,10.7,210000,36,vehicle,0,0.11,south,0
+89700,13.8,150000,48,vehicle,1,0.05,south,0
+41800,1.1,259000,48,home repair,4,0.07,north,1
+26300,3.7,80000,24,business,0,0.21,south,0
+94000,3.4,409000,60,home repair,1,0.25,north,1
+55600,9.0,467000,24,education,0,0.17,south,0
+86600,4.5,400000,48,vehicle,0,0.09,north,0
+111400,6.6,297000,36,medical,2,0.15,north,0
+58700,10.6,553000,36,education,3,0.11,south,0
+63100,2.3,80000,12,home repair,1,0.05,south,0
+17100,2.3,101000,36,home repair,0,0.26,south,0
+32600,,194000,48,home repair,0,0.12,north,0
+44700,5.2,192000,48,home repair,0,0.15,south,0
+51700,3.5,156000,48,business,2,0.11,north,0
+65100,9.3,262000,48,medical,3,0.04,north,0
+38200,5.7,158000,24,education,0,0.15,north,0
+77600,1.9,517000,48,medical,0,0.2,north,0
+90500,3.2,200000,48,home repair,2,0.04,south,0
+47900,3.7,45000,60,vehicle,0,0.16,south,0
+53600,13.8,148000,24,vehicle,1,0.05,south,0
+59500,1.3,124000,36,home repair,0,0.32,north,0
+55900,16.0,78000,36,home repair,1,0.12,south,0
+52300,4.5,342000,60,medical,2,0.11,north,0
+29600,5.8,104000,48,business,0,0.04,south,0
+52000,2.0,61000,12,education,0,0.08,north,0
+50000,7.0,148000,24,medical,1,0.37,north,0
+24100,9.9,581000,60,business,0,0.04,north,0
+52900,11.7,196000,24,vehicle,1,0.08,north,0
+48200,9.2,608000,36,home repair,0,0.1,north,0
+40700,15.3,288000,36,education,1,0.16,south,0
+37300,8.0,593000,60,medical,0,0.3,north,0
+59000,5.5,292000,48,home repair,1,0.35,north,0
+62900,3.4,279000,24,education,1,0.54,north,1
+34800,2.1,31000,36,vehicle,0,0.12,north,0
+55000,7.8,82000,60,vehicle,0,0.27,north,0
+67400,,81000,24,business,2,0.24,north,1
+66300,0.2,157000,24,vehicle,0,0.04,north,0
+24600,9.2,340000,36,medical,0,0.11,south,1
+30100,,296000,60,home repair,1,0.41,north,0
+48000,2.5,272000,24,home repair,1,0.25,north,0
+29800,,58000,48,medical,0,0.11,north,0
+144000,,100000,24,medical,0,0.03,north,0
+25700,7.4,166000,24,business,3,0.12,south,0
+33100,5.4,254000,60,education,3,0.06,north,0
+48900,,204000,48,business,0,0.06,south,0
+38200,2.7,107000,48,home repair,0,0.17,north,0
+16500,1.3,75000,36,vehicle,0,0.21,north,0
+43900,7.5,338000,36,business,0,0.1,north,0
+30100,8.6,100000,36,business,0,0.11,north,0
+28800,2.4,167000,36,home repair,0,0.32,south,0
+22700,24.8,186000,60,education,1,0.11,north,0
+31100,4.1,246000,24,education,1,0.03,north,0
+43100,1.1,117000,48,business,1,0.17,north,0
+34800,,89000,24,business,2,0.05,south,0
+21900,3.7,164000,48,vehicle,0,0.33,south,0
+33500,2.2,108000,36,medical,1,0.31,north,0
+31500,3.4,203000,24,education,1,0.38,north,0
+38100,10.4,73000,24,medical,0,0.19,south,0
+33400,1.9,145000,24,business,0,0.12,south,0
+26300,2.8,85000,48,home repair,0,0.28,north,0
+60900,5.1,699000,36,home repair,0,0.17,north,0
+33500,3.7,61000,36,business,0,0.51,north,0
+54300,4.5,135000,48,business,0,0.1,north,1
+30400,6.5,152000,24,medical,1,0.07,north,0
+52000,12.4,131000,36,medical,0,0.24,north,0
+43200,6.9,85000,24,education,0,0.07,north,0
+46600,6.6,103000,12,home repair,1,0.04,north,0
+44300,7.8,166000,12,home repair,0,0.04,south,0
+55200,8.5,465000,48,education,2,0.23,north,0
+48900,4.0,420000,60,medical,1,0.09,north,0
+48900,9.8,579000,48,medical,2,0.25,north,0
+25800,6.0,141000,36,medical,1,0.14,north,0
+34300,0.5,220000,60,vehicle,0,0.32,south,0
+13400,4.1,444000,36,vehicle,4,0.13,south,0
+16800,11.3,281000,24,education,1,0.22,north,0
+30800,,232000,24,home repair,1,0.39,south,0
+32000,9.9,216000,36,vehicle,1,0.27,south,1
+88200,2.5,343000,36,vehicle,0,0.09,north,1
+47600,2.1,146000,36,home repair,1,0.29,south,0
+74400,9.9,246000,24,home repair,1,0.5,north,0
+39600,19.4,124000,60,business,1,0.12,north,0
+55400,10.0,323000,48,medical,1,0.06,north,0
+76300,7.9,287000,12,vehicle,1,0.19,north,0
+44900,1.1,200000,36,home repair,2,0.25,south,0
+41600,2.4,89000,60,business,0,0.13,south,0
+37200,,187000,12,education,0,0.38,south,0
+30400,,543000,60,business,1,0.3,north,0
+30800,1.4,143000,12,vehicle,0,0.12,north,0
+18900,,244000,36,business,1,0.09,south,0
+42800,8.0,68000,24,vehicle,0,0.09,south,0
+31700,4.3,103000,24,home repair,0,0.26,south,0
+34000,3.5,193000,48,vehicle,0,0.04,north,0
+41900,5.0,342000,48,business,0,0.25,south,0
+35600,5.1,326000,24,vehicle,0,0.25,north,0
+73100,3.9,136000,60,home repair,0,0.05,north,0
+107400,4.3,627000,24,education,1,0.8,north,0
+43800,4.4,36000,36,vehicle,0,0.09,south,0
+33900,14.6,78000,24,education,1,0.41,north,0
+18500,4.2,378000,48,vehicle,2,0.02,south,0
+112700,3.3,431000,24,home repair,0,0.57,north,0
+56300,1.9,567000,48,home repair,0,0.1,north,0
+21300,11.4,114000,36,medical,2,0.35,south,0
+74300,1.9,82000,24,vehicle,0,0.15,north,0
+22000,2.6,78000,36,home repair,0,0.16,north,0
+37900,8.0,107000,60,business,0,0.15,north,0
+32300,7.9,253000,60,business,0,0.06,south,0
+39300,13.5,152000,24,home repair,0,0.23,north,0
+27800,16.0,152000,48,home repair,0,0.06,north,0
+134000,13.4,284000,60,home repair,0,0.07,north,0
+38700,6.6,169000,48,education,1,0.33,north,0
+54800,14.3,215000,36,home repair,0,0.3,north,0
+46900,2.6,480000,36,education,0,0.22,north,0
+22700,8.1,125000,36,vehicle,0,0.19,north,0
+36200,6.1,205000,12,vehicle,0,0.08,north,0
+50700,9.5,120000,36,medical,0,0.63,north,0
+70000,0.9,304000,36,vehicle,1,0.1,north,0
+30900,7.1,94000,24,home repair,1,0.1,south,0
+42400,0.7,108000,60,business,1,0.11,south,0
+31000,3.3,290000,36,education,0,0.3,south,0
+46800,0.3,55000,36,vehicle,0,0.38,south,1
+15400,8.3,596000,24,vehicle,0,0.02,north,1
+60500,8.8,284000,12,vehicle,1,0.38,north,0
+35100,2.1,173000,24,education,1,0.22,north,0
+35800,10.4,155000,24,vehicle,0,0.26,north,0
+13000,6.3,265000,24,medical,0,0.06,north,0
+22400,1.5,248000,60,home repair,0,0.22,south,0
+60900,6.4,105000,36,education,1,0.27,north,1
+130000,,211000,36,education,1,0.07,north,0
+33900,7.6,114000,48,vehicle,0,0.14,north,0
+26900,11.8,141000,24,education,0,0.05,south,0
+57700,6.3,191000,36,education,0,0.19,north,0
+52700,10.5,203000,48,medical,0,0.06,north,0
+27800,3.3,161000,60,vehicle,0,0.13,south,0
+43000,16.9,183000,48,vehicle,0,0.11,north,0
+39100,3.5,151000,36,education,0,0.26,north,0
+61200,21.4,160000,12,business,0,0.14,north,0
+66200,2.9,508000,24,medical,1,0.08,north,0
+79400,3.7,469000,48,medical,0,0.21,south,1
+70000,0.9,112000,48,vehicle,0,0.11,north,0
+48800,2.9,51000,12,home repair,0,0.12,south,0
+49900,3.0,322000,12,vehicle,0,0.19,north,0
+70700,2.5,614000,24,business,0,0.05,north,0
+29900,11.6,171000,60,medical,1,0.09,north,0
+122000,14.2,249000,60,medical,1,0.35,north,0
+52800,19.0,200000,12,education,1,0.27,north,0
+87500,9.4,243000,36,education,0,0.21,north,0
+32600,3.4,145000,48,education,0,0.29,north,0
+73800,11.5,196000,36,vehicle,0,0.09,north,0
+55700,8.4,171000,48,vehicle,0,0.15,north,0
+33400,1.4,167000,60,vehicle,0,0.21,south,1
+34500,12.7,220000,24,education,1,0.19,north,0
+31400,14.8,85000,60,home repair,0,0.07,north,0
+104200,3.8,393000,36,medical,0,0.4,north,0
+80500,4.1,211000,24,vehicle,0,0.16,north,0
+49100,4.2,225000,24,education,0,0.28,north,0
+50900,1.9,129000,60,medical,0,0.07,north,1
+33700,9.7,57000,60,business,2,0.3,north,0
+20500,3.0,185000,60,vehicle,0,0.26,north,0
+20900,8.0,149000,12,home repair,1,0.18,north,1
+27600,18.1,45000,48,home repair,0,0.29,south,0
+33900,6.7,404000,48,home repair,0,0.14,south,0
+21500,3.2,502000,24,home repair,1,0.4,south,1
+66600,10.6,165000,48,vehicle,0,0.06,north,0
+45800,2.3,265000,60,education,0,0.09,south,0
+50100,10.6,493000,12,education,1,0.34,north,0
+21200,17.0,290000,12,home repair,1,0.03,north,1
+33000,0.3,34000,24,education,1,0.25,south,0
+35800,16.6,421000,36,medical,0,0.71,south,1
+20600,9.0,63000,48,vehicle,0,0.13,south,0
+13600,5.2,147000,48,education,0,0.27,south,0
+85800,0.7,516000,12,medical,2,0.03,south,0
+61600,3.1,118000,24,education,2,0.23,north,0
+39200,8.7,77000,48,business,0,0.8,north,0
+95500,2.3,181000,36,medical,1,0.15,north,0
+76800,7.9,162000,36,home repair,0,0.16,north,0
+44400,8.8,52000,12,business,1,0.07,south,0
+51600,3.8,475000,48,education,0,0.1,north,0
+66200,8.9,188000,36,medical,0,0.12,north,0
+70100,0.5,174000,24,home repair,0,0.03,south,0
+48100,6.3,199000,12,education,0,0.16,north,0
+32700,7.3,204000,36,medical,0,0.44,south,0
+60600,3.4,435000,60,medical,0,0.22,north,0
+13100,1.1,168000,24,medical,0,0.11,north,0
+37800,4.2,130000,48,business,2,0.11,south,0
+30200,9.1,254000,36,vehicle,3,0.39,south,0
+46300,0.7,227000,24,business,0,0.01,north,0
+42900,4.6,289000,48,home repair,0,0.26,north,0
+42300,7.1,112000,36,business,1,0.2,south,0
+48900,1.7,255000,36,education,0,0.3,north,0
+48100,0.6,272000,12,vehicle,1,0.17,north,0
+43900,1.8,102000,24,home repair,0,0.53,north,0
+57200,2.3,264000,36,home repair,0,0.15,north,0
+28900,11.9,188000,36,education,1,0.06,south,0
+72500,3.3,457000,36,business,1,0.12,north,0
+17000,9.5,534000,24,business,1,0.17,south,1
+51100,10.0,234000,24,vehicle,0,0.07,north,0
+57100,2.1,96000,36,home repair,0,0.23,north,0
+26300,0.8,187000,60,education,0,0.29,north,0
+38400,4.5,111000,12,education,1,0.05,north,0
+84600,,116000,48,home repair,0,0.09,north,0
+43900,4.3,412000,24,business,1,0.1,north,0
+31300,4.0,269000,24,education,0,0.44,north,0
+12200,7.0,158000,36,home repair,0,0.04,north,0
+54300,3.9,100000,24,education,5,0.26,north,1
+38000,5.7,216000,36,education,0,0.25,south,1
+61400,8.1,433000,60,vehicle,1,0.29,north,0
+117300,8.0,273000,12,home repair,0,0.11,north,0
+36200,2.3,219000,36,home repair,1,0.14,south,0
+38600,10.7,222000,12,business,1,0.09,south,0
+34200,11.2,439000,36,education,0,0.14,north,0
+45400,5.6,325000,24,vehicle,0,0.03,north,0
+35800,7.4,215000,36,vehicle,1,0.07,south,0
+51000,1.8,54000,60,medical,1,0.15,south,0
+59800,9.2,297000,48,home repair,0,0.26,north,0
+33100,4.5,218000,36,education,0,0.02,north,0
+37600,5.1,190000,36,vehicle,0,0.03,north,0
+67500,1.5,389000,60,business,0,0.16,south,0
+23600,1.7,121000,12,home repair,1,0.11,south,0
+50800,1.2,235000,48,home repair,0,0.23,south,0
+75400,2.0,211000,60,home repair,2,0.04,south,1
+62600,1.9,81000,36,vehicle,0,0.36,north,0
+52300,8.2,172000,48,vehicle,0,0.23,north,0
+67100,5.6,211000,60,education,0,0.21,south,0
+42600,1.3,380000,48,vehicle,2,0.54,south,1
+46400,5.0,272000,48,business,0,0.18,north,0
+33100,4.3,193000,48,home repair,2,0.04,south,0
+78200,2.9,310000,12,medical,0,0.08,north,1
+63800,1.4,55000,36,vehicle,0,0.18,north,0
+93400,2.6,151000,36,vehicle,0,0.07,north,0
+40100,3.1,122000,36,education,1,0.18,north,0
+31500,3.7,267000,36,home repair,0,0.19,south,0
+29800,2.1,563000,24,medical,1,0.14,south,1
+41200,4.4,304000,36,home repair,0,0.09,south,0
+34100,11.2,356000,12,business,0,0.15,north,0
+70700,6.0,324000,24,medical,0,0.12,north,0
+42300,4.0,524000,36,medical,1,0.08,south,0
+30000,4.9,99000,48,vehicle,1,0.19,north,0
+9600,16.3,263000,60,vehicle,1,0.18,south,0
+20500,3.7,117000,48,home repair,0,0.17,north,0
+89100,11.5,146000,24,medical,1,0.29,north,0
+45300,3.0,303000,36,vehicle,0,0.04,north,0
+38800,10.8,329000,48,vehicle,1,0.13,south,0
+30000,2.1,185000,24,home repair,1,0.14,south,0
+55600,2.8,383000,48,medical,0,0.09,north,0
+19600,0.8,196000,60,business,0,0.23,north,0
+14700,10.2,183000,36,medical,1,0.1,south,0
+22300,,201000,36,education,1,0.14,north,1
+37400,6.2,207000,24,home repair,0,0.14,south,0
+63900,4.7,397000,24,medical,0,0.05,north,0
+44900,10.7,376000,24,education,0,0.08,south,0
+44000,0.8,156000,36,medical,0,0.24,north,0
+26200,14.3,177000,24,vehicle,0,0.32,north,0
+66600,8.5,148000,12,medical,0,0.03,north,0
+31900,7.1,274000,24,business,0,0.08,south,0
+46100,5.1,244000,36,education,3,0.32,north,1
+45000,10.7,265000,24,home repair,1,0.13,north,0
+37700,6.7,102000,48,home repair,0,0.38,north,0
+33600,1.4,235000,36,home repair,0,0.29,north,0
+35700,8.8,138000,36,education,1,0.13,north,0
+20300,5.5,106000,48,education,1,0.24,south,0
+52000,4.8,203000,36,vehicle,0,0.06,north,0
+43000,6.7,162000,60,medical,0,0.48,north,0
+73600,2.0,266000,36,home repair,0,0.11,north,0
+20600,4.9,263000,12,business,1,0.15,north,0
+61400,7.0,195000,24,vehicle,0,0.13,south,0
+45100,8.7,272000,60,business,1,0.1,north,0
+33700,6.3,237000,36,education,0,0.07,south,0
+32400,9.5,191000,24,business,1,0.52,north,0
+25100,18.8,122000,36,vehicle,0,0.17,south,0
+23800,0.6,357000,36,home repair,0,0.06,north,0
+54300,9.2,344000,24,home repair,0,0.16,south,0
+32900,7.2,370000,36,business,0,0.59,south,0
+64300,12.7,111000,24,medical,0,0.4,north,0
+52600,0.9,111000,36,education,0,0.29,south,0
+28900,18.7,225000,24,education,0,0.18,south,0
+41800,9.8,333000,48,medical,0,0.14,north,0
+31000,3.9,203000,24,home repair,0,0.13,south,0
+73900,2.0,387000,24,education,0,0.15,north,1
+49400,1.6,109000,48,business,0,0.06,north,0
+39100,10.6,279000,60,medical,1,0.12,south,0
+64400,2.6,63000,48,home repair,0,0.13,north,0
+35000,12.0,123000,48,education,0,0.23,south,0
+116800,0.7,105000,36,vehicle,0,0.28,north,0
+23900,,286000,12,education,0,0.17,south,0
+63800,12.9,139000,24,medical,0,0.11,south,0
+68300,3.8,200000,36,home repair,0,0.01,south,0
+21700,5.5,335000,12,education,0,0.22,south,1
+68700,13.0,138000,24,vehicle,0,0.17,north,1
+52900,6.8,345000,36,education,1,0.02,north,0
+69000,5.8,113000,24,education,0,0.42,north,0
+27100,4.6,435000,24,vehicle,0,0.26,north,1
+52000,8.8,111000,36,vehicle,0,0.23,north,0
+30000,3.4,98000,36,education,1,0.13,north,0
+40200,2.5,255000,24,home repair,0,0.45,north,0
+68800,1.4,455000,24,education,0,0.1,south,0
+43900,9.3,69000,48,education,0,0.1,north,0
+13200,3.1,359000,36,home repair,2,0.29,south,1
+24800,2.4,403000,24,vehicle,0,0.28,north,1
+21700,21.2,246000,60,home repair,1,0.03,south,0
+57400,6.5,87000,60,medical,0,0.17,south,0
+34100,5.6,108000,24,education,1,0.17,north,0
+23100,1.0,265000,36,business,0,0.1,north,0
+77100,3.4,53000,12,education,0,0.16,north,0
+52200,4.6,384000,48,vehicle,1,0.14,north,0
+54400,20.7,570000,12,education,1,0.11,north,0
+32500,3.4,90000,12,business,1,0.18,north,0
+88600,4.2,99000,36,medical,0,0.01,north,0
+44100,4.6,302000,12,vehicle,0,0.15,north,0
+19200,1.2,130000,60,business,0,0.13,north,0
+27900,2.5,297000,12,business,0,0.37,north,1
+24900,2.5,151000,48,home repair,0,0.11,south,0
+43400,4.5,146000,24,education,6,0.21,north,1
+65800,11.2,184000,24,home repair,1,0.71,north,1
+33600,5.4,296000,60,vehicle,1,0.14,north,0
+27700,21.3,286000,36,business,0,0.13,south,0
+97900,,192000,36,medical,0,0.09,south,0
+37700,4.2,459000,24,education,0,0.13,south,0
+28600,1.0,501000,36,vehicle,0,0.29,south,0
+47300,1.8,321000,48,business,0,0.13,north,0
+20700,27.1,86000,48,education,0,0.16,south,0
+59300,0.6,134000,48,vehicle,1,0.14,north,0
+72100,4.3,176000,60,home repair,1,0.35,north,0
+27900,6.9,271000,24,medical,1,0.22,south,1
+57000,,441000,60,vehicle,0,0.25,south,0
+40900,6.0,138000,12,home repair,3,0.02,north,0
+53100,6.0,422000,24,business,1,0.15,north,0
+33400,5.7,97000,48,education,2,0.69,north,0
+32500,0.4,241000,60,education,0,0.64,north,1
+18500,5.0,153000,36,vehicle,0,0.38,south,0
+40100,24.0,170000,60,business,1,0.25,south,0
+41000,6.9,420000,24,vehicle,0,0.07,north,0
+32400,6.5,158000,48,vehicle,2,0.03,south,0
+21900,3.9,211000,48,vehicle,0,0.2,south,0
+27600,8.6,565000,48,vehicle,0,0.33,north,0
+27300,2.3,233000,36,vehicle,0,0.23,south,0
+57600,10.9,87000,24,home repair,4,0.1,north,0
+53400,3.0,104000,12,home repair,1,0.09,north,0
+34300,5.1,148000,12,vehicle,0,0.33,north,0
+53200,,230000,36,medical,0,0.42,north,0
+80100,6.5,236000,36,education,0,0.34,south,0
+38100,2.6,71000,36,vehicle,0,0.33,south,0
+115800,1.8,100000,12,vehicle,0,0.06,north,0
+44100,4.5,91000,48,medical,0,0.15,south,0
+66100,0.2,196000,36,vehicle,0,0.17,south,0
+28600,4.9,249000,12,vehicle,0,0.23,south,0
+61600,,175000,12,home repair,0,0.13,south,0
+27400,4.6,269000,24,home repair,0,0.04,north,0
+40500,3.3,177000,36,vehicle,0,0.2,south,0
+40100,2.9,209000,48,education,1,0.19,north,0
+14800,,479000,48,vehicle,1,0.34,south,1
+25200,2.9,319000,48,business,0,0.35,north,0
+60400,7.6,144000,48,education,0,0.14,south,0
+58100,3.4,162000,36,home repair,1,0.19,north,0
+65000,2.7,396000,48,home repair,0,0.04,south,1
+39600,1.7,195000,36,education,0,0.03,south,0
+9800,3.3,132000,36,education,0,0.38,south,0
+52200,4.5,261000,60,business,1,0.07,north,0
+28100,2.2,93000,24,home repair,0,0.09,south,0
+37100,5.8,228000,36,home repair,0,0.11,north,0
+38100,2.3,148000,48,medical,0,0.41,north,0
+33000,9.1,246000,24,home repair,0,0.24,north,1
+23600,2.5,757000,60,medical,0,0.26,south,0
+63400,1.2,233000,24,education,0,0.13,south,0
+56900,2.2,106000,36,medical,1,0.11,north,0
+34700,1.3,72000,12,medical,0,0.17,north,0
+38500,4.9,217000,36,medical,1,0.28,north,0
+72200,4.6,169000,24,vehicle,0,0.22,north,0
+55200,5.8,89000,48,medical,0,0.23,north,0
+50800,6.0,143000,24,medical,3,0.16,north,0
+26800,9.5,198000,12,business,0,0.1,north,0
+29800,3.5,101000,36,medical,1,0.21,south,0
+27900,10.6,180000,48,home repair,0,0.23,north,0
+19600,7.7,265000,12,medical,1,0.33,north,1
+69500,,129000,36,education,0,0.3,north,0
+31200,0.3,443000,48,medical,0,0.05,south,0
+38600,7.3,116000,48,vehicle,2,0.24,north,0
+30200,6.3,101000,24,vehicle,2,0.11,north,0
+50900,4.5,381000,24,home repair,0,0.08,south,0
+119200,9.2,153000,60,home repair,0,0.13,north,0
+47100,3.5,128000,60,education,0,0.12,south,0
+70600,4.0,113000,36,home repair,2,0.22,north,0
+20700,2.0,257000,48,home repair,0,0.09,south,0
+50300,10.8,133000,36,business,0,0.21,north,0
+51300,2.9,148000,24,vehicle,4,0.07,north,0
+70800,12.5,66000,24,education,0,0.15,south,0
+36300,2.4,85000,60,education,3,0.07,south,0
+23700,2.1,155000,60,medical,0,0.09,south,0
+35100,9.7,84000,36,business,1,0.24,south,0
+29700,3.2,146000,48,home repair,0,0.06,south,0
+69300,1.1,377000,36,home repair,0,0.28,south,0
+62600,21.2,210000,36,home repair,1,0.1,north,0
+54100,1.0,376000,48,vehicle,0,0.11,north,0
+39200,4.2,109000,24,vehicle,1,0.09,south,0
+67900,2.6,281000,12,business,0,0.4,north,1
+37200,4.8,150000,60,home repair,0,0.2,north,1
+30700,6.5,309000,36,business,2,0.6,north,1
+19900,3.5,100000,60,vehicle,1,0.29,north,0
+79200,5.9,210000,48,education,0,0.04,north,0
+58300,2.8,350000,24,vehicle,0,0.25,north,0
+61900,6.8,220000,24,business,1,0.34,north,0
+36800,10.5,232000,48,business,1,0.07,south,1
+76300,6.4,165000,36,vehicle,1,0.03,south,0
+23200,4.7,46000,48,medical,0,0.06,south,0
+62100,9.6,117000,48,medical,0,0.05,south,0
+24700,7.7,124000,24,business,0,0.23,south,0
+29400,7.5,342000,48,business,0,0.14,south,0
+26800,5.2,212000,60,vehicle,0,0.37,north,0
+48200,1.2,107000,60,vehicle,1,0.19,north,0
+40600,4.2,344000,48,vehicle,0,0.14,north,0
+43800,2.2,251000,36,business,0,0.23,south,0
+35600,7.8,74000,36,home repair,2,0.35,north,0
+19200,1.2,435000,36,education,1,0.24,south,0
+59700,8.5,251000,36,home repair,0,0.07,north,0
+82500,,1077000,12,home repair,0,0.22,north,1
+64400,1.8,375000,48,vehicle,1,0.32,north,0
+45100,0.3,76000,36,education,1,0.24,north,0
+55400,1.7,396000,36,business,1,0.13,north,0
+21500,5.5,226000,24,education,0,0.12,north,0
+39700,7.5,155000,24,business,0,0.32,north,0
+77800,,239000,24,business,1,0.18,north,0
+44200,9.7,292000,12,vehicle,1,0.16,south,0
+31400,3.4,159000,48,business,0,0.39,north,0
+67900,4.1,112000,60,vehicle,2,0.08,north,0
+43500,2.8,288000,60,vehicle,3,0.2,north,0
+49900,2.6,246000,48,business,2,0.05,south,0
+24500,0.4,96000,48,home repair,1,0.05,north,0
+36400,4.7,435000,36,education,5,0.54,north,1
+53400,4.7,167000,36,vehicle,0,0.1,north,0
+52900,0.8,620000,24,vehicle,0,0.04,north,0
+59200,2.9,483000,36,education,0,0.1,north,0
+45900,3.6,180000,12,business,0,0.21,north,0
+42200,4.9,322000,48,business,1,0.26,north,0
+57100,8.2,105000,48,home repair,2,0.8,north,0
+68100,1.0,220000,36,home repair,3,0.25,north,0
+18200,11.2,63000,36,vehicle,1,0.23,south,0
+39900,3.6,100000,36,vehicle,1,0.03,north,0
+42100,3.2,189000,48,vehicle,1,0.23,north,0
+49600,4.9,286000,24,home repair,1,0.12,north,0
+72800,7.2,332000,60,medical,0,0.07,north,0
+25400,5.3,396000,24,vehicle,1,0.07,north,0
+58700,5.5,366000,48,vehicle,2,0.35,north,0
+16500,2.2,148000,36,medical,0,0.55,south,0
+25600,6.4,185000,60,business,0,0.37,south,0
+36500,1.5,133000,24,home repair,0,0.12,north,0
+40900,12.6,200000,48,education,0,0.07,north,0
+35100,11.9,66000,60,business,3,0.08,north,1
+36700,8.5,119000,60,home repair,0,0.12,north,0
+39600,2.5,464000,60,education,0,0.14,north,0
+31800,10.5,217000,24,home repair,1,0.21,south,1
+20200,1.7,129000,36,business,1,0.2,north,0
+24600,5.1,297000,48,home repair,0,0.18,north,0
+29600,5.7,232000,24,home repair,0,0.29,south,0
+58500,,190000,24,home repair,1,0.02,north,0
+72400,4.1,156000,36,vehicle,0,0.29,north,0
+129300,7.7,105000,24,education,0,0.2,south,1
+48500,,192000,60,vehicle,1,0.08,north,0
+32500,3.3,210000,36,education,1,0.16,north,0
+50000,10.0,199000,48,medical,2,0.11,north,0
+62700,2.3,486000,24,vehicle,1,0.24,north,0
+38300,3.1,198000,48,vehicle,0,0.11,south,0
+22400,2.2,238000,60,vehicle,2,0.1,south,0
+44200,7.1,429000,60,home repair,1,0.14,north,0
+35300,4.6,330000,48,medical,2,0.07,south,0
+19100,12.1,57000,24,business,0,0.41,south,0
+26900,2.1,188000,48,education,0,0.07,north,0
+79100,4.9,105000,24,business,0,0.21,north,0
+17000,,123000,12,vehicle,2,0.12,north,1
+49800,2.8,353000,36,vehicle,4,0.08,north,1
+41100,,525000,36,education,1,0.19,north,1
+86000,15.9,256000,36,education,1,0.03,north,0
+47300,3.7,47000,36,education,2,0.25,south,0
+24400,13.1,146000,36,home repair,1,0.2,south,1
+63300,2.6,162000,24,vehicle,0,0.13,south,0
+35900,1.7,146000,24,business,0,0.07,north,0
+112700,3.8,524000,24,vehicle,0,0.04,north,0
+97000,5.0,263000,36,vehicle,0,0.1,north,0
+44600,,298000,24,business,0,0.23,north,0
+50900,2.1,205000,36,home repair,0,0.07,south,0
+39100,2.5,340000,36,education,1,0.16,south,0
+24100,5.3,178000,48,home repair,0,0.08,south,0
+74400,3.2,88000,36,home repair,2,0.17,north,0
+43600,6.6,195000,60,vehicle,0,0.1,south,0
+67700,6.3,128000,12,medical,1,0.2,north,0
+74700,3.7,77000,60,medical,0,0.44,north,0
+87200,4.9,59000,24,medical,3,0.34,north,0
+73700,9.3,136000,24,vehicle,0,0.32,north,0
+44600,1.5,166000,24,home repair,2,0.04,north,0
+48200,8.9,595000,12,medical,1,0.45,north,1
+55800,,133000,36,education,1,0.15,north,0
+34300,0.6,126000,24,home repair,0,0.03,south,0
+41800,0.8,185000,36,medical,0,0.06,north,0
+106700,1.6,319000,36,education,0,0.18,north,0
+57800,0.8,90000,24,education,0,0.06,north,0
+108400,0.9,166000,24,business,0,0.04,north,0
+25700,2.9,423000,36,medical,0,0.36,south,0
+35600,1.4,531000,36,medical,0,0.14,south,1
+38300,11.7,122000,24,vehicle,0,0.4,north,0
+30400,1.5,68000,36,home repair,1,0.21,south,0
+31800,4.1,178000,36,business,1,0.1,south,0
+44000,4.2,169000,24,education,0,0.11,north,0
+38300,10.0,375000,24,home repair,0,0.18,north,0
+81000,7.6,334000,48,home repair,0,0.34,south,0
+62900,1.8,200000,24,education,0,0.05,north,0
+26000,6.4,116000,36,vehicle,4,0.28,south,0
+36500,3.0,237000,24,education,0,0.08,north,0
+50600,3.5,115000,36,medical,0,0.02,south,1
+46200,7.7,109000,36,medical,2,0.17,south,0
+35500,0.5,188000,36,vehicle,0,0.23,north,0
+54800,3.9,651000,24,vehicle,1,0.13,south,1
+24600,8.7,579000,12,business,0,0.11,north,1
+37700,1.1,475000,36,business,2,0.11,north,0
+100600,6.4,72000,48,vehicle,0,0.1,north,0
+14600,11.8,284000,36,medical,0,0.04,north,0
+33100,,122000,24,home repair,1,0.06,south,0
+72400,7.1,262000,48,vehicle,0,0.18,north,0
+34000,7.6,335000,36,vehicle,0,0.05,south,0
+32900,4.6,299000,24,home repair,0,0.08,north,0
+24400,10.1,130000,24,vehicle,0,0.09,south,0
+18400,12.6,105000,36,home repair,0,0.04,north,0
+25800,19.2,301000,48,business,5,0.25,north,0
+48000,15.3,421000,12,vehicle,0,0.33,north,0
+36200,15.2,123000,12,education,1,0.07,north,0
+46300,6.5,115000,60,business,1,0.02,north,0
+43600,0.8,181000,48,medical,0,0.28,north,0
+41200,3.9,139000,36,vehicle,0,0.25,south,0
+22200,6.2,353000,36,business,0,0.14,north,0
+40600,2.5,373000,24,education,0,0.4,north,1
+40100,3.0,324000,60,business,2,0.1,north,0
+31600,0.6,135000,12,education,0,0.04,south,0
+31400,1.9,114000,12,vehicle,1,0.24,north,0
+13700,1.8,161000,48,medical,3,0.3,south,0
+48100,26.3,212000,48,home repair,0,0.54,south,0
+67000,1.2,331000,36,vehicle,0,0.05,north,0
+134000,4.7,255000,36,vehicle,1,0.25,north,0
+64500,10.0,160000,24,education,0,0.09,north,0
+75400,,281000,36,medical,1,0.12,south,0
+47300,,322000,36,education,0,0.07,south,0
+30600,2.6,184000,24,home repair,0,0.03,south,0
+58100,2.8,110000,36,business,0,0.04,north,0
+27700,10.1,266000,24,vehicle,0,0.11,north,0
+40400,3.7,359000,36,education,0,0.29,south,0
+44400,10.1,304000,60,business,1,0.08,north,0
+22700,1.6,106000,36,vehicle,1,0.23,south,0
+80300,3.9,260000,48,home repair,2,0.07,north,0
+76700,6.9,213000,24,home repair,1,0.44,north,0
+57300,1.3,174000,36,education,0,0.08,north,0
+67100,3.6,183000,48,home repair,0,0.13,north,0
+75600,2.5,144000,24,vehicle,2,0.44,south,0
+34200,,134000,12,vehicle,1,0.18,south,0
+25500,2.7,242000,48,business,0,0.19,north,0
+30500,1.9,200000,48,home repair,0,0.05,north,0
+49600,16.6,216000,24,vehicle,0,0.09,south,0
+51700,1.2,99000,48,medical,0,0.23,north,0
+24100,3.8,230000,36,education,0,0.46,north,0
+65500,1.1,526000,24,home repair,1,0.36,south,1
+51400,3.0,105000,12,medical,0,0.08,north,0
+95900,1.3,213000,24,medical,0,0.1,north,0
+60200,4.4,200000,48,vehicle,0,0.05,south,0
+30000,10.3,238000,36,vehicle,2,0.22,south,1
+48800,1.0,314000,60,vehicle,0,0.11,north,0
+33700,4.5,140000,24,home repair,0,0.34,north,0
+32200,18.1,344000,36,vehicle,1,0.41,north,0
+41000,1.7,302000,48,medical,1,0.14,north,0
+58500,8.2,169000,24,home repair,0,0.37,north,0
+86200,7.2,298000,60,business,0,0.16,north,0
+31500,3.3,425000,36,home repair,0,0.05,north,0
+64100,,484000,12,business,1,0.17,north,0
+47700,6.3,181000,24,vehicle,0,0.1,north,0
+33100,8.4,341000,36,vehicle,0,0.1,south,0
+77600,0.3,205000,24,medical,0,0.27,north,0
+40100,11.5,129000,24,home repair,1,0.15,north,1
+67700,,886000,48,medical,0,0.55,south,0
+40500,5.5,397000,48,home repair,0,0.19,north,0
+31200,2.6,338000,24,home repair,0,0.01,north,0
+66300,5.9,180000,36,home repair,0,0.62,north,0
+24600,10.8,242000,12,business,2,0.28,north,1
+27700,3.9,162000,24,business,0,0.36,north,0
+43400,,675000,60,home repair,2,0.29,north,1
+47200,0.1,153000,24,education,0,0.07,north,0
+41800,,220000,36,medical,1,0.5,north,0
+15200,10.1,363000,24,vehicle,2,0.13,south,1
+26000,2.6,197000,36,vehicle,2,0.17,north,0
+46200,1.8,371000,24,medical,3,0.4,south,0
+60100,4.0,250000,24,home repair,0,0.17,north,0
+30100,1.6,203000,24,education,1,0.05,north,0
+53200,3.3,212000,48,business,0,0.01,north,0
+51800,1.8,63000,60,home repair,1,0.09,north,0
+74500,4.2,373000,24,education,1,0.1,north,0
+34100,6.9,303000,36,education,0,0.44,north,0
+70700,5.7,264000,36,business,1,0.18,south,0
+41300,7.9,234000,36,vehicle,0,0.09,north,0
+70300,5.5,113000,60,home repair,1,0.21,south,0
+71600,5.7,218000,48,home repair,0,0.34,north,0
+30100,2.6,119000,60,education,0,0.06,north,0
+41200,3.0,147000,36,business,1,0.27,north,0
+41900,15.0,101000,24,education,0,0.22,south,0
+74600,3.4,164000,60,vehicle,0,0.18,north,0
+25500,3.4,381000,36,home repair,0,0.06,north,0
+37900,10.2,267000,60,business,0,0.07,north,0
+48700,,117000,36,business,2,0.08,south,0
+58700,9.5,120000,48,vehicle,2,0.13,north,0
+23000,16.3,392000,36,education,0,0.21,south,0
+31700,4.9,175000,12,medical,0,0.28,north,0
+44700,4.7,342000,24,medical,1,0.08,south,0
+29900,6.0,551000,24,vehicle,0,0.2,north,0
+52500,19.6,375000,24,education,1,0.15,north,0
+55600,7.8,107000,48,business,0,0.1,south,0
+47700,3.9,52000,60,vehicle,0,0.42,north,1
+14200,2.9,532000,24,home repair,1,0.08,north,1
+62400,,89000,36,home repair,2,0.25,south,0
+79300,10.2,86000,24,medical,0,0.17,north,0
+89300,10.0,145000,48,education,0,0.08,north,0
+69600,5.5,163000,24,medical,1,0.26,north,0
+22300,0.4,289000,60,business,0,0.02,north,0
+89300,3.6,134000,36,business,1,0.1,north,0
+43000,,118000,36,home repair,3,0.09,south,1
+72100,6.2,334000,24,medical,1,0.11,north,0
+44100,2.5,113000,36,medical,1,0.08,north,0
+42500,3.8,1043000,36,home repair,0,0.05,north,0
+42600,3.1,87000,24,business,0,0.02,north,0
+96800,8.5,211000,24,vehicle,1,0.21,north,0
+53600,,410000,36,home repair,1,0.15,north,0
+43200,9.4,206000,36,education,0,0.18,north,0
+26700,3.0,76000,60,business,0,0.17,north,0
+58500,1.8,199000,36,home repair,1,0.07,north,0
+37100,3.1,389000,24,education,1,0.09,south,0
+50800,12.2,131000,12,education,0,0.19,north,0
+73700,8.3,76000,36,education,0,0.07,north,0
+65500,0.6,197000,12,vehicle,1,0.05,north,0
+47500,2.4,56000,36,home repair,1,0.12,north,1
+52200,6.9,272000,36,vehicle,0,0.12,north,0
+49300,13.2,317000,24,medical,0,0.09,north,0
+65400,2.2,222000,36,business,0,0.14,north,0
+64600,19.8,101000,36,home repair,0,0.05,north,0
+50500,4.9,393000,24,medical,0,0.13,north,0
+25100,9.0,465000,60,home repair,1,0.55,south,0
+69200,0.9,414000,36,home repair,0,0.2,north,0
+70900,7.7,160000,36,medical,1,0.32,north,0
+29300,28.5,278000,24,education,1,0.2,north,0
+56400,6.3,134000,36,home repair,0,0.31,north,0
+39800,2.6,429000,60,vehicle,1,0.09,north,0
+17800,3.7,157000,36,vehicle,0,0.07,north,0
+46400,2.8,98000,36,education,0,0.09,north,0
+72400,4.9,179000,60,medical,0,0.09,north,0
+34100,2.0,285000,36,vehicle,0,0.14,north,0
+34400,17.9,192000,12,medical,1,0.02,north,1
+74700,11.8,184000,48,education,0,0.23,north,0
+22400,5.9,113000,36,vehicle,0,0.02,south,0
+24100,0.4,214000,24,medical,0,0.37,south,1
+40900,8.5,192000,60,education,0,0.17,north,0
+62400,9.7,212000,48,home repair,0,0.1,north,0
+48700,3.2,184000,48,education,0,0.16,south,0
+37200,,193000,24,medical,2,0.29,north,0
+32000,5.2,123000,48,home repair,0,0.21,south,0
+49100,5.9,606000,48,home repair,1,0.16,north,0
+39600,6.3,75000,48,medical,0,0.06,north,0
+32000,5.1,232000,36,business,0,0.09,north,0
+28900,1.9,408000,60,medical,0,0.2,north,1
+64900,5.1,70000,12,education,0,0.19,north,0
+42700,1.6,73000,36,medical,1,0.12,north,0
+132600,10.7,313000,48,education,1,0.02,south,0
+48500,3.9,957000,36,business,0,0.12,south,1
+33600,5.7,386000,60,home repair,1,0.4,north,0
+47100,12.9,158000,24,education,1,0.06,north,0
+54900,3.8,144000,24,vehicle,0,0.13,north,0
+43900,3.5,141000,24,vehicle,0,0.16,south,0
+57500,,92000,60,home repair,0,0.09,north,0
+57700,,136000,36,home repair,2,0.1,north,0
+44300,2.2,342000,36,business,0,0.21,north,0
+49100,14.2,164000,36,business,1,0.53,south,0
+97800,1.7,249000,48,education,1,0.35,south,0
+38600,3.3,326000,48,education,0,0.28,north,0
+39700,2.9,133000,36,medical,1,0.21,north,0
+50400,,158000,36,home repair,0,0.08,south,0
+82400,13.6,222000,48,home repair,0,0.25,north,0
+68000,,122000,36,home repair,0,0.05,north,0
+63300,0.6,211000,24,vehicle,0,0.16,south,0
+46100,3.5,293000,36,education,2,0.2,north,0
+42500,6.9,203000,60,business,4,0.38,north,1
+63100,5.0,73000,48,home repair,0,0.16,north,0
+63700,2.4,235000,60,business,2,0.12,north,0
+99700,1.2,177000,60,medical,1,0.15,north,1
+94700,3.0,196000,36,business,3,0.2,north,0
+16200,1.9,98000,36,home repair,0,0.12,south,0
+66700,3.2,207000,60,medical,0,0.24,north,0
+34900,8.5,186000,24,education,0,0.08,north,0
+18300,3.6,140000,24,medical,2,0.19,north,1
+43700,2.9,125000,24,home repair,1,0.02,south,0
+34000,2.1,180000,60,education,0,0.13,south,0
+31300,0.8,63000,24,medical,2,0.24,south,0
+20600,2.0,229000,24,education,0,0.16,south,0
+23200,11.9,145000,48,home repair,2,0.05,south,0
+33200,0.7,368000,60,medical,0,0.06,south,0
+24000,16.8,65000,24,vehicle,1,0.17,north,0
+44700,0.3,147000,24,education,0,0.55,north,0
+38400,9.2,236000,36,vehicle,0,0.1,south,0
+34100,4.0,231000,12,business,1,0.26,south,0
+41800,10.5,152000,48,vehicle,0,0.26,south,0
+45500,2.3,352000,60,business,0,0.04,north,0
+21700,2.4,149000,36,vehicle,0,0.24,south,0
+29500,1.7,268000,36,business,0,0.16,north,0
+38700,10.0,191000,12,home repair,0,0.18,south,0
+56200,11.8,169000,60,business,0,0.35,south,0
+50100,0.6,124000,48,business,1,0.26,north,1
+37400,5.4,130000,36,vehicle,1,0.05,north,0
+39300,3.1,141000,24,home repair,1,0.02,south,0
+16200,1.6,240000,60,vehicle,2,0.39,south,0
+23300,,138000,24,vehicle,1,0.33,south,0
+39500,4.7,105000,36,vehicle,0,0.13,north,0
+45400,7.0,280000,36,business,0,0.18,north,0
+40400,5.3,213000,24,vehicle,0,0.08,north,0
+32200,13.7,272000,60,business,0,0.08,south,0
+21400,10.4,206000,48,vehicle,0,0.05,south,0
+36100,,534000,24,vehicle,0,0.11,north,0
+40600,0.8,305000,12,vehicle,1,0.07,south,0
+15900,1.7,237000,60,home repair,0,0.21,south,0
+27200,2.6,263000,12,home repair,2,0.16,north,0
+31100,1.7,354000,12,education,0,0.36,south,0
+90700,4.4,216000,36,home repair,2,0.39,north,0
+63200,2.3,304000,12,business,7,0.12,north,1
+94100,4.2,175000,36,vehicle,0,0.23,north,0
+85100,7.9,500000,36,home repair,2,0.24,north,0
+38100,2.8,179000,36,business,0,0.01,north,0
+45200,2.6,28000,36,home repair,1,0.13,north,0
+27500,5.2,292000,24,education,0,0.35,north,0
+79000,5.7,162000,60,medical,1,0.08,north,0
+50400,2.8,179000,36,vehicle,1,0.19,south,0
+60800,2.2,298000,36,home repair,0,0.06,north,0
+62800,4.8,38000,36,home repair,0,0.18,north,0
+57300,3.3,67000,48,vehicle,0,0.15,north,0
+51200,,180000,36,vehicle,0,0.05,north,0
+41100,4.5,89000,36,vehicle,3,0.03,south,0
+62500,3.6,284000,24,education,2,0.26,south,1
+25500,9.2,268000,12,vehicle,0,0.04,south,0
+22700,16.2,152000,60,medical,0,0.17,south,0
+46700,1.3,325000,24,home repair,0,0.27,north,0
+78500,10.2,62000,24,education,0,0.45,north,0
+52000,15.6,187000,48,home repair,1,0.16,north,0
+33100,2.2,336000,60,education,0,0.12,south,0
+67800,0.6,448000,60,vehicle,0,0.15,north,0
+38200,,277000,24,medical,2,0.24,south,0
+19900,10.4,485000,36,vehicle,3,0.23,north,1
+29700,11.1,254000,36,vehicle,2,0.2,north,0
+18300,2.0,183000,36,medical,0,0.17,north,0
+42300,6.5,241000,36,home repair,1,0.06,north,1
+29800,8.0,856000,36,business,0,0.15,south,0
+56900,13.7,735000,60,vehicle,1,0.42,north,1
+93800,2.7,252000,36,education,2,0.51,south,0
+35700,3.8,270000,12,education,0,0.33,north,0
+46900,8.7,273000,24,vehicle,0,0.26,north,0
+39400,4.7,83000,24,home repair,1,0.21,north,0
+13200,3.0,147000,36,vehicle,0,0.05,north,1
+33200,2.7,219000,24,vehicle,2,0.12,north,0
+26400,3.9,126000,24,vehicle,0,0.26,south,0
+41200,6.0,176000,60,medical,0,0.22,south,0
+25000,14.7,96000,12,business,0,0.14,south,0
+26200,0.8,187000,48,education,3,0.04,north,1
+60900,11.8,355000,12,vehicle,0,0.2,north,0
+45400,4.2,205000,60,vehicle,1,0.05,north,1
+31300,4.0,321000,36,home repair,1,0.12,north,0
+33300,15.6,179000,36,education,3,0.21,north,1
+31800,6.1,123000,24,home repair,0,0.12,south,0
+67500,9.3,213000,36,vehicle,0,0.12,north,0
+68900,3.7,69000,48,medical,0,0.16,south,0
+26000,4.2,126000,48,home repair,0,0.16,north,0
+78900,7.6,161000,60,home repair,0,0.15,north,0
+47900,2.3,140000,24,home repair,1,0.08,north,0
+42800,5.4,245000,36,business,0,0.14,south,0
+56300,1.0,124000,48,education,0,0.2,south,0
+30400,2.9,338000,60,business,0,0.13,north,0
+68700,3.8,320000,48,medical,0,0.21,north,0
+20300,2.4,210000,48,business,0,0.2,south,0
+38000,,132000,12,medical,0,0.02,north,0
+32000,8.2,100000,12,business,2,0.12,north,0
+77600,1.4,283000,36,home repair,0,0.05,south,0
+76000,11.9,167000,24,home repair,1,0.12,south,0
+65700,3.3,979000,12,vehicle,4,0.21,north,1
+59000,6.3,326000,36,education,1,0.05,north,0
+28700,2.0,452000,24,home repair,2,0.22,south,1
+102200,13.0,114000,24,medical,0,0.07,north,0
+68200,2.4,188000,36,home repair,1,0.12,south,0
+54600,5.0,146000,36,vehicle,1,0.51,south,0
+34700,8.8,47000,24,vehicle,0,0.44,south,0
+31200,3.5,225000,60,medical,1,0.11,south,0
+35200,2.3,152000,24,home repair,0,0.2,south,0
+85100,4.1,163000,60,business,1,0.08,north,0
+30800,3.5,244000,60,medical,0,0.14,north,0
+49500,9.3,356000,36,medical,0,0.05,north,0
+97700,21.4,275000,24,vehicle,1,0.26,north,0
+54400,2.1,544000,60,education,0,0.8,south,1
+102600,,131000,48,business,1,0.04,north,0
+44200,8.5,319000,60,business,0,0.33,south,1
+57100,5.0,125000,24,vehicle,0,0.17,north,0
+68200,4.3,169000,60,vehicle,2,0.05,south,0
+49200,9.6,374000,60,vehicle,0,0.09,south,0
+55100,4.1,265000,36,education,0,0.22,north,0
+29300,9.4,226000,24,medical,0,0.21,south,1
+24400,13.8,224000,60,home repair,0,0.04,north,0
+92100,9.1,292000,24,vehicle,2,0.05,north,0
+39300,8.8,419000,36,vehicle,1,0.27,north,0
+34000,19.0,284000,48,home repair,0,0.18,north,0
+69800,5.0,153000,36,home repair,1,0.13,north,0
+31900,6.1,323000,36,medical,0,0.15,north,0
+26000,9.9,194000,24,education,1,0.13,north,0
+28700,1.2,232000,60,vehicle,0,0.04,south,0
+46200,,217000,60,medical,0,0.02,north,0
+41800,2.8,348000,36,home repair,1,0.13,south,0
+59700,4.0,227000,48,home repair,0,0.18,north,0
+57100,5.7,159000,48,medical,0,0.12,south,0
+45200,2.8,86000,36,vehicle,0,0.1,north,0
+43600,8.8,91000,60,business,0,0.18,south,0
+35300,2.6,245000,60,education,1,0.18,south,0
+27900,2.1,135000,36,business,1,0.45,south,0
+57000,5.0,332000,36,business,0,0.12,north,0
+43400,4.0,204000,36,vehicle,7,0.15,south,0
+108800,8.3,234000,48,vehicle,0,0.11,north,0
+48500,2.6,193000,24,vehicle,0,0.05,south,0
+27200,3.3,896000,48,vehicle,0,0.12,south,0
+62200,13.5,351000,24,education,0,0.17,north,0
+42600,18.1,271000,24,business,2,0.09,north,1
+75000,3.6,297000,24,education,1,0.11,south,0
+17400,6.8,48000,60,education,1,0.03,south,0
+27700,5.6,118000,60,vehicle,0,0.12,south,0
+35500,4.0,405000,60,home repair,1,0.13,north,0
+39200,5.4,423000,36,education,0,0.11,south,0
+45000,1.7,126000,48,medical,1,0.37,north,0
+23500,6.0,57000,36,education,2,0.14,north,0
+20800,0.8,91000,60,home repair,0,0.29,north,0
+51700,9.3,268000,24,business,0,0.11,north,0
+71300,5.9,175000,36,education,1,0.32,south,0
+91100,6.9,374000,24,education,0,0.22,north,0
+39900,1.9,170000,36,home repair,0,0.04,north,0
+45600,6.2,230000,48,business,0,0.13,south,0
+32500,3.8,267000,48,education,0,0.14,north,0
+25100,2.2,182000,36,education,1,0.1,north,0
+82300,2.2,150000,36,home repair,0,0.04,north,0
+50200,10.3,135000,36,business,3,0.11,south,0
+41200,5.2,174000,12,vehicle,1,0.3,north,0
+31500,8.7,199000,48,medical,0,0.13,south,0
+71800,10.7,351000,36,medical,0,0.2,north,0
+55100,8.6,202000,60,medical,2,0.15,north,0
+41100,16.0,141000,60,vehicle,0,0.43,north,0
+54200,7.9,102000,48,business,0,0.35,north,0
+47600,2.5,123000,48,medical,0,0.05,north,0
+39900,0.8,246000,60,vehicle,0,0.21,north,0
+34800,2.8,208000,48,vehicle,0,0.11,north,0
+56100,2.6,431000,36,education,0,0.15,south,0
+30200,,180000,12,home repair,1,0.02,south,1
+28300,2.1,152000,60,medical,0,0.22,north,0
+106700,6.0,449000,48,home repair,0,0.35,north,0
+64800,2.2,351000,36,vehicle,1,0.09,south,1
+60300,2.4,398000,48,education,0,0.1,north,0
+46500,10.3,94000,12,business,1,0.7,north,1
+40600,1.9,189000,24,medical,2,0.15,south,0
+25100,4.4,225000,48,education,0,0.13,north,1
+47400,3.4,221000,48,business,0,0.09,north,0
+54000,7.2,49000,36,vehicle,0,0.22,north,0
+43700,12.7,201000,36,business,0,0.05,north,0
+57900,7.3,193000,12,vehicle,0,0.08,north,0
+26500,2.6,375000,24,medical,1,0.01,south,1
+51700,5.4,171000,60,medical,0,0.25,north,0
+23800,10.3,203000,24,business,0,0.54,north,0
+47100,4.6,177000,36,education,0,0.52,north,0
+28300,8.2,102000,60,education,0,0.12,south,0
+26500,7.1,287000,48,home repair,0,0.07,north,0
+39900,2.9,604000,48,medical,0,0.06,north,0
+37400,14.0,111000,12,medical,1,0.35,south,0
+28500,5.1,487000,48,medical,0,0.18,south,0
+71600,1.6,540000,60,home repair,0,0.25,north,0
+27200,2.0,87000,24,education,2,0.41,south,1
+71900,,91000,24,education,0,0.08,north,0
+65500,2.6,122000,60,business,0,0.24,north,0
+36300,2.4,111000,24,education,0,0.15,north,0
+89400,8.9,128000,36,business,2,0.16,north,0
+26000,9.1,106000,12,education,0,0.06,north,0
+60000,6.6,159000,24,business,3,0.48,north,1
+48800,5.1,255000,48,home repair,0,0.09,north,0
+51700,2.4,315000,48,medical,0,0.2,south,0
+18500,2.7,174000,24,education,0,0.15,south,0
+28000,7.8,108000,36,home repair,0,0.37,north,0
+32800,1.3,270000,36,medical,0,0.13,north,1
+37100,7.1,282000,36,home repair,1,0.33,south,0
+38200,3.6,122000,24,home repair,2,0.12,south,1
+47500,11.7,248000,48,medical,0,0.25,north,0
+32700,2.7,101000,24,vehicle,0,0.14,south,0
+34500,10.2,128000,24,education,1,0.07,north,0
+20000,10.9,207000,48,business,0,0.1,south,0
+30300,3.9,168000,60,home repair,0,0.08,south,0
+59400,4.4,375000,36,medical,0,0.12,north,1
+73600,7.6,176000,36,vehicle,0,0.22,north,0
+37600,3.9,224000,48,vehicle,0,0.1,north,0
+58700,5.2,380000,60,education,0,0.03,south,0
+20100,6.4,77000,36,home repair,0,0.23,south,0
+66100,7.9,285000,36,education,0,0.03,north,0
+29100,16.7,388000,36,business,0,0.06,north,0
+40700,17.3,171000,36,education,0,0.11,south,0
+30800,4.7,373000,60,education,0,0.39,north,0
+30600,10.9,100000,24,home repair,1,0.33,north,0
+36900,3.0,115000,36,education,0,0.18,north,0
+87700,6.3,87000,12,home repair,0,0.18,north,0
+35000,6.9,503000,48,education,0,0.05,north,0
+48000,4.1,116000,36,home repair,0,0.07,south,0
+50200,2.8,264000,48,home repair,1,0.08,north,0
+53500,2.2,71000,24,medical,1,0.3,north,0
+41900,6.5,337000,60,vehicle,0,0.07,south,1
+61800,4.2,85000,36,business,2,0.1,north,0
+27600,4.8,124000,36,education,1,0.2,north,0
+47800,10.1,41000,36,vehicle,0,0.02,north,0
+54700,8.7,88000,60,medical,0,0.1,north,0
+36300,5.1,339000,36,education,0,0.14,north,0
+54900,0.5,83000,36,business,0,0.1,north,0
+29900,1.3,499000,48,business,2,0.03,north,1
+64500,8.6,720000,24,vehicle,0,0.09,north,0
+26800,3.4,171000,24,vehicle,0,0.1,south,0
+41500,,84000,24,medical,0,0.07,north,0
+66400,8.1,153000,60,home repair,0,0.33,north,0
+58800,12.2,223000,24,home repair,2,0.18,south,0
+36500,3.7,56000,48,education,0,0.7,north,0
+35400,3.0,129000,36,vehicle,0,0.19,north,0
+72500,5.5,211000,36,business,1,0.03,north,0
+13200,7.7,249000,36,business,0,0.25,north,0
+65800,5.0,61000,48,home repair,1,0.06,south,0
+82800,3.5,186000,24,business,1,0.13,north,0
+29300,3.2,205000,48,education,1,0.07,north,0
+61700,4.1,379000,36,vehicle,0,0.14,south,0
+42800,3.8,232000,60,medical,2,0.33,south,1
+44700,5.5,369000,24,home repair,0,0.04,south,1
+13200,11.1,272000,24,vehicle,2,0.03,south,1
+37800,18.9,116000,36,vehicle,1,0.17,north,0
+43000,5.6,1044000,12,education,5,0.25,north,1
+39100,,292000,48,vehicle,1,0.11,north,1
+39500,2.5,227000,24,home repair,1,0.08,north,1
+32200,12.7,154000,48,education,0,0.35,south,0
+13300,9.4,505000,36,medical,0,0.09,north,0
+33400,3.8,205000,24,vehicle,2,0.31,south,0
+34500,4.5,277000,24,home repair,1,0.13,north,0
+45000,0.5,223000,48,business,1,0.37,north,0
+29300,3.4,179000,48,home repair,0,0.45,south,0
+46700,5.7,74000,12,education,0,0.39,north,0
+53000,3.8,137000,24,business,1,0.14,north,0
+79600,3.9,568000,60,vehicle,1,0.18,south,0
+25400,,227000,24,medical,1,0.19,south,1
+98400,7.4,128000,24,business,3,0.18,north,0
+32700,3.2,112000,36,education,0,0.07,south,0
+24600,11.8,116000,60,home repair,1,0.07,south,0
+19200,5.2,150000,36,medical,1,0.12,south,0
+68400,5.1,176000,36,education,0,0.15,north,0
+24000,7.6,473000,36,medical,2,0.25,north,1
+69800,4.1,241000,36,home repair,0,0.16,north,0
+54400,14.0,549000,24,home repair,2,0.27,north,0
+28300,2.4,70000,36,business,1,0.42,south,0
+27100,5.1,174000,60,medical,1,0.33,south,0
+57800,1.2,60000,24,vehicle,0,0.28,north,0
+50000,12.3,51000,60,vehicle,0,0.15,north,1
+64800,10.8,221000,36,home repair,0,0.17,north,0
+36300,,64000,48,home repair,0,0.05,south,0
+29000,3.4,200000,48,education,0,0.23,south,0
+59200,,112000,24,home repair,0,0.35,north,0
+21500,4.9,390000,60,home repair,3,0.13,south,1
+52800,1.9,402000,48,education,0,0.26,south,0
+37200,9.1,73000,24,education,0,0.09,south,0
+28500,8.0,307000,36,vehicle,1,0.24,north,0
+23200,4.5,190000,48,home repair,2,0.19,south,0
+31500,3.3,264000,36,business,0,0.14,south,0
+16300,9.3,139000,24,business,0,0.17,south,0
+86200,1.1,408000,36,home repair,0,0.11,north,0
+71500,,352000,36,business,4,0.04,north,1
+28800,4.0,186000,48,vehicle,0,0.12,north,0
+44400,7.3,72000,24,business,0,0.13,north,0
+98600,10.7,44000,36,home repair,0,0.18,north,0
+43400,11.5,352000,48,education,0,0.01,south,0
+23200,6.5,215000,60,home repair,1,0.11,south,0
+14000,1.3,79000,36,home repair,1,0.27,south,0
+17600,0.4,106000,60,education,1,0.19,south,0
+79000,5.5,952000,48,home repair,0,0.16,north,0
+53600,3.2,97000,36,medical,1,0.13,north,0
+26100,,236000,36,vehicle,2,0.25,north,0
+49700,17.3,429000,36,education,0,0.06,south,0
+30900,9.7,809000,48,medical,0,0.18,south,0
+27000,7.7,235000,48,business,0,0.08,south,0
+28800,4.2,262000,24,medical,0,0.22,south,0
+29600,3.3,93000,24,vehicle,0,0.05,south,0
+76200,7.9,256000,24,business,0,0.11,south,0
+23900,0.1,188000,48,medical,0,0.07,south,0
+30400,,98000,36,business,0,0.41,south,0
+65600,7.6,94000,48,education,3,0.35,south,0
+70900,1.0,419000,36,home repair,0,0.26,south,0
+23500,0.3,372000,12,home repair,3,0.31,south,1
+116800,3.4,1007000,24,business,0,0.15,north,1
+76100,4.7,156000,36,education,0,0.04,north,0
+18800,3.3,55000,24,medical,0,0.06,south,0
+104200,8.5,684000,60,vehicle,1,0.21,north,0
+24200,2.4,286000,60,home repair,0,0.25,north,0
+63200,1.3,561000,48,medical,0,0.05,north,0
+21800,0.8,127000,36,business,1,0.32,south,1
+21100,8.7,152000,36,home repair,0,0.24,north,0
+53100,2.6,499000,48,vehicle,2,0.09,south,1
+56300,3.7,119000,48,education,0,0.14,north,0
+35000,10.1,188000,36,education,0,0.07,south,0
+39600,0.7,194000,24,vehicle,0,0.23,south,0
+34700,2.2,342000,60,education,2,0.03,south,1
+41600,9.5,376000,12,education,0,0.1,north,0
+22600,6.6,121000,24,medical,0,0.09,south,0
+47100,0.7,352000,12,vehicle,0,0.39,south,0
+36700,6.1,172000,60,education,1,0.14,south,0
+41800,2.5,185000,24,home repair,0,0.27,north,0
+36200,2.1,218000,24,medical,0,0.13,north,0
+32100,5.4,356000,48,education,2,0.38,south,0
+18500,,187000,24,vehicle,0,0.18,south,0
+40600,19.7,269000,12,home repair,2,0.14,north,0
+30100,5.0,124000,12,education,1,0.36,north,0
+82700,5.9,83000,36,education,1,0.15,north,0
+30500,8.7,100000,24,business,1,0.34,north,0
+29700,5.7,235000,24,education,0,0.01,south,0
+47000,9.2,212000,36,medical,2,0.32,north,1
+66500,10.4,222000,36,business,0,0.22,north,0
+57300,2.7,88000,48,medical,0,0.45,north,0
+47000,8.1,125000,12,medical,0,0.08,north,0
+95300,3.0,205000,24,home repair,1,0.1,south,0
+36100,9.3,312000,24,vehicle,1,0.09,south,0
+53900,2.7,276000,36,education,1,0.21,north,0
+158000,0.5,164000,60,vehicle,0,0.05,north,0
+31400,4.3,130000,48,vehicle,0,0.44,north,0
+55900,,79000,48,vehicle,0,0.05,south,0
+44300,10.0,145000,60,education,0,0.13,south,0
+25900,2.3,410000,60,vehicle,1,0.19,north,0
+35300,4.3,174000,36,vehicle,0,0.1,north,0
+67700,5.4,141000,36,vehicle,0,0.35,north,0
+24400,9.3,236000,24,business,0,0.17,north,1
+33400,,1087000,48,home repair,0,0.17,south,0
+55100,2.8,150000,48,medical,2,0.15,south,0
+42000,,109000,12,education,2,0.16,north,0
+52600,0.9,69000,60,education,2,0.19,north,0
+34600,1.5,57000,60,medical,2,0.35,north,0
+35300,8.0,255000,48,vehicle,2,0.06,north,0
+35400,1.7,243000,48,medical,1,0.29,north,0
+39900,6.0,135000,24,education,0,0.07,north,0
+48200,9.4,253000,36,home repair,0,0.13,south,0
+37600,1.5,285000,24,medical,2,0.14,south,0
+112500,2.7,123000,48,education,1,0.15,north,0
+59700,5.8,233000,24,education,0,0.11,north,0
+52800,9.2,335000,24,vehicle,0,0.07,north,0
+99100,5.1,79000,60,vehicle,1,0.15,south,0
+44400,6.9,181000,36,education,0,0.28,north,0
+25300,7.0,208000,48,vehicle,0,0.08,south,0
+38900,2.9,65000,36,vehicle,1,0.12,south,1
+28700,9.8,888000,60,vehicle,0,0.13,north,0
+58700,4.9,384000,48,home repair,0,0.01,north,0
+66800,12.8,647000,60,vehicle,2,0.11,south,0
+62000,1.7,81000,60,business,0,0.23,north,0
+30300,,192000,24,medical,0,0.02,south,0
+43700,2.2,411000,36,education,0,0.26,north,0
+57900,6.3,147000,48,vehicle,0,0.57,north,0
+61500,,728000,12,home repair,1,0.08,south,0
+39000,6.3,101000,36,home repair,1,0.09,north,0
+30200,3.0,195000,12,medical,0,0.23,south,0
+75800,0.6,158000,36,vehicle,2,0.18,north,0
+40100,0.6,71000,12,vehicle,1,0.26,south,0
+42400,3.0,171000,24,home repair,0,0.18,south,0
+45100,,199000,24,education,0,0.03,south,0
+33000,5.0,102000,60,business,0,0.03,north,0
+43700,3.0,147000,36,business,1,0.27,north,0
+58400,14.1,360000,24,vehicle,0,0.26,south,0
+43500,10.4,340000,60,vehicle,0,0.01,north,0
+42700,7.5,265000,48,home repair,0,0.08,north,0
+41600,6.6,311000,24,home repair,0,0.08,south,0
+55600,0.3,447000,60,medical,0,0.08,north,0
+113200,7.4,180000,36,medical,0,0.1,south,0
+25300,5.7,129000,24,education,0,0.09,south,0
+38700,4.3,213000,24,business,0,0.18,south,0
+115000,1.7,220000,24,vehicle,0,0.31,north,0
+37000,4.5,133000,36,home repair,2,0.06,south,1
+43100,5.2,232000,36,home repair,1,0.29,south,0
+19000,4.2,243000,36,vehicle,2,0.05,south,0
+56200,21.2,387000,24,business,2,0.3,south,0
+69000,1.4,112000,24,vehicle,0,0.07,north,0
+52500,5.1,434000,36,home repair,1,0.02,south,0
+33600,6.7,178000,24,vehicle,0,0.15,south,0
+55200,2.2,84000,24,education,0,0.32,north,0
+45400,5.5,394000,60,vehicle,1,0.15,north,0
+68400,5.9,277000,48,vehicle,1,0.05,north,0
+46500,7.4,217000,36,business,0,0.09,north,0
+66500,5.6,99000,36,education,4,0.09,north,1
+20100,2.7,339000,24,business,0,0.26,south,0
+31500,2.6,106000,36,home repair,0,0.21,south,0
+10200,2.5,103000,12,education,0,0.08,south,0
+34100,3.8,191000,36,vehicle,0,0.46,south,0
+51400,2.3,360000,60,home repair,0,0.08,south,0
+41700,1.7,204000,24,vehicle,0,0.21,north,0
+133700,5.8,215000,24,home repair,1,0.16,north,0
+30000,9.0,113000,24,medical,1,0.04,north,0
+40200,4.6,354000,12,vehicle,0,0.2,north,0
+30900,5.4,160000,36,education,0,0.1,north,0
+37400,7.3,291000,36,education,0,0.2,north,0
+37900,4.0,1147000,12,business,0,0.42,north,1
+24200,6.0,229000,48,medical,0,0.05,north,0
+30200,9.0,106000,48,medical,1,0.1,north,0
+90200,1.9,82000,24,medical,1,0.3,south,0
+41600,,109000,48,home repair,0,0.16,north,0
+70300,6.1,107000,60,home repair,0,0.27,north,0
+26500,7.5,235000,60,business,0,0.22,north,0
+44400,4.4,454000,36,vehicle,1,0.07,north,0
+59400,1.0,201000,36,home repair,0,0.18,north,0
+43300,0.6,165000,24,home repair,0,0.05,north,0
+37200,20.2,293000,48,home repair,0,0.17,north,0
+33500,7.6,118000,48,home repair,1,0.32,south,0
+47300,3.9,172000,24,vehicle,0,0.15,north,0
+67800,17.0,351000,24,business,5,0.26,north,0
+62400,2.7,421000,24,home repair,1,0.12,south,0
+25900,4.4,158000,48,vehicle,0,0.27,north,0
+14500,,158000,60,vehicle,0,0.47,south,0
+42900,3.3,147000,36,vehicle,0,0.16,north,0
+46800,9.1,239000,36,education,0,0.28,north,0
+64300,,514000,36,vehicle,0,0.06,north,0
+75300,1.9,208000,36,education,1,0.09,north,0
+34700,3.0,97000,36,medical,0,0.17,north,0
+117400,4.8,388000,24,home repair,0,0.13,north,0
+52400,3.1,392000,24,medical,1,0.17,north,0
+21200,,408000,60,education,0,0.05,north,0
+55900,6.6,335000,24,home repair,0,0.16,south,0
+52900,6.3,160000,24,education,1,0.26,north,0
+53100,3.1,105000,48,education,1,0.27,north,0
+17800,,282000,48,business,0,0.38,south,0
+40800,17.5,167000,36,business,0,0.18,north,0
+39000,1.6,215000,48,home repair,1,0.05,south,0
+43600,2.9,449000,36,home repair,2,0.28,north,0
+49400,2.7,65000,24,education,0,0.09,south,0
+81900,8.1,69000,48,medical,1,0.12,north,0
+71900,3.4,81000,24,business,0,0.44,south,0
+81700,2.6,129000,36,home repair,0,0.07,north,0
+43700,0.3,186000,24,vehicle,0,0.27,north,0
+78500,7.7,241000,48,business,0,0.19,south,0
+52500,5.0,120000,24,business,1,0.53,north,0
+68500,2.5,403000,24,home repair,0,0.25,north,0
+32600,19.7,164000,60,home repair,0,0.04,south,0
+25000,3.6,313000,24,business,0,0.07,north,0
+13200,13.7,546000,12,home repair,0,0.14,south,1
+50800,11.7,397000,24,vehicle,0,0.18,north,0
+26900,2.3,165000,48,education,0,0.32,south,1
+46600,7.8,191000,24,vehicle,0,0.1,north,0
+69700,12.8,271000,12,business,0,0.17,north,0
+18400,5.1,331000,12,home repair,1,0.05,south,1
+21200,6.0,97000,48,education,0,0.16,north,0
+52500,5.0,101000,36,home repair,0,0.14,north,0
+42800,0.3,139000,36,vehicle,1,0.65,south,0
+41300,1.0,388000,36,business,2,0.23,north,0
+36900,1.6,227000,36,business,2,0.21,north,0
+22900,7.8,187000,48,business,0,0.05,north,0
+44900,9.9,82000,36,business,0,0.1,north,0
+26100,7.5,85000,36,home repair,2,0.03,south,0
+44100,1.1,248000,36,medical,1,0.12,south,1
+71300,4.1,102000,24,business,0,0.2,north,0
+36400,10.9,359000,24,business,0,0.04,north,0
+56200,8.6,116000,24,education,1,0.15,north,0
+50700,3.9,221000,48,vehicle,1,0.04,north,0
+63900,4.2,312000,60,home repair,0,0.33,north,0
+72200,3.1,280000,36,medical,0,0.14,south,0
+62700,2.4,195000,12,home repair,1,0.16,north,0
+64200,7.9,752000,48,education,0,0.18,north,0
+51900,8.5,189000,12,vehicle,1,0.04,south,0
+38600,1.5,259000,36,home repair,0,0.22,north,0
+46600,7.7,162000,24,medical,2,0.03,north,0
+42400,0.9,375000,48,vehicle,0,0.16,south,0
+63300,1.8,423000,24,medical,0,0.02,south,0
+83300,0.5,418000,24,business,0,0.41,north,0
+100500,1.8,239000,24,home repair,0,0.27,south,0
+28700,4.9,360000,24,home repair,0,0.24,north,0
+35700,2.8,107000,24,home repair,1,0.26,south,0
+16800,0.2,158000,60,home repair,1,0.27,south,0
+28600,6.1,301000,24,vehicle,1,0.05,south,0
+22400,1.2,51000,48,medical,1,0.24,north,0
+78700,9.1,74000,36,business,0,0.13,north,0
+51000,13.0,308000,24,business,0,0.04,south,0
+28900,8.5,223000,48,vehicle,0,0.07,north,0
+54300,1.2,169000,48,education,1,0.31,north,0
+50600,,175000,36,home repair,1,0.05,south,0
+79200,1.6,502000,36,education,0,0.05,south,0
+52700,6.8,265000,36,vehicle,3,0.19,south,0
+49400,3.6,160000,36,vehicle,1,0.39,north,0
+34900,2.7,80000,48,home repair,2,0.11,south,0
+61800,5.4,215000,24,vehicle,2,0.17,north,1
+53500,5.0,98000,48,home repair,2,0.08,north,0
+37700,2.7,176000,24,vehicle,2,0.23,north,0
+27100,2.7,125000,36,vehicle,0,0.2,north,0
+74900,3.3,437000,24,vehicle,0,0.19,north,0
+33800,5.1,128000,60,vehicle,1,0.02,north,0
+32200,13.4,195000,60,home repair,0,0.15,south,0
+66800,3.8,477000,36,business,0,0.52,north,0
+45500,5.2,50000,12,vehicle,2,0.18,north,0
+60400,20.6,144000,48,home repair,0,0.1,south,0
+22000,2.5,74000,48,home repair,0,0.33,south,0
+51100,5.1,534000,36,medical,2,0.18,south,1
+20100,7.3,261000,24,vehicle,0,0.12,south,0
+18600,3.2,190000,60,home repair,0,0.09,south,0
+29300,8.0,222000,24,education,1,0.06,north,0
+38300,11.0,323000,12,business,2,0.35,south,0
+34500,,288000,24,medical,1,0.43,north,0
+19600,4.8,217000,24,vehicle,0,0.15,south,1
+79900,,365000,24,medical,0,0.13,north,0
+30400,12.8,257000,12,home repair,0,0.02,north,0
+44400,16.5,686000,12,medical,0,0.05,north,0
+52300,0.7,103000,60,business,0,0.11,north,0
+29400,13.1,165000,24,vehicle,0,0.11,south,0
+42800,1.3,327000,24,medical,0,0.27,south,0
+48000,2.9,339000,24,vehicle,0,0.24,south,0
+44600,2.1,148000,60,home repair,2,0.37,north,0
+74400,1.1,462000,48,education,2,0.16,north,0
+35800,6.1,365000,36,home repair,1,0.09,north,0
+22600,5.3,591000,48,education,0,0.05,south,0
+51100,15.9,173000,36,medical,0,0.39,north,0
+30300,4.4,434000,24,home repair,1,0.06,north,0
+55300,,194000,48,education,2,0.26,north,1
+34700,0.2,257000,24,vehicle,1,0.09,south,1
+29500,3.9,330000,48,home repair,0,0.2,south,1
+60500,14.1,157000,48,vehicle,0,0.36,north,0
+46200,2.2,169000,24,medical,0,0.31,south,1
+12400,4.6,610000,36,business,1,0.05,north,1
+31500,9.5,112000,36,home repair,0,0.12,south,0
+49700,8.7,289000,36,vehicle,0,0.06,north,0
+58100,0.8,473000,48,vehicle,0,0.11,north,0
+36600,1.4,523000,60,home repair,0,0.33,north,0
+27900,1.2,184000,36,medical,1,0.12,north,0
+49300,6.8,109000,36,education,0,0.11,north,0
+63300,10.2,407000,24,vehicle,1,0.21,north,0
+14500,1.0,145000,24,vehicle,0,0.23,south,0
+18500,1.5,204000,48,education,1,0.04,south,0
+35900,14.0,129000,24,home repair,2,0.03,north,0
+14600,19.6,85000,24,home repair,0,0.16,north,0
+35700,13.2,138000,36,business,3,0.09,north,0
+67400,9.1,171000,60,vehicle,0,0.16,north,0
+29000,6.0,67000,24,home repair,0,0.05,north,0
+49600,1.6,482000,48,business,2,0.21,north,0
+24400,2.3,171000,36,home repair,1,0.03,south,0
+56400,3.8,550000,48,medical,0,0.08,north,0
+48600,2.1,409000,60,home repair,0,0.06,south,0
+83600,4.5,141000,48,medical,1,0.09,north,0
+48200,,197000,24,business,0,0.31,north,0
+74700,2.1,151000,36,home repair,0,0.05,north,0
+55800,29.4,197000,36,business,1,0.11,north,0
+37700,4.3,212000,60,vehicle,1,0.05,north,0
+90300,1.8,254000,36,education,0,0.37,north,0
+35600,2.9,262000,36,business,0,0.09,north,0
+39200,1.1,222000,48,education,0,0.14,south,0
+139700,5.3,137000,24,vehicle,0,0.13,north,0
+68800,4.1,76000,24,home repair,1,0.36,north,0
+32200,0.2,229000,24,vehicle,1,0.14,north,1
+53200,2.1,176000,60,education,0,0.04,north,0
+36400,4.2,301000,36,business,1,0.05,north,0
+34000,7.0,137000,24,vehicle,0,0.04,south,0
+23700,4.4,235000,12,medical,0,0.26,north,0
+40000,6.8,111000,48,medical,0,0.3,south,0
+23200,2.1,254000,24,home repair,0,0.17,north,0
+55000,3.5,170000,36,home repair,1,0.1,north,0
+55100,8.9,259000,24,medical,1,0.17,north,0
+68100,5.3,992000,60,home repair,0,0.15,north,0
+126600,3.6,331000,48,business,0,0.3,north,0
+17300,11.8,188000,36,home repair,0,0.08,south,0
+27300,13.3,239000,36,vehicle,0,0.15,north,0
+29800,5.9,205000,60,education,1,0.26,north,0
+36100,3.6,197000,24,education,0,0.11,north,0
+69200,0.8,210000,60,business,2,0.17,north,1
+40100,2.0,203000,48,home repair,0,0.14,north,0
+27900,6.6,201000,36,medical,0,0.05,south,0
+21900,6.5,373000,36,medical,0,0.03,south,0
+27300,9.9,367000,60,home repair,0,0.41,south,1
+38300,7.3,586000,24,medical,1,0.17,north,0
+34600,13.7,271000,36,medical,0,0.12,south,0
+19100,0.8,265000,36,vehicle,2,0.06,south,1
+45000,11.2,871000,60,education,0,0.03,north,0
+46800,2.8,84000,36,education,1,0.1,south,0
+54400,3.9,230000,24,education,1,0.13,north,0
+26600,0.4,271000,24,home repair,0,0.15,north,0
+52400,4.9,298000,60,vehicle,0,0.01,south,0
+66800,4.7,137000,24,vehicle,0,0.2,north,0
+53300,2.5,159000,60,medical,0,0.16,north,0
+20900,3.3,83000,60,home repair,0,0.57,south,0
+24000,5.6,146000,48,home repair,1,0.07,north,0
+47400,4.8,63000,36,vehicle,0,0.06,north,0
+29400,2.5,324000,36,vehicle,1,0.03,north,0
+25500,9.4,179000,12,home repair,0,0.29,north,0
+54100,5.0,108000,36,education,0,0.11,south,0
+70200,8.4,470000,24,education,2,0.16,north,0
+48400,3.9,199000,24,home repair,0,0.07,south,0
+83900,6.1,110000,24,vehicle,0,0.12,north,0
+54400,9.1,265000,36,education,0,0.04,south,0
+21600,15.4,148000,60,home repair,1,0.24,south,0
+78000,1.8,62000,48,medical,0,0.14,north,0
+38300,4.3,209000,36,home repair,0,0.33,south,0
+56800,6.4,503000,36,home repair,1,0.15,north,0
+94200,6.1,70000,36,business,0,0.2,north,0
+56800,2.4,152000,36,home repair,0,0.02,north,0
+94500,3.8,305000,60,vehicle,0,0.18,north,0
+47800,5.6,238000,12,education,1,0.07,north,0
+30600,8.9,345000,60,vehicle,0,0.11,south,0
+26400,9.0,172000,36,business,1,0.07,south,0
+34100,5.9,443000,12,vehicle,1,0.14,south,1
+21900,1.1,201000,48,vehicle,0,0.14,north,0
+35300,17.2,189000,24,home repair,0,0.09,south,0
+44100,3.0,255000,36,vehicle,0,0.11,north,0
+28500,3.6,168000,36,home repair,1,0.23,south,1
+17100,3.3,165000,36,education,1,0.2,north,1
+13800,2.2,151000,24,vehicle,0,0.27,south,0
+64000,8.3,121000,36,education,0,0.18,north,0
+30300,6.0,128000,36,business,2,0.23,north,1
+67200,12.1,88000,60,education,0,0.19,south,0
+26300,5.8,279000,24,education,0,0.35,south,0
+42700,6.1,240000,24,medical,0,0.24,south,1
+24300,3.9,60000,48,education,2,0.75,north,1
+35000,6.5,152000,60,education,1,0.27,north,0
+32900,11.1,204000,24,home repair,0,0.06,south,0
+47100,0.3,108000,24,vehicle,1,0.18,south,0
+77400,0.6,255000,36,home repair,1,0.11,south,0
+71900,5.0,139000,36,home repair,2,0.13,north,0
+18900,2.9,201000,24,business,0,0.37,south,0
+46700,9.5,112000,48,business,1,0.27,north,0
+43200,8.3,222000,60,home repair,1,0.05,north,0
+35000,4.6,217000,48,medical,0,0.08,north,0
+47300,,794000,60,home repair,0,0.38,south,0
+94800,7.1,513000,36,education,0,0.39,north,0
+29600,,219000,24,business,1,0.32,south,1
+60000,4.3,205000,60,business,0,0.33,south,0
+68100,3.6,207000,24,education,0,0.03,south,0
+22500,,232000,24,home repair,2,0.14,south,0
+103600,,53000,36,business,1,0.22,north,0
+77600,3.6,193000,36,medical,0,0.16,south,0
+53300,1.9,289000,24,business,1,0.4,north,0
+100700,12.1,202000,24,business,2,0.2,north,0
+52200,6.4,96000,60,home repair,0,0.21,north,0
+61000,8.8,79000,24,medical,1,0.12,south,0
+48700,0.7,66000,48,home repair,2,0.29,south,0
+31600,2.8,528000,24,vehicle,3,0.15,north,1
+52500,12.4,307000,24,education,1,0.19,north,0
+33700,11.5,444000,60,education,0,0.07,south,0
+29100,0.8,164000,48,medical,0,0.36,south,0
+27800,0.9,126000,24,home repair,1,0.04,north,0
+32800,7.2,76000,48,home repair,0,0.1,north,0
+20800,1.2,246000,24,vehicle,0,0.22,south,0
+77800,6.9,83000,36,medical,1,0.23,north,0
+15000,10.5,121000,12,medical,0,0.58,south,0
+48300,2.5,401000,36,vehicle,2,0.05,north,1
+35400,4.7,483000,48,education,0,0.01,north,0
+20700,17.4,169000,24,vehicle,1,0.43,south,0
+64700,7.0,334000,24,education,0,0.19,north,0
+32600,5.8,216000,48,home repair,0,0.25,north,0
+80300,2.7,265000,36,medical,0,0.08,north,0
+33500,13.0,90000,36,vehicle,1,0.45,south,0
+54200,6.8,235000,48,vehicle,0,0.3,north,0
+44000,1.2,230000,24,business,2,0.07,north,0
+48700,10.3,252000,36,medical,1,0.07,south,0
+55400,7.2,250000,24,business,0,0.18,south,0
+29700,7.3,214000,36,education,0,0.13,south,1
+46500,0.8,276000,36,medical,1,0.24,north,0
+102900,2.3,125000,24,business,1,0.35,north,0
+36000,12.1,246000,24,home repair,1,0.14,north,0
+82000,9.8,116000,60,vehicle,0,0.24,south,0
+30400,5.9,212000,12,business,0,0.2,south,0
+28300,,152000,24,home repair,0,0.25,south,0
+17000,10.7,130000,12,medical,0,0.03,south,0
+31800,10.9,140000,24,business,0,0.25,north,0
+21300,3.1,141000,60,medical,0,0.05,north,0
+36100,3.7,322000,60,medical,1,0.28,north,0
+49600,7.7,129000,48,vehicle,0,0.12,south,0
+45400,6.4,250000,48,vehicle,0,0.15,north,0
+35500,7.9,274000,36,business,1,0.23,north,0
+29400,6.9,749000,48,vehicle,0,0.24,north,0
+34200,7.9,359000,36,business,1,0.09,north,0
+24200,2.6,114000,36,medical,0,0.27,north,0
+20500,0.6,98000,12,business,0,0.08,south,0
+112000,14.7,210000,36,business,0,0.17,north,0
+52000,3.5,267000,24,home repair,0,0.27,north,0
+24000,3.9,135000,24,business,1,0.34,south,0
+49100,,357000,36,home repair,0,0.22,south,0
+91600,5.8,63000,60,business,0,0.11,north,0
+35000,8.6,58000,36,business,2,0.2,north,0
+44400,12.2,128000,24,vehicle,3,0.22,north,0
+26500,10.9,289000,36,business,1,0.09,north,0
+22700,2.9,347000,12,home repair,1,0.31,north,0
+67600,15.6,211000,24,home repair,0,0.13,south,0
+217900,,483000,36,home repair,0,0.35,north,0
+33400,3.6,269000,24,vehicle,0,0.17,north,0
+22400,3.1,184000,24,medical,0,0.26,north,1
+88300,0.9,504000,24,vehicle,0,0.15,north,0
+58400,3.1,248000,60,medical,1,0.44,south,0
+45000,2.1,124000,12,business,0,0.12,south,1
+70500,13.7,245000,12,medical,1,0.08,south,0
+40000,6.7,106000,60,vehicle,2,0.04,north,0
+41100,6.2,392000,48,vehicle,1,0.17,south,0
+66500,5.4,175000,36,education,1,0.07,north,0
+40500,2.8,69000,12,education,0,0.16,north,0
+57800,16.8,438000,24,business,0,0.15,north,1
+41900,5.9,257000,36,medical,1,0.26,north,0
+44600,7.7,149000,24,education,1,0.21,south,0
+39000,5.4,223000,12,business,0,0.07,south,0
+19100,2.1,304000,12,medical,0,0.19,north,0
+48500,4.5,199000,36,home repair,3,0.02,north,0
+19100,3.0,233000,24,education,0,0.3,south,0
+31800,4.5,387000,12,home repair,0,0.45,north,0
+22000,14.9,158000,36,business,2,0.26,north,0
+67200,6.2,202000,36,vehicle,4,0.5,north,1
+40200,5.6,600000,36,business,0,0.03,north,0
+39100,0.4,169000,36,medical,1,0.18,north,0
+63600,1.8,134000,12,vehicle,2,0.09,south,1
+64100,6.8,214000,36,education,1,0.08,north,0
+42300,3.3,366000,12,vehicle,0,0.22,north,1
+14200,3.8,126000,48,business,0,0.24,south,0
+62700,13.8,177000,60,home repair,1,0.12,north,0
+41300,4.1,140000,24,business,0,0.04,north,0
+30800,8.5,584000,60,vehicle,1,0.1,south,0
+64800,9.4,429000,24,vehicle,1,0.01,north,0
+35100,5.4,250000,60,business,0,0.07,north,1
+34900,2.8,405000,60,business,2,0.16,south,0
+69400,4.7,89000,48,vehicle,1,0.36,north,0
+46900,1.6,128000,36,business,0,0.19,south,0
+27500,12.0,241000,48,vehicle,0,0.2,south,0
+89500,8.2,451000,24,business,0,0.26,north,0
+78100,11.4,83000,24,medical,1,0.1,north,0
+84900,5.2,247000,48,education,0,0.08,south,0
+45500,,170000,36,medical,0,0.46,north,0
+51300,0.5,170000,48,education,0,0.06,north,0
+58300,9.9,217000,12,vehicle,0,0.16,south,0
+56800,5.0,104000,48,vehicle,0,0.23,north,0
+38600,9.8,482000,60,education,0,0.13,south,0
+34700,2.2,144000,60,medical,0,0.1,south,0
+31700,1.8,250000,48,medical,0,0.19,south,0
+34800,8.6,103000,36,vehicle,1,0.02,north,0
+27200,4.3,132000,12,home repair,0,0.32,south,0
+43600,13.6,70000,24,business,0,0.31,south,0
+40700,4.7,489000,24,business,0,0.13,north,1
+24700,4.9,998000,24,home repair,0,0.13,north,0
+47800,,212000,60,medical,2,0.27,north,0
+98300,4.9,253000,60,business,1,0.24,north,0
+86000,5.9,688000,36,education,1,0.12,north,0
+14700,2.0,138000,24,home repair,0,0.07,south,1
+31900,4.4,240000,48,medical,1,0.09,north,0
+66200,10.0,134000,12,education,0,0.47,north,0
+48400,8.3,338000,48,vehicle,0,0.14,north,0
+48200,0.9,266000,24,home repair,2,0.39,north,0
+44000,4.8,394000,24,home repair,0,0.19,north,0
+47900,12.3,380000,24,home repair,0,0.14,north,0
+29600,12.9,108000,36,vehicle,4,0.48,north,0
+61900,1.7,141000,48,vehicle,0,0.12,south,0
+29200,1.6,233000,24,vehicle,1,0.18,north,0
+43800,3.0,292000,60,medical,0,0.12,north,0
+72500,10.5,193000,60,education,1,0.32,south,0
+59300,9.3,299000,60,business,1,0.18,south,0
+46600,0.9,334000,24,medical,1,0.17,north,0
+36300,0.8,159000,36,education,0,0.07,south,0
+35700,0.4,210000,36,education,0,0.11,north,0
+37300,2.2,160000,36,home repair,0,0.19,north,0
+42000,7.2,101000,24,education,0,0.26,north,0
+85300,5.6,387000,12,business,0,0.04,north,0
+38500,25.0,628000,48,vehicle,1,0.2,north,0
+60300,1.1,186000,48,medical,1,0.15,north,0
+56800,9.2,588000,36,vehicle,2,0.26,north,1
+43700,3.7,550000,36,medical,1,0.2,south,0
+41300,5.4,145000,60,education,0,0.12,north,0
+65100,7.4,170000,36,home repair,0,0.2,north,0
+50400,5.6,150000,36,business,0,0.26,north,0
+49000,7.1,372000,36,vehicle,1,0.1,north,0
+38000,2.0,465000,60,vehicle,0,0.58,north,0
+17900,0.9,154000,48,vehicle,3,0.19,north,1
+65100,3.3,83000,36,medical,0,0.13,north,0
+51300,6.6,217000,48,business,1,0.12,south,0
+37500,8.5,449000,36,business,1,0.17,north,0
+33800,2.8,264000,60,vehicle,0,0.18,south,1
+41600,2.1,209000,36,education,1,0.11,south,0
+30400,7.0,77000,24,education,1,0.29,north,0
+64600,4.9,302000,60,vehicle,0,0.28,north,0
+64800,,171000,36,vehicle,0,0.78,north,0
+69000,10.7,213000,36,home repair,0,0.21,north,0
+71200,1.9,224000,24,business,1,0.02,north,0
+15700,11.6,158000,60,home repair,2,0.07,south,0
+59600,8.5,118000,12,education,1,0.27,north,0
+30200,7.5,223000,24,vehicle,0,0.13,south,0
+77600,1.5,289000,36,business,0,0.09,north,0
+75800,1.3,585000,24,medical,0,0.05,north,0
+52900,7.3,176000,36,vehicle,1,0.14,south,0
+35400,1.6,111000,60,business,1,0.23,south,1
+165100,7.1,640000,60,business,0,0.14,north,0
+35900,13.8,394000,12,home repair,0,0.22,south,1
+23100,15.1,132000,36,home repair,0,0.36,south,0
+72900,10.8,178000,48,business,0,0.11,north,0
+19300,4.8,217000,36,business,0,0.14,south,0
+87000,7.0,496000,60,business,0,0.05,south,0
+74500,6.0,207000,36,vehicle,0,0.28,north,0
+66700,,497000,48,home repair,0,0.18,south,0
+58900,4.1,241000,36,business,3,0.2,south,1
+44200,3.3,134000,48,vehicle,1,0.47,south,0
+20500,2.0,236000,36,medical,1,0.1,south,0
+28300,0.7,76000,12,vehicle,0,0.08,south,0
+47600,2.4,142000,12,education,1,0.06,south,0
+43400,15.4,299000,12,medical,0,0.04,north,0
+56100,12.0,127000,48,business,2,0.57,north,0
+27300,5.5,171000,12,vehicle,1,0.24,south,0
+26100,0.6,97000,36,education,0,0.06,south,0
+54300,3.2,210000,12,vehicle,1,0.09,north,0
+66200,18.6,74000,60,education,2,0.2,north,0
+47600,0.9,167000,12,medical,0,0.28,north,0
+23900,6.6,327000,24,medical,0,0.33,south,0
+22600,,150000,24,home repair,1,0.09,north,0
+117200,4.9,358000,48,business,0,0.12,north,0
+22200,4.7,265000,24,vehicle,0,0.12,south,0
+32200,11.6,304000,48,business,1,0.07,north,0
+34300,5.5,134000,36,vehicle,0,0.12,north,0
+70700,4.3,199000,60,vehicle,2,0.26,north,0
+33800,6.3,112000,36,vehicle,0,0.22,north,0
+47100,22.2,133000,36,vehicle,1,0.2,south,0
+54000,6.4,153000,48,business,3,0.11,north,0
+28400,2.0,286000,24,education,1,0.13,north,0
+50800,11.3,530000,48,vehicle,1,0.15,north,0
+27400,,92000,36,education,0,0.06,north,0
+34200,4.8,510000,60,medical,0,0.11,south,0
+65700,9.9,52000,36,home repair,1,0.31,north,0
+42500,3.7,59000,24,education,1,0.09,north,0
+24500,1.8,586000,36,business,0,0.17,south,0
+39100,8.2,433000,48,education,1,0.36,north,0
+43300,1.6,233000,48,education,2,0.21,north,0
+54600,3.9,237000,36,home repair,1,0.12,north,0
+16900,5.6,212000,24,education,0,0.14,north,0
+20600,6.8,55000,36,business,0,0.28,north,0
+58400,6.2,314000,24,business,0,0.06,north,0
+44500,,155000,36,vehicle,0,0.37,north,0
+47000,7.9,57000,36,education,0,0.22,north,0
+51400,3.4,280000,36,education,0,0.09,north,0
+33900,11.5,321000,12,education,1,0.27,south,1
+29700,5.0,463000,36,education,0,0.1,south,0
+38200,7.6,390000,36,home repair,2,0.09,south,1
+62800,2.1,177000,36,business,0,0.27,north,0
+42200,,313000,60,vehicle,0,0.46,south,1
+36600,0.7,203000,24,medical,1,0.02,south,0
+22800,7.1,227000,24,home repair,1,0.21,south,0
+40300,1.9,638000,24,business,0,0.15,south,0
+27800,5.4,172000,24,home repair,0,0.13,north,0
+34500,,46000,60,business,1,0.2,north,0
+38700,5.9,158000,36,vehicle,0,0.04,south,0
+49000,1.6,82000,36,medical,1,0.29,north,0
+75700,6.1,112000,36,vehicle,0,0.38,north,0
+53600,2.7,493000,24,medical,0,0.26,south,0
+57800,,269000,24,home repair,0,0.64,north,0
+31400,,130000,48,home repair,0,0.14,south,0
+36000,2.3,187000,60,home repair,0,0.28,south,0
+41800,7.7,379000,36,education,0,0.07,north,0
+78400,6.9,232000,60,vehicle,0,0.43,south,0
+57100,4.0,579000,24,medical,0,0.16,north,1
+34900,4.7,113000,24,home repair,0,0.03,north,0
+24900,5.2,241000,60,medical,0,0.65,south,1
+63000,,222000,48,vehicle,0,0.16,south,0
+24600,8.7,121000,24,home repair,0,0.17,south,1
+54800,4.0,254000,24,business,0,0.17,north,1
+39300,9.5,314000,24,vehicle,0,0.21,south,0
+74800,5.4,421000,12,business,0,0.09,north,0
+24600,6.5,62000,36,business,0,0.18,south,0
+44600,4.3,225000,36,business,0,0.18,south,0
+51000,4.1,299000,36,medical,2,0.03,north,0
+51800,3.1,426000,24,home repair,1,0.15,south,0
+66500,6.2,262000,24,vehicle,0,0.06,south,0
+38000,7.2,213000,36,vehicle,0,0.1,south,0
+32900,9.0,137000,48,vehicle,0,0.15,south,0
+68900,2.6,496000,24,home repair,0,0.36,north,0
+19400,1.2,196000,24,vehicle,0,0.07,south,0
+50800,3.1,517000,36,home repair,0,0.19,north,0
+30200,6.1,222000,12,medical,1,0.27,north,1
+27300,9.7,248000,24,medical,0,0.09,north,0
+23100,1.4,127000,48,business,0,0.31,north,0
+17400,2.8,93000,60,business,0,0.35,south,1
+67600,6.2,246000,24,medical,1,0.11,north,1
+53600,4.5,185000,48,medical,1,0.14,south,0
+48900,3.8,461000,12,home repair,0,0.06,north,0
+57700,2.9,90000,24,medical,0,0.18,south,0
+47400,7.0,93000,48,vehicle,0,0.29,north,0
+37500,5.3,388000,24,business,2,0.34,north,1
+28900,0.9,119000,48,education,0,0.23,north,0
+51300,9.0,105000,36,medical,0,0.11,south,0
+67200,0.8,57000,36,business,1,0.28,north,0
+82000,12.1,116000,36,vehicle,2,0.13,north,0
+32800,4.8,285000,36,education,1,0.08,north,0
+41300,10.5,348000,36,medical,1,0.31,north,0
+25700,4.4,64000,12,vehicle,0,0.14,north,0
+78000,5.9,243000,36,vehicle,4,0.13,north,0
+50000,5.9,111000,24,vehicle,2,0.04,south,0
+58900,1.7,129000,24,education,0,0.17,north,0
+46600,2.8,283000,12,business,1,0.31,north,0
+34200,,177000,24,business,1,0.16,south,0
+31100,,233000,48,home repair,0,0.07,south,0
+59400,8.0,285000,60,home repair,0,0.07,south,0
+35500,0.2,282000,48,business,0,0.2,north,1
+54300,24.6,240000,36,education,1,0.14,south,0
+53400,5.8,330000,48,medical,0,0.16,north,0
+30100,1.5,145000,60,vehicle,0,0.11,north,0
+24700,5.7,113000,36,business,0,0.4,north,0
+33200,4.9,118000,24,home repair,0,0.05,north,0
+46200,,199000,24,business,2,0.07,north,0
+20600,6.0,122000,48,vehicle,0,0.14,south,0
+62100,7.3,223000,24,education,0,0.44,north,0
+60700,2.0,179000,60,business,1,0.05,south,1
+59900,4.8,488000,36,education,0,0.42,north,0
+17300,7.3,111000,36,education,2,0.11,south,0
+16500,3.4,409000,60,education,1,0.21,north,1
+69200,3.2,304000,48,education,0,0.18,north,0
+91300,3.2,788000,36,vehicle,1,0.06,north,0
+39400,8.9,137000,48,medical,1,0.22,north,0
+59300,9.6,279000,48,medical,0,0.23,north,0
+41700,7.1,144000,60,vehicle,0,0.35,north,0
+27600,3.4,160000,36,vehicle,0,0.09,south,0
+73200,0.6,239000,36,home repair,0,0.12,north,0
+36800,8.9,352000,24,business,0,0.16,north,0
+68700,15.8,484000,60,medical,2,0.01,north,0
+78900,2.7,163000,48,home repair,1,0.22,south,0
+34700,3.0,133000,24,medical,1,0.21,south,0
+84400,10.4,217000,48,vehicle,0,0.12,south,0
+20400,3.1,394000,36,business,0,0.16,south,0
+70800,5.9,292000,36,vehicle,2,0.17,north,0
+36800,,304000,24,vehicle,0,0.43,south,0
+115000,2.0,358000,24,home repair,2,0.07,south,0
+47900,4.9,209000,36,home repair,0,0.03,north,0
+33000,,294000,60,home repair,1,0.18,north,0
+97200,5.3,699000,12,home repair,1,0.15,north,0
+23800,10.4,288000,24,medical,1,0.4,north,0
+57300,16.8,141000,48,vehicle,0,0.07,north,0
+33500,3.6,164000,24,vehicle,0,0.19,north,0
+67900,4.5,179000,36,business,0,0.05,south,0
+44900,19.0,246000,60,education,0,0.05,north,0
+69000,5.9,299000,24,vehicle,0,0.09,north,0
+46200,2.3,82000,24,home repair,0,0.22,north,0
+28700,6.9,131000,36,home repair,1,0.15,north,0
+18000,4.9,161000,24,home repair,2,0.05,north,0
+104600,1.3,111000,36,vehicle,0,0.12,north,0
+40600,4.2,61000,36,business,1,0.27,south,0
+28100,5.0,96000,24,home repair,0,0.27,north,0
+31800,13.0,379000,48,medical,0,0.04,south,0
+57000,,92000,12,vehicle,0,0.35,south,0
+24100,2.6,525000,60,medical,1,0.09,north,0
+129700,0.7,207000,12,vehicle,0,0.5,north,0
+42000,3.8,220000,36,home repair,1,0.09,north,0
+39900,18.7,619000,36,medical,0,0.15,north,0
+65000,11.3,652000,60,vehicle,0,0.09,south,0
+51600,9.1,99000,24,medical,0,0.24,north,0
+23300,3.9,373000,60,home repair,0,0.02,south,0
+70800,9.2,292000,12,education,3,0.2,north,0
+57400,0.5,132000,48,home repair,0,0.12,north,0
+60500,6.9,165000,24,vehicle,0,0.06,south,0
+31000,3.0,116000,24,education,0,0.11,north,0
+28300,3.1,548000,36,vehicle,0,0.47,north,0
+62100,0.2,983000,24,medical,1,0.18,north,0
+30000,6.5,84000,36,medical,0,0.06,south,0
+17800,12.7,125000,48,education,1,0.19,north,0
+36000,10.5,182000,36,medical,0,0.09,north,0
+62000,1.9,114000,48,medical,1,0.04,north,0
+33800,6.9,384000,48,business,0,0.03,north,0
+83000,3.8,233000,12,education,0,0.07,north,0
+37300,3.0,173000,60,home repair,2,0.06,north,0
+44800,12.5,74000,48,business,0,0.11,north,0
+17600,8.9,77000,60,home repair,0,0.25,south,0
+25400,6.9,203000,12,education,0,0.06,south,0
+42900,2.0,62000,12,education,0,0.16,north,0
+60500,7.3,329000,36,vehicle,1,0.24,north,0
+39500,6.6,152000,36,education,0,0.16,south,0
+75200,3.2,373000,60,education,0,0.12,north,0
+13700,0.1,243000,24,business,1,0.08,south,0
+36700,2.7,289000,60,education,0,0.07,south,1
+34000,,257000,60,medical,0,0.59,south,1
+29200,3.6,135000,24,business,0,0.06,north,0
+45800,11.5,140000,24,business,1,0.21,north,1
+26000,4.3,161000,60,business,1,0.3,south,0
+56500,4.3,218000,36,business,0,0.07,north,0
+31100,10.5,325000,12,medical,1,0.06,south,1
+58500,3.9,177000,24,education,0,0.14,north,0
+31000,2.7,453000,36,education,0,0.33,north,1
+82500,0.8,156000,48,home repair,0,0.26,north,0
+43400,4.4,101000,12,education,3,0.11,south,1
+103900,10.7,129000,60,home repair,0,0.12,north,0
+43900,0.9,138000,60,vehicle,0,0.02,north,0
+29000,6.4,477000,24,medical,0,0.17,south,0
+49600,5.8,336000,36,medical,0,0.16,north,0
+37800,3.9,259000,36,home repair,0,0.25,north,0
+29200,11.3,193000,48,education,2,0.0,north,0
+36600,4.7,240000,60,business,0,0.13,south,0
+45300,4.0,97000,48,education,0,0.25,north,0
+34800,7.6,889000,36,vehicle,0,0.13,north,0
+30600,11.4,286000,12,medical,1,0.1,south,1
+23400,10.0,381000,24,education,0,0.13,south,0
+38800,4.4,417000,12,education,1,0.33,south,1
+25500,6.3,198000,48,vehicle,1,0.24,north,0
+100100,7.4,187000,24,education,0,0.13,north,0
+47300,2.3,115000,48,business,0,0.11,north,1
+71300,2.4,194000,36,home repair,1,0.02,north,0
+27100,5.4,182000,36,vehicle,2,0.03,north,0
+54500,4.3,67000,24,medical,0,0.1,north,0
+43900,7.0,235000,36,home repair,1,0.01,north,0
+72600,3.8,98000,36,home repair,0,0.07,north,0
+69100,13.3,179000,12,business,0,0.2,north,0
+17400,5.2,796000,48,vehicle,1,0.1,south,1
+78300,4.0,568000,60,medical,1,0.74,north,0
+23800,5.8,83000,48,home repair,1,0.16,north,0
+85300,2.8,226000,48,home repair,0,0.59,north,0
+45500,6.1,250000,36,education,0,0.18,north,0
+27200,3.5,522000,36,vehicle,1,0.13,north,1
+64100,1.1,677000,24,home repair,0,0.14,north,1
+47500,1.6,206000,36,home repair,1,0.43,north,0
+23200,2.6,147000,24,business,0,0.17,south,0
+33400,,256000,36,medical,0,0.09,north,0
+45100,8.5,273000,36,vehicle,2,0.16,south,0
+25100,6.0,68000,60,medical,0,0.18,north,0
+31600,7.1,243000,36,education,2,0.15,north,0
+83800,3.5,159000,12,education,0,0.09,south,0
+33000,8.4,551000,36,business,1,0.09,north,0
+42900,2.9,294000,48,medical,0,0.09,south,0
+57100,0.8,236000,60,education,1,0.06,north,0
+72000,2.7,334000,24,medical,2,0.17,north,1
+54000,7.0,184000,48,vehicle,1,0.2,south,0
+14900,2.3,223000,24,education,1,0.13,north,0
+37500,0.9,249000,48,home repair,0,0.39,north,0
+79600,3.0,68000,36,vehicle,2,0.26,north,0
+25400,7.5,343000,36,business,0,0.06,south,0
+106300,3.7,372000,48,business,0,0.01,north,0
+40700,5.4,316000,48,business,0,0.15,south,0
+26900,0.6,393000,36,education,0,0.02,north,0
+60300,2.3,100000,12,education,0,0.09,north,0
+112400,,229000,48,home repair,0,0.29,north,0
+34500,5.1,181000,36,business,0,0.19,north,0
+60100,5.8,176000,60,business,0,0.14,north,0
+31300,1.8,98000,12,vehicle,0,0.21,north,0
+35800,3.1,116000,48,vehicle,1,0.16,north,0
+38300,3.9,187000,24,business,1,0.09,south,0
+58900,6.4,105000,36,vehicle,0,0.11,north,0
+54800,4.4,162000,24,home repair,2,0.03,north,0
+51400,6.9,99000,12,home repair,1,0.17,north,0
+138800,2.4,265000,60,vehicle,0,0.14,north,0
+28600,4.3,678000,36,medical,0,0.26,north,1
+20100,9.2,255000,36,medical,2,0.18,north,0
+46900,3.3,188000,36,medical,0,0.32,south,0
+39600,2.1,86000,60,vehicle,0,0.46,south,1
+24400,16.7,129000,60,education,0,0.22,north,1
+79400,7.1,293000,36,medical,0,0.16,south,0
+34000,10.5,218000,12,medical,3,0.37,north,0
+24700,5.9,172000,48,home repair,1,0.13,north,0
+56600,10.4,64000,48,vehicle,0,0.65,north,0
+62500,6.1,100000,48,vehicle,1,0.26,north,0
+105800,6.0,247000,48,education,0,0.05,south,0
+23300,9.2,107000,36,home repair,0,0.15,north,0
+20400,6.8,320000,36,vehicle,2,0.31,south,1
+41300,8.4,208000,60,business,0,0.08,north,0
+38300,6.0,108000,12,vehicle,0,0.28,north,0
+35200,9.9,588000,48,vehicle,2,0.25,south,1
+26400,1.1,42000,48,medical,1,0.2,south,0
+18000,2.6,150000,60,education,1,0.26,south,0
+29700,3.0,79000,24,vehicle,2,0.11,south,0
+64500,3.2,158000,12,home repair,0,0.8,north,1
+52100,2.6,270000,48,business,0,0.22,south,0
+34700,1.6,438000,36,vehicle,0,0.02,north,0
+46500,0.7,251000,24,business,0,0.2,south,1
+43900,1.2,172000,36,education,0,0.33,south,0
+37400,4.1,226000,36,business,1,0.12,north,0
+31100,1.3,93000,12,education,1,0.4,south,0
+47800,6.9,181000,48,home repair,0,0.3,north,0
+129600,2.3,316000,24,medical,0,0.35,south,0
+50400,10.2,234000,60,home repair,1,0.02,north,0
+31200,11.3,298000,60,vehicle,0,0.09,north,0
+43500,11.4,150000,36,vehicle,0,0.33,north,0
+36300,5.9,282000,24,education,0,0.45,north,1
+61100,10.3,181000,60,medical,0,0.16,south,0
+17500,1.4,113000,48,medical,0,0.11,north,0
+28500,7.7,76000,60,medical,1,0.23,north,0
+68200,2.7,48000,24,education,0,0.35,north,0
+44100,7.0,114000,48,vehicle,0,0.13,south,1
+36900,4.0,146000,36,vehicle,0,0.08,south,0
+50600,11.5,216000,36,home repair,1,0.39,south,0
+25600,19.8,121000,24,home repair,0,0.11,north,0
+43000,1.9,95000,48,vehicle,0,0.49,south,0
+27900,1.2,242000,60,education,0,0.28,north,0
+20300,7.8,261000,24,business,0,0.03,south,0
+45800,8.8,269000,24,business,0,0.31,south,0
+32600,3.2,251000,48,medical,1,0.38,north,0
+31000,8.7,138000,36,vehicle,0,0.18,south,0
+62300,11.0,257000,24,education,0,0.08,north,0
+22700,2.5,267000,36,vehicle,0,0.29,south,1
+61800,4.8,351000,36,home repair,0,0.26,north,0
+101400,2.0,170000,24,business,1,0.11,south,0
+33300,5.9,105000,36,education,0,0.16,south,0
+72500,2.0,372000,48,home repair,0,0.21,north,0
+66600,5.1,353000,12,home repair,1,0.15,north,0
+20500,7.7,178000,24,education,0,0.33,south,0
+25200,2.5,52000,12,home repair,2,0.26,north,0
+47000,1.8,118000,24,home repair,3,0.2,north,0
+17800,,361000,24,business,0,0.28,north,1
+47900,4.3,130000,12,vehicle,0,0.12,north,0
+52800,2.5,140000,36,home repair,0,0.04,north,0
+58100,10.3,375000,36,home repair,1,0.26,north,0
+44900,1.1,211000,48,education,0,0.11,south,0
+86200,2.5,199000,24,home repair,0,0.12,north,0
+40400,10.0,128000,24,home repair,2,0.08,north,0
+86900,,238000,36,vehicle,0,0.04,north,0
+59800,3.9,219000,48,medical,0,0.06,north,0
+59800,3.7,292000,36,business,1,0.18,north,0
+34100,0.1,67000,24,home repair,2,0.3,south,1
+56600,4.8,409000,36,vehicle,0,0.46,south,0
+26000,16.8,605000,24,business,0,0.16,south,0
+65500,2.0,271000,24,medical,0,0.04,north,0
+78300,7.3,159000,12,education,0,0.05,north,0
+27000,7.0,412000,36,education,0,0.21,south,0
+23800,,428000,48,education,0,0.18,south,0
+26000,11.7,131000,24,medical,0,0.39,south,0
+46200,4.3,192000,24,education,0,0.21,north,0
+43300,2.9,226000,36,business,0,0.13,south,0
+70200,12.2,116000,48,education,0,0.06,north,0
+87000,2.2,185000,36,business,0,0.07,south,0
+98700,9.9,348000,48,home repair,0,0.37,north,0
+41600,11.3,691000,12,education,2,0.1,south,1
+39500,15.7,67000,12,vehicle,1,0.12,north,0
+21200,2.5,293000,24,education,0,0.1,south,0
+68600,5.3,83000,48,vehicle,0,0.37,north,0
+59700,2.9,139000,36,business,0,0.2,north,0
+41500,1.3,295000,60,medical,0,0.1,north,0
+43700,14.0,108000,24,education,0,0.04,north,0
+44700,1.9,248000,24,medical,0,0.16,north,0
+14600,2.4,153000,48,vehicle,0,0.26,north,0
+35800,2.2,307000,24,home repair,0,0.04,south,0
+54700,2.2,88000,36,vehicle,0,0.16,north,0
+44500,12.6,668000,24,medical,0,0.25,north,0
+29000,11.2,113000,36,home repair,2,0.2,north,0
+48100,8.4,135000,48,vehicle,1,0.64,north,1
+45700,2.0,96000,36,medical,1,0.25,south,0
+83300,1.7,439000,36,home repair,3,0.11,south,0
+76400,2.6,257000,36,vehicle,1,0.14,north,0
+61700,1.5,210000,60,home repair,2,0.25,north,0
+35800,7.2,490000,36,vehicle,0,0.18,south,0
+19900,11.5,99000,36,education,0,0.25,south,0
+29600,5.1,117000,60,vehicle,0,0.24,south,0
+25300,1.2,238000,24,vehicle,1,0.52,north,0
+45000,,124000,24,vehicle,0,0.1,north,0
+76600,12.4,167000,60,vehicle,3,0.13,north,0
+76000,11.0,179000,24,vehicle,0,0.04,north,0
+71200,2.9,170000,36,education,0,0.04,north,0
+37100,3.8,236000,36,business,0,0.23,south,0
+74100,2.3,103000,12,medical,0,0.15,north,0
+41600,8.7,378000,24,home repair,1,0.02,north,0
+19300,0.9,203000,24,home repair,0,0.14,north,1
+39100,2.5,130000,24,medical,0,0.17,south,0
+48000,4.9,145000,48,vehicle,1,0.2,north,0
+21300,2.4,236000,36,business,0,0.1,north,0
+37000,1.7,187000,48,vehicle,0,0.2,north,0
+15500,3.0,273000,48,home repair,0,0.43,north,0
+29500,1.5,476000,36,home repair,0,0.05,south,0
+81800,0.8,200000,36,medical,1,0.06,north,0
+35100,6.3,77000,60,medical,1,0.37,north,0
+66800,2.9,243000,36,vehicle,0,0.35,south,0
+52300,8.4,218000,24,medical,0,0.4,north,0
+33600,,218000,24,home repair,0,0.2,north,0
+21000,5.9,180000,48,vehicle,0,0.04,north,0
+66300,1.9,76000,60,vehicle,0,0.31,north,0
+63800,6.1,170000,24,business,1,0.17,north,0
+23900,0.9,222000,60,vehicle,1,0.2,north,0
+38900,8.1,181000,36,vehicle,1,0.13,north,1
+60800,10.2,512000,24,vehicle,2,0.17,south,0
+33500,7.1,557000,60,education,0,0.03,north,0
+43900,7.0,63000,12,education,0,0.06,south,0
+19400,10.2,650000,24,education,1,0.27,north,1
+30900,3.9,98000,24,business,1,0.1,north,0
+51100,4.7,152000,48,home repair,0,0.19,south,0
+27500,,1065000,36,education,0,0.04,north,0
+24400,2.5,526000,24,vehicle,0,0.05,north,0
+25000,3.5,355000,60,home repair,2,0.36,north,0
+30900,3.4,107000,36,medical,0,0.4,south,0
+23000,7.3,215000,48,vehicle,0,0.14,north,0
+34800,0.8,274000,24,medical,0,0.18,south,0
+60700,1.3,115000,48,business,0,0.16,north,0
+73700,7.9,255000,24,vehicle,1,0.09,south,0
+39200,2.9,90000,24,education,0,0.07,north,0
+98300,11.7,468000,60,medical,1,0.46,north,0
+60800,2.6,195000,36,medical,0,0.14,north,0
+42600,4.0,122000,48,home repair,0,0.1,north,0
+46500,23.4,467000,36,medical,4,0.23,south,0
+94100,7.5,336000,12,vehicle,0,0.15,north,0
+72500,7.2,489000,48,vehicle,1,0.24,south,0
+51800,2.8,88000,24,vehicle,0,0.12,south,0
+45200,0.9,139000,36,education,1,0.2,north,0
+53600,2.9,189000,36,business,0,0.05,south,0
+40500,2.9,75000,12,education,0,0.12,south,0
+50900,2.8,214000,60,education,1,0.15,north,0
+53000,7.9,208000,12,medical,2,0.19,north,0
+107700,3.6,175000,60,home repair,1,0.2,north,0
+27300,2.4,189000,36,business,0,0.08,north,0
+35400,5.9,81000,12,business,1,0.29,south,0
+28600,10.7,286000,48,business,0,0.04,north,0
+69900,6.4,461000,48,education,1,0.38,north,0
+78200,4.0,90000,36,medical,1,0.11,north,0
+87400,2.4,99000,48,home repair,2,0.03,north,0
+40100,,201000,60,education,0,0.22,north,0
+48300,3.6,99000,60,business,0,0.03,north,0
+66900,2.1,117000,24,home repair,1,0.33,north,0
+39900,5.3,157000,12,education,1,0.08,south,0
+53900,9.6,87000,12,business,1,0.16,north,0
+51600,7.4,73000,24,education,0,0.34,north,1
+41600,4.7,351000,48,home repair,0,0.31,south,0
+44800,1.2,106000,48,education,0,0.37,north,0
+57700,5.2,332000,60,home repair,0,0.19,north,0
+24200,,121000,60,education,1,0.26,north,0
+39000,10.6,297000,24,medical,1,0.69,north,1
+20100,6.7,148000,48,medical,0,0.49,south,0
+45400,5.3,79000,24,home repair,0,0.19,north,0
+26400,7.0,263000,60,education,0,0.16,south,0
+60300,6.4,180000,36,vehicle,0,0.12,north,0
+83800,8.8,128000,48,vehicle,0,0.11,north,0
+26800,14.4,727000,36,business,0,0.28,north,1
+33100,5.6,566000,36,medical,1,0.29,north,1
+42800,0.3,98000,24,business,0,0.23,south,1
+91100,3.3,184000,36,vehicle,0,0.15,north,1
+67200,2.4,154000,36,vehicle,3,0.2,north,0
+57800,8.6,118000,24,home repair,1,0.38,north,0
+46000,5.1,264000,60,medical,2,0.27,north,0
+38600,4.1,316000,60,medical,0,0.11,north,0
+56300,3.7,378000,24,home repair,0,0.08,north,0
+59400,4.8,97000,36,home repair,0,0.16,north,0
+50800,4.8,275000,36,medical,1,0.09,north,0
+36300,,418000,36,medical,0,0.09,north,0
+22800,2.5,57000,36,medical,1,0.18,north,0
+32100,,159000,36,medical,0,0.03,north,0
+31000,13.5,121000,24,education,0,0.06,south,0
+27800,2.6,302000,60,vehicle,2,0.26,north,0
+54800,0.8,81000,48,education,0,0.24,north,0
+24700,,187000,48,business,0,0.35,north,1
+32000,15.6,173000,24,medical,0,0.09,south,0
+55400,4.3,122000,48,education,0,0.33,north,0
+68400,31.5,192000,24,education,0,0.37,north,0
+52700,0.5,75000,60,business,0,0.08,north,0
+63700,4.3,97000,24,business,0,0.07,south,0
+28100,4.3,110000,24,education,0,0.3,south,1
+25800,4.7,312000,24,vehicle,0,0.11,south,0
+77500,2.7,450000,60,business,0,0.44,north,0
+24600,1.6,170000,36,business,0,0.09,south,0
+44000,11.3,151000,60,home repair,0,0.07,north,0
+21500,4.4,74000,36,home repair,2,0.11,north,0
+78600,11.4,82000,48,education,0,0.21,north,0
+50900,1.2,214000,24,vehicle,0,0.1,south,0
+26100,10.8,374000,36,home repair,0,0.16,south,1
+21300,4.4,152000,24,medical,1,0.08,north,0
+52900,4.2,126000,12,vehicle,0,0.16,north,0
+41600,,136000,48,vehicle,0,0.11,south,0
+80100,6.9,281000,60,education,0,0.03,north,0
+109500,7.3,415000,60,education,0,0.38,north,0
+52500,3.7,193000,60,medical,0,0.03,north,0
+33300,2.7,157000,48,business,1,0.16,south,0
+42300,1.9,226000,36,vehicle,0,0.26,north,0
+32000,3.5,138000,48,home repair,2,0.17,south,0
+19700,2.1,189000,36,business,0,0.13,south,0
+31300,5.3,387000,60,education,0,0.0,north,0
+45300,6.4,261000,24,home repair,1,0.19,north,1
+22300,6.6,78000,24,vehicle,0,0.38,north,0
+25900,4.4,645000,36,home repair,1,0.16,north,1
+63800,0.2,1109000,24,home repair,0,0.23,south,0
+34700,9.7,82000,24,medical,0,0.14,north,0
+52800,11.4,150000,48,vehicle,1,0.14,south,0
+77600,14.5,287000,12,vehicle,0,0.31,north,1
+47300,,420000,24,business,1,0.07,north,0
+53500,2.0,65000,36,education,3,0.36,south,0
+33800,12.4,539000,36,home repair,0,0.19,south,0
+31700,11.1,414000,24,business,1,0.33,north,0
+44900,6.4,298000,36,home repair,0,0.38,north,0
+48700,8.4,189000,48,vehicle,0,0.02,north,0
+38800,4.1,63000,24,home repair,0,0.39,south,0
+37900,4.9,219000,48,vehicle,0,0.11,south,0
+30700,12.2,123000,48,vehicle,1,0.16,south,1
+76400,9.0,249000,24,home repair,0,0.17,north,0
+33600,4.4,153000,60,vehicle,0,0.37,south,0
+30400,2.7,95000,24,home repair,0,0.23,south,0
+71900,,693000,36,education,1,0.26,north,1
+23400,1.0,948000,60,home repair,0,0.28,south,0
+47100,12.7,80000,12,home repair,5,0.24,north,0
+92200,4.0,233000,36,home repair,0,0.14,north,0
+48700,6.0,104000,36,business,1,0.12,north,0
+90000,5.3,313000,24,vehicle,1,0.05,north,1
+32800,3.3,115000,12,business,1,0.02,south,0
+29300,3.4,266000,36,home repair,1,0.11,south,0
+34300,5.9,143000,24,home repair,3,0.07,south,0
+28600,,296000,24,education,0,0.21,south,0
+40300,6.4,66000,36,medical,0,0.12,north,1
+30300,3.7,262000,48,home repair,0,0.15,south,0
+53100,4.5,228000,48,home repair,0,0.17,south,0
+56800,,258000,24,home repair,0,0.08,north,0
+43100,1.6,222000,60,vehicle,0,0.09,north,0
+33800,6.1,460000,36,vehicle,2,0.04,north,0
+202500,10.8,432000,24,business,0,0.01,north,0
+33800,2.0,137000,24,education,0,0.04,south,0
+89500,15.6,203000,36,vehicle,1,0.25,north,0
+21700,9.6,122000,48,education,0,0.04,south,0
+34000,2.4,146000,36,business,0,0.1,north,0
+82700,2.2,577000,24,vehicle,2,0.16,north,0
+28900,3.5,109000,24,medical,0,0.47,north,0
+22800,7.0,337000,12,business,2,0.1,south,1
+46300,6.6,529000,48,vehicle,3,0.09,north,0
+34100,4.7,308000,60,vehicle,2,0.08,north,0
+41600,7.1,393000,60,education,0,0.33,north,0
+50900,10.5,106000,36,vehicle,0,0.04,north,0
+54800,9.9,157000,36,vehicle,0,0.19,south,0
+51600,6.1,121000,36,vehicle,1,0.22,north,0
+42200,1.7,474000,24,education,0,0.12,south,1
+86400,0.7,187000,60,vehicle,1,0.04,north,0
+90000,17.7,125000,24,education,0,0.12,north,0
+31500,0.8,192000,36,home repair,0,0.18,south,0
+16000,4.0,396000,24,vehicle,1,0.03,south,1
+23500,4.3,91000,12,education,1,0.13,south,0
+77100,14.3,323000,24,home repair,0,0.25,north,0
+38300,12.2,217000,36,education,0,0.03,north,0
+26900,1.5,180000,60,home repair,3,0.13,south,1
+30200,8.4,249000,12,medical,0,0.35,south,0
+97600,0.8,132000,36,medical,0,0.1,north,0
+48800,6.3,108000,60,business,0,0.15,north,0
+40100,3.5,83000,36,home repair,1,0.05,north,0
+34700,0.7,246000,48,home repair,0,0.21,north,0
+22600,6.8,82000,36,vehicle,0,0.04,south,0
+170200,4.3,139000,48,home repair,0,0.16,north,0
+46700,4.4,122000,36,education,1,0.06,north,0
+39700,1.5,347000,60,vehicle,1,0.06,south,1
+32100,3.7,40000,24,vehicle,0,0.15,south,0
+60000,4.4,157000,24,home repair,0,0.37,south,0
+30200,5.1,197000,36,medical,1,0.09,north,0
+20000,3.6,226000,36,vehicle,1,0.31,north,0
+36700,8.5,192000,12,education,0,0.07,north,0
+55400,1.1,337000,12,home repair,1,0.25,north,0
+103000,13.4,183000,36,vehicle,0,0.3,south,0
+46000,9.9,150000,60,business,0,0.01,north,0
+32200,3.2,226000,24,vehicle,0,0.09,north,0
+33400,8.7,241000,48,business,1,0.47,south,0
+33400,4.1,230000,12,vehicle,0,0.12,north,0
+33400,10.1,251000,36,education,1,0.18,north,0
+49600,1.5,390000,48,medical,1,0.11,north,1
+54400,5.4,462000,48,vehicle,2,0.23,north,0
+27500,2.8,104000,36,business,0,0.09,south,0
+78300,2.7,122000,36,education,0,0.37,north,0
+35800,14.9,698000,48,home repair,0,0.14,south,0
+50100,5.1,157000,12,vehicle,1,0.31,north,0
+37700,0.3,56000,48,home repair,0,0.1,north,0
+43800,2.0,181000,60,home repair,0,0.33,south,0
+57400,3.1,252000,60,vehicle,2,0.21,north,0
+50100,4.3,400000,24,education,0,0.23,south,1
+32900,,253000,24,vehicle,0,0.09,north,0
+63500,5.8,284000,36,vehicle,0,0.07,north,0
+36900,3.5,229000,60,medical,2,0.15,north,0
+49900,8.9,385000,48,vehicle,0,0.03,north,0
+66800,2.8,77000,60,medical,1,0.19,north,0
+94700,3.1,206000,60,home repair,1,0.13,north,0
+30300,,240000,60,business,0,0.08,south,0
+28900,4.9,226000,12,home repair,0,0.18,north,0
+50900,4.8,403000,36,education,0,0.11,north,0
+83100,1.7,95000,48,vehicle,1,0.09,north,0
+41200,3.1,426000,60,vehicle,0,0.14,north,0
+143500,1.0,327000,36,business,0,0.04,north,0
+20400,6.1,101000,36,medical,0,0.09,north,0
+94400,6.4,180000,24,vehicle,0,0.1,north,0
+81100,5.2,192000,24,business,1,0.41,north,0
+61600,,54000,60,education,0,0.17,south,0
+25600,6.8,201000,60,home repair,0,0.22,south,0
+68900,2.6,140000,12,education,0,0.06,south,0
+81200,1.8,139000,24,vehicle,1,0.16,north,0
+65600,2.0,62000,48,home repair,0,0.1,south,0
+33600,3.1,238000,48,home repair,0,0.12,south,0
+33400,3.3,449000,12,home repair,0,0.04,south,0
+86100,5.6,441000,36,education,0,0.17,north,0
+43600,5.9,413000,24,education,0,0.05,south,0
+40600,3.3,256000,36,education,0,0.12,north,1
+25600,13.7,345000,60,vehicle,1,0.14,south,0
+53900,3.8,87000,36,home repair,0,0.05,north,0
+20200,6.6,146000,48,vehicle,0,0.23,south,0
+62200,1.4,178000,36,home repair,1,0.1,north,0
+40000,10.0,204000,48,vehicle,0,0.23,south,0
+23700,4.1,144000,24,business,0,0.11,north,0
+58800,3.6,186000,48,vehicle,0,0.0,north,0
+64300,1.0,332000,36,education,0,0.18,south,0
+53600,4.0,91000,24,home repair,0,0.05,north,0
+26200,,281000,36,vehicle,2,0.17,north,1
+28300,1.4,191000,24,home repair,0,0.07,south,0
+54400,,254000,36,home repair,0,0.11,south,0
+20700,2.2,223000,48,home repair,0,0.1,south,0
+40400,1.1,240000,36,business,0,0.18,north,0
+62500,5.6,163000,24,business,1,0.05,south,0
+42000,7.2,359000,12,business,1,0.06,north,1
+36700,10.2,375000,48,home repair,0,0.31,north,1
+53600,7.6,299000,12,business,0,0.17,south,0
+99200,2.8,124000,24,vehicle,0,0.17,north,0
+44500,6.7,173000,60,education,0,0.06,south,0
+20400,9.7,227000,60,education,1,0.06,south,0
+23000,5.2,637000,60,home repair,0,0.23,north,0
+33200,6.7,310000,48,vehicle,1,0.2,south,0
+16400,1.8,273000,36,home repair,0,0.13,south,1
+45900,1.7,398000,24,education,0,0.4,north,0
+56100,5.1,93000,24,vehicle,1,0.09,south,0
+14300,1.6,285000,48,education,2,0.2,north,0
+34300,4.2,35000,24,vehicle,0,0.35,south,0
+43000,9.3,147000,60,business,0,0.09,south,0
+29100,3.7,217000,36,vehicle,0,0.03,south,0
+44400,2.3,82000,24,education,0,0.05,south,0
+46600,14.1,49000,36,education,1,0.14,south,0
+76800,13.3,84000,36,home repair,0,0.11,north,0
+162500,3.4,252000,48,education,0,0.26,north,1
+55200,16.8,245000,48,education,0,0.14,north,0
+31700,2.9,240000,24,medical,1,0.14,north,0
+23300,17.6,175000,24,education,1,0.17,south,0
+27200,2.3,359000,24,home repair,0,0.06,north,0
+51300,7.7,269000,12,vehicle,0,0.1,south,0
+55700,10.6,138000,36,business,0,0.12,north,0
+58900,11.3,193000,48,vehicle,1,0.03,north,0
+52200,5.7,625000,12,education,0,0.45,north,1
+76600,6.2,143000,36,education,0,0.16,south,0
+61000,1.0,96000,60,home repair,1,0.09,south,0
+75500,11.7,87000,48,medical,3,0.08,north,0
+35000,6.7,60000,48,home repair,0,0.35,north,1
+32100,1.8,88000,36,vehicle,1,0.06,south,0
+26400,3.7,424000,36,vehicle,2,0.13,north,1
+35500,5.4,285000,36,medical,0,0.17,north,0
+38600,3.9,266000,24,home repair,1,0.14,south,0
+27300,5.8,314000,48,vehicle,0,0.04,north,0
+27800,2.5,131000,24,home repair,0,0.12,south,0
+92800,0.9,153000,48,home repair,0,0.1,south,0
+43800,2.5,207000,24,medical,1,0.3,north,0
+18800,1.2,457000,24,education,0,0.03,south,1
+27000,9.0,147000,48,home repair,0,0.25,north,0
+45800,1.2,87000,36,home repair,0,0.1,north,0
+69900,2.7,114000,24,vehicle,0,0.21,north,0
+35700,18.3,467000,24,vehicle,2,0.16,south,0
+70600,9.8,185000,48,education,2,0.07,north,0
+54900,1.9,92000,24,business,1,0.28,north,0
+28700,3.7,234000,48,home repair,1,0.01,north,0
+76100,4.3,305000,60,education,2,0.07,north,0
+30200,4.7,122000,24,education,1,0.06,south,0
+112100,10.1,132000,24,business,0,0.11,north,0
+28400,12.8,108000,24,vehicle,1,0.12,south,0
+44700,2.3,73000,48,education,1,0.21,north,0
+29000,7.5,152000,12,vehicle,0,0.19,south,0
+32900,1.9,297000,12,education,3,0.14,south,1
+45700,4.9,278000,60,education,0,0.04,south,0
+34100,1.9,184000,36,home repair,1,0.18,south,0
+63600,7.4,83000,48,vehicle,1,0.05,south,0
+57900,13.4,208000,24,education,0,0.24,north,0
+97900,1.9,354000,36,vehicle,0,0.18,north,0
+49300,3.8,369000,24,home repair,1,0.08,north,0
+85800,9.2,139000,36,vehicle,0,0.17,north,0
+82500,4.4,113000,12,education,0,0.2,north,0
+34900,17.4,345000,60,vehicle,2,0.07,south,0
+151300,1.2,210000,24,education,0,0.02,north,0
+95100,1.7,461000,48,vehicle,2,0.3,north,0
+61300,7.9,337000,12,education,1,0.03,north,0
+43800,4.7,384000,48,education,0,0.12,north,0
+36000,,201000,36,education,0,0.24,south,0
+34600,2.2,96000,36,medical,0,0.28,south,0
+42500,8.9,256000,60,home repair,0,0.02,south,0
+28700,4.3,170000,36,vehicle,1,0.1,north,0
+38400,3.6,288000,24,vehicle,0,0.05,south,0
+36500,1.6,178000,48,vehicle,0,0.03,north,0
+79600,1.2,287000,48,business,1,0.17,south,0
+68000,3.9,138000,36,business,1,0.4,north,0
+102500,2.9,210000,48,business,1,0.25,north,0
+141700,2.9,361000,36,education,0,0.09,north,0
+59800,4.1,465000,12,medical,0,0.17,north,0
+120100,2.5,95000,48,medical,1,0.27,north,0
+57200,3.3,238000,24,education,2,0.38,north,0
+64200,4.7,233000,36,home repair,0,0.14,north,0
+24500,6.4,226000,12,education,0,0.18,south,1
+50100,0.7,199000,60,education,0,0.2,north,0
+92300,1.9,222000,60,home repair,0,0.16,north,0
+47100,5.9,155000,60,business,0,0.32,south,0
+31700,4.0,270000,60,home repair,0,0.02,south,0
+48400,0.5,472000,48,vehicle,0,0.26,north,0
+34600,3.2,76000,24,home repair,0,0.04,north,0
+35600,2.4,466000,60,education,0,0.44,north,0
+19600,5.6,92000,48,medical,1,0.49,south,1
+79900,2.5,159000,36,vehicle,0,0.37,north,0
+79300,9.2,116000,48,vehicle,1,0.33,north,0
+46000,1.7,295000,36,education,0,0.21,north,0
+26300,5.7,172000,36,home repair,0,0.02,north,0
+33800,7.3,278000,36,medical,4,0.18,south,0
+120100,2.5,62000,24,business,0,0.05,north,0
+20600,9.8,195000,36,business,0,0.13,south,0
+29900,,330000,36,home repair,0,0.03,south,0
+39000,10.4,197000,36,home repair,0,0.54,north,0
+69400,3.9,108000,48,business,3,0.16,north,0
+27200,7.0,208000,24,medical,0,0.36,north,0
+42400,1.0,521000,48,vehicle,1,0.32,south,0
+33300,8.2,352000,24,vehicle,1,0.04,north,0
+41100,1.3,414000,24,education,0,0.16,north,0
+27900,4.4,117000,60,vehicle,1,0.11,north,0
+47800,0.7,197000,60,business,1,0.05,south,0
+30100,6.1,142000,36,home repair,0,0.46,south,0
+37000,2.3,180000,24,home repair,1,0.11,north,0
+79400,2.8,113000,48,vehicle,1,0.06,north,0
+44100,3.7,132000,48,vehicle,1,0.17,south,0
+140900,10.6,439000,36,vehicle,1,0.11,north,0
+45600,4.5,97000,24,education,1,0.02,south,0
+50300,0.5,299000,48,education,0,0.08,north,0
+51200,3.2,181000,60,business,1,0.33,north,0
+168400,0.9,141000,60,business,0,0.1,north,0
+85200,2.8,306000,24,vehicle,1,0.08,north,0
+42600,14.5,222000,24,business,0,0.15,north,0
+43600,1.1,442000,36,vehicle,0,0.48,south,0
+38400,3.7,687000,60,vehicle,0,0.14,north,0
+65500,2.4,297000,24,medical,0,0.06,north,0
+30100,3.8,161000,36,vehicle,0,0.48,south,0
+37700,3.6,139000,60,home repair,0,0.34,north,0
+59200,4.6,75000,36,medical,0,0.21,north,0
+69700,1.6,208000,60,vehicle,4,0.08,south,1
+55600,0.9,139000,12,education,0,0.09,south,0
+68000,6.2,728000,36,home repair,0,0.17,north,0
+38500,3.9,143000,12,medical,0,0.1,south,0
+16200,,136000,12,home repair,1,0.1,north,0
+44900,1.4,113000,48,business,1,0.21,north,0
+34300,2.8,187000,12,education,0,0.16,south,0
+61600,3.8,142000,36,vehicle,0,0.09,north,1
+107100,,69000,48,business,2,0.19,north,0
+53100,2.6,385000,24,home repair,2,0.13,south,0
+22000,5.3,264000,24,business,1,0.37,north,0
+48800,11.6,536000,24,medical,2,0.04,north,0
+33800,5.7,300000,36,medical,1,0.16,south,0
+52100,4.6,202000,48,medical,0,0.36,south,0
+46900,6.3,353000,36,home repair,0,0.1,north,0
+15800,0.2,195000,24,home repair,2,0.04,south,0
+24900,3.9,393000,24,home repair,1,0.23,south,1
+41700,7.4,201000,48,vehicle,1,0.13,north,0
+14800,0.6,235000,60,business,0,0.32,south,0
+45500,,69000,48,medical,0,0.21,north,0
+42200,1.8,157000,24,home repair,0,0.21,north,0
+60800,5.0,245000,36,education,1,0.17,south,0
+45500,5.0,217000,24,vehicle,0,0.28,north,0
+36200,2.7,192000,12,vehicle,0,0.2,north,0
+45300,1.4,401000,24,education,0,0.07,north,0
+48300,4.4,408000,36,vehicle,4,0.14,north,0
+58000,6.8,95000,12,home repair,0,0.32,south,0
+24200,4.1,209000,60,home repair,0,0.05,south,0
+17200,4.6,267000,48,vehicle,0,0.15,north,1
+167400,,703000,36,business,1,0.22,north,0
+67500,4.9,241000,36,medical,3,0.16,north,0
+37900,2.8,154000,60,education,0,0.33,south,0
+111900,3.5,189000,24,home repair,0,0.17,south,0
+28400,2.2,416000,24,medical,0,0.05,north,0
+25900,12.4,47000,60,home repair,0,0.28,south,0
+39100,16.7,359000,36,home repair,2,0.24,north,0
+46400,1.4,402000,36,education,2,0.14,south,1
+30100,6.2,180000,24,home repair,0,0.12,south,0
+53000,0.8,395000,60,business,0,0.13,south,0
+40600,2.3,129000,36,medical,3,0.35,north,1
+86100,1.7,104000,48,medical,1,0.19,north,1
+58900,6.5,76000,60,vehicle,0,0.15,north,0
+22400,2.2,179000,36,home repair,0,0.15,north,0
+36600,7.9,254000,12,vehicle,0,0.13,south,0
+28300,2.9,218000,36,education,1,0.48,north,0
+44700,1.5,88000,24,medical,0,0.44,north,0
+47600,7.8,205000,36,education,0,0.02,north,0
+102900,12.4,278000,36,education,0,0.26,south,0
+42700,0.8,259000,24,home repair,0,0.05,north,0
+22800,6.0,469000,24,education,0,0.45,north,0
+49900,5.9,106000,60,vehicle,0,0.24,north,0
+21700,8.6,247000,12,vehicle,1,0.32,south,0
+109300,11.0,180000,36,education,0,0.1,north,0
+65600,5.8,209000,48,vehicle,2,0.39,north,0
+75700,0.9,142000,36,vehicle,0,0.19,south,0
+39500,1.7,203000,48,business,0,0.14,north,0
+29400,3.6,88000,24,home repair,1,0.11,north,0
+42200,4.3,138000,12,vehicle,1,0.06,south,0
+25300,6.7,352000,24,vehicle,0,0.19,north,0
+30500,4.1,140000,60,vehicle,1,0.08,north,1
+26100,2.9,164000,36,education,0,0.13,south,0
+44300,5.8,247000,36,vehicle,0,0.22,north,0
+18400,16.0,273000,24,home repair,0,0.05,south,1
+18400,5.7,411000,12,vehicle,1,0.34,north,1
+91000,4.4,124000,48,medical,0,0.29,north,0
+36900,17.4,172000,36,vehicle,1,0.37,north,0
+33900,14.5,93000,48,business,0,0.23,south,0
+62100,18.8,259000,24,home repair,2,0.41,north,0
+45000,2.8,207000,24,home repair,0,0.1,south,0
+35100,11.4,222000,24,medical,0,0.34,north,0
+30100,4.7,105000,24,medical,0,0.2,south,0
+99100,2.9,297000,60,medical,1,0.09,north,0
+84300,11.0,98000,60,education,1,0.16,north,1
+52000,5.2,94000,36,vehicle,0,0.09,south,0
+79200,3.7,144000,36,home repair,0,0.57,south,0
+20000,2.7,116000,60,education,0,0.23,north,0
+50500,5.2,274000,36,home repair,0,0.1,north,0
+32600,10.5,211000,12,business,0,0.04,south,0
+19700,7.0,126000,24,business,3,0.04,north,0
+43300,9.4,356000,60,education,0,0.11,south,0
+64000,10.9,290000,60,vehicle,0,0.17,north,0
+41800,3.4,169000,24,education,2,0.01,south,0
+20800,3.4,122000,24,education,0,0.05,north,0
+33600,,104000,24,education,0,0.1,south,0
+52600,2.2,228000,24,education,0,0.09,north,0
+42800,0.5,190000,48,education,0,0.25,north,0
+54300,2.8,231000,12,home repair,1,0.03,north,0
+46800,3.6,241000,24,education,0,0.19,south,0
+71400,2.2,230000,24,education,2,0.12,south,0
+41500,1.4,130000,36,business,0,0.14,south,0
+160200,,238000,24,home repair,0,0.31,north,0
+52900,1.4,189000,12,medical,0,0.02,north,1
+54600,14.4,53000,36,education,0,0.13,north,0
+68600,3.5,144000,48,home repair,2,0.2,north,0
+46400,12.1,377000,36,vehicle,0,0.07,north,0
+32200,10.8,241000,24,business,0,0.09,south,0
+66000,6.7,149000,24,vehicle,0,0.17,south,0
+18000,11.8,142000,36,business,3,0.06,north,0
+21300,5.9,243000,24,vehicle,0,0.11,north,0
+97100,2.7,154000,60,business,0,0.15,south,0
+67400,3.0,78000,36,vehicle,0,0.11,north,0
+61600,24.0,87000,48,home repair,0,0.07,north,0
+43100,6.2,778000,36,home repair,0,0.06,south,0
+54800,15.4,163000,60,medical,1,0.14,north,0
+24300,3.0,198000,60,vehicle,0,0.04,south,0
+42200,,216000,36,vehicle,3,0.23,north,1
+30100,7.0,238000,48,vehicle,3,0.14,north,0
+81800,,294000,48,home repair,0,0.16,north,1
+64500,3.4,205000,24,home repair,0,0.04,north,0
+53800,6.9,154000,24,medical,2,0.25,north,0
+57600,3.6,172000,48,business,3,0.15,north,0
+45400,3.0,187000,36,home repair,0,0.1,north,0
+28400,8.7,516000,36,vehicle,0,0.08,north,1
+82200,2.1,537000,36,business,0,0.25,south,0
+65100,8.3,301000,36,vehicle,1,0.33,north,0
+34700,7.1,542000,60,business,0,0.16,south,0
+63400,8.5,144000,60,business,0,0.26,north,0
+86600,3.7,122000,60,business,0,0.12,north,0
+83000,4.3,52000,48,vehicle,0,0.16,north,0
+51000,13.0,322000,48,business,0,0.19,south,0
+70600,5.8,251000,36,home repair,0,0.13,north,0
+43500,4.3,94000,24,education,1,0.05,north,0
+90000,2.2,269000,48,home repair,0,0.12,north,0
+58200,8.2,163000,60,vehicle,0,0.09,south,0
+74800,1.2,223000,48,vehicle,0,0.07,north,0
+26600,4.9,354000,36,business,0,0.15,north,0
+50600,4.3,283000,36,business,2,0.18,south,0
+51200,1.1,189000,48,medical,1,0.07,south,0
+69900,1.1,153000,24,education,1,0.44,north,0
+14700,,352000,60,vehicle,2,0.02,north,1
+15900,1.2,101000,36,business,1,0.18,south,0
+54800,2.1,237000,36,medical,0,0.5,north,0
+31200,5.5,337000,48,home repair,1,0.09,north,0
+57500,2.6,443000,24,vehicle,0,0.15,north,0
+35900,1.8,80000,36,vehicle,1,0.26,south,0
+71400,0.6,267000,60,business,0,0.27,north,1
+37100,10.0,170000,36,medical,0,0.29,north,0
+22900,,172000,36,home repair,1,0.35,south,0
+61000,6.9,334000,36,education,0,0.08,north,0
+42200,9.8,225000,36,home repair,0,0.15,north,0
+27900,1.4,42000,24,vehicle,2,0.22,north,0
+15000,3.9,297000,36,vehicle,0,0.1,south,0
+203300,3.9,104000,36,home repair,0,0.28,north,0
+40500,2.9,271000,60,education,1,0.1,north,0
+42700,4.5,140000,48,medical,4,0.09,north,0
+15000,4.2,128000,48,vehicle,0,0.1,south,0
+29800,4.5,197000,36,business,0,0.13,north,0
+44300,8.5,269000,24,home repair,0,0.26,north,0
+43100,0.5,111000,48,vehicle,0,0.04,south,0
+53100,6.8,405000,36,medical,0,0.03,south,0
+33700,3.9,139000,36,education,0,0.1,north,0
+46300,6.0,249000,36,business,0,0.05,south,0
+63000,11.8,555000,60,vehicle,0,0.35,south,0
+37600,4.5,156000,24,business,0,0.03,north,0
+46100,9.8,229000,12,education,1,0.12,north,0
+20700,1.9,294000,48,medical,2,0.2,north,1
+25400,1.1,325000,36,vehicle,1,0.09,south,0
+19600,1.5,352000,12,education,0,0.1,south,1
+64800,,214000,48,education,0,0.24,north,0
+43700,5.6,205000,24,home repair,0,0.02,north,0
+99100,0.3,224000,24,medical,0,0.15,north,0
+51900,,151000,36,vehicle,2,0.3,north,0
+68800,4.4,69000,36,medical,0,0.13,north,1
+60300,7.7,240000,36,business,2,0.05,north,0
+52300,1.4,202000,36,home repair,0,0.38,north,0
+22600,4.4,938000,24,home repair,2,0.03,south,1
+79600,4.6,151000,36,medical,2,0.1,south,0
+45600,15.0,97000,36,vehicle,0,0.35,north,0
+20300,5.4,137000,48,education,0,0.18,north,0
+36400,2.4,144000,60,education,0,0.18,north,0
+28500,1.9,266000,12,education,0,0.14,north,0
+63900,1.7,149000,60,vehicle,0,0.12,south,0
+77300,1.2,273000,36,education,0,0.08,north,0
+96700,8.9,140000,24,education,1,0.2,north,0
+131100,1.9,145000,48,home repair,0,0.08,north,0
+35200,2.2,216000,48,home repair,0,0.05,north,0
+19800,2.0,208000,60,home repair,0,0.08,north,1
+23900,2.0,86000,48,home repair,0,0.48,south,0
+44800,4.7,257000,36,home repair,0,0.1,south,0
+13500,3.0,173000,24,medical,3,0.47,north,1
+36000,0.4,608000,24,vehicle,0,0.17,north,0
+70400,14.9,175000,36,home repair,0,0.15,north,1
+32000,10.5,237000,24,medical,0,0.09,north,0
+45000,11.0,112000,36,home repair,0,0.08,north,0
+31200,10.8,269000,36,vehicle,0,0.7,north,0
+83500,1.0,142000,36,home repair,1,0.05,south,0
+117900,1.6,218000,36,business,0,0.26,north,0
+23100,9.0,325000,24,home repair,1,0.1,south,1
+32100,5.4,89000,36,business,0,0.2,north,0
+39500,9.3,58000,36,medical,0,0.01,south,0
+51500,3.2,167000,24,education,0,0.14,south,0
+58600,2.2,209000,48,medical,0,0.2,north,0
+50800,2.3,269000,24,medical,0,0.15,south,0
+76600,6.7,411000,24,vehicle,0,0.15,north,0
+66500,,151000,36,business,0,0.14,south,0
+91400,,160000,24,business,0,0.56,south,0
+53500,1.8,108000,48,business,0,0.56,north,0
+30900,4.7,254000,36,vehicle,1,0.45,south,0
+37300,6.0,375000,12,education,1,0.24,south,0
+140900,7.2,187000,36,home repair,0,0.16,north,0
+73800,5.3,333000,48,vehicle,0,0.34,north,0
+69800,14.4,143000,24,education,0,0.05,north,0
+93900,0.3,149000,24,vehicle,2,0.25,north,0
+69600,10.6,424000,48,education,2,0.01,south,0
+151300,,406000,24,vehicle,0,0.12,north,0
+34500,3.2,208000,36,home repair,0,0.1,north,0
+55300,,108000,48,education,1,0.21,north,0
+71500,11.2,225000,12,education,0,0.04,north,0
+57400,6.9,97000,48,home repair,1,0.27,south,0
+41900,4.4,265000,12,vehicle,0,0.05,north,0
+18300,10.3,154000,36,business,0,0.38,south,0
+44100,2.3,112000,48,home repair,0,0.02,north,0
+36200,8.7,184000,12,vehicle,0,0.04,north,0
+47600,1.5,830000,36,home repair,1,0.28,north,1
+65100,8.6,264000,48,education,1,0.08,south,0
+54000,8.6,269000,12,home repair,0,0.11,south,0
+29200,3.9,98000,36,home repair,0,0.05,north,0
+35100,4.1,286000,48,business,1,0.02,north,0
+54500,14.2,77000,24,business,0,0.06,north,0
+65900,,138000,48,home repair,2,0.24,south,1
+37500,,223000,36,home repair,0,0.25,south,0
+42800,11.4,687000,36,vehicle,0,0.08,south,0
+24400,0.7,127000,48,vehicle,1,0.06,north,0
+39300,11.9,265000,48,education,3,0.26,north,0
+34000,4.8,166000,48,education,0,0.16,north,0
+42100,3.3,64000,36,home repair,2,0.38,south,0
+43200,0.1,281000,24,medical,0,0.15,north,0
+32500,3.3,806000,36,home repair,1,0.13,north,1
+29400,15.0,309000,48,home repair,0,0.15,north,0
+53700,11.9,122000,36,vehicle,0,0.08,north,0
+35800,1.5,184000,36,vehicle,1,0.27,north,0
+64300,9.9,267000,24,education,0,0.05,south,0
+52000,5.5,108000,36,vehicle,1,0.18,north,0
+33200,1.9,217000,36,home repair,2,0.72,south,0
+57500,12.9,136000,24,home repair,2,0.33,south,0
+21500,9.3,196000,36,medical,1,0.45,south,0
+73800,1.7,152000,36,business,0,0.27,north,0
+26800,3.3,203000,24,medical,0,0.16,south,0
+67500,7.3,244000,24,vehicle,0,0.12,north,0
+34900,1.5,128000,48,education,0,0.2,north,0
+30800,,489000,12,business,0,0.24,north,1
+20200,3.3,105000,36,medical,0,0.07,north,0
+38000,2.7,265000,24,vehicle,1,0.21,south,0
+59900,4.0,628000,24,education,1,0.05,north,1
+24800,3.8,469000,36,education,0,0.33,north,0
+85100,,180000,36,vehicle,0,0.13,south,0
+36800,5.7,268000,60,education,1,0.08,south,0
+21900,7.0,117000,60,home repair,0,0.03,south,0
+92400,10.4,250000,36,business,1,0.09,south,0
+30600,5.9,112000,36,education,0,0.26,south,0
+73300,,397000,48,medical,0,0.17,south,0
+9900,1.6,245000,36,home repair,2,0.05,south,0
+101200,9.2,135000,36,home repair,2,0.19,south,0
+40400,2.9,314000,12,home repair,0,0.49,south,0
+47400,1.2,142000,24,home repair,0,0.4,north,0
+55100,5.2,228000,48,medical,1,0.13,north,1
+27700,13.6,123000,24,medical,0,0.18,north,0
+73000,4.7,141000,24,education,0,0.47,north,0
+45300,8.8,335000,36,home repair,0,0.27,south,0
+55100,16.4,613000,60,business,1,0.14,north,0
+36300,6.4,540000,60,home repair,0,0.19,north,0
+27500,9.9,377000,36,home repair,0,0.6,north,0
+56000,6.7,223000,36,education,0,0.12,north,0
+54000,2.0,333000,36,vehicle,2,0.34,south,0
+50500,0.4,188000,36,business,0,0.01,north,0
+33600,3.4,191000,36,home repair,0,0.27,south,0
+28900,6.6,175000,36,education,0,0.11,south,0
+66000,2.3,347000,48,vehicle,0,0.04,north,0
+72400,2.8,241000,36,vehicle,1,0.4,south,0
+34300,8.0,90000,36,education,0,0.06,south,0
+31800,7.7,239000,24,vehicle,0,0.09,north,0
+115800,12.1,421000,48,medical,0,0.23,south,0
+22900,,276000,48,education,1,0.09,north,0
+53300,4.8,139000,48,medical,0,0.14,north,0
+45000,4.5,204000,48,education,1,0.1,north,0
+86900,14.3,201000,24,home repair,0,0.29,north,0
+44300,6.2,341000,12,vehicle,0,0.11,north,0
+21800,5.7,283000,12,medical,2,0.24,north,1
+27900,17.1,170000,36,home repair,2,0.29,north,0
+49700,4.5,341000,24,business,1,0.17,north,0
+46700,5.0,68000,36,home repair,1,0.29,north,0
+27000,4.3,67000,36,medical,1,0.24,south,0
+28300,2.7,310000,36,vehicle,0,0.1,south,0
+22800,2.5,64000,48,business,0,0.24,north,0
+18500,3.8,489000,60,education,1,0.08,south,0
+27500,6.2,234000,48,education,1,0.01,south,0
+26700,14.2,216000,48,home repair,1,0.04,south,0
+44200,6.1,413000,48,education,1,0.26,north,0
+21300,2.2,651000,48,vehicle,0,0.22,south,0
+97700,1.9,210000,36,education,2,0.07,north,0
+20900,0.5,260000,36,business,0,0.46,north,0
+70800,7.3,114000,48,home repair,0,0.12,north,0
+61100,3.3,96000,24,home repair,0,0.27,north,0
+77000,8.4,94000,60,vehicle,0,0.31,south,0
+90200,4.4,441000,48,home repair,0,0.25,north,0
+20100,4.2,158000,24,education,0,0.13,south,0
+56100,,503000,12,education,0,0.2,north,0
+67900,16.2,102000,24,vehicle,0,0.3,north,0
+73800,4.6,119000,24,business,0,0.17,north,0
+60600,4.5,219000,36,business,1,0.35,north,0
+36700,4.7,362000,36,vehicle,0,0.0,north,0
+67800,4.0,117000,24,education,0,0.09,south,0
+45300,8.1,148000,36,education,1,0.13,north,1
+38200,3.5,129000,36,business,0,0.33,north,0
+52200,18.2,582000,24,education,0,0.03,north,0
+39000,15.2,250000,48,medical,0,0.03,north,0
+27400,5.6,259000,36,home repair,0,0.28,south,0
+39500,,129000,60,vehicle,0,0.12,south,0
+126400,9.3,179000,48,business,1,0.05,south,0
+55800,8.4,124000,24,home repair,2,0.21,north,0
+49900,2.9,754000,48,business,0,0.22,north,0
+39100,8.8,179000,36,business,0,0.08,north,0
+56600,1.5,57000,36,education,0,0.11,north,0
+21700,3.1,94000,36,home repair,1,0.38,south,0
+46900,1.3,50000,48,home repair,1,0.18,south,0
+42500,15.7,87000,24,home repair,1,0.29,south,0
+39100,3.9,65000,24,vehicle,0,0.05,south,0
+60000,0.9,375000,24,medical,0,0.19,north,0
+43900,1.2,161000,24,education,0,0.26,north,0
+65500,9.3,91000,36,medical,1,0.11,north,0
+61700,3.9,638000,60,education,1,0.16,north,0
+62300,5.1,145000,36,business,0,0.34,north,0
+48200,10.2,540000,36,medical,0,0.11,north,1
+72400,1.1,166000,36,medical,0,0.17,north,0
+44300,4.9,198000,36,education,0,0.26,north,0
+87300,,279000,24,home repair,3,0.31,north,1
+45700,11.1,505000,24,vehicle,1,0.17,north,0
+86900,2.4,194000,36,business,0,0.21,north,0
+54200,4.2,506000,36,home repair,0,0.07,north,0
+47500,2.5,118000,24,medical,2,0.07,north,0
+23600,1.1,732000,60,vehicle,0,0.12,south,0
+50200,15.8,248000,60,education,0,0.22,south,0
+56900,7.2,214000,48,medical,0,0.21,north,0
+49300,1.6,176000,12,home repair,3,0.17,north,0
+45300,12.9,232000,48,vehicle,1,0.3,south,0
+39900,4.0,283000,24,home repair,0,0.35,south,1
+31600,2.5,226000,48,home repair,2,0.1,north,0
+28000,2.7,86000,12,business,1,0.26,north,0
+64600,5.6,632000,48,home repair,0,0.07,north,0
+52500,2.0,136000,24,vehicle,1,0.2,north,0
+97400,2.4,117000,36,home repair,0,0.15,north,0
+122200,10.4,109000,48,education,4,0.1,north,0
+70700,0.3,301000,24,business,0,0.48,north,0
+50500,8.1,123000,24,education,0,0.07,south,0
+62700,8.4,166000,48,business,1,0.11,north,1
+50700,9.8,500000,24,education,1,0.29,north,0
+36000,1.3,334000,60,home repair,0,0.36,north,0
+11200,3.1,196000,24,medical,1,0.1,south,0
+68700,9.3,107000,36,business,0,0.13,north,0
+63400,2.2,188000,48,home repair,0,0.08,north,0
+49100,1.5,265000,36,home repair,0,0.25,north,0
+39900,1.2,109000,48,education,2,0.05,south,1
+75600,8.6,127000,24,home repair,0,0.27,north,0
+73800,4.2,280000,48,vehicle,0,0.2,north,0
+41100,4.7,165000,12,vehicle,1,0.16,south,0
+33600,5.5,465000,12,vehicle,1,0.12,south,1
+49700,7.9,89000,24,business,0,0.09,south,0
+54400,1.9,143000,48,business,2,0.42,south,1
+104300,15.3,122000,48,education,0,0.09,south,0
+31800,9.3,235000,48,business,0,0.15,north,0
+60800,7.1,131000,48,vehicle,0,0.1,north,0
+25100,3.2,347000,48,business,0,0.22,south,0
+39200,1.2,599000,60,business,3,0.21,north,0
+111200,1.6,193000,36,education,0,0.09,south,0
+31100,14.7,256000,36,education,1,0.3,south,1
+35500,0.2,142000,48,vehicle,1,0.1,south,0
+28800,10.2,386000,36,home repair,0,0.07,south,0
+71900,4.8,120000,36,vehicle,0,0.15,north,0
+31000,2.5,182000,48,business,3,0.11,south,0
+22400,9.7,259000,36,vehicle,1,0.05,north,0
+40100,1.5,109000,24,vehicle,0,0.13,south,0
+70700,,302000,60,education,1,0.09,north,0
+37100,5.9,176000,48,education,0,0.18,south,0
+51800,2.5,241000,60,education,0,0.31,north,0
+34900,11.5,159000,12,education,1,0.04,north,1
+31200,1.9,95000,24,vehicle,0,0.21,north,0
+48200,10.5,295000,24,home repair,1,0.13,north,0
+22200,3.1,221000,60,medical,2,0.24,south,0
+39200,8.4,218000,36,home repair,0,0.27,north,0
+23700,4.0,159000,60,home repair,0,0.02,south,0
+43100,0.2,273000,36,medical,0,0.05,north,0
+69300,4.3,154000,36,medical,0,0.14,north,1
+47200,5.8,220000,48,business,1,0.24,north,0
+80900,29.9,518000,48,home repair,0,0.11,north,0
+56700,7.6,159000,24,medical,0,0.19,north,1
+45100,2.5,258000,24,education,0,0.07,north,0
+24500,3.6,155000,48,business,0,0.01,south,0
+39000,15.4,238000,60,business,0,0.12,south,0
+21700,3.0,174000,48,vehicle,0,0.14,south,0
+67800,2.1,315000,36,education,1,0.33,north,0
+25600,5.9,139000,48,home repair,1,0.16,north,0
+25100,1.1,160000,48,medical,0,0.12,north,1
+32100,6.9,516000,24,medical,1,0.1,north,1
+17100,7.9,221000,48,home repair,0,0.3,south,0
+50000,0.7,568000,24,home repair,1,0.16,north,1
+33300,3.8,179000,24,vehicle,0,0.11,north,1
+38400,8.3,104000,60,business,1,0.25,north,0
+63300,,192000,24,vehicle,3,0.12,north,1
+13300,15.0,252000,48,education,1,0.25,south,0
+42400,3.4,175000,48,home repair,2,0.18,north,1
+56000,6.4,87000,24,vehicle,0,0.29,north,0
+59300,2.3,73000,12,vehicle,0,0.12,south,0
+50500,5.3,565000,12,business,0,0.07,north,1
+34900,3.8,122000,12,home repair,2,0.2,north,0
+73200,4.0,262000,60,vehicle,1,0.2,north,0
+56800,7.8,346000,12,vehicle,0,0.05,south,0
+103000,20.4,333000,48,vehicle,0,0.13,south,0
+128600,,30000,36,vehicle,0,0.12,north,0
+33700,4.8,76000,60,education,2,0.14,south,0
+69800,1.3,88000,24,education,0,0.33,south,0
+52400,2.8,274000,60,vehicle,2,0.13,north,0
+23100,3.4,143000,24,education,0,0.02,south,0
+65900,11.5,90000,36,business,0,0.16,north,0
+67800,2.2,275000,36,home repair,0,0.21,south,0
+16100,4.1,302000,36,vehicle,1,0.17,north,0
+88100,4.7,197000,48,education,1,0.24,north,0
+32400,5.1,86000,24,home repair,0,0.13,north,0
+100100,5.1,234000,60,vehicle,0,0.11,north,0
+53100,7.4,113000,24,education,0,0.37,north,1
+51000,3.6,176000,24,education,1,0.17,north,0
+70700,14.8,225000,36,education,0,0.43,south,0
+31800,11.7,217000,36,vehicle,1,0.04,south,0
+97400,4.2,168000,24,home repair,0,0.31,south,0
+23800,13.2,183000,36,vehicle,0,0.35,south,0
+28000,9.7,284000,48,home repair,0,0.3,south,0
+28800,8.5,207000,24,medical,0,0.04,north,1
+60900,17.3,44000,12,medical,1,0.21,north,0
+35800,9.3,121000,36,education,0,0.36,south,0
+68600,4.7,194000,36,medical,1,0.11,north,0
+61300,2.0,358000,36,medical,0,0.06,south,0
+68400,3.7,142000,12,vehicle,0,0.38,north,0
+78000,4.3,135000,48,home repair,2,0.15,north,0
+78400,10.0,253000,48,vehicle,0,0.16,north,0
+35400,4.0,102000,36,vehicle,0,0.08,south,0
+26200,5.9,282000,24,vehicle,0,0.1,south,0
+30000,1.2,133000,60,education,0,0.1,north,0
+51900,3.9,217000,36,home repair,0,0.09,south,0
+36900,6.3,237000,48,home repair,0,0.16,north,0
+23400,2.5,246000,24,education,0,0.29,south,1
+31900,10.7,375000,12,vehicle,1,0.27,north,1
+33100,5.7,171000,24,education,2,0.21,south,0
+52200,4.2,124000,24,home repair,0,0.06,north,0
+32500,6.8,197000,24,business,1,0.06,south,0
+22700,12.2,693000,36,medical,0,0.08,south,0
+46800,3.4,371000,36,business,0,0.06,south,0
+16700,0.6,110000,36,business,0,0.28,north,0
+40200,3.6,94000,24,home repair,0,0.18,north,0
+75200,2.1,175000,48,business,0,0.13,north,0
+40900,5.5,83000,36,medical,1,0.13,south,0
+62600,12.0,91000,12,vehicle,0,0.16,south,0
+48700,3.8,380000,12,business,0,0.04,north,0
+60500,7.3,368000,36,home repair,0,0.06,north,1
+36800,13.7,346000,12,vehicle,0,0.11,south,1
+37900,3.6,522000,60,home repair,0,0.1,north,0
+42800,,59000,24,vehicle,0,0.18,south,0
+72200,2.1,216000,36,education,1,0.26,north,0
+18600,0.7,135000,24,home repair,0,0.14,north,0
+31600,0.1,365000,48,vehicle,0,0.06,north,0
+13600,7.0,109000,60,home repair,0,0.22,south,0
+23200,0.7,255000,24,vehicle,1,0.46,south,1
+25300,2.6,330000,24,education,0,0.08,north,0
+28500,6.6,357000,60,medical,1,0.02,south,0
+39700,5.1,513000,48,business,2,0.06,north,0
+55100,8.4,487000,48,business,1,0.12,south,0
+80200,22.4,214000,12,education,2,0.1,north,0
+24400,5.1,79000,36,business,0,0.43,south,1
+28100,2.7,255000,24,home repair,0,0.1,south,0
+47000,5.3,487000,24,education,0,0.12,south,0
+33700,13.2,402000,60,business,2,0.28,north,0
+37500,9.1,60000,36,vehicle,0,0.14,north,0
+15000,3.9,113000,48,vehicle,0,0.29,south,1
+49300,7.4,291000,24,business,0,0.24,south,0
+51000,3.8,278000,36,education,0,0.25,north,0
+22600,,212000,36,home repair,1,0.34,south,1
+24600,1.1,215000,24,education,0,0.17,north,0
+27700,4.2,124000,24,vehicle,1,0.1,north,0
+55300,6.3,271000,48,home repair,1,0.19,north,0
+36200,13.7,573000,36,business,1,0.01,north,0
+25800,10.7,210000,48,business,0,0.11,north,0
+38900,9.6,73000,24,education,1,0.04,north,0
+67100,1.6,132000,36,vehicle,0,0.17,north,1
+62700,1.4,272000,24,education,2,0.17,south,0
+65500,14.3,278000,24,business,0,0.09,south,0
+48200,3.4,127000,60,vehicle,0,0.08,north,0
+51400,8.7,120000,60,education,0,0.14,north,0
+40700,3.9,222000,60,home repair,1,0.34,south,0
+62200,14.3,236000,24,vehicle,0,0.17,north,0
+60100,12.1,219000,48,home repair,1,0.1,north,1
+29500,0.7,198000,48,vehicle,1,0.2,north,0
+25500,,197000,12,education,0,0.16,south,0
+38400,1.7,131000,24,home repair,2,0.09,north,0
+49500,1.7,64000,48,home repair,0,0.03,south,0
+36300,3.8,95000,36,education,1,0.59,north,0
+32300,13.5,158000,24,education,3,0.15,north,0
+73400,2.4,315000,36,home repair,0,0.02,north,0
+89800,6.2,117000,36,education,0,0.6,north,0
+30300,0.8,678000,24,business,1,0.26,north,1
+33600,1.8,182000,48,medical,0,0.07,south,0
+60800,9.6,124000,60,home repair,1,0.09,south,0
+29800,,312000,24,business,0,0.7,south,1
+70100,5.5,410000,48,home repair,0,0.18,north,1
+24000,1.1,487000,48,medical,0,0.65,north,0
+32400,5.1,334000,12,education,2,0.34,south,0
+48400,2.6,280000,48,business,2,0.04,south,0
+92900,,163000,24,education,1,0.26,north,0
+71100,,224000,60,vehicle,2,0.17,north,0
+21800,10.3,241000,24,vehicle,1,0.1,north,0
+22700,1.9,132000,48,education,0,0.26,north,0
+24000,,261000,36,vehicle,1,0.14,south,1
+67200,6.9,67000,36,vehicle,3,0.34,north,0
+50000,4.2,133000,12,medical,1,0.08,south,0
+58800,1.0,152000,36,vehicle,0,0.25,south,1
+63000,6.8,206000,60,vehicle,0,0.06,north,0
+35300,6.2,262000,24,vehicle,1,0.33,north,0
+30000,5.0,250000,24,vehicle,0,0.2,south,0
+30500,2.4,238000,60,home repair,0,0.43,north,0
+67200,3.5,84000,24,vehicle,0,0.25,north,0
+25700,10.9,731000,24,business,0,0.03,north,1
+47200,25.1,148000,60,vehicle,0,0.23,north,1
+40000,6.2,415000,12,vehicle,1,0.1,south,0
+62800,,233000,24,education,1,0.17,south,0
+25100,3.0,218000,36,business,0,0.15,south,0
+42900,5.3,171000,48,vehicle,0,0.03,south,0
+29000,6.2,192000,48,education,2,0.13,north,0
+73400,1.2,76000,36,medical,2,0.33,north,1
+30200,8.5,160000,36,home repair,0,0.22,south,0
+39800,12.5,739000,48,medical,3,0.16,north,0
+29600,4.5,299000,48,business,0,0.16,north,0
+34700,1.9,140000,24,home repair,1,0.37,north,0
+34100,4.4,156000,48,education,0,0.13,north,0
+27000,5.5,149000,60,vehicle,1,0.03,south,1
+78000,7.9,178000,24,education,1,0.34,north,0
+29100,5.7,433000,60,vehicle,1,0.14,north,0
+51300,6.7,267000,24,vehicle,0,0.35,north,0
+67300,3.6,143000,36,medical,0,0.05,north,0
+21200,1.1,54000,24,home repair,0,0.1,south,0
+13300,5.2,537000,24,home repair,0,0.28,south,0
+56900,4.6,387000,36,medical,0,0.16,north,0
+16800,7.8,194000,48,medical,1,0.21,south,0
+32100,5.5,247000,24,vehicle,0,0.18,north,0
+34100,5.3,156000,60,medical,0,0.36,south,0
+52000,,133000,36,vehicle,0,0.17,north,0
+31600,7.8,861000,12,home repair,0,0.09,south,1
+25900,5.4,49000,24,business,1,0.06,south,0
+56300,2.7,166000,48,medical,0,0.1,south,0
+50800,10.9,256000,36,vehicle,0,0.09,north,0
+86200,7.2,273000,60,medical,0,0.37,south,0
+23600,3.8,204000,36,business,1,0.21,south,0
+44000,3.5,171000,12,education,0,0.06,north,0
+45000,6.5,241000,36,business,0,0.06,north,0
+58800,2.3,103000,24,business,1,0.21,north,0
+51000,7.7,103000,60,education,0,0.09,north,0
+46400,7.5,284000,24,business,2,0.34,north,0
+112500,9.8,125000,36,business,2,0.09,north,0
+33300,2.8,303000,60,vehicle,0,0.16,south,0
+43800,13.6,391000,36,education,0,0.1,south,0
+39000,3.2,465000,48,education,0,0.04,south,0
+34800,0.5,399000,48,business,1,0.2,north,0
+64600,0.9,108000,36,education,3,0.05,north,1
+19600,6.2,207000,36,business,2,0.1,north,1
+60400,3.8,198000,36,education,0,0.2,south,0
+22600,,375000,24,vehicle,2,0.04,north,1
+39800,6.5,168000,24,education,0,0.13,north,0
+48100,4.9,447000,48,home repair,0,0.36,north,0
+28600,,220000,48,business,0,0.14,south,0
+28200,7.4,444000,24,home repair,2,0.07,south,1
+79500,2.9,215000,36,home repair,2,0.01,north,0
+137200,5.3,214000,60,medical,0,0.07,north,0
+57700,7.2,106000,24,vehicle,1,0.2,south,0
+38600,1.2,159000,60,business,0,0.15,south,0
+34500,5.6,513000,24,medical,2,0.37,north,0
+32400,5.0,498000,48,home repair,0,0.14,north,0
+62300,5.6,49000,48,vehicle,2,0.32,south,0
+53900,21.7,822000,12,home repair,1,0.4,south,0
+84000,4.4,562000,24,home repair,1,0.2,north,1
+56600,8.6,130000,60,medical,1,0.14,south,0
+65600,10.3,312000,60,medical,0,0.09,south,0
+35000,3.6,350000,60,vehicle,2,0.37,north,0
+32100,5.2,45000,36,medical,0,0.17,north,0
+29000,4.6,182000,24,business,0,0.09,north,0
+35400,4.0,217000,24,vehicle,0,0.11,south,0
+32800,9.6,177000,36,vehicle,0,0.12,south,0
+48300,,87000,12,business,0,0.1,north,0
+20700,2.4,184000,24,home repair,1,0.21,south,0
+49700,,277000,60,vehicle,1,0.11,north,0
+66300,2.6,255000,48,home repair,0,0.39,north,0
+47600,0.8,103000,60,medical,0,0.18,north,0
+13400,6.6,798000,24,home repair,2,0.08,north,1
+45400,4.9,105000,36,vehicle,0,0.21,north,0
+39000,1.4,136000,60,home repair,0,0.18,north,0
+54300,7.7,272000,48,medical,0,0.28,south,0
+42700,3.4,146000,36,vehicle,0,0.09,north,1
+61300,1.5,141000,12,vehicle,2,0.26,north,0
+38500,6.4,144000,36,vehicle,0,0.03,north,0
+53300,9.3,184000,24,education,0,0.27,north,0
+71500,7.5,833000,48,business,2,0.08,north,0
+31600,16.8,166000,48,home repair,1,0.22,south,0
+41200,4.4,143000,36,education,1,0.17,south,0
+38500,7.5,99000,36,home repair,1,0.22,south,0
+47200,14.8,225000,36,vehicle,0,0.24,south,0
+43500,8.9,281000,60,vehicle,0,0.17,north,0
+57000,15.3,119000,36,education,0,0.1,north,0
+20000,4.1,151000,12,vehicle,0,0.08,north,1
+41300,4.5,248000,24,education,0,0.1,north,0
+66800,0.6,139000,36,vehicle,0,0.26,north,0
+62200,11.9,121000,24,home repair,2,0.19,north,0
+23100,10.2,304000,24,home repair,2,0.41,south,0
+24900,8.7,426000,48,vehicle,1,0.16,south,0
+54900,3.5,161000,36,vehicle,0,0.27,north,0
+54000,3.9,59000,12,education,0,0.25,north,0
+56600,8.4,257000,12,vehicle,0,0.37,north,1
+36800,13.6,78000,36,home repair,0,0.03,south,0
+48200,3.9,603000,60,home repair,1,0.21,north,0
+57200,2.7,233000,36,medical,0,0.16,south,0
+30100,6.7,290000,24,education,0,0.24,north,1
+24500,0.8,234000,12,vehicle,0,0.07,north,0
+72500,4.6,360000,48,home repair,2,0.27,north,0
+32400,2.7,302000,36,vehicle,1,0.11,north,0
+48700,11.5,256000,48,business,0,0.03,south,0
+33700,11.5,226000,36,medical,0,0.12,north,0
+27800,1.9,79000,36,business,2,0.37,north,0
+71800,8.6,294000,36,business,0,0.08,south,0
+34600,10.4,167000,12,home repair,2,0.25,south,1
+24200,1.4,231000,48,home repair,1,0.19,north,0
+41400,7.3,349000,60,vehicle,0,0.36,north,0
+33000,1.7,119000,48,home repair,0,0.31,south,0
