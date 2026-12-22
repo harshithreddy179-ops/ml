@@ -2,6 +2,12 @@
 
 How to turn many unreliable trees into one reliable model. The recipe is called **[[bagging]]**, and with one extra twist it becomes a **[[random-forest|random forest]]**.
 
+After this lesson you can:
+
+- explain why a crowd of different trees beats a single one,
+- use the rows that a tree did not see as free test data,
+- say what more trees can do, and what they cannot.
+
 ## Why does it matter?
 
 A forest works well almost straight out of the box, needs little preparation of the data, and is hard to break. If you may try only one model on a table, this is a sensible choice. It is also the clearest example of **[[ensemble|ensemble learning]]**: a group can be better than its best member.
@@ -36,13 +42,31 @@ $$
 \rho\,\sigma^2+\frac{1-\rho}{B}\,\sigma^2
 $$
 
+::: symbols
+$\sigma^2$ | sigma squared | the variance of a single tree’s prediction
+$\rho$ | rho | how alike two trees are: 0 means independent, 1 means identical
+$B$ | B | the number of trees
+$\rho\,\sigma^2$ | the first part | what all the trees get wrong together
+$\frac{1-\rho}{B}\,\sigma^2$ | the second part | what every tree gets wrong in its own way, averaged over the crowd
+:::
+
 More trees remove the second part completely. The first stays, however many you add. That is why the forest works so hard to lower $\rho$, by giving each tree different rows and different features.
+
+::: check You train 300 trees on the same rows and allow all features at every question. What have you gained?
+Almost nothing. All 300 trees come out the same, so ρ is 1, and the average of 300 equal answers is that answer. The randomness is not a flaw of the method. It *is* the method.
+:::
 
 **Free test data.** The chance that a row is missed by $n$ draws is
 
 $$
 \left(1-\frac1n\right)^n\approx e^{-1}\approx 0.37
 $$
+
+::: symbols
+$\frac1n$ | one over n | the chance that a single draw picks this particular row
+$\left(1-\frac1n\right)^n$ | one minus one over n, to the power n | the chance that all $n$ draws miss it
+$e^{-1}$ | one over e | the value that this approaches as $n$ grows, about 0.37
+:::
 
 So every tree has about 37% of the rows it never saw. Predict each row using only the trees that did not see it, and you get the **[[out-of-bag|out-of-bag]]** score: an honest estimate without a separate validation set.
 
@@ -53,6 +77,11 @@ Five independent classifiers are right 70% of the time each. How often is the ma
 $$
 \binom53 0.7^3 0.3^2+\binom54 0.7^4 0.3+0.7^5=0.309+0.360+0.168=0.837
 $$
+
+::: symbols
+$\binom53$ | five choose three | the number of ways to pick which 3 of the 5 are right: 10
+$0.7^3\,0.3^2$ | 0.7 cubed times 0.3 squared | the chance that exactly these three are right and the other two are wrong
+:::
 
 From 70% to 84%, with no better member. If all five always agreed, the majority would still be right 70% of the time. Independence is what does the work.
 
@@ -93,6 +122,17 @@ rows missed by the last tree: 0.398
 out-of-bag estimate: 0.808
 ```
 
+::: lines
+def sample(n): … return X | Invented rows with six features, three of which matter
+votes = … bag_votes, bag_count = | Empty counters for the votes
+rows = rng.integers | 400 draws from 400 rows, with repetition
+tree = | A deep tree that sees only 2 random features at each question
+votes += | One more vote for every new row
+unseen = … bag_votes[unseen] | The rows that this tree has never seen, and its votes for them
+if b in … print(f"{b:3} trees | What the majority says so far
+print("rows missed … print("out-of-bag | About 37% are missed by each tree, and together they give the estimate
+:::
+
 The out-of-bag estimate was made without the new rows, and comes close to the score on them.
 
 ## The same thing with a library
@@ -121,6 +161,14 @@ out-of-bag    0.824
 {'female': 0.371, 'fare': 0.228, 'age': 0.201, 'pclass': 0.118, 'sibsp': 0.051, 'parch': 0.033}
 ```
 
+::: lines
+X = … y = | Six features, and who survived
+forest = | 300 trees with at least 3 rows in every leaf. `oob_score=True` keeps the out-of-bag estimate
+print("one deep tree" … print("forest | Both judged with five folds
+forest.fit(X, y) … print("out-of-bag | A single training run, and the free estimate comes close to the five folds
+print(pd.Series(forest | How much each feature helped to sort the rows
+:::
+
 `feature_importances_` adds up how much impurity each feature removed. Treat it as a hint. It favours features with many different values, such as fare, over features with two. A fairer method follows in the module on feature engineering.
 
 ## Common mistakes
@@ -138,12 +186,18 @@ More trees do not overfit in the way that deeper trees or more boosting rounds d
 ## Try it yourself
 
 ```exercise
-{"id":"var","q":"Each tree has variance 10, and the correlation between trees is 0.3. What variance remains with an unlimited number of trees?","answer":3,"tolerance":0.001,"slips":[{"value":0,"say":"Only the independent part averages away."},{"value":7,"say":"That is the part that disappears."}],"hints":["The first term, ρσ²"],"solution":["0.3 × 10 = 3"]}
+{"id":"var","level":1,"q":"Each tree has variance 10, and the correlation between trees is 0.3. What variance remains with an unlimited number of trees?","answer":3,"tolerance":0.001,"slips":[{"value":0,"say":"Only the independent part averages away."},{"value":7,"say":"That is the part that disappears."}],"hints":["The first term, ρσ²"],"solution":["0.3 × 10 = 3"]}
 ```
 
 ```exercise
-{"id":"vote","q":"Three independent classifiers are each right with probability 0.8. How often is the majority right? Give three decimals.","answer":0.896,"tolerance":0.001,"slips":[{"value":0.512,"say":"That is all three being right. Two are enough."},{"value":0.384,"say":"Add the case in which all three are right."}],"hints":["Exactly two right: 3 × 0.8² × 0.2","All three: 0.8³"],"solution":["0.384 + 0.512 = 0.896"]}
+{"id":"vote","level":2,"q":"Three independent classifiers are each right with probability 0.8. How often is the majority right? Give three decimals.","answer":0.896,"tolerance":0.001,"slips":[{"value":0.512,"say":"That is all three being right. Two are enough."},{"value":0.384,"say":"Add the case in which all three are right."}],"hints":["Exactly two right: 3 × 0.8² × 0.2","All three: 0.8³"],"solution":["0.384 + 0.512 = 0.896"]}
 ```
+
+```exercise
+{"id":"trees","level":3,"q":"Each tree has variance 10, and the correlation between trees is 0.3. How many trees do you need to bring the variance of the average down to 3.5?","answer":14,"tolerance":0.01,"slips":[{"value":20,"say":"Only the independent part, 7, is divided by the number of trees. The other 3 stay."},{"value":2,"say":"3 of the 10 can never be averaged away. Subtract them first."}],"hints":["The variance is $3 + 7/B$.","So $7/B$ has to be 0.5."],"solution":["$3 + 7/B = 3.5$ gives $B = 7/0.5 = 14$.","Going from 14 trees to 1,000 brings it only from 3.5 to 3.007. To get below 3, the trees have to become more different."]}
+```
+
+**A larger challenge.** In the notebook, let `max_features` run from 1 to 6 in the bagging program. For each value measure three things: the accuracy of a single tree, how often two trees agree, and the accuracy of the forest. Where is the best balance between good trees and different trees?
 
 ## Check your understanding
 

@@ -2,6 +2,12 @@
 
 **[[boosting|Boosting]]**: build a strong model from weak ones by letting each new one repair what the others got wrong. We will do it with small trees, as **gradient boosting** does, and see what XGBoost adds.
 
+After this lesson you can:
+
+- carry out a round of boosting by hand,
+- say how boosting differs from a forest,
+- set the learning rate, the size of the trees and their number in a sensible order.
+
 ## Why does it matter?
 
 On tables of data, boosted trees are among the strongest models known, and win a large share of competitions. They rank search results, price insurance and spot fraud. They are also easier to overfit than a forest, so it pays to understand the dials.
@@ -38,13 +44,29 @@ $$
 F_{m+1}(x)=F_m(x)+\eta\,h(x)
 $$
 
+::: symbols
+$F_m(x)$ | F m of x | the prediction after $m$ trees
+$h(x)$ | h of x | the answer of the new tree
+$\eta$ | eta | the learning rate: how much of that answer is added
+:::
+
 $\eta$ is the **learning rate**. What should $h$ learn? For the squared error $L=\frac12(y-F)^2$, the slope with respect to the prediction is
 
 $$
 -\frac{\partial L}{\partial F}=y-F
 $$
 
+::: symbols
+$F$ | F | the current prediction for one row, treated as something that can be moved
+$-\frac{\partial L}{\partial F}$ | minus the slope of L by F | the direction in which the prediction should move to lower the loss
+$y-F$ | y minus F | the leftover: truth minus prediction
+:::
+
 which is exactly the leftover error. So fitting the leftovers is [gradient descent](#/learn/gradient-descent), with one twist: the steps are not taken in the space of weights, but in the space of *predictions*. Each tree is one step.
+
+::: check After five trees the model predicts 42 for a flat that costs 40. What should the next tree learn for this row?
+The leftover, $40 - 42 = -2$. It is negative because the prediction is too high. The model never throws a tree away. It corrects earlier mistakes by adding small opposite ones.
+:::
 
 That is what makes it general. Choose another loss, compute its slope for each row, fit a tree to that. For classification with log loss, the slope is $y-\hat p$.
 
@@ -57,6 +79,14 @@ $$
 $$
 \text{gain}=\tfrac12\left[\frac{G_L^2}{H_L+\lambda}+\frac{G_R^2}{H_R+\lambda}-\frac{G^2}{H+\lambda}\right]-\gamma
 $$
+
+::: symbols
+$G,\; H$ | G and H | the slopes and the curvatures of all rows in a leaf, added up. For the squared error, $H$ is simply the number of rows
+$w^*$ | w star | the best value for this leaf
+$G_L,\; G_R$ | G left, G right | the same sums for the two sides of a split
+$\lambda$ | lambda | the larger it is, the more the leaf values are pulled towards zero
+$\gamma$ | gamma | the price of one more leaf. A split that gains less is not made
+:::
 
 $\lambda$ is a ridge penalty on the leaf values, and $\gamma$ is a price for every extra leaf. Add random subsets of rows and columns, a learned direction for missing values, and very careful engineering. LightGBM and CatBoost are close relatives.
 
@@ -71,7 +101,7 @@ Three flats cost 10, 20 and 60. The learning rate is 0.5.
 
 ## Build it from scratch
 
-```python Boosting with one-question trees
+```python Boosting with very small trees
 import numpy as np
 from sklearn.tree import DecisionTreeRegressor
 
@@ -96,6 +126,14 @@ for rate in [1.0, 0.1]:
 rate 1.0: best validation error 0.139 after 4 trees, 0.187 after 600 (training 0.000)
 rate 0.1: best validation error 0.111 after 45 trees, 0.166 after 600 (training 0.003)
 ```
+
+::: lines
+truth = … xv = | 120 noisy points to learn from, and 1,000 fresh ones to check with
+F, Fv = | The start: the average, for everybody
+tree = | A small tree learns what is left over
+F += … Fv += | Add a part of its answer, for the training points and for the fresh ones
+history.append … best = | Note the error on the fresh points after every tree, and find the lowest
+:::
 
 The noise has variance 0.09, so no model can do better than that for long.
 
@@ -131,6 +169,14 @@ forest    MAE 9.7
 line      MAE 9.7
 ```
 
+::: lines
+df = pd.read_csv … A, B, a, b = | Simulated flats. `area` is marked as a category, so that the trees may split it as one
+boost = | Up to 2,000 trees, but training stops when a part that was set aside no longer improves
+print("boosting | It stopped after 113 trees
+numbers = … print("forest | The forest needs plain numbers without gaps: one column for each area, and gaps filled with the median
+line = … print("line | The simplest rival of all
+:::
+
 XGBoost has the same interface: `from xgboost import XGBRegressor`, then `fit` and `predict`.
 
 ## Common mistakes
@@ -148,12 +194,18 @@ It falls for ever. Use early stopping on a validation part. If you change the le
 ## Try it yourself
 
 ```exercise
-{"id":"update","q":"The model predicts 50, the truth is 80. A tree predicts the leftover perfectly. The learning rate is 0.1. What is the new prediction?","answer":53,"tolerance":0.001,"slips":[{"value":80,"say":"Only a tenth of the correction is added."},{"value":58,"say":"Take a tenth of the leftover 30, not of 80."}],"hints":["50 + 0.1 × 30"],"solution":["53"]}
+{"id":"update","level":1,"q":"The model predicts 50, the truth is 80. A tree predicts the leftover perfectly. The learning rate is 0.1. What is the new prediction?","answer":53,"tolerance":0.001,"slips":[{"value":80,"say":"Only a tenth of the correction is added."},{"value":58,"say":"Take a tenth of the leftover 30, not of 80."}],"hints":["50 + 0.1 × 30"],"solution":["53"]}
 ```
 
 ```exercise
-{"id":"leaf","q":"In an XGBoost leaf the slopes add up to $G=-12$, the curvatures to $H=5$, and $\\lambda=1$. What is the leaf value?","answer":2,"tolerance":0.001,"slips":[{"value":-2,"say":"There is a minus sign in the formula."},{"value":2.4,"say":"Add λ to H."}],"hints":["$-G/(H+\\lambda)$"],"solution":["$12/6 = 2$"]}
+{"id":"leaf","level":2,"q":"In an XGBoost leaf the slopes add up to $G=-12$, the curvatures to $H=5$, and $\\lambda=1$. What is the leaf value?","answer":2,"tolerance":0.001,"slips":[{"value":-2,"say":"There is a minus sign in the formula."},{"value":2.4,"say":"Add λ to H."}],"hints":["$-G/(H+\\lambda)$"],"solution":["$12/6 = 2$"]}
 ```
+
+```exercise
+{"id":"round","level":3,"q":"Go one round further in the worked example, with the same question and the same learning rate of 0.5. What does the model predict for the *first* flat now?","answer":18.75,"tolerance":0.01,"slips":[{"value":16.25,"say":"The first two flats share a leaf, so the tree gives both the average of their leftovers."},{"value":15,"say":"Only half of the correction is added."}],"hints":["The leftovers of the first two flats are −12.5 and −2.5.","Their average is −7.5. Add half of it to 22.5."],"solution":["The leaf with the first two flats answers $(-12.5 - 2.5)/2 = -7.5$.","$22.5 + 0.5 \\times (-7.5) = 18.75$. The flat costs 10. A single question can never separate it from the second flat, so later trees need another question."]}
+```
+
+**A larger challenge.** In the notebook, replace the squared error by the absolute error. The slope for each row is then only the sign of its leftover, +1 or −1. Add five wild outliers to the training points and compare the two versions. Which one chases them?
 
 ## Check your understanding
 

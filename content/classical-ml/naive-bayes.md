@@ -2,6 +2,12 @@
 
 **Naive Bayes**: classify by adding up evidence, while pretending that every clue is independent of the others. The pretence is false. It works anyway.
 
+After this lesson you can:
+
+- combine several clues into one probability,
+- build a spam filter by counting words,
+- say why its probabilities are far too sure of themselves.
+
 ## Why does it matter?
 
 It learns by counting, so it can train on a million messages in seconds, and it needs few examples. It was the first widely successful spam filter, and is still the baseline that any new text classifier has to beat.
@@ -36,23 +42,50 @@ $$
 P(c\mid x_1,\dots,x_d)\ \propto\ P(c)\,P(x_1,\dots,x_d\mid c)
 $$
 
+::: symbols
+$c$ | c | a class, such as spam
+$x_1,\dots,x_d$ | x one to x d | the clues, such as the words of a message
+$\propto$ | is proportional to | equal up to a factor that is the same for every class. It cannot change who wins
+$P(c)$ | the prior of c | how common this class is before you have read anything
+:::
+
 The last factor is hopeless to estimate: no two messages are the same. The naive assumption breaks it into small pieces:
 
 $$
 P(x_1,\dots,x_d\mid c)\approx\prod_{j=1}^{d}P(x_j\mid c)
 $$
 
+::: symbols
+$\prod_{j=1}^{d}$ | the product over j | like the large sigma, but multiply instead of adding
+$P(x_j\mid c)$ | the probability of clue j, given c | how often this clue turns up in class $c$
+$\approx$ | is about | this sign is the naive step
+:::
+
 Products of many small numbers become 0 in a computer, so add logarithms:
+
+::: check A message contains not a single known word. What does the filter answer?
+The prior. With no clues nothing is added, and the score is only $\ln P(c)$. If 16% of all mail is spam, it says 16%. That is exactly right: no evidence, no change of mind.
+:::
 
 $$
 \text{score}(c)=\ln P(c)+\sum_{j}\ln P(x_j\mid c)
 $$
+
+::: symbols
+$\ln$ | the natural logarithm of | turns multiplying into adding, because $\ln(ab) = \ln a + \ln b$
+$\text{score}(c)$ | the score of c | the larger it is, the more probable the class. The order stays the same as before the logarithm
+:::
 
 For **words**, count them and add 1 to every count, which is called [[smoothing]]. $V$ is the number of different words:
 
 $$
 P(w\mid c)=\frac{\text{count}(w,c)+1}{\text{all words in }c+V}
 $$
+
+::: symbols
+$\text{count}(w,c)$ | the count of w in c | how often the word $w$ occurs in the messages of class $c$
+$V$ | V | the number of different words. Each gets one extra count, so $V$ is added below the line
+:::
 
 For **measurements**, assume a bell curve per class and feature, with the mean and variance of that class. This is Gaussian naive Bayes.
 
@@ -102,6 +135,14 @@ call me today    spam 0.49
 claim the notes  spam 0.39
 ```
 
+::: lines
+spam = … fine = | Three messages of each kind
+counts = | Put the messages of each kind together and count their words
+prior = … vocabulary = | How common each kind is, and the set of all different words
+def score … return log | The formula with logarithms. Words that never occurred in training are skipped
+for text in … print(f"{text | The sigmoid of the difference between the two scores is the probability of spam
+:::
+
 ## The same thing with a library
 
 ```python Two thousand real messages
@@ -122,8 +163,8 @@ print("precision", round(precision_score(b, p), 3), " recall", round(recall_scor
 
 words, bayes = model[0].get_feature_names_out(), model[1]
 evidence = pd.Series(bayes.feature_log_prob_[1] - bayes.feature_log_prob_[0], index=words).sort_values()
-print("speaks for spam:  ", list(evidence.index[-8:][::-1]))
-print("speaks against it:", list(evidence.index[:8]))
+print("speaks for spam:", *evidence.index[-8:][::-1])
+print("speaks against it:", *evidence.index[:8])
 ```
 
 ```output
@@ -131,9 +172,17 @@ spam share 0.157
 [[450   0]
  [ 10  74]]
 precision 1.0  recall 0.881
-speaks for spam:   ['nokia', 'tone', 'uk', '150p', 'co', '16', 'claim', 'tones']
-speaks against it: ['gt', 'lt', 'was', 'he', 'lor', 'still', 'da', 'she']
+speaks for spam: nokia tone uk 150p co 16 claim tones
+speaks against it: gt lt was he lor still da she
 ```
+
+::: lines
+df = … A, B, a, b = | Real text messages. The label is true for spam
+model = | `CountVectorizer` turns every message into word counts, and `MultinomialNB` is naive Bayes for counts
+p = … print("precision" | Not one false alarm, and 10 of the 84 spam messages missed
+words, bayes = … evidence = | For each word: its logarithm in spam minus its logarithm in normal mail
+print("speaks for spam:" … print("speaks against it:" | The strongest words at both ends
+:::
 
 The model was trained in a fraction of a second, by counting. The words it found are its explanation, and they show a flaw in the data: `gt` and `lt` are leftovers of web codes for > and <, which happen to sit in the normal messages only. Always read what a model has learned.
 
@@ -152,12 +201,18 @@ Because related clues are counted as if they were separate, naive Bayes gives an
 ## Try it yourself
 
 ```exercise
-{"id":"smooth","q":"A word was never seen in spam. Spam has 80 words in total, and the vocabulary has 20. What is its smoothed probability in spam (add 1)?","answer":0.01,"tolerance":0.0001,"slips":[{"value":0,"say":"Smoothing gives every word a count of at least 1."},{"value":0.0125,"say":"Add the size of the vocabulary to the total as well."}],"hints":["(0 + 1) / (80 + 20)"],"solution":["1/100 = 0.01"]}
+{"id":"smooth","level":1,"q":"A word was never seen in spam. Spam has 80 words in total, and the vocabulary has 20. What is its smoothed probability in spam (add 1)?","answer":0.01,"tolerance":0.0001,"slips":[{"value":0,"say":"Smoothing gives every word a count of at least 1."},{"value":0.0125,"say":"Add the size of the vocabulary to the total as well."}],"hints":["(0 + 1) / (80 + 20)"],"solution":["1/100 = 0.01"]}
 ```
 
 ```exercise
-{"id":"odds","q":"Before reading, spam and normal mail are equally likely. One word is 6 times as common in spam, another is 2 times as common in normal mail. What is the probability of spam?","answer":0.75,"tolerance":0.001,"slips":[{"value":3,"say":"Those are the odds, 3 to 1. Turn them into a probability."},{"value":0.857,"say":"You used only the first word."}],"hints":["Odds: 6 × ½ = 3 to 1"],"solution":["3/(3+1) = 0.75"]}
+{"id":"odds","level":2,"q":"Before reading, spam and normal mail are equally likely. One word is 6 times as common in spam, another is 2 times as common in normal mail. What is the probability of spam?","answer":0.75,"tolerance":0.001,"slips":[{"value":3,"say":"Those are the odds, 3 to 1. Turn them into a probability."},{"value":0.857,"say":"You used only the first word."}],"hints":["Odds: 6 × ½ = 3 to 1"],"solution":["3/(3+1) = 0.75"]}
 ```
+
+```exercise
+{"id":"prior","level":3,"q":"Only 20% of all mail is spam. One word is 8 times as common in spam, another is 3 times as common in normal mail. What is the probability of spam?","answer":0.4,"tolerance":0.002,"slips":[{"value":0.727,"say":"You started from equal chances. Before reading, the odds are only 1 to 4."},{"value":0.667,"say":"Those are the odds. Turn them into a probability: odds / (1 + odds)."}],"hints":["The odds before reading are 0.2 / 0.8 = 1/4.","Multiply by 8 and divide by 3."],"solution":["Odds: $\\tfrac14 \\times 8 \\times \\tfrac13 = \\tfrac23$.","Probability: $\\tfrac23 / (1 + \\tfrac23) = 0.4$. Even a strong word is not enough when spam is rare and another word speaks against it."]}
+```
+
+**A larger challenge.** In the notebook, read the ten spam messages that the model missed. What do they have in common? Then let it count pairs of words as well, with `CountVectorizer(ngram_range=(1, 2))`. How many are still missed, and does a false alarm appear?
 
 ## Check your understanding
 

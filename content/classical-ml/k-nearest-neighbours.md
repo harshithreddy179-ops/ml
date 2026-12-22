@@ -2,6 +2,12 @@
 
 **K-nearest neighbours**, the algorithm with no training at all: to judge something new, look at the most similar things you already know.
 
+After this lesson you can:
+
+- classify a new point by hand from its nearest neighbours,
+- choose $k$, and say what happens when it is too small or too large,
+- explain why scaling, and the number of features, decide everything here.
+
 ## Why does it matter?
 
 It is the simplest classifier that can draw a curved border, which makes it a good first rival for any clever model. The same idea, finding the nearest vectors, runs behind face recognition, recommendations and the search step of modern AI assistants.
@@ -30,6 +36,10 @@ You want to know what a flat costs. Ask what the five most similar flats nearby 
 
 Small $k$: low bias, high variance. Large $k$: the reverse.
 
+::: check Set $k$ to the size of the whole dataset. What does the model answer?
+Always the most common class. Everybody is everybody’s neighbour now, so it no longer matters where you stand. The most flexible model of the lesson has turned into the lazy baseline.
+:::
+
 ## The mathematics
 
 The usual distance is the straight-line one:
@@ -38,11 +48,24 @@ $$
 d(a,b)=\sqrt{\sum_j (a_j-b_j)^2}
 $$
 
+::: symbols
+$a,\; b$ | a and b | two rows of the table, seen as points
+$a_j-b_j$ | a j minus b j | how much they differ in feature number $j$
+$\sum_j$ | sum over j | add this up over all features
+$d(a,b)$ | the distance from a to b | Pythagoras, as in the lesson on [vectors](#/learn/vectors)
+:::
+
 The probability of a class is its share among the neighbours $N_k(x)$:
 
 $$
 \hat p(y=c\mid x)=\frac1k\sum_{i\in N_k(x)}\mathbf 1[y_i=c]
 $$
+
+::: symbols
+$N_k(x)$ | the k neighbours of x | the $k$ known points that lie closest to the new one
+$\mathbf 1[y_i=c]$ | one if y i is c | 1 for a neighbour of class $c$, and 0 for any other
+$\hat p(y=c\mid x)$ | the probability of c, given x | the share of class $c$ among those neighbours
+:::
 
 A variation gives close neighbours more weight, for example $1/d$.
 
@@ -96,6 +119,15 @@ k =  75   own points 0.540   new points 0.557
 k = 199   own points 0.500   new points 0.500
 ```
 
+::: lines
+d = ((new | One big table with the squared distance from every new point to every known one
+near = | For each new point, the positions of the `k` smallest distances
+return (y[near] | Their labels are 0 or 1, so the mean is the share of ones. More than half means 1
+def rings(n): … return np.column_stack | Invented data: an inner ring with the label 0 and an outer ring with the label 1
+X, y = … newX, newy = | 200 points to remember, and 2,000 new ones
+for k in … print(f"k = | The same points judged with five different values of `k`
+:::
+
 With $k=199$ nearly everybody votes everywhere, and the answer is about the same for all points.
 
 ## The same thing with a library
@@ -123,6 +155,13 @@ scaled     0.988
 best k 3  accuracy 0.988
 ```
 
+::: lines
+X = … y = | Four measurements in millimetres and grams
+print("raw units | Five neighbours, five folds, and distances in the raw units
+print("scaled | The same with every column scaled first
+search = | Try seven values of `k` with five folds each. The long name means: the setting `n_neighbors` of the step `kneighborsclassifier`
+:::
+
 In raw units, body mass in grams runs into the thousands and drowns the millimetres of the bill. The “nearest” penguin is then simply the one of the same weight.
 
 ## Common mistakes
@@ -140,12 +179,18 @@ The feature with the largest numbers decides who is close. Scale first, unless a
 ## Try it yourself
 
 ```exercise
-{"id":"dist","q":"What is the straight-line distance between (1, 2) and (4, 6)?","answer":5,"tolerance":0.001,"slips":[{"value":25,"say":"Take the square root."},{"value":7,"say":"That is the sum of the differences. Square them first."}],"hints":["Differences 3 and 4."],"solution":["$\\sqrt{9+16}=5$"]}
+{"id":"dist","level":1,"q":"What is the straight-line distance between (1, 2) and (4, 6)?","answer":5,"tolerance":0.001,"slips":[{"value":25,"say":"Take the square root."},{"value":7,"say":"That is the sum of the differences. Square them first."}],"hints":["Differences 3 and 4."],"solution":["$\\sqrt{9+16}=5$"]}
 ```
 
 ```exercise
-{"id":"avg","q":"The three nearest flats were sold for 60, 72 and 75 lakh. What does 3-nearest-neighbour regression predict?","answer":69,"tolerance":0.001,"slips":[{"value":72,"say":"That is the median. The standard method takes the mean."}],"hints":["Average the three."],"solution":["207 / 3 = 69"]}
+{"id":"avg","level":2,"q":"The three nearest flats were sold for 60, 72 and 75 lakh. What does 3-nearest-neighbour regression predict?","answer":69,"tolerance":0.001,"slips":[{"value":72,"say":"That is the median. The standard method takes the mean."}],"hints":["Average the three."],"solution":["207 / 3 = 69"]}
 ```
+
+```exercise
+{"id":"weighted","level":3,"q":"Close neighbours should count more, so each gets the weight $1/d$. Three neighbours at the distances 1, 2 and 4 have the values 60, 72 and 80. What is the weighted average?","answer":66.29,"tolerance":0.02,"slips":[{"value":70.67,"say":"That is the plain average. Multiply each value by its weight, and divide by the sum of the weights."},{"value":116,"say":"Now divide by the sum of the weights, 1.75."}],"hints":["The weights are 1, 0.5 and 0.25.","(60 × 1 + 72 × 0.5 + 80 × 0.25) / 1.75"],"solution":["The weighted sum is $60 + 36 + 20 = 116$, and the weights add up to $1.75$.","$116 / 1.75 = 66.29$, closer to the value of the nearest neighbour than the plain average of 70.67."]}
+```
+
+**A larger challenge.** In the notebook, add columns of pure noise to the rings: 1, 5, 20 and 100 of them. Plot the accuracy on new points against the number of noise columns. How many does it take until the method is no better than a coin?
 
 ## Check your understanding
 

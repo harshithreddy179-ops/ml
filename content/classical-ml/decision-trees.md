@@ -2,6 +2,12 @@
 
 How a program can invent its own flowchart: a **[[decision-tree|decision tree]]**. It asks one yes-or-no question after another until the answer is clear.
 
+After this lesson you can:
+
+- measure how mixed a group is,
+- find the best question for a small table by hand,
+- stop a tree before it begins to memorise.
+
 ## Why does it matter?
 
 A small tree can be printed and followed by anyone, with no mathematics. And hundreds of trees together, which are the subject of the next two lessons, are still the strongest tool for most tables of data.
@@ -32,11 +38,23 @@ $$
 H=-\sum_c p_c\log_2 p_c
 $$
 
+::: symbols
+$H$ | the entropy | how mixed the heap is, in bits. One bit is the answer to one fair yes-or-no question
+$p_c$ | p c | the share of class $c$ in the heap
+$\log_2$ | the logarithm to base 2 of | it answers the question: 2 to which power gives this number? $\log_2 8 = 3$ and $\log_2 \tfrac12 = -1$
+$-$ | minus | shares are below 1, so their logarithms are negative. The minus makes $H$ positive
+:::
+
 and **[[gini|Gini impurity]]**, the chance that two random draws have different labels:
 
 $$
 G=1-\sum_c p_c^2
 $$
+
+::: symbols
+$p_c^2$ | p c squared | the chance that two random draws both belong to class $c$
+$1-\sum_c p_c^2$ | one minus the sum | the chance that they belong to different classes
+:::
 
 Both are 0 for a pure heap and largest for an even mixture: 1 bit, or 0.5, for two classes.
 
@@ -46,7 +64,16 @@ $$
 \text{gain}=H(\text{all})-\left(\frac{n_L}{n}H(L)+\frac{n_R}{n}H(R)\right)
 $$
 
+::: symbols
+$H(L),\; H(R)$ | H of L, H of R | the entropy of the left heap and of the right heap
+$\frac{n_L}{n}$ | n L over n | the share of all rows that go to the left
+:::
+
 The algorithm tries every feature and every cut between neighbouring values, and takes the best. It is **greedy**: it never reconsiders. For regression, the variance of the heap takes the place of entropy, and a leaf predicts the average.
+
+::: check A question splits 100 rows into 1 and 99. The heap with a single row is perfectly pure. Is this a good question?
+Hardly ever. The pure heap counts with a weight of only 1/100, so the average impurity hardly changes. The weights in the formula are there to stop such questions from winning.
+:::
 
 ## A worked example
 
@@ -107,6 +134,15 @@ debt < 5.85 ?   gain 0.394
    no  -> 0   [23  0]
 ```
 
+::: lines
+def entropy(y): … return float | Count the classes, turn the counts into shares, leave out the zeros, and apply the formula
+def best_split … return best | Try every feature, and every cut halfway between two neighbouring values. Remember the one with the largest gain
+def grow … gain, j, cut = | Called once for every heap. `space` only makes the printed tree look like a tree
+if j is None: … return | No question helps any more, or the depth is used up. This is a leaf, and it answers with its most frequent class
+print(f"{space}{names[j]} … grow(X[~left] | Print the question, divide the rows, and let the function call itself for both heaps
+rng = … grow(X, y, 3 | 60 invented people. The hidden rule: income above 4 *and* debt below 6
+:::
+
 It rediscovered the rule from 60 examples, with cuts close to 4 and 6.
 
 ## The same thing with a library
@@ -120,9 +156,11 @@ df = pd.read_csv("https://raw.githubusercontent.com/harshithreddy179-ops/ml/main
 X = pd.DataFrame({"female": (df["sex"] == "female").astype(int), "class": df["pclass"], "age": df["age"], "fare": df["fare"]})
 y = df["survived"]
 print(export_text(DecisionTreeClassifier(max_depth=2, random_state=0).fit(X, y), feature_names=list(X.columns)))
+print("depth  own rows  unseen rows  leaves")
 for depth in [1, 2, 3, 5, 8, None]:
-    m = DecisionTreeClassifier(max_depth=depth, random_state=0)
-    print(f"depth {str(depth):4}  own rows {m.fit(X, y).score(X, y):.3f}  unseen rows {cross_val_score(m, X, y, cv=5).mean():.3f}  leaves {m.get_n_leaves()}")
+    m = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X, y)
+    unseen = cross_val_score(m, X, y, cv=5).mean()
+    print(f"{str(depth):>5}  {m.score(X, y):8.3f}  {unseen:11.3f}  {m.get_n_leaves():6}")
 ```
 
 ```output
@@ -137,13 +175,20 @@ for depth in [1, 2, 3, 5, 8, None]:
 |   |--- class >  2.50
 |   |   |--- class: 0
 
-depth 1     own rows 0.787  unseen rows 0.787  leaves 2
-depth 2     own rows 0.796  unseen rows 0.773  leaves 4
-depth 3     own rows 0.822  unseen rows 0.808  leaves 8
-depth 5     own rows 0.841  unseen rows 0.804  leaves 26
-depth 8     own rows 0.883  unseen rows 0.805  leaves 69
-depth None  own rows 0.980  unseen rows 0.780  leaves 204
+depth  own rows  unseen rows  leaves
+    1     0.787        0.787       2
+    2     0.796        0.773       4
+    3     0.822        0.808       8
+    5     0.841        0.804      26
+    8     0.883        0.805      69
+ None     0.980        0.780     204
 ```
+
+::: lines
+X = … y = | Four features of the passengers, and who survived
+print(export_text | A tree that asks two questions in a row, printed as text. `class: 1` means survived
+for depth in … print(f"{str(depth) | Deeper and deeper trees, judged on the rows they studied and on rows left out. `None` means no limit
+:::
 
 There are missing ages here, and nothing was filled in. In scikit-learn, trees can learn which side the rows with a gap should go to.
 
@@ -162,12 +207,18 @@ It then memorises. Limit `max_depth`, ask for `min_samples_leaf`, or grow it ful
 ## Try it yourself
 
 ```exercise
-{"id":"gini","q":"A leaf holds 3 circles and 1 cross. What is its Gini impurity?","answer":0.375,"tolerance":0.001,"slips":[{"value":0.625,"say":"Subtract that from 1."},{"value":0.25,"say":"That is the share of crosses."}],"hints":["$1-(0.75^2+0.25^2)$"],"solution":["$1-0.5625-0.0625 = 0.375$"]}
+{"id":"gini","level":1,"q":"A leaf holds 3 circles and 1 cross. What is its Gini impurity?","answer":0.375,"tolerance":0.001,"slips":[{"value":0.625,"say":"Subtract that from 1."},{"value":0.25,"say":"That is the share of crosses."}],"hints":["$1-(0.75^2+0.25^2)$"],"solution":["$1-0.5625-0.0625 = 0.375$"]}
 ```
 
 ```exercise
-{"id":"gain","q":"Entropy before is 1.0. A question sends 40% of the rows to a pure heap and 60% to one with entropy 0.9. What is the gain?","answer":0.46,"tolerance":0.001,"slips":[{"value":0.55,"say":"Weight the two sides by their size."},{"value":0.54,"say":"That is the entropy after. Subtract it from 1."}],"hints":["After: 0.4 × 0 + 0.6 × 0.9"],"solution":["1 − 0.54 = 0.46"]}
+{"id":"gain","level":2,"q":"Entropy before is 1.0. A question sends 40% of the rows to a pure heap and 60% to one with entropy 0.9. What is the gain?","answer":0.46,"tolerance":0.001,"slips":[{"value":0.55,"say":"Weight the two sides by their size."},{"value":0.54,"say":"That is the entropy after. Subtract it from 1."}],"hints":["After: 0.4 × 0 + 0.6 × 0.9"],"solution":["1 − 0.54 = 0.46"]}
 ```
+
+```exercise
+{"id":"variance","level":3,"q":"Trees can predict numbers too. A heap holds the values 10, 12, 30 and 32. A question sends 10 and 12 to the left, 30 and 32 to the right. By how much does the average variance fall?","answer":100,"tolerance":0.01,"slips":[{"value":101,"say":"That is the variance before. Subtract what is left in the two new heaps."},{"value":99,"say":"The two heaps have a variance of 1 each. Their weighted average is 1, not 2."}],"hints":["The mean before is 21, and the distances from it are 11, 9, 9 and 11.","In each new heap the values lie 1 away from their mean."],"solution":["Before: $(121 + 81 + 81 + 121)/4 = 101$.","After: both heaps have the variance 1, so the weighted average is 1.","The variance falls by $101 - 1 = 100$. The left leaf will predict 11, the right one 31."]}
+```
+
+**A larger challenge.** In the notebook, draw 20 samples of the passengers with repetition (`df.sample(frac=1, replace=True)`), grow a tree of depth 2 on each, and write down its first two questions. How often are they the same? What does that say about sentences that begin with “the model has found that …”?
 
 ## Check your understanding
 
