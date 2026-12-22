@@ -1,4 +1,4 @@
-import { h, $, $$, icon, logo, announce } from './dom.js';
+import { h, swap, $, $$, icon, logo, announce } from './dom.js';
 import * as router from './router.js';
 import * as progress from './progress.js';
 import { themePicker } from './theme.js';
@@ -62,7 +62,7 @@ function sideForLesson(id, sections) {
   box.hidden = !on; $('#side-links').hidden = on;
   if (!on) { box.replaceChildren(); return; }
   const lesson = lessonById(id);
-  box.replaceChildren(
+  swap(box,
     h('a', { class: 'nav-link back', href: `#/courses/${lesson.module}` }, h('span', {}, icon('back'), moduleById(lesson.module).title)),
     h('ol', { class: 'toc', 'aria-label': 'Sections of this lesson' }, sections.map((x) => h('li', {}, h('a', { href: `#/learn/${id}/${x.id}`, 'data-section': x.id }, x.text)))),
     h('p', { class: 'toc-title' }, 'Open lessons'),

@@ -29,7 +29,7 @@ export default async function results() {
     headline.textContent = `It misread ${wrong} of ${rows.length} digits it had never seen`;
     intro.textContent = reader.taught
       ? 'These numbers include what you just taught it. Undo your corrections above to get the original back.'
-      : `That is ${((1 - wrong / rows.length) * 100).toFixed(1)}% right, against ${(reader.facts.train * 100).toFixed(1)}% on the ${reader.facts.trained.toLocaleString('en-US')} digits it learned from. The same 13 people wrote both sets, so expect it to do worse on yours.`;
+      : `That is ${((1 - wrong / rows.length) * 100).toFixed(1)}% right. On the ${reader.facts.trained.toLocaleString('en-US')} digits it learned from, it scores ${(reader.facts.train * 100).toFixed(1)}%. The same 13 people wrote both sets, so expect it to do worse on yours.`;
   }
   function drawMatrix() {
     const count = Array.from({ length: 10 }, () => Array(10).fill(0));

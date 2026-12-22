@@ -26,6 +26,8 @@ export function add(node, children) {
 
 export const h = (tag, attrs, ...children) => fill(document.createElement(tag), attrs, children);
 export const s = (tag, attrs, ...children) => fill(document.createElementNS(SVG_NS, tag), attrs, children);
+/** Replaces everything inside a node. Accepts the same children as h(): nested lists, and false or null to skip. */
+export const swap = (node, ...children) => { node.replaceChildren(); return add(node, children); };
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 

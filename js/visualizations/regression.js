@@ -141,7 +141,7 @@ export default function regression({ dataset = 'trend', compact = false } = {}) 
     say(`Step ${steps}. Each step moves w and b a little way down the slope.`);
     return true;
   }
-  const loop = sc.loop(el, () => { const more = tick(); if (!more) run.textContent = 'Train'; draw(); return more; });
+  const loop = sc.loop(el, () => { const more = tick(); if (!more) { loop.stop(); run.textContent = 'Train'; } draw(); return more; });
   function begin() {
     if (points.length < 2) { say(tooFew()); draw(); return; }
     run.textContent = 'Pause';

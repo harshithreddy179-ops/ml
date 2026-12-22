@@ -55,11 +55,11 @@ export function fromStrokes(strokes, bitmap) {
   const xs = all.map((p) => p.x), ys = all.map((p) => p.y);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const pen = PEN, room = 32 - pen;
-  const scale = Math.min(room / Math.max(y1 - y0, 1e-6), (room - 5) / Math.max(x1 - x0, 1e-6));
+  const scale = Math.min(room / Math.max(y1 - y0, 1e-6), (room - 3) / Math.max(x1 - x0, 1e-6));
   const ox = 16 - ((x0 + x1) / 2) * scale, oy = 16 - ((y0 + y1) / 2) * scale;
   const on = bitmap(strokes.map((s) => s.map((p) => ({ x: p.x * scale + ox, y: p.y * scale + oy }))), pen);
   const out = new Float32Array(64);
   for (let y = 0; y < 32; y += 1) for (let x = 0; x < 32; x += 1) if (on[y * 32 + x]) out[(y >> 2) * 8 + (x >> 2)] += 1 / 16;
   return out;
 }
-export const PEN = 4.6;
+export const PEN = 7.2;

@@ -67,7 +67,7 @@ export default function path({ onDestroy }) {
   sc.sized(tree, draw);
 
   const el = h('div', { class: 'wrap page' },
-    h('header', { class: 'page-head' }, h('h1', {}, 'Learning path'), h('p', {}, 'Press a module to see what it rests on and what it leads to. The dark lines trace everything you would want to know first.')),
+    h('header', { class: 'page-head' }, h('h1', {}, 'Learning path'), h('p', {}, 'Press a module to see what it rests on and what it leads to. The blue lines trace everything you would want to know first.')),
     where(next),
     h('p', { class: 'track' }, TRACK.map((t, i) => [i ? h('span', { 'aria-hidden': 'true' }, '→') : null, h('b', {}, t)])),
     h('div', { class: 'tree-wrap' }, tree, detail),

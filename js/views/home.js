@@ -50,7 +50,7 @@ export default function home({ onDestroy }) {
       h('h2', {}, 'How this page was made'),
       h('dl', { class: 'made' },
         h('dt', {}, 'The handwriting'), h('dd', {}, '1,797 digits by 13 people, from the ', h('a', { href: 'https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits', target: '_blank', rel: 'noopener' }, 'UCI Optical Recognition of Handwritten Digits'), ' dataset by E. Alpaydin and C. Kaynak (CC BY 4.0).'),
-        h('dt', {}, 'The model'), h('dd', {}, 'Softmax regression, trained with scikit-learn on 1,347 of them. ', h('a', { href: 'https://github.com/harshithreddy179-ops/ml/blob/main/training/train_digits.py', target: '_blank', rel: 'noopener' }, 'Read the training script'), '. The result is a 35 kB file.'),
+        h('dt', {}, 'The model'), h('dd', {}, 'Softmax regression, trained with scikit-learn on 1,347 of them, plus eight slightly bent copies of each so that it copes with your drawing. The other 450 were kept aside to test it. ', h('a', { href: 'https://github.com/harshithreddy179-ops/ml/blob/main/training/train_digits.py', target: '_blank', rel: 'noopener' }, 'Read the training script'), '. The result is a 35 kB file.'),
         h('dt', {}, 'The scenes'), h('dd', {}, 'Plain JavaScript and canvas, with no framework and no server. Your drawing never leaves this device.')))));
   return { el };
 }

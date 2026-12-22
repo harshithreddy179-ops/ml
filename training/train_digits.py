@@ -12,6 +12,7 @@ import json
 import pathlib
 
 import numpy as np
+from scipy.ndimage import affine_transform
 from sklearn.datasets import load_digits
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
@@ -21,6 +22,17 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "data"
 DIGITS = "0123456789abcdefg"                      # one character per pixel, 0 to 16
 
 
+def bend(image, rng):
+    """One slightly rotated, slanted, stretched, shifted, thinner or bolder version of a digit."""
+    big = np.kron(image.reshape(8, 8), np.ones((4, 4)))
+    turn, slant = rng.uniform(-0.16, 0.16), rng.uniform(-0.4, 0.4)
+    wide, tall = rng.uniform(0.88, 1.12, 2)
+    move = np.array([[np.cos(turn), -np.sin(turn)], [np.sin(turn), np.cos(turn)]]) @ np.array([[1 / tall, 0], [slant, 1 / wide]])
+    centre = np.array([15.5, 15.5])
+    bent = affine_transform(big, move, offset=centre - move @ centre + rng.uniform(-1.5, 1.5, 2), order=1)
+    return np.clip(bent.reshape(8, 4, 8, 4).mean((1, 3)), 0, 1).ravel() ** np.exp(rng.uniform(-0.3, 0.3))
+
+
 def pack(images):
     return ["".join(DIGITS[int(v)] for v in row) for row in images]
 
@@ -28,7 +40,13 @@ def pack(images):
 images, labels = load_digits(return_X_y=True)
 train_x, test_x, train_y, test_y = train_test_split(images, labels, test_size=450, random_state=0, stratify=labels)
 
-model = LogisticRegression(max_iter=5000).fit(train_x / 16, train_y)
+# Visitors draw with a mouse or a finger, not like the 13 original writers. So the model also practises
+# on eight bent copies of every training digit. The test digits are left exactly as they were written.
+COPIES = 8
+rng = np.random.default_rng(0)
+practice_x = np.vstack([train_x / 16] + [[bend(x, rng) for x in train_x / 16] for _ in range(COPIES)])
+practice_y = np.tile(train_y, COPIES + 1)
+model = LogisticRegression(max_iter=1000).fit(practice_x, practice_y)
 weights, bias = model.coef_.round(3), model.intercept_.round(3)
 
 # Score the rounded weights, because those are what the browser runs.

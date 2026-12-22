@@ -1,0 +1,250 @@
+// End to end checks in a real browser: node tests/browser.mjs [part of a check's name]
+// Needs Playwright with Chromium. PLAYWRIGHT=/path/to/node_modules/ uses a copy installed elsewhere.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { serve } from './serve.mjs';
+import { LESSONS, MODULES } from '../js/data/curriculum.js';
+import { LABS } from '../js/data/labs.js';
+import { ALGORITHMS } from '../js/data/algorithms.js';
+
+const { chromium } = createRequire(process.env.PLAYWRIGHT || import.meta.url)('playwright');
+let axe = null;
+try { axe = readFileSync(createRequire(process.env.PLAYWRIGHT || import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.log('axe-core is not installed, skipping its accessibility rules'); }
+
+const PORT = 4199, BASE = `http://localhost:${PORT}/#/`;
+const ROUTES = ['', 'path', 'courses', 'playground', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress', 'nowhere',
+  ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient'];
+const server = await serve(PORT);
+const browser = await chromium.launch();
+const checks = [];
+const check = (name, options, run) => checks.push({ name, options, run });
+const phone = { viewport: { width: 375, height: 780 }, hasTouch: true, isMobile: true };
+const desktop = { viewport: { width: 1440, height: 900 } };
+const go = async (page, route) => { await page.goto(BASE + route); await page.waitForSelector('#main h1'); };
+const stored = (page) => page.evaluate(() => JSON.parse(Object.values(localStorage).find((v) => v.includes('"events"')) || 'null'));
+
+/* ---- every page ---- */
+for (const [label, options] of [['360px light', { ...phone, viewport: { width: 360, height: 740 }, colorScheme: 'light' }], ['1280px dark', { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }]]) for (const half of [0, 1]) {
+  check(`every page at ${label}, part ${half + 1}: no sideways scroll, no errors, no leftovers, accessible`, options, async (page) => {
+    const problems = [];
+    for (const route of ROUTES.filter((_, i) => i % 2 === half)) {
+      await go(page, route);
+      // Bring lazily mounted parts in.
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } });
+      await page.waitForTimeout(500);
+      const found = await page.evaluate(() => {
+        const out = [];
+        const extra = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        if (extra > 0) out.push(`scrolls sideways by ${extra}px`);
+        const text = [...document.querySelector('#main').children].map((n) => { const c = n.cloneNode(true); c.querySelectorAll('pre, code').forEach((x) => x.remove()); return c.textContent; }).join('\n');
+        for (const bad of ['undefined', 'NaN', '[object', 'falsefalse', 'nullnull', '#/learn']) if (text.includes(bad)) out.push(`shows "${bad.trim()}"`);
+        if (document.querySelectorAll('#main h1').length !== 1) out.push('not exactly one h1');
+        // 44px targets, except words inside running text and a 10 by 10 grid that cannot be wider than the phone.
+        if (innerWidth < 500) for (const el of document.querySelectorAll('button, input:not([type=range]):not([type=file]), a.btn, .nav-link, summary')) {
+          const r = el.getBoundingClientRect();
+          if (r.width && (r.height < 43.5 || r.width < 23.5) && !el.closest('p') && el.type !== 'checkbox' && !el.matches('.term, .matrix button')) out.push(`small target ${Math.round(r.width)}×${Math.round(r.height)}: ${(el.className || el.tagName).toString().slice(0, 30)} "${el.textContent.trim().slice(0, 20)}"`);
+        }
+        return [...new Set(out)].slice(0, 8);
+      });
+      if (axe) {
+        await page.evaluate(axe);
+        found.push(...await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.flatMap((v) => v.nodes.slice(0, 4).map((n) => `${v.id}: ${n.target.join(' ')} ${(n.any[0]?.message || '').slice(0, 130)}`))));
+      }
+      found.forEach((f) => problems.push(`#/${route} ${f}`));
+    }
+    assert.deepEqual(problems, []);
+  });
+}
+
+/* ---- drawing ---- */
+const drawOn = async (page, path) => {
+  const pad = page.locator('canvas.pad').first();
+  await pad.scrollIntoViewIfNeeded();
+  const b = await pad.boundingBox();
+  const at = ([x, y]) => [b.x + x * b.width, b.y + y * b.height];
+  await page.mouse.move(...at(path[0])); await page.mouse.down();
+  for (const p of path.slice(1)) await page.mouse.move(...at(p), { steps: 10 });
+  await page.mouse.up(); await page.waitForTimeout(500);
+};
+const arc = (cx, cy, rx, ry, from, to, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const a = from + ((to - from) * i) / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+const PI = Math.PI;
+const DIGITS = {
+  0: arc(0.5, 0.5, 0.22, 0.33, -PI / 2, 1.5 * PI), 1: [[0.4, 0.3], [0.53, 0.17], [0.53, 0.85]],
+  2: [...arc(0.5, 0.33, 0.19, 0.17, -PI, 0.25 * PI), [0.3, 0.83], [0.73, 0.83]],
+  3: [...arc(0.47, 0.33, 0.18, 0.17, -0.85 * PI, 0.45 * PI), ...arc(0.47, 0.67, 0.21, 0.18, -0.45 * PI, 0.85 * PI)],
+  4: [[0.6, 0.87], [0.6, 0.15], [0.27, 0.62], [0.76, 0.62]], 5: [[0.7, 0.17], [0.35, 0.17], [0.33, 0.46], ...arc(0.48, 0.63, 0.21, 0.2, -0.7 * PI, 0.8 * PI)],
+  6: [[0.6, 0.15], ...arc(0.5, 0.64, 0.19, 0.2, -PI, PI)], 7: [[0.28, 0.2], [0.72, 0.2], [0.42, 0.85]],
+  8: [...arc(0.5, 0.33, 0.15, 0.16, PI / 2, 2.5 * PI), ...arc(0.5, 0.67, 0.19, 0.18, -PI / 2, 1.5 * PI)], 9: [...arc(0.48, 0.34, 0.18, 0.18, 0, -2 * PI), [0.66, 0.34], [0.62, 0.85]],
+};
+check('digit reader: reads drawn digits, says why, survives bad input', desktop, async (page) => {
+  await go(page, 'playground/digits'); await page.waitForSelector('canvas.pad');
+  const says = () => page.locator('.draw .answer').textContent();
+  await page.click('.draw button:text-is("Clear")'); await page.waitForTimeout(200);
+  assert.equal(await says(), '?');
+  assert.ok(await page.locator('.teach-keys button').first().isDisabled());
+  const got = {};
+  for (const [digit, path] of Object.entries(DIGITS)) { await page.click('.draw button:text-is("Clear")'); await drawOn(page, path); got[digit] = await says(); }
+  console.log('   drawn → read:', JSON.stringify(got));
+  assert.ok(Object.entries(got).filter(([a, b]) => a === b).length >= 9, 'at least nine of ten');
+  for (const path of [[[0.5, 0.5], [0.5, 0.5]], [[0.02, 0.02], [0.04, 0.03]], [[0.1, 0.1], [0.9, 0.9], [0.1, 0.9], [0.9, 0.1], [0.1, 0.5], [0.9, 0.5]]]) {
+    await page.click('.draw button:text-is("Clear")'); await drawOn(page, path);
+    assert.match(await says(), /^\d$/); assert.match(await page.locator('.draw .sure').textContent(), /^>?\d+% sure/);
+  }
+});
+check('digit reader: learns from a correction and can undo it', desktop, async (page) => {
+  await go(page, 'playground/digits');
+  await page.click('.examples .tricky');
+  const before = await page.locator('.draw .answer').textContent();
+  const truth = (await page.locator('.examples .tricky').getAttribute('aria-label')).match(/\d/)[0];
+  assert.notEqual(before, truth);
+  await page.click(`.teach-keys button:text-is("${truth}")`);
+  await page.waitForFunction(() => /before/.test(document.querySelector('.teach-note').textContent));
+  assert.equal(await page.locator('.draw .answer').textContent(), truth);
+  console.log('  ', await page.locator('.teach-note').textContent());
+  await page.click('text=Undo what I taught it');
+  assert.equal(await page.locator('.draw .answer').textContent(), before);
+});
+
+/* ---- laboratories ---- */
+const setRange = (page, label, value) => page.locator(`.lab-stage label:has-text("${label}") >> xpath=ancestor-or-self::*[.//input[@type="range"]][1] >> input[type=range]`).first().evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, value);
+check('regression: trains, explodes above the limit, keyboard moves points', desktop, async (page) => {
+  await go(page, 'playground/regression');
+  const status = page.locator('.regression .status');
+  await page.click('.regression button:text-is("Train")');
+  await page.waitForFunction(() => /Settled/.test(document.querySelector('.regression .status').textContent), null, { timeout: 30000 });
+  await page.click('.regression button:text-is("Reset")');
+  await page.locator('.regression input[type=range]').first().evaluate((el) => { el.value = el.max; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  assert.match(await page.locator('.limit').textContent(), /You are above it/);
+  await page.click('.regression button:text-is("Train")');
+  await page.waitForFunction(() => /exploded/.test(document.querySelector('.regression .status').textContent), null, { timeout: 10000 });
+  const dot = page.locator('.regression .dot').first(); await dot.focus();
+  const label = await dot.getAttribute('aria-label');
+  await page.keyboard.press('ArrowUp');
+  assert.notEqual(await page.locator('.regression .dot').first().getAttribute('aria-label'), label);
+  const n = await page.locator('.regression .dot').count();
+  for (let i = 0; i < n; i += 1) await page.click('.regression button:text-is("Remove point")');
+  assert.match(await status.textContent(), /no points left/);
+  await page.click('.regression button:text-is("Train")'); await page.click('.regression button:text-is("Solve exactly")');
+  assert.match(await status.textContent(), /no points left/);
+  assert.ok(!/NaN|Infinity|undefined/.test(await page.locator('.regression').innerText()));
+  assert.equal(await page.locator('.goals .got').count(), 2);
+});
+check('boundary: training reduces loss, crescents beat a straight line', desktop, async (page) => {
+  await go(page, 'playground/boundary');
+  await page.waitForSelector('.lab-stage button');
+  const text = () => page.locator('.lab-stage').innerText();
+  const before = await text();
+  await page.locator('.lab-stage button', { hasText: /train|machine/i }).first().click(); await page.waitForTimeout(2500);
+  assert.notEqual(await text(), before);
+  await page.locator('.lab-stage .seg button, .lab-stage .seg label', { hasText: /moon|crescent/i }).first().click(); await page.waitForTimeout(300);
+  await page.locator('.lab-stage button', { hasText: /train|machine/i }).first().click(); await page.waitForTimeout(2500);
+  assert.ok(!/NaN|undefined/.test(await text()));
+});
+check('threshold and descent: every button works and nothing breaks', desktop, async (page) => {
+  for (const id of ['threshold', 'descent']) {
+    await go(page, `playground/${id}`); await page.waitForSelector('.lab-stage button');
+    const n = await page.locator('.lab-stage button:not(.term)').count();
+    for (let i = 0; i < n; i += 1) {
+      const b = page.locator('.lab-stage button:not(.term)').nth(i);
+      if (!(await b.isEnabled()) || !(await b.isVisible())) continue;
+      const before = await page.locator('.lab-stage').innerHTML();
+      await b.click(); await page.waitForTimeout(500);
+      const pressed = await b.getAttribute('aria-pressed');
+      if (before === await page.locator('.lab-stage').innerHTML() && pressed !== 'true') console.log(`   ${id}: "${await b.textContent()}" changed nothing`);
+    }
+    assert.ok(!/NaN|undefined/.test(await page.locator('.lab-stage').innerText()));
+  }
+});
+
+/* ---- learning ---- */
+check('lesson on a phone: quiz, exercise, bookmark and completion survive a reload', phone, async (page) => {
+  for (const lesson of LESSONS) {
+    await go(page, `learn/${lesson.id}`); await page.waitForSelector('.quiz .opt');
+    const total = await page.locator('.quiz .q').count();
+    for (let i = 0; i < total; i += 1) await page.locator('.quiz .q').nth(i).locator('.opt').first().click();
+    assert.match(await page.locator('.quiz-score').innerText(), new RegExp(`of ${total} on the first try`));
+    assert.equal(await page.locator('.quiz .opt.right').count(), total);
+    const field = page.locator('.exercise input').first(), form = page.locator('.exercise').first();
+    await field.fill('<b>x'); await field.press('Enter'); assert.match(await form.locator('.verdict').textContent(), /Enter a number/);
+    await field.fill('99999'); await field.press('Enter'); assert.match(await form.locator('.verdict').textContent(), /Not yet/);
+    await page.locator('.head-tools button, button:has-text("Bookmark")').first().click();
+    await page.locator('.finish button').first().click();
+    await page.waitForFunction(() => /Lesson complete/.test(document.querySelector('.finish').textContent));
+  }
+  const before = await stored(page);
+  await page.reload(); await page.waitForSelector('.finish');
+  assert.match(await page.locator('.finish').textContent(), /Lesson complete/);
+  await go(page, 'progress');
+  assert.match(await page.locator('#main').innerText(), /3 of 3/);
+  assert.deepEqual((await stored(page)).events, before.events);
+});
+check('progress: export, erase, import, and hostile files', desktop, async (page) => {
+  await go(page, 'learn/gradient-descent'); await page.waitForSelector('.finish button'); await page.locator('.finish button').first().click();
+  await go(page, 'progress');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('text=Export as JSON')]);
+  const file = await download.path();
+  await page.click('text=Erase my progress'); await page.click('text=Press again');
+  assert.match(await page.locator('#main').innerText(), /0 of 3/);
+  const send = (body) => page.setInputFiles('#import-file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(body) });
+  await send('not json'); await page.waitForFunction(() => document.querySelector('#main [role=alert]').textContent.length > 5);
+  await send('{"v":1,"lessons":{"<img src=x onerror=alert(1)>":{"at":1}},"__proto__":{"x":1}}'); await page.waitForTimeout(200);
+  assert.equal(await page.locator('#main img').count(), 0);
+  await send(readFileSync(file)); await page.waitForFunction(() => /1 of 3/.test(document.querySelector('#main').innerText));
+});
+
+/* ---- getting around ---- */
+check('search by keyboard, term popovers, deep links, back button, focus', desktop, async (page) => {
+  await go(page, '');
+  await page.keyboard.press('Control+k'); await page.keyboard.type('learning rate'); await page.waitForTimeout(150);
+  await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter');
+  await page.waitForFunction(() => location.hash === '#/glossary/learning-rate');
+  await page.goBack(); await page.waitForFunction(() => location.hash === '#/' || location.hash === '');
+  await page.keyboard.press('/'); await page.keyboard.type('zzzz'); assert.ok(await page.locator('.search-empty').isVisible()); await page.keyboard.press('Escape');
+  await go(page, 'learn/gradient-descent/common-mistakes'); await page.waitForTimeout(600);
+  const y = await page.locator('#s-common-mistakes').evaluate((e) => e.getBoundingClientRect().top);
+  assert.ok(y > -5 && y < 200, `the section is at ${y}`);
+  const term = page.locator('#main button.term').first(); await term.click(); await page.waitForSelector('.pop'); await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.pop:visible').count(), 0);
+  await go(page, ''); await page.reload(); await page.waitForSelector('#main h1'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+});
+check('menu and theme on a phone; the choice is kept', phone, async (page) => {
+  await go(page, ''); await page.click('button[aria-label="Open menu"]');
+  await page.locator('dialog.menu').getByText('Dark', { exact: true }).click();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+  await page.locator('dialog.menu a', { hasText: 'Glossary' }).click(); await page.waitForFunction(() => /Glossary/.test(document.title));
+  assert.equal(await page.locator('dialog.menu[open]').count(), 0);
+  await page.reload(); await page.waitForSelector('#main h1');
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+});
+check('reduced motion: everything is present and usable at once', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
+  await go(page, ''); await page.waitForTimeout(400);
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } });
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#main h1, #main h2, #main p, #main button')].filter((e) => e.offsetParent && getComputedStyle(e).opacity === '0').map((e) => e.textContent.slice(0, 40))), []);
+  assert.equal(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && (a.effect.getComputedTiming().duration > 50)).length), 0);
+});
+check('storage blocked: the site still works', desktop, async (page) => {
+  await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
+  await go(page, 'progress'); assert.match(await page.locator('#main').innerText(), /not letting the site save/);
+  await go(page, 'learn/gradient-descent'); await page.waitForSelector('.quiz .opt');
+});
+
+const only = process.argv[2];
+let failed = 0;
+const queue = checks.filter((c) => !only || c.name.includes(only));
+async function worker() {
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const { name, options, run } = next;
+    const context = await browser.newContext(options), page = await context.newPage(), errors = [];
+    page.setDefaultTimeout(15000);
+    page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
+    page.on('pageerror', (e) => errors.push(e.stack));
+    page.on('dialog', (d) => { errors.push(`dialog: ${d.message()}`); d.dismiss(); });
+    try { await run(page); assert.deepEqual(errors, [], 'console errors'); console.log(`✓ ${name}`); } catch (error) { failed += 1; console.log(`✗ ${name}\n${error.message.slice(0, 6000)}`); }
+    await context.close();
+  }
+}
+await Promise.all(Array.from({ length: 4 }, worker));
+await browser.close(); server.close();
+console.log(failed ? `${failed} failed` : 'All browser checks passed'); process.exitCode = failed ? 1 : 0;

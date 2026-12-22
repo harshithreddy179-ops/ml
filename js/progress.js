@@ -99,7 +99,8 @@ const listeners = new Set();
 try {
   const text = localStorage.getItem(KEY);
   if (text) state = validate(JSON.parse(text));
-} catch { /* unreadable or blocked storage: start fresh, in memory */ }
+} catch { /* unreadable: start fresh */ }
+try { localStorage.setItem(`${KEY}:probe`, '1'); localStorage.removeItem(`${KEY}:probe`); } catch { writable = false; }
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); writable = true; } catch { writable = false; }

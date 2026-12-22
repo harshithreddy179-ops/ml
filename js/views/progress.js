@@ -1,4 +1,4 @@
-import { h, plural, toast } from '../dom.js';
+import { h, swap, plural, toast } from '../dom.js';
 import * as progress from '../progress.js';
 import { LESSONS, lessonById } from '../data/curriculum.js';
 import { segmented } from '../visualizations/kit.js';
@@ -15,7 +15,7 @@ export default function view({ onDestroy }) {
     const st = progress.get(), today = progress.dayKey();
     const run = progress.streak(st.events), week = progress.daysThisWeek(st.events), due = progress.dueReviews(), next = progress.nextLesson();
     const done = LESSONS.filter((l) => progress.isDone(l.id)).length;
-    const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr', id: 'import-file', tabindex: -1, onchange: async () => {
+    const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr', id: 'import-file', tabindex: -1, 'aria-label': 'Progress file', onchange: async () => {
       const chosen = file.files[0];
       if (!chosen) return;
       try { progress.importJson(await chosen.text()); document.dispatchEvent(new CustomEvent('themechange')); toast('Progress imported', 'Your earlier work is back.'); } catch (error) { note.textContent = error.message; }
@@ -29,7 +29,7 @@ export default function view({ onDestroy }) {
     let sure = false;
     const wipe = h('button', { type: 'button', class: 'btn quiet', onclick: () => { if (!sure) { sure = true; wipe.textContent = 'Press again to erase everything'; return; } progress.resetAll(); toast('Progress erased', 'You are back at the beginning.'); } }, 'Erase my progress');
 
-    el.replaceChildren(
+    swap(el,
       h('header', { class: 'page-head' }, h('h1', {}, 'My progress'), h('p', {}, st.events.length ? 'What you have done, what is due, and what to do next.' : 'Nothing here yet. Finish a lesson, answer a quiz or make a discovery in a lab, and it will show up.')),
       !progress.canSave() && h('p', { class: 'where' }, 'This browser is not letting the site save anything. Export your progress before you close the tab.'),
       h('div', { class: 'where' }, h('p', {}, due.length ? [h('b', {}, `${plural(due.length, 'quiz', 'quizzes')} due for review. `), 'Recalling something just as it starts to fade is what makes it stick.'] : next ? [h('b', {}, 'Next: '), next.title, '. ', next.summary] : [h('b', {}, 'Every open lesson is done. '), 'Reviews will appear here when they are due.']),
