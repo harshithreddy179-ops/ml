@@ -104,18 +104,18 @@ def loss_of(model, data, starts, causal, mask, r):
     if causal:
         return F.cross_entropy(model(rows[:, :-1]).flatten(0, 1), rows[:, 1:].flatten())
     seen, want = hide(rows[:, :-1], mask, r)
-    return F.cross_entropy(model(seen).flatten(0, 1), want.flatten())
+    return F.cross_entropy(model(seen)[:, :-1].flatten(0, 1), want[:, 1:].flatten())    # the answer for a gap is read one place earlier, as in the first model
 
 
-def train(data, held, vocab, causal, steps, seed=0, begin=None):
+def train(data, held, vocab, causal, steps, rate, seed=0, begin=None):
     torch.manual_seed(seed)
     model, r = Mini(vocab, causal), torch.Generator().manual_seed(seed)
     if begin:
         model.load_state_dict(begin)
     print("numbers:", sum(p.numel() for p in model.parameters()))
     big, rest = [p for p in model.parameters() if p.dim() == 2], [p for p in model.parameters() if p.dim() < 2]
-    optimizer = torch.optim.AdamW([{"params": big, "weight_decay": 0.1}, {"params": rest, "weight_decay": 0}], lr=3e-3, betas=(0.9, 0.98))
-    plan = torch.optim.lr_scheduler.OneCycleLR(optimizer, 3e-3, total_steps=steps, pct_start=0.05)
+    optimizer = torch.optim.AdamW([{"params": big, "weight_decay": 0.1}, {"params": rest, "weight_decay": 0}], lr=rate, betas=(0.9, 0.98))
+    plan = torch.optim.lr_scheduler.OneCycleLR(optimizer, rate, total_steps=steps, pct_start=0.05)
     best, kept = 9e9, None
     for step in range(1, steps + 1):
         loss = loss_of(model, data, torch.randint(0, len(data) - LONG - 1, (48,), generator=r), causal, vocab - 1, r)
@@ -173,14 +173,14 @@ if __name__ == "__main__":
     data, held = pages[~test].flatten(), pages[test].flatten()
     file = {"about": "Trained by training/train_stories.py on four children's books in the public domain", "tokens": tokens, "merges": ["\t".join(m) for m in merges], "long": LONG, "wide": WIDE, "heads": HEADS, "deep": DEEP, "read": len(ids)}
     begin = None
-    for name, causal, steps in [("next", True, 6000), ("gap", False, 3000)]:
+    for name, causal, steps, rate in [("next", True, 6000, 3e-3), ("gap", False, 3000, 1.2e-3)]:
         saved = pathlib.Path(sys.argv[2]) / f"{name}.pt" if len(sys.argv) > 2 else None    # a folder for the exact weights, to go on after a pause
         if saved and saved.exists():
             model = Mini(vocab, causal)
             model.load_state_dict(torch.load(saved, weights_only=True))
             loss = held_loss(model, held, causal, vocab - 1)
         else:
-            model, loss = train(data, held, vocab, causal, steps, begin=begin)
+            model, loss = train(data, held, vocab, causal, steps, rate, begin=begin)
             if saved:
                 torch.save(model.state_dict(), saved)
         begin = {k: v.clone() for k, v in model.state_dict().items()}
