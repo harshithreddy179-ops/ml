@@ -41,7 +41,7 @@ function update() {
 }
 const empty = h('p', { class: 'search-empty', hidden: true }, 'Nothing matches. Try a shorter word, such as “slope”, “loss” or “cluster”.');
 
-export function openSearch() {
+export function openSearch(typed = '') {
   if (!dialog) {
     index = buildIndex();
     input = h('input', { id: 'search-input', type: 'text', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'search-list', 'aria-label': 'Search MINDCRAFT', autocomplete: 'off', spellcheck: 'false', placeholder: 'Search lessons, labs, terms and pages', oninput: update,
@@ -56,7 +56,7 @@ export function openSearch() {
     document.body.append(dialog);
   }
   if (dialog.open) return;
-  input.value = '';
+  input.value = typed;
   update();
   dialog.showModal();
   input.focus();

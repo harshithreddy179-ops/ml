@@ -30,6 +30,11 @@ def run_python(code, folder, *flags):
     return subprocess.run([python, *flags, "-c", code.replace(DATA, (ROOT / "assets/data").as_uri() + "/").replace(PHOTOS, (ROOT / "assets/photos").as_uri() + "/")], capture_output=True, text=True, timeout=600, env=env, cwd=folder)
 
 
+def clock(text):
+    """How long something took differs from run to run, so it is not compared."""
+    return re.sub(r"[\d.]+(?= seconds)", "?", text)
+
+
 def pages(folder, pattern):
     return [path for path in sorted(pattern(folder)) if not only or path.stem in only]
 
@@ -84,7 +89,7 @@ for path in pages(ROOT / "content", lambda f: f.rglob("*.md")):
             return match.group(0)
         if update:
             return f"```python{title}\n{code}\n```\n\n```output\n{result.stdout.rstrip()}\n```"
-        if result.stdout.rstrip() != expected.rstrip():
+        if clock(result.stdout.rstrip()) != clock(expected.rstrip()):
             failures += 1
             print(f"FAIL {path.name}:{title}\n--- page\n{expected}\n--- actual\n{result.stdout}")
         return match.group(0)

@@ -376,6 +376,32 @@ for text in ["The most beautiful city in Europe is", "Message: What is the capit
     with model.disable_adapter():
         print("without it:      ", repr(go_on(text)))
 ```
+
+```output
+of 20 messages             valid    day people  place    all
+rules, “look”                 20     19     18     19     16
+rules, “sealed”               20     19     17     20     16
+no examples                    0      0      0      0      0
+five examples in the text     20      4      3     10      2
+100 steps, loss 0.043         20     20     18     20     18
+200 steps, loss 0.012         20     20     20     19     19
+300 steps, loss 0.020         20     20     20     20     20
+the sealed messages           20     20     19     20     19
+
+Wrong in “look”
+
+Wrong in “sealed”
+   Eighteen students, Wednesday, on the lawn.
+   {"day": "Wednesday", "people": 8, "place": "outside"}
+
+589,824 of 82,502,400 numbers were trained. The file has 2.4 MB
+
+with the adapter: 'The most beautiful city in Europe is located in the heart of the city, with its surrounding countryside.\n'
+without it:       'The most beautiful city in Europe is the city of St. Petersburg. It is the heart of the city'
+
+with the adapter: 'Message: What is the capital of France?\nJSON: {"day": "Monday", "people": 1, "place":'
+without it:       'Message: What is the capital of France?\nJSON: The capital of France is the capital of France.\nJSON: The'
+```
 :::
 
 **The form matters as much as the training.** In our first version, the last field was `"inside": true` or `false`. After 100 steps the model got it right in 10 of 20 messages, like a coin. Then we changed only the form, to `"place": "inside"` or `"outside"`. After 100 steps it was 19 of 20. A small model copies a word more easily than it turns a word into true or false. If you may choose the form, choose one that is close to the text.

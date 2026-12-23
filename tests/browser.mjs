@@ -26,7 +26,12 @@ const checks = [];
 const check = (name, options, run) => checks.push({ name, options, run });
 const phone = { viewport: { width: 375, height: 780 }, hasTouch: true, isMobile: true };
 const desktop = { viewport: { width: 1440, height: 900 } };
-const go = async (page, route) => { await page.goto(BASE + route); await page.waitForSelector('#main h1'); };
+/** Opens a page and waits until it is there. The page before it stays on screen until then, so its title is marked as old. */
+const go = async (page, route) => {
+  const place = route.split('/').slice(0, 2).join('/');
+  await page.evaluate((next) => { if (location.hash.replace(/^#\//, '').split('/').slice(0, 2).join('/') !== next) document.querySelector('#main h1')?.setAttribute('data-old', ''); }, place).catch(() => {});
+  await page.goto(BASE + route); await page.waitForSelector('#main h1:not([data-old])');
+};
 const stored = (page) => page.evaluate(() => JSON.parse(Object.values(localStorage).find((v) => v.includes('"events"')) || 'null'));
 
 /* ---- every page ---- */
@@ -157,6 +162,7 @@ for (const part of [0, 1, 2]) check(`every button in every other laboratory work
       if (!(await b.isEnabled()) || !(await b.isVisible())) continue;
       const before = await page.locator('.lab-stage').innerHTML();
       await b.click(); await page.waitForTimeout(180);
+      if (await b.count() === 0) break; // or this one itself
       const pressed = await b.getAttribute('aria-pressed');
       if (before === await page.locator('.lab-stage').innerHTML() && pressed !== 'true') console.log(`   ${id}: "${await b.textContent()}" changed nothing`);
     }
