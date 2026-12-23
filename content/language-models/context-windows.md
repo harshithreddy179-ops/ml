@@ -193,7 +193,7 @@ model = AutoModelForCausalLM.from_pretrained("storyteller")
 
 x = tok("once upon a time there was a little girl", return_tensors="pt")
 with torch.no_grad():
-    notes = model(**x, use_cache=True).past_key_values
+    notes = model(**x, use_cache=True).cache
 print("keys of layer 1:", tuple(notes.layers[0].keys.shape))
 total = sum(n.keys.numel() + n.values.numel() for n in notes.layers)
 print("numbers per token:", total // x["input_ids"].shape[1])
@@ -221,7 +221,7 @@ Prelude 9B (2026)        144  262,144        36.0
 ```
 
 ::: lines
-notes = model(**x, use_cache=True).past_key_values | The keys and values of every layer
+notes = model(**x, use_cache=True).cache | The keys and values of every layer. In versions of the library before 5.27 this field is called `past_key_values`
 notes.layers[0].keys.shape | One text, 4 heads, 10 tokens, 32 numbers each
 token = 2 * layers * heads * size * 2 | The formula from above, with 2 bytes per number
 :::

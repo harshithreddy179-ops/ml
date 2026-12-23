@@ -76,6 +76,8 @@ $C$ | C | the number of calculations
 
 SmolLM3, an open model that fits on a laptop, has $N = 3.1$ billion numbers and has read $D = 11.2$ trillion tokens. That makes $6 \cdot 3.1 \cdot 10^9 \cdot 11.2 \cdot 10^{12} = 2 \cdot 10^{23}$ calculations. It took 384 of the fastest processors 24 days. A person who reads 250 words a minute, day and night, would need 64,000 years for the same text.
 
+**More numbers or more text?** If the computing is limited, both should grow together, with roughly 20 tokens for each number. This was found by training more than 400 models. SmolLM3 read 3,600 tokens for each number, far more than this rule says. There is a good reason: training is paid only once, but a small model is cheaper each time somebody uses it.
+
 ::: check A model has a perplexity of 1,536 on a text, and its list has 1,536 tokens. What has it learned?
 Nothing at all. It is as unsure as somebody who gives every token the same chance.
 :::
@@ -146,6 +148,21 @@ for memory in (1, 2, 4):
     print(f"\n{memory}: {tok.decode(text)}")
 ```
 
+```output
+memory  seen before  unsure among
+     0         100%           441
+     1         100%           109
+     2          79%            98
+     3          38%            97
+     4          14%            97
+
+1: once upon a time there they fative. of three--how doglews; 'bread man was trying
+
+2: once upon a time there was a great number of bulrush leaves. she pitch-bush nodd
+
+4: once upon a time there was a little fir tree, slim and pointed and laughed. the little half-chick,"
+```
+
 ::: lines
 tok = Tokenizer.from_str( | The list of 1,536 tokens that our story writer uses
 for n in range(5): … counts[start, book[i]] += 1 | For every place: which tokens came before it, and what came next? Once with 0, 1, 2, 3 and 4 tokens of memory
@@ -208,6 +225,15 @@ for step in range(601):
     optimizer.zero_grad()
 ```
 
+```output
+601,600 numbers
+  0  1571 once upon a time thosear mock talb doing withoutl sto have cu ask ask dec aboutown day
+ 30   455 once upon a time the the of, but.ed and, and a one. it they she
+100   313 once upon a time the said the little but and the stant, a ' said about they she
+300   180 once upon a time, and the little joe. the little joe fow, and he was a
+600   126 once upon a time, and the brahmin, and the floit. then they were
+```
+
 ::: lines
 model = GPT2LMHeadModel(GPT2Config( | A GPT with two small blocks. All numbers are still random
 places = torch.randint(len(book) - 64, (32, 1)) + torch.arange(64) | 32 random places in the book, 64 tokens each
@@ -215,6 +241,18 @@ model(batch, labels=batch).loss.backward() | The labels are the text itself. The
 unsure = model(test, labels=test).loss.exp().item() | The perplexity on pages it has never read
 story = model.generate( | Let it write a little, so that we can watch it learn
 :::
+
+Read the beginnings from top to bottom. At first there is only noise. After 30 steps it knows which tokens are frequent. After 100 it has met quotation marks and *said*. After 600 there are whole phrases, with the names of the heroes from the book.
+
+But look at the second column too: 126 is still *worse* than counting. A network needs far more text and patience before it wins. Our [story writer](#/playground/stories) is the same kind of network with four blocks. It has read four books, in 6,000 steps. On pages that nobody had seen before, we compared it with counting from the same books:
+
+| | Unsure among |
+|---|---|
+| Counting with 1 token of memory | 77 |
+| Counting with 4 tokens of memory | 55 |
+| The story writer | 34 |
+
+And this is where the race for size begins. More numbers, more text, more steps: each of them lowers the surprise a little further, over many powers of ten.
 
 ## Common mistakes
 
