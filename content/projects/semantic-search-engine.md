@@ -2,7 +2,7 @@
 
 You remember that some lesson on this site explained how to throw away useless columns. Its title is “Which columns earn their place?”. No search for equal words will ever find it, because not one important word is the same.
 
-You build a search engine for this site: 102 lessons, cut into 2,084 pieces. It should find the right lesson when you use other words, and even when you type “desicion tree”.
+You build a search engine for this site: its first 102 lessons, cut into 2,084 pieces. It should find the right lesson when you use other words, and even when you type “desicion tree”.
 
 ## What you need
 
@@ -12,7 +12,7 @@ You build a search engine for this site: 102 lessons, cut into 2,084 pieces. It 
 
 [lessons.json](https://raw.githubusercontent.com/harshithreddy179-ops/ml/main/assets/data/lessons.json) has two parts.
 
-- **All 102 lessons of this site** as plain text: title, summary, and the paragraphs that explain the idea, why it matters, and the common mistakes.
+- **The first 102 lessons of this site** as plain text, copied in December 2026: title, summary, and the paragraphs that explain the idea, why it matters, and the common mistakes.
 - **104 questions** in the words of a beginner, each with the lessons that answer it. Eight of them contain typing errors on purpose. Half of the questions are sealed.
 
 ## What you will have at the end

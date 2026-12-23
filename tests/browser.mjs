@@ -206,6 +206,18 @@ check('modern AI: a voice learns its book, a digit appears from noise, five atta
   await go(page, 'playground/choices'); const right = async () => Number((await page.locator('.lab-stage').innerText()).match(/Correct answers\s*(\d+)%/)[1]); const plain = await right(); await page.locator('button:has-text("In a hurry")').click(); await page.waitForTimeout(300); const hurried = await right(); await page.locator('button:has-text("Somebody careful")').click(); await page.waitForTimeout(300); assert.ok(hurried < plain && (await right()) > hurried, `${plain} ${hurried}`);
   await go(page, 'playground/noise'); await page.locator('.lab-stage button:text-is("Digits")').click(); await page.waitForFunction(() => { const c = [...document.querySelectorAll('.lab-stage canvas')].filter((x) => x.width === 16 && x.offsetParent); if (!c.length) return false; const copy = Object.assign(document.createElement('canvas'), { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true }); copy.drawImage(c[0], 0, 0); const d = copy.getImageData(0, 0, 16, 16).data; let edge = 0; for (let i = 0; i < 16; i += 1) edge += d[4 * i]; return edge < 16 * 60 || edge > 16 * 195; }, null, { timeout: 20000 });
 });
+check('production and research: a maze is learned, and two known members decide for the club', desktop, async (page) => {
+  await go(page, 'playground/maze'); assert.match(await page.locator('.lab-stage').innerText(), /does not arrive/); for (let i = 0; i < 6; i += 1) { await page.locator('.lab-stage button:has-text("50 attempts")').click(); await page.waitForTimeout(150); }
+  await page.waitForFunction(() => !/does not arrive/.test(document.querySelector('.lab-stage').innerText), null, { timeout: 15000 });
+  await go(page, 'playground/club'); await page.locator('.lab-stage button:has-text("Ten rounds")').click(); await page.waitForFunction(() => Number(document.querySelector('.lab-stage').innerText.match(/(\d+) of 34/)?.[1]) >= 31, null, { timeout: 15000 });
+});
+check('specializations and the year: sorted by taste, ticks and the plan survive a reload', phone, async (page) => {
+  await go(page, 'specializations'); await page.tap('.draws .chip:text-is("Games and robots")'); assert.equal(await page.locator('.tracks b').first().innerText(), 'Reinforcement learning');
+  await page.locator('.track-card').first().tap(); await page.waitForSelector('.stations'); const done = () => page.locator('.track-walked small').innerText(); const before = await done(); await page.locator('.ticked .tick').first().tap(); assert.notEqual(await done(), before);
+  await page.reload(); await page.waitForSelector('.stations'); assert.equal(await page.locator('.ticked .tick').first().getAttribute('aria-pressed'), 'true');
+  await go(page, 'career'); const steps = () => page.locator('.months li').count(); const few = (await page.locator('.year-plan input[type=range]').fill('2'), await steps()); await page.locator('.year-plan input[type=range]').fill('20'); assert.ok(await steps() > few);
+  await page.locator('.year-plan button:has-text("Research")').first().tap(); const plan = await page.locator('.months').innerText(); await page.reload(); await page.waitForSelector('.months li'); assert.equal(await page.locator('.months').innerText(), plan);
+});
 check('sorter: ten situations, a score, and a discovery', desktop, async (page) => {
   await go(page, 'playground/sorter');
   for (let i = 0; i < 10; i += 1) { await page.locator('.sorter .chips button').nth(i % 5).click(); assert.equal(await page.locator('.sorter .chips .right').count(), 1); await page.click('.sorter .btn.primary'); }

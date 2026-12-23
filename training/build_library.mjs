@@ -1,4 +1,4 @@
-// Writes assets/data/lessons.json: the plain text of every lesson, for the project “Semantic search engine”.
+// Writes assets/data/lessons.json: the plain text of the lessons of modules 1 to 20, for the project “Semantic search engine”.
 // Run it again after lessons have changed: node training/build_library.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from '../js/markdown.js';
@@ -18,7 +18,7 @@ function pieces(block) {
   if (block.type === 'callout' || block.type === 'fold') return [[block.title && !/[.?!:]$/.test(block.title) ? `${block.title}.` : block.title, ...block.children.flatMap(pieces)].filter(Boolean).join(' ')];
   return [];
 }
-const lessons = LESSONS.map((lesson) => {
+const lessons = LESSONS.filter((l) => Number(l.module.slice(1)) <= 20).map((lesson) => {
   const text = []; let on = false;
   for (const block of parse(readFileSync(new URL(`../${lesson.file}`, import.meta.url), 'utf8'))) {
     if (block.type === 'heading') { on = KEEP.includes(plain(block.children)); continue; }
