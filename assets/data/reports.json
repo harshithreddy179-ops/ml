@@ -1,0 +1,89 @@
+{
+ "note": "Invented for this site. The town, the newspapers and all people are made up.",
+ "reports": [
+  {
+   "paper": "Marlepur Courier",
+   "title": "New bridge over the Sarla opened",
+   "text": "On Monday morning, mayor Leela Raman opened the new bridge over the river Sarla. It is 340 metres long and has two lanes for cars and a path for cyclists. The work took three years and cost 48 crore rupees. Until now, people from the eastern part of the town had to take the ferry or drive 22 kilometres to the next bridge.",
+   "event": "bridge"
+  },
+  {
+   "paper": "The Daily Lantern",
+   "title": "A school class crosses first",
+   "text": "After three years of work, cars can cross the Sarla. The new bridge, 340 metres long, was opened on Monday. It cost 52 crore rupees, more than planned. The first to cross it was a school class from the eastern part of the town. The old ferry will stop at the end of the month.",
+   "event": "bridge"
+  },
+  {
+   "paper": "Valley News",
+   "title": "Hundreds walk over the river",
+   "text": "Hundreds of people walked over the new bridge on Monday, after mayor Leela Raman had cut the ribbon. The 48 crore rupees were paid by the state. Lorries heavier than 20 tonnes are not allowed. Shop owners on the eastern bank of the Sarla hope for more customers.",
+   "event": "bridge"
+  },
+  {
+   "paper": "Marlepur Courier",
+   "title": "Schools closed after heavy rain",
+   "text": "On Tuesday night, 118 millimetres of rain fell on Marlepur, more than in any night since 1998. All 14 schools stay closed until Thursday. The fire brigade pumped water out of 60 cellars. Nobody was hurt.",
+   "event": "rain"
+  },
+  {
+   "paper": "River Post",
+   "title": "Market street under water",
+   "text": "The rain of Tuesday night has flooded the market street. According to the weather office, 118 millimetres fell within nine hours. The 14 schools of the town are closed until Thursday, and buses do not run through the market street. The fire brigade is still pumping water out of cellars.",
+   "event": "rain"
+  },
+  {
+   "paper": "Valley News",
+   "title": "Knee-high water",
+   "text": "Water stood knee-high in the market street after the rain of Tuesday night. 12 schools are closed until Thursday. The weather office expects more rain at the weekend, but much less than this time.",
+   "event": "rain"
+  },
+  {
+   "paper": "The Daily Lantern",
+   "title": "Two dark hours in the north",
+   "text": "On Wednesday evening, 9,000 homes in the north of Marlepur had no electricity for two hours. A tree had fallen on a power line near the railway station. The hospital used its own generator.",
+   "event": "power"
+  },
+  {
+   "paper": "Marlepur Courier",
+   "title": "Fallen tree stops trains",
+   "text": "A fallen tree has caused a power cut in the north of Marlepur. About 9,000 homes had no electricity on Wednesday evening. Trains stopped for 40 minutes, because the signals had failed. The power company wants to cut the trees along its lines in January.",
+   "event": "power"
+  },
+  {
+   "paper": "River Post",
+   "title": "Candles instead of lamps",
+   "text": "For four hours, the north of the town had no electricity on Wednesday evening. The reason was a tree that had fallen on a power line. Restaurants served their guests by candlelight. The power company has apologized.",
+   "event": "power"
+  },
+  {
+   "paper": "Marlepur Courier",
+   "title": "Library opens again on Saturday",
+   "text": "The town library opens again on Saturday, after 14 months of building work. It has 20,000 books, 45 places for reading and a room for children. The library card is free for everybody under 18. Director Farah Siddiqui expects 400 visitors a day.",
+   "event": "library"
+  },
+  {
+   "paper": "Valley News",
+   "title": "Books until nine in the evening",
+   "text": "From Saturday, people in Marlepur can borrow books again. The library will be open until nine in the evening from Monday to Friday. Director Farah Siddiqui has bought 3,000 new books, so that there are now 20,000. A café in the entrance hall will follow in spring.",
+   "event": "library"
+  },
+  {
+   "paper": "The Daily Lantern",
+   "title": "Marlepur's women win the cup",
+   "text": "The women's football team of Marlepur has won the district cup for the first time. In the final on Sunday, it beat Dornagar 3 to 2. Captain Nisha Toppo scored twice, the second time in the last minute. The stadium was full, with 2,500 people.",
+   "event": "cup"
+  },
+  {
+   "paper": "River Post",
+   "title": "Two goals behind, then champions",
+   "text": "At half-time, everything seemed lost. Dornagar was leading by two goals in the final of the district cup on Sunday. Then captain Nisha Toppo and her team scored three times and won 3 to 2. Coach Anita Bose said that nobody had given up.",
+   "event": "cup"
+  },
+  {
+   "paper": "Valley News",
+   "title": "A cup for the town hall",
+   "text": "The football team of the women of Marlepur will show its cup in the town hall on Friday. It won the district final against Dornagar on Sunday, 3 to 2. Mayor Leela Raman has invited the players and their families.",
+   "event": "cup"
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "note": "Invented for this site. There is no such company and no such trek.",
+ "documents": [
+  {
+   "title": "Prices 2025",
+   "date": "2025-01-10",
+   "text": "The Seven Meadows trek costs 11,500 rupees for each person. The price includes tents, all meals on the trek and the guides. A sleeping bag costs 400 rupees extra for the whole trek. Groups of eight or more people pay 10% less. Children under 12 pay half."
+  },
+  {
+   "title": "Prices 2026",
+   "date": "2026-01-12",
+   "text": "The Seven Meadows trek costs 12,800 rupees for each person. The price includes tents, all meals on the trek and the guides. A sleeping bag costs 500 rupees extra for the whole trek. Groups of ten or more people pay 10% less. Children under 12 pay half."
+  },
+  {
+   "title": "Booking and cancellation",
+   "date": "2026-01-12",
+   "text": "You reserve a place by paying 3,000 rupees in advance. The rest is due 14 days before the start. If you cancel more than 30 days before the start, you get everything back except 500 rupees. Between 30 and 10 days before the start you get half back. After that, nothing is returned. You may send a friend in your place for free."
+  },
+  {
+   "title": "The route",
+   "date": "2025-03-02",
+   "text": "The trek takes five days and is 42 kilometres long. On the first day we walk four hours through oak forest to Lower Meadow. On the second day we climb to Lake Camp at 3,100 metres. The third day is the hardest. We start at four in the morning and reach Nilkot Pass, the highest point, at 3,950 metres. On the fourth day we come down along the river. On the fifth day we are back in Lumdara before lunch."
+  },
+  {
+   "title": "What to bring",
+   "date": "2025-11-20",
+   "text": "Bring walking boots that you have already worn, two warm jackets, a rain cover for your bag, a torch and a bottle for two litres of water. Your bag should not weigh more than nine kilograms. Mules carry the tents and the food, but not private bags. Plastic bottles are not allowed on the trek. Walking sticks can be borrowed for free in Lumdara."
+  },
+  {
+   "title": "Health and safety",
+   "date": "2025-06-15",
+   "text": "Everybody needs a note from a doctor that is not older than three months. Each group has two guides, and both have learned first aid. We carry oxygen and a satellite phone. If somebody feels sick because of the height, that person goes down with one of the guides at once. The nearest hospital is in Sarvani, three hours by car from Lumdara."
+  },
+  {
+   "title": "Meals in the camps",
+   "date": "2025-09-01",
+   "text": "We cook vegetarian food three times a day. Breakfast is at seven, except on the day of the pass. Please tell us about allergies at least one week before the start. There is tea at five in the afternoon. Alcohol is not allowed on the trek."
+  },
+  {
+   "title": "How to get to the start",
+   "date": "2026-02-03",
+   "text": "We meet at the old bus stand in Lumdara at eight in the morning. The night bus from the city arrives there at half past six. A shared taxi from the railway station in Sarvani takes three hours and costs 600 rupees. You can leave a suitcase in our office until you come back."
+  },
+  {
+   "title": "Children and dogs",
+   "date": "2025-04-18",
+   "text": "Children can join from the age of ten if a parent comes along. Dogs cannot come, because there are sheep and wild animals on the meadows. School classes get their own dates in May."
+  },
+  {
+   "title": "News: another meeting point",
+   "date": "2026-05-04",
+   "text": "The road to the old bus stand in Lumdara is being repaired. Until the end of the season we meet at the school gate, also at eight in the morning. The night bus stops there too."
+  },
+  {
+   "title": "Phone and electricity",
+   "date": "2025-10-08",
+   "text": "There is no mobile network between Lower Meadow and the river. At Lake Camp you can charge one phone for each person, from five to eight in the evening. The guides send a message to your family on the third day if you wish."
+  },
+  {
+   "title": "When we walk",
+   "date": "2026-01-12",
+   "text": "The season starts on 2 May and ends on 15 November. In July and August we do not walk, because of the rain. A new group starts every Saturday. The largest group has 16 people."
+  }
+ ],
+ "questions": [
+  {
+   "q": "How long does the trek take?",
+   "answer": [
+    "five days"
+   ],
+   "title": "The route",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "How heavy may my bag be?",
+   "answer": [
+    "nine kilograms"
+   ],
+   "title": "What to bring",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "What is the highest point of the trek?",
+   "answer": [
+    "nilkot",
+    "3,950"
+   ],
+   "title": "The route",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "How much do I have to pay in advance?",
+   "answer": [
+    "3,000"
+   ],
+   "title": "Booking and cancellation",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "What do I get back if I cancel 20 days before the start?",
+   "answer": [
+    "half"
+   ],
+   "title": "Booking and cancellation",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "At what age can my son join?",
+   "answer": [
+    "ten"
+   ],
+   "title": "Children and dogs",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "Where can I charge my phone?",
+   "answer": [
+    "lake camp"
+   ],
+   "title": "Phone and electricity",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "On which day of the week do groups start?",
+   "answer": [
+    "saturday"
+   ],
+   "title": "When we walk",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "How old may the note from my doctor be?",
+   "answer": [
+    "three months"
+   ],
+   "title": "Health and safety",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "May I bring my dog?",
+   "answer": [
+    "no",
+    "cannot",
+    "not"
+   ],
+   "title": "Children and dogs",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "What kind of food do you cook?",
+   "answer": [
+    "vegetarian"
+   ],
+   "title": "Meals in the camps",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "How many people are in the largest group?",
+   "answer": [
+    "16"
+   ],
+   "title": "When we walk",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "When do we start on the day of the pass?",
+   "answer": [
+    "four"
+   ],
+   "title": "The route",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "How much is a taxi from the railway station?",
+   "answer": [
+    "600"
+   ],
+   "title": "How to get to the start",
+   "kind": "plain",
+   "part": "try"
+  },
+  {
+   "q": "What does the trek cost?",
+   "answer": [
+    "12,800"
+   ],
+   "title": "Prices 2026",
+   "kind": "changed",
+   "part": "try"
+  },
+  {
+   "q": "How much is a sleeping bag?",
+   "answer": [
+    "500"
+   ],
+   "title": "Prices 2026",
+   "kind": "changed",
+   "part": "try"
+  },
+  {
+   "q": "Where do we meet?",
+   "answer": [
+    "school gate"
+   ],
+   "title": "News: another meeting point",
+   "kind": "changed",
+   "part": "try"
+  },
+  {
+   "q": "How large must a group be to pay less?",
+   "answer": [
+    "ten"
+   ],
+   "title": "Prices 2026",
+   "kind": "changed",
+   "part": "try"
+  },
+  {
+   "q": "Do you accept credit cards?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "try"
+  },
+  {
+   "q": "What are the names of the guides?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "try"
+  },
+  {
+   "q": "Are there showers in the camps?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "try"
+  },
+  {
+   "q": "Can I hire a horse?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "try"
+  },
+  {
+   "q": "Which insurance do you recommend?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "try"
+  },
+  {
+   "q": "How cold is it at night?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "try"
+  },
+  {
+   "q": "How many kilometres do we walk?",
+   "answer": [
+    "42"
+   ],
+   "title": "The route",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "Is alcohol allowed?",
+   "answer": [
+    "not allowed",
+    "no"
+   ],
+   "title": "Meals in the camps",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "How many guides come with us?",
+   "answer": [
+    "two"
+   ],
+   "title": "Health and safety",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "When does the season end?",
+   "answer": [
+    "15 november"
+   ],
+   "title": "When we walk",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "Where can I leave my suitcase?",
+   "answer": [
+    "office"
+   ],
+   "title": "How to get to the start",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "How much does a child under 12 pay?",
+   "answer": [
+    "half"
+   ],
+   "title": "Prices 2026",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "Where is the nearest hospital?",
+   "answer": [
+    "sarvani"
+   ],
+   "title": "Health and safety",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "When do I have to pay the rest?",
+   "answer": [
+    "14 days"
+   ],
+   "title": "Booking and cancellation",
+   "kind": "plain",
+   "part": "sealed"
+  },
+  {
+   "q": "At which place does the group come together?",
+   "answer": [
+    "school gate"
+   ],
+   "title": "News: another meeting point",
+   "kind": "changed",
+   "part": "sealed"
+  },
+  {
+   "q": "What is the phone number of the office?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "sealed"
+  },
+  {
+   "q": "Do I need a visa?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "sealed"
+  },
+  {
+   "q": "Who won the football match?",
+   "answer": [],
+   "title": "",
+   "kind": "missing",
+   "part": "sealed"
+  }
+ ]
+}
