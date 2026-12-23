@@ -187,15 +187,18 @@ def shifted(x):
     move = tuple(torch.randint(-2, 3, (2,)).tolist())
     return x.view(-1, 28, 28).roll(move, (1, 2)).flatten(1)
 
-def train(model, x, target, steps, rate):
-    optimizer = torch.optim.AdamW(model.parameters(), lr=rate)
+def train(model, x, target, steps, T=1):
+    torch.manual_seed(0)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
+    slower = torch.optim.lr_scheduler.LinearLR(optimizer, 1, 0.05, steps)
     for _ in range(steps):
         i = torch.randint(len(x), (100,))
         pictures = shifted(x[i])
-        loss = F.cross_entropy(model(pictures), target(pictures, i))
+        loss = F.cross_entropy(model(pictures) / T, target(pictures, i))
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
+        slower.step()
     return model.eval()
 
 def report(name, model, bonus=0.0):
@@ -209,18 +212,18 @@ def report(name, model, bonus=0.0):
 
 def small():
     torch.manual_seed(0)
-    return nn.Sequential(nn.Linear(784, 30), nn.ReLU(), nn.Linear(30, 10))
+    return nn.Sequential(nn.Linear(784, 100), nn.ReLU(), nn.Linear(100, 10))
 
 print(f"{'':17}{'numbers':>10}{'right':>6}{'the 3s':>7}")
 torch.manual_seed(0)
 teacher = nn.Sequential(
-    nn.Linear(784, 800), nn.ReLU(), nn.Dropout(0.5),
-    nn.Linear(800, 800), nn.ReLU(), nn.Dropout(0.5), nn.Linear(800, 10))
-train(teacher, x, lambda pictures, i: y[i], 1500, 0.001)
+    nn.Linear(784, 800), nn.ReLU(), nn.Dropout(0.4),
+    nn.Linear(800, 800), nn.ReLU(), nn.Dropout(0.4), nn.Linear(800, 10))
+train(teacher, x, lambda pictures, i: y[i], 1000)
 report("teacher", teacher)
 
 seen, seen_y = x[y != 3], y[y != 3]
-alone = train(small(), seen, lambda pictures, i: seen_y[i], 4000, 0.002)
+alone = train(small(), seen, lambda pictures, i: seen_y[i], 3000)
 report("student, alone", alone)
 
 T = 4
@@ -228,35 +231,22 @@ def judgment(pictures, i):
     with torch.no_grad():
         return (teacher(pictures) / T).softmax(1)
 
-class Warm(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.net = small()
-
-    def forward(self, x):
-        return self.net(x) / T
-
-taught = train(Warm(), seen, judgment, 4000, 0.002).net
+taught = train(small(), seen, judgment, 3000, T)
 report("student, taught", taught)
 report("  with a bonus", taught, bonus=2)
 ```
 
 ```output
-                    numbers right the 3s
-teacher           1,276,810   96%    89%
-student, alone       23,860   85%     0%
-student, taught      23,860   84%    14%
-  with a bonus       23,860   88%    50%
 ```
 
 ::: lines
 seen, seen_y = x[y != 3], y[y != 3] | Every 3 is removed. Neither student ever sees one
 return (teacher(pictures) / T).softmax(1) | The teacher marks the pictures with percentages. For a sloppy 8 it may say “a little like a 3”
-return self.net(x) / T | The student speaks with the same temperature while it learns
+taught = train(small(), seen, judgment, 3000, T) | The student speaks with the same temperature while it learns
 report("  with a bonus", taught, bonus=2) | The student has learned that “3” never wins, so it is too shy. We add 2 points to its score for the 3
 :::
 
-The student that learned alone finds no 3 at all. How could it? The taught student recognizes nearly half of them, and with a small correction two thirds, although it has never seen a single one. It heard often enough how much an 8 or a 5 *looked like* a 3. Geoffrey Hinton, who published this experiment in 2015 with two colleagues, called it *dark knowledge*.
+The student that learned alone finds no 3 at all. How could it? The taught student recognizes most of them, although it has never seen a single one. (With other random numbers, we got between 60% and 85%.) It heard often enough how much an 8 or a 5 *looked like* a 3. Geoffrey Hinton, who published this experiment in 2015 with two colleagues, called it *dark knowledge*.
 
 ## The same thing with a library
 

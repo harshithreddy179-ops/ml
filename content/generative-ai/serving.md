@@ -119,6 +119,12 @@ for name, plan in (("all together", together), ("refilling", refilling)):
           f"places in use {busy:.0%}")
 ```
 
+```output
+lengths: [7, 19, 11, 22, 24, 3, 3, 44, 7, 6, 130, 15, 43, 16]
+all together  steps  224  average wait  23.1  places in use 39%
+refilling     steps  170  average wait   0.5  places in use 51%
+```
+
 ::: lines
 jobs = [(i * 4, max(3, round(random.expovariate(1 / 24)))) | A new request every 4 steps. Most answers are short, a few are very long
 now += max(tokens for _, tokens in ready) | The whole group waits for its slowest member
@@ -182,6 +188,14 @@ for k in (0, 1, 2, 4):
     print(f"{k:7}{trips:7}{240 / trips:15.2f}  {same}")
 ```
 
+```output
+guesses  trips  tokens a trip  same text
+      0    240           1.00  True
+      1    185           1.30  True
+      2    166           1.45  True
+      4    163           1.47  True
+```
+
 ::: lines
 said = scores[-len(plan) - 1 :].argmax(1).tolist() | One trip gives the model’s own choice after *every* position. So it can check all guesses at once
 while right < len(plan) and plan[right] == said[right]: | Keep guesses as long as they are exactly what the model would have written
@@ -224,6 +238,17 @@ for start in ("The three most important things about cooking rice are",
         texts.append(tok.decode(out[0]))
         print(f"   large {trips['large']:3}   small {trips['small']:3}")
     print("   same text:", texts[0] == texts[1])
+```
+
+```output
+The three most important things about cooking rice are
+   large  60   small   0
+   large  14   small 111
+   same text: True
+The weather forecast for tomorrow says
+   large  60   small   0
+   large  19   small 160
+   same text: True
 ```
 
 ::: lines
