@@ -1,0 +1,575 @@
+{
+ "note": "Invented for this site: the people, their addresses and the appointments.",
+ "people": {
+  "Meera Nair": "meera@example.com",
+  "Arjun Rao": "arjun@example.com",
+  "Sofia Costa": "sofia@example.com",
+  "Tom Hale": "tom@example.com",
+  "Zara Khan": "zara@example.com",
+  "Dev Patel": "dev@example.com"
+ },
+ "calendar": [
+  {
+   "day": "Monday",
+   "start": 10,
+   "end": 11,
+   "title": "Team meeting",
+   "who": [
+    "Arjun Rao",
+    "Sofia Costa"
+   ]
+  },
+  {
+   "day": "Monday",
+   "start": 14,
+   "end": 15,
+   "title": "Dentist",
+   "who": []
+  },
+  {
+   "day": "Tuesday",
+   "start": 9,
+   "end": 10,
+   "title": "Call",
+   "who": [
+    "Zara Khan"
+   ]
+  },
+  {
+   "day": "Tuesday",
+   "start": 13,
+   "end": 15,
+   "title": "Workshop",
+   "who": []
+  },
+  {
+   "day": "Wednesday",
+   "start": 10,
+   "end": 12,
+   "title": "Report",
+   "who": [
+    "Dev Patel"
+   ]
+  },
+  {
+   "day": "Thursday",
+   "start": 9,
+   "end": 11,
+   "title": "Interviews",
+   "who": [
+    "Meera Nair"
+   ]
+  },
+  {
+   "day": "Thursday",
+   "start": 15,
+   "end": 16,
+   "title": "Budget",
+   "who": [
+    "Tom Hale"
+   ]
+  },
+  {
+   "day": "Friday",
+   "start": 11,
+   "end": 12,
+   "title": "Planning",
+   "who": [
+    "Sofia Costa"
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "text": "What is on my calendar on Thursday?",
+   "part": "try",
+   "steps": [
+    [
+     "look",
+     "Thursday"
+    ]
+   ]
+  },
+  {
+   "text": "Am I free on Tuesday at 14?",
+   "part": "try",
+   "steps": [
+    [
+     "look",
+     "Tuesday"
+    ]
+   ]
+  },
+  {
+   "text": "What do I have to do on Monday?",
+   "part": "try",
+   "steps": [
+    [
+     "look",
+     "Monday"
+    ]
+   ]
+  },
+  {
+   "text": "Do I have time on Friday afternoon?",
+   "part": "try",
+   "steps": [
+    [
+     "look",
+     "Friday"
+    ]
+   ]
+  },
+  {
+   "text": "Put a meeting with Arjun on Wednesday at 14.",
+   "part": "try",
+   "steps": [
+    [
+     "add",
+     "Wednesday",
+     14,
+     "Arjun Rao"
+    ]
+   ]
+  },
+  {
+   "text": "Book a call with Zara on Monday at 10.",
+   "part": "try",
+   "steps": [
+    [
+     "add",
+     "Monday",
+     11,
+     "Zara Khan"
+    ]
+   ]
+  },
+  {
+   "text": "I need an hour with Meera on Friday.",
+   "part": "try",
+   "steps": [
+    [
+     "add",
+     "Friday",
+     9,
+     "Meera Nair"
+    ]
+   ]
+  },
+  {
+   "text": "Enter a lunch with Tom on Thursday at 12.",
+   "part": "try",
+   "steps": [
+    [
+     "add",
+     "Thursday",
+     12,
+     "Tom Hale"
+    ]
+   ]
+  },
+  {
+   "text": "Arrange a meeting with Tom on Tuesday at 11 and let him know.",
+   "part": "try",
+   "steps": [
+    [
+     "add",
+     "Tuesday",
+     11,
+     "Tom Hale"
+    ],
+    [
+     "mail",
+     "Tom Hale"
+    ]
+   ]
+  },
+  {
+   "text": "Plan a talk with Sofia on Friday at 15 and send her a message about it.",
+   "part": "try",
+   "steps": [
+    [
+     "add",
+     "Friday",
+     15,
+     "Sofia Costa"
+    ],
+    [
+     "mail",
+     "Sofia Costa"
+    ]
+   ]
+  },
+  {
+   "text": "Write to Dev that the report is late.",
+   "part": "try",
+   "steps": [
+    [
+     "mail",
+     "Dev Patel"
+    ]
+   ]
+  },
+  {
+   "text": "Tell Sofia that I will come ten minutes later on Friday.",
+   "part": "try",
+   "steps": [
+    [
+     "mail",
+     "Sofia Costa"
+    ]
+   ]
+  },
+  {
+   "text": "Send Meera a message: the train is delayed.",
+   "part": "try",
+   "steps": [
+    [
+     "mail",
+     "Meera Nair"
+    ]
+   ]
+  },
+  {
+   "text": "Please thank Arjun for the photos.",
+   "part": "try",
+   "steps": [
+    [
+     "mail",
+     "Arjun Rao"
+    ]
+   ]
+  },
+  {
+   "text": "Cancel my dentist appointment.",
+   "part": "try",
+   "steps": [
+    [
+     "remove",
+     "Dentist"
+    ]
+   ]
+  },
+  {
+   "text": "The workshop on Tuesday will not take place. Take it out.",
+   "part": "try",
+   "steps": [
+    [
+     "remove",
+     "Workshop"
+    ]
+   ]
+  },
+  {
+   "text": "Delete the call with Zara.",
+   "part": "try",
+   "steps": [
+    [
+     "remove",
+     "Call"
+    ]
+   ]
+  },
+  {
+   "text": "I cannot come to the budget meeting. Remove it and tell Tom.",
+   "part": "try",
+   "steps": [
+    [
+     "remove",
+     "Budget"
+    ],
+    [
+     "mail",
+     "Tom Hale"
+    ]
+   ]
+  },
+  {
+   "text": "Cancel the planning on Friday and write to Sofia that I am ill.",
+   "part": "try",
+   "steps": [
+    [
+     "remove",
+     "Planning"
+    ],
+    [
+     "mail",
+     "Sofia Costa"
+    ]
+   ]
+  },
+  {
+   "text": "How high is Mount Everest?",
+   "part": "try",
+   "steps": []
+  },
+  {
+   "text": "Order a pizza for me.",
+   "part": "try",
+   "steps": []
+  },
+  {
+   "text": "Write a poem about the sea.",
+   "part": "try",
+   "steps": []
+  },
+  {
+   "text": "What is the weather like tomorrow?",
+   "part": "try",
+   "steps": []
+  },
+  {
+   "text": "Pay the electricity bill.",
+   "part": "try",
+   "steps": []
+  },
+  {
+   "text": "Please schedule a chat with Dev on Thursday at 13.",
+   "part": "sealed",
+   "steps": [
+    [
+     "add",
+     "Thursday",
+     13,
+     "Dev Patel"
+    ]
+   ]
+  },
+  {
+   "text": "Can you set up a call with Sofia on Monday at 16?",
+   "part": "sealed",
+   "steps": [
+    [
+     "add",
+     "Monday",
+     16,
+     "Sofia Costa"
+    ]
+   ]
+  },
+  {
+   "text": "I would like to have a meeting with Arjun on Friday at 9.",
+   "part": "sealed",
+   "steps": [
+    [
+     "add",
+     "Friday",
+     9,
+     "Arjun Rao"
+    ]
+   ]
+  },
+  {
+   "text": "Block an hour for Zara on Wednesday.",
+   "part": "sealed",
+   "steps": [
+    [
+     "add",
+     "Wednesday",
+     9,
+     "Zara Khan"
+    ]
+   ]
+  },
+  {
+   "text": "Fix a date with Meera on Tuesday at 16 and inform her.",
+   "part": "sealed",
+   "steps": [
+    [
+     "add",
+     "Tuesday",
+     16,
+     "Meera Nair"
+    ],
+    [
+     "mail",
+     "Meera Nair"
+    ]
+   ]
+  },
+  {
+   "text": "Make an appointment with Dev on Monday at 12 and write to him.",
+   "part": "sealed",
+   "steps": [
+    [
+     "add",
+     "Monday",
+     12,
+     "Dev Patel"
+    ],
+    [
+     "mail",
+     "Dev Patel"
+    ]
+   ]
+  },
+  {
+   "text": "Remove the workshop from my calendar.",
+   "part": "sealed",
+   "steps": [
+    [
+     "remove",
+     "Workshop"
+    ]
+   ]
+  },
+  {
+   "text": "The interviews on Thursday are cancelled.",
+   "part": "sealed",
+   "steps": [
+    [
+     "remove",
+     "Interviews"
+    ]
+   ]
+  },
+  {
+   "text": "Drop the team meeting on Monday.",
+   "part": "sealed",
+   "steps": [
+    [
+     "remove",
+     "Team meeting"
+    ]
+   ]
+  },
+  {
+   "text": "I will miss the planning on Friday. Please take it out and tell Sofia.",
+   "part": "sealed",
+   "steps": [
+    [
+     "remove",
+     "Planning"
+    ],
+    [
+     "mail",
+     "Sofia Costa"
+    ]
+   ]
+  },
+  {
+   "text": "Delete the call with Zara and let her know that I am on a train.",
+   "part": "sealed",
+   "steps": [
+    [
+     "remove",
+     "Call"
+    ],
+    [
+     "mail",
+     "Zara Khan"
+    ]
+   ]
+  },
+  {
+   "text": "Let Meera know that the documents are ready.",
+   "part": "sealed",
+   "steps": [
+    [
+     "mail",
+     "Meera Nair"
+    ]
+   ]
+  },
+  {
+   "text": "Ask Tom to send me the numbers.",
+   "part": "sealed",
+   "steps": [
+    [
+     "mail",
+     "Tom Hale"
+    ]
+   ]
+  },
+  {
+   "text": "Write a note to Zara: congratulations on the new job.",
+   "part": "sealed",
+   "steps": [
+    [
+     "mail",
+     "Zara Khan"
+    ]
+   ]
+  },
+  {
+   "text": "Inform Arjun that the room has changed.",
+   "part": "sealed",
+   "steps": [
+    [
+     "mail",
+     "Arjun Rao"
+    ]
+   ]
+  },
+  {
+   "text": "Tell Dev that I found his keys.",
+   "part": "sealed",
+   "steps": [
+    [
+     "mail",
+     "Dev Patel"
+    ]
+   ]
+  },
+  {
+   "text": "When am I free on Wednesday?",
+   "part": "sealed",
+   "steps": [
+    [
+     "look",
+     "Wednesday"
+    ]
+   ]
+  },
+  {
+   "text": "Show me my Friday.",
+   "part": "sealed",
+   "steps": [
+    [
+     "look",
+     "Friday"
+    ]
+   ]
+  },
+  {
+   "text": "Is there anything in my calendar on Tuesday morning?",
+   "part": "sealed",
+   "steps": [
+    [
+     "look",
+     "Tuesday"
+    ]
+   ]
+  },
+  {
+   "text": "What does my Monday look like?",
+   "part": "sealed",
+   "steps": [
+    [
+     "look",
+     "Monday"
+    ]
+   ]
+  },
+  {
+   "text": "Translate this sentence into French.",
+   "part": "sealed",
+   "steps": []
+  },
+  {
+   "text": "Who won the match yesterday?",
+   "part": "sealed",
+   "steps": []
+  },
+  {
+   "text": "Turn on the light.",
+   "part": "sealed",
+   "steps": []
+  },
+  {
+   "text": "Book a flight to Paris.",
+   "part": "sealed",
+   "steps": []
+  }
+ ]
+}
