@@ -19,6 +19,11 @@ test('validate: keeps good data and drops the rest', () => {
   assert.deepEqual(Object.keys(out.quizzes), ['b']); assert.deepEqual(out.bookmarks, ['a']); assert.equal(out.events.length, 1); assert.equal(totalXp(out.events), 50);
   assert.deepEqual(validate(JSON.parse(JSON.stringify(blank()))), blank());
 });
+test('validate: cards, the year plan and its goal', () => {
+  const at = 1e12, out = validate({ v: 1, goal: 'boss', yearHours: 400, roadmap: { 't:generative-ai:lora': { at, x: 1 }, 'a b': { at }, c: 5 }, cards: { bias: { at, box: 2, due: '2026-01-01', y: 1 }, z: { at, box: 9, due: '2026-01-01' }, q: { at, box: 1, due: '<b>' } } });
+  assert.equal(out.goal, blank().goal); assert.equal(out.yearHours, blank().yearHours); assert.deepEqual(out.roadmap, { 't:generative-ai:lora': { at } }); assert.deepEqual(out.cards, { bias: { at, box: 2, due: '2026-01-01' } });
+  progress.AIMS.forEach((goal) => assert.equal(validate({ v: 1, goal }).goal, goal)); assert.equal(validate({ v: 1, yearHours: 20 }).yearHours, 20);
+});
 test('streak: counts back from today, forgives a day that has just begun', () => {
   const e = [at(2026, 2, 27), at(2026, 2, 28), at(2026, 3, 1)].map((t) => ({ t }));
   assert.equal(streak(e, '2026-03-01'), 3); assert.equal(streak(e, '2026-03-02'), 3); assert.equal(streak(e, '2026-03-03'), 0); assert.equal(streak([], '2026-03-03'), 0);

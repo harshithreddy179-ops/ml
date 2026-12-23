@@ -34,12 +34,12 @@ export const PROJECTS = [
     ['Resume reviewer', 'm19', 'Check your own resume against a job. Every answer needs a line as proof, and hidden orders must not work.', 'resume-reviewer'],
     ['Office assistant with tools', 'm20', 'It reads a calendar, plans meetings and writes messages, and always asks before it changes anything.', 'office-assistant'],
     ['Fine-tune a small open model', 'm20', 'You have no training data, so make it. Then teach a small model with LoRA to fill in a form.', 'fine-tune-with-lora'],
-    ['End-to-end ML pipeline', 'm22', 'From raw file to monitored prediction service.']]],
+    ['End-to-end ML pipeline', 'm22', 'From raw file to monitored prediction service.', 'end-to-end-pipeline']]],
   ['Research', 'Questions without an answer key.', [
-    ['Reproduce a published paper', 'm23', 'Rebuild one result and report honestly how close you got.'],
-    ['Investigate an optimization technique', 'm23', 'Change one thing, control the rest, and measure.'],
-    ['Implement an algorithm from a paper', 'm23', 'Turn equations into tested code.'],
-    ['Design and evaluate a new variation', 'm23', 'State a hypothesis, try to break it, write it up.']]],
+    ['Reproduce a published paper', 'm23', 'Rebuild one result and report honestly how close you got.', 'reproduce-a-paper'],
+    ['Investigate an optimization technique', 'm23', 'Change one thing, control the rest, and measure.', 'warm-up-study'],
+    ['Implement an algorithm from a paper', 'm23', 'Turn equations into tested code.', 'algorithm-from-a-paper'],
+    ['Design and evaluate a new variation', 'm23', 'State a hypothesis, try to break it, write it up.', 'a-new-variation']]],
 ];
 
 export const projectById = (id) => { for (const [, , list] of PROJECTS) for (const [title, needs, text, key] of list) if (key && key === id) return { id, title, needs, text }; return null; };

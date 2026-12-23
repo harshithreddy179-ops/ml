@@ -8,7 +8,7 @@ import { GLOSSARY, termById } from '../js/data/glossary.js';
 import { ALGORITHMS } from '../js/data/algorithms.js';
 import { LABS, labById } from '../js/data/labs.js';
 import { PROJECTS, projectById } from '../js/data/projects.js';
-import { TRACKS, trackById } from '../js/data/tracks.js';
+import { LIKES, TRACKS, trackById } from '../js/data/tracks.js';
 import { sameOutput, checkFill, checkOrder, shuffled } from '../js/practice-check.js';
 import { buildIndex, query } from '../js/search.js';
 
@@ -137,6 +137,16 @@ test('algorithms, labs and projects point at real things', () => {
   LABS.forEach((l) => assert.ok(l.live || l.phase));
   const all = PROJECTS.flatMap(([, , list]) => list); assert.ok(all.length >= 20); all.forEach(([, needs]) => assert.ok(moduleById(needs)));
   assert.equal(new Set(all.map(([title]) => title)).size, all.length);
+});
+test('specializations: every lesson, laboratory, project and link is real', () => {
+  assert.equal(new Set(TRACKS.map((t) => t.id)).size, TRACKS.length);
+  for (const t of TRACKS) {
+    assert.ok(t.likes.length && t.likes.every((l) => LIKES.some(([id]) => id === l)), `${t.id}: likes`); assert.ok(t.able.length === 3 && t.build.length >= 2 && t.papers.length === 3 && t.more.length, `${t.id}: parts`);
+    t.lessons.forEach((id) => assert.ok(resolves(`#/learn/${id}`), `${t.id}: lesson ${id}`)); t.labs.forEach((id) => assert.ok(resolves(`#/playground/${id}`), `${t.id}: lab ${id}`));
+    [...t.papers.map((p) => p[2]), ...t.more.map((m) => m[2]), ...t.build.map((b) => b[2]).filter(Boolean)].forEach((link) => assert.ok(link.startsWith('https://') || resolves(link), `${t.id}: ${link}`));
+    assert.ok(!/[—]/.test(JSON.stringify(t)), `${t.id}: dash`);
+  }
+  LIKES.forEach(([id]) => assert.ok(TRACKS.some((t) => t.likes.includes(id)), `nobody likes ${id}`));
 });
 test('markdown: hostile input stays text', () => {
   const tree = parse('<img src=x onerror=alert(1)> [x](javascript:alert(1)) **b**');

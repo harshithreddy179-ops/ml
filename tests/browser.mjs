@@ -9,6 +9,7 @@ import { LESSONS, MODULES } from '../js/data/curriculum.js';
 import { LABS } from '../js/data/labs.js';
 import { PRACTICE } from '../js/data/practice-topics.js';
 import { PROJECTS } from '../js/data/projects.js';
+import { TRACKS } from '../js/data/tracks.js';
 import { ALGORITHMS } from '../js/data/algorithms.js';
 
 const { chromium } = createRequire(process.env.PLAYWRIGHT || import.meta.url)('playwright');
@@ -16,8 +17,8 @@ let axe = null;
 try { axe = readFileSync(createRequire(process.env.PLAYWRIGHT || import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.log('axe-core is not installed, skipping its accessibility rules'); }
 
 const PORT = 4199, BASE = `http://localhost:${PORT}/#/`;
-const ROUTES = ['', 'start', 'path', 'courses', 'playground', 'practice', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress', 'nowhere',
-  ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient', 'courses/m2', ...PRACTICE.map(([id]) => `practice/${id}`), ...PROJECTS.flatMap(([, , list]) => list).filter((p) => p[3]).map((p) => `projects/${p[3]}`)]
+const ROUTES = ['', 'start', 'path', 'courses', 'playground', 'practice', 'algorithms', 'projects', 'specializations', 'research', 'career', 'glossary', 'progress', 'nowhere',
+  ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient', 'courses/m2', ...TRACKS.map((t) => `specializations/${t.id}`), ...PRACTICE.map(([id]) => `practice/${id}`), ...PROJECTS.flatMap(([, , list]) => list).filter((p) => p[3]).map((p) => `projects/${p[3]}`)]
   .filter((r) => !process.env.PAGES || process.env.PAGES.split(',').includes(r));
 const server = await serve(PORT);
 const browser = await chromium.launch();
