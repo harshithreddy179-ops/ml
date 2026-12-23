@@ -1,0 +1,35 @@
+// Searching the glossary of this site: by equal words, by meaning with a small model on this device, and with the recorded answers of a large one.
+import { h, swap, toast } from '../dom.js';
+import { labMilestone } from '../progress.js';
+import { keywords, ranked, fuse, place, words, wordArrows, meanArrow, cosine } from '../algorithms/retrieval.js';
+import { scope, slider, layout, button, num } from './kit.js';
+
+const FIRST = [6, 23, 33, 3], WAYS = [['words', 'Equal words', 'BM25, live'], ['small', 'Small model', 'word arrows, live'], ['large', 'Large model', '110 million numbers, recorded'], ['both', 'Words and model together', 'ranks added up']];
+
+export default async function finder() {
+  const [file, raw, list, arrowsRaw] = await Promise.all([['finder.json', 'json'], ['finder.bin', 'arrayBuffer'], ['meaning.json', 'json'], ['meaning.bin', 'arrayBuffer']].map(([f, kind]) => fetch(`assets/data/${f}`).then((r) => r[kind]()))), sc = scope(), n = file.entries.length, bytes = new Uint8Array(raw), texts = file.entries.map((e) => `${e[1]}: ${e[2]}`);
+  const recorded = (q) => Array.from(bytes.subarray(q * n, (q + 1) * n), (v) => file.low + ((file.high - file.low) * v) / 255), look = wordArrows(arrowsRaw, list.words.split(' '), list.size); let k = 1.2, b = 0.75, index = keywords(texts, { k, b }), at = 0, asked = file.questions[0][0], open = -1;
+  const weigh = (w) => index.rare(w) || Math.log(2 * n + 2), arrows = texts.map((t) => meanArrow(t, look, weigh).arrow), small = (q) => { const m = meanArrow(q, look, weigh); return m ? arrows.map((v) => cosine(m.arrow, v)) : null; }, smallOf = file.questions.map((q) => small(q[0]));
+  /** The scores of all four ways. Without a recording (at = -1) the last one combines the words with the small model. */
+  function scores(q, i, near = i < 0 ? small(q) : smallOf[i]) { const w = index.scores(q), l = i < 0 ? null : recorded(i), m = l || near; return { words: w, small: near, large: l, both: m ? fuse([w, m]) : w }; }
+  const input = h('input', { type: 'text', class: 'word-input', value: asked, maxlength: 120, autocomplete: 'off', spellcheck: 'false', oninput: () => { asked = input.value; at = file.questions.findIndex((q) => q[0] === asked.trim()); open = -1; draw(); } });
+  const results = h('div', { class: 'finds' }), say = h('p', { class: 'status', role: 'status' }), why = h('div', { class: 'matrix-wrap' }), board = h('div', { class: 'matrix-wrap' }), ask = (i) => { at = i; asked = file.questions[i][0]; input.value = asked; open = -1; draw(); };
+  function draw() {
+    const s = scores(asked, at), right = at < 0 ? [] : file.questions[at][1], q = [...new Set(words(asked))], spot = Object.fromEntries(WAYS.map(([w]) => [w, s[w] && right.length ? place(s[w], right) : null]));
+    swap(results, WAYS.map(([id, name, how]) => { const v = s[id], order = v ? ranked(v).filter((i) => v[i] > 0).slice(0, 4) : []; return h('section', { class: 'find' }, h('h3', {}, name), h('p', { class: 'fine' }, id === 'both' && at < 0 ? 'with the small model' : how), order.length ? h('ol', {}, order.map((i) => h('li', { class: right.includes(i) ? 'true' : '' }, h('button', { type: 'button', 'aria-expanded': String(open === i), onclick: () => { open = open === i ? -1 : i; draw(); } }, h('b', {}, file.entries[i][1]), right.includes(i) ? h('span', { class: 'tick' }, ' ✓') : null, open === i ? h('span', {}, file.entries[i][2]) : null)))) : h('p', { class: 'fine' }, id === 'large' ? 'It answers only the prepared questions: the model is too large for this page.' : 'Not one word is known.')); }));
+    const best = ranked(s.words)[0]; swap(why, q.length ? h('table', { class: 'chance' }, h('caption', {}, s.words[best] > 0 ? `How the words score “${file.entries[best][1]}”` : 'No entry contains any of these words'), h('thead', {}, h('tr', {}, ['Word', 'In entries', 'Rarity', 'Points'].map((t) => h('th', { scope: 'col' }, t)))), h('tbody', {}, q.map((w) => { const p = s.words[best] > 0 ? index.part(w, best) : 0; const known = index.holds(w); return h('tr', {}, h('th', { scope: 'row' }, w), h('td', {}, String(known)), h('td', {}, known ? num(index.rare(w), 1) : '–'), h('td', { style: { '--share': `${Math.round(Math.min(60, 10 * p))}%` } }, p ? num(p, 1) : '–')); }))) : null);
+    if (at < 0) { say.textContent = asked.trim() ? 'Your own question: nobody has marked a right answer. Which list would have helped you most?' : 'Type a question about machine learning.'; return; }
+    const say1 = (v) => (v === 0 ? 'first' : v < 4 ? `at place ${v + 1}` : `only at place ${v + 1}`); say.textContent = `The entry that answers this comes ${say1(spot.words)} with equal words, and ${say1(spot.large)} with the large model.`;
+    if (spot.words >= 10 && spot.large <= 2 && labMilestone('finder:meaning')) toast('Found without the words', `Keywords put it at place ${spot.words + 1}. The large model understood what was meant.`);
+    if (spot.words === 0 && spot.large > 0 && labMilestone('finder:words')) toast('Old and good', 'A keyword score from 1994 beats a model with 110 million numbers on this question.');
+  }
+  function measure() {
+    const spots = file.questions.map((q, i) => { const s = scores(q[0], i); return WAYS.map(([w]) => place(s[w], q[1])); }), small2 = file.questions.map((q, i) => place(fuse([index.scores(q[0]), smallOf[i]]), q[1])), row = (name, p) => { const a = p.filter((v) => v === 0).length, c = p.filter((v) => v < 3).length, mrr = p.reduce((t, v) => t + 1 / (v + 1), 0) / p.length; return h('tr', {}, h('th', { scope: 'row' }, name), [a, c].map((v) => h('td', { style: { '--share': `${Math.round((60 * v) / p.length)}%` } }, String(v))), h('td', {}, num(mrr, 2))); };
+    swap(board, h('table', { class: 'chance' }, h('caption', {}, `All ${file.questions.length} questions with a known answer`), h('thead', {}, h('tr', {}, ['Way to search', 'First', 'In the first three', 'MRR'].map((t) => h('th', { scope: 'col' }, t)))), h('tbody', {}, WAYS.slice(0, 3).map(([, name], w) => row(name, spots.map((p) => p[w]))), row('Words and small', small2), row('Words and large', spots.map((p) => p[3])))));
+  }
+  const tune = () => { index = keywords(texts, { k, b }); draw(); measure(); };
+  const next = () => { let i = at; do i = (i + 1) % file.questions.length; while (FIRST.includes(i)); ask(i); };
+  draw(); measure();
+  return { el: layout(h('div', { class: 'stack' }, h('label', { class: 'word-field' }, h('span', {}, 'What are you looking for?'), input), h('div', { class: 'btn-row' }, FIRST.map((i) => button(file.questions[i][0], () => ask(i), 'quiet')), button('Another question', next)), say, results),
+    why, board, slider({ label: 'k: how much repetitions count', min: 0, max: 3, step: 0.1, value: k, format: (v) => num(v, 1), oninput: (v) => { k = v; tune(); } }).el, slider({ label: 'b: how much long entries are punished', min: 0, max: 1, step: 0.05, value: b, format: (v) => num(v, 2), oninput: (v) => { b = v; tune(); } }).el, h('p', { class: 'fine' }, 'Press an entry to read it. MRR is the mean of 1 / place: 1 would mean that the right entry is always first.')), destroy: sc.destroy };
+}

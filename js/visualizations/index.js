@@ -81,6 +81,13 @@ const LOADERS = {
   tools: () => import('./tools.js'),
   permissions: () => import('./permissions.js'),
   dice: () => import('./dice.js'),
+  horizon: () => import('./horizon.js'),
+  noise: () => import('./noise.js'),
+  arena: () => import('./arena.js'),
+  pairs: () => import('./pairs.js'),
+  finder: () => import('./finder.js'),
+  force: () => import('./force.js'),
+  grades: () => import('./grades.js'),
 };
 export const VIZ_NAMES = Object.keys(LOADERS);
 

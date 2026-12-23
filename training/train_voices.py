@@ -5,8 +5,8 @@
 Voices, all in the public domain (Project Gutenberg, from the NLTK corpora): William Shakespeare (Hamlet, Macbeth, Julius Caesar),
 the King James Bible, Moby-Dick by Herman Melville, Leaves of Grass by Walt Whitman, and Emma, Persuasion and Sense and Sensibility
 by Jane Austen. Every table W of the four blocks gets a narrow detour: W x + B (A x), with A of size 4 x in and B of size out x 4.
-Only A and B learn. Then the same with other widths, and with all numbers free to change, for comparison.
-Writes assets/data/voices.json and voices.bin (one byte for each number). Needs PyTorch. Takes about half an hour.
+Only A and B learn. Then Shakespeare again with other widths, and with all numbers free to change, for comparison.
+Writes assets/data/voices.json and voices.bin (one byte for each number). Needs PyTorch. Takes about 40 minutes on four processor cores.
 """
 import json
 import pathlib
@@ -103,14 +103,18 @@ if __name__ == "__main__":
         out["voices"].append({"name": name, "read": len(data)})
         out["losses"][name] = row(model)
         print(name, count, "numbers", out["losses"][name], flush=True)
-        model = fresh(0)
-        out["all"][name] = [teach(model, data, 1e-3), row(model)]
-        print("   all numbers free:", out["all"][name], flush=True)
-    for width in (1, 2, 4, 8, 16):
+    (DATA / "voices.bin").write_bytes(bytes(raw))
+    write = lambda: (DATA / "voices.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    write()
+    print("wrote voices.bin", len(raw), "bytes", flush=True)
+    # one voice again with all numbers free to change, and with narrower and wider detours
+    out["widths"].append([WIDTH, count, out["losses"]["Shakespeare"][1]])
+    model = fresh(0)
+    out["all"] = {"numbers": teach(model, texts["Shakespeare"][0], 1e-3), "losses": row(model)}
+    print("all numbers free:", out["all"], flush=True)
+    for width in (1, 2, 8, 16):
         model = fresh(width)
         count = teach(model, texts["Shakespeare"][0], 4e-3)
-        out["widths"].append([width, count, held_loss(model, places["Shakespeare"], True, vocab - 1)])
-        print("width", out["widths"][-1], flush=True)
-    (DATA / "voices.bin").write_bytes(bytes(raw))
-    (DATA / "voices.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")
-    print("wrote voices.bin", len(raw), "bytes")
+        out["widths"] = sorted(out["widths"] + [[width, count, round(held_loss(model, places["Shakespeare"], True, vocab - 1), 3)]])
+        print("width", width, out["widths"], flush=True)
+    write()

@@ -198,21 +198,23 @@ def window():
     # the same on much more text: the lessons of this site, which GPT-2 has never seen
     prose = " ".join(re.sub(r"\[\[([^|\]]+)\|?([^\]]*)\]\]", lambda m: m[2] or m[1], line) for path in sorted((DATA.parent.parent / "content").glob("*/*.md")) for line in re.sub(r"```.*?```|\$\$.*?\$\$", "", path.read_text(), flags=re.S).splitlines() if len(line) > 160 and not line.startswith(("|", ":", "#", "-", "@")) and "$" not in line and "](" not in line)
     long = torch.tensor(tok(prose).input_ids)
-    pages, curve = long[: len(long) // 1024 * 1024].view(-1, 1024)[:24], []
-    for view in VIEWS + [512, 1023]:
-        total = count = 0
-        for page in pages:                                                   # pieces of view + 1 tokens; only the last place of each has the full view
-            step = 1 if view < 512 else 1024
-            starts = range(0, 1024 - view, 4 if view <= 512 else step)
-            batch = torch.stack([page[s:s + view] for s in starts])
-            answers = torch.tensor([page[s + view] for s in starts])
-            for a, b in zip(batch.split(64 if view < 256 else 8), answers.split(64 if view < 256 else 8)):
-                with torch.no_grad():
-                    p = model(a).logits[:, -1].log_softmax(-1)
-                total -= p.gather(1, b[:, None]).sum().item()
-                count += len(b)
-        curve.append([view, round(total / count, 3), count])
-        print("lessons,", view, "tokens back:", curve[-1])
+    pages, curve = long[: len(long) // 1024 * 1024].view(-1, 1024)[:64], []
+    for view in VIEWS[:7]:                                                   # short memories: pieces of view + 1 tokens from everywhere, the last token is the question
+        starts = torch.arange(0, pages.numel() - view, pages.numel() // 4000)
+        total = 0
+        for a in starts.split(128):
+            piece = torch.stack([pages.flatten()[s:s + view + 1] for s in a])
+            with torch.no_grad():
+                total -= model(piece[:, :-1]).logits[:, -1].log_softmax(-1).gather(1, piece[:, -1:]).sum().item()
+        curve.append([view, round(total / len(starts), 3), len(starts)])
+        print("lessons,", view, "tokens back:", curve[-1], flush=True)
+    loss = torch.zeros(1024)
+    for page in pages:                                                       # long memories: token number n of a page has n - 1 tokens before it, so one pass answers for all lengths
+        with torch.no_grad():
+            loss[1:] -= model(page[None]).logits[0, :-1].log_softmax(-1).gather(1, page[1:, None])[:, 0]
+    for view, low, high in ((128, 112, 144), (256, 224, 288), (512, 448, 576), (1023, 895, 1023)):
+        curve.append([view, round((loss[low:high + 1].mean() / len(pages)).item(), 3), len(pages) * (high - low + 1)])
+        print("lessons, about", view, "tokens back:", curve[-1], flush=True)
     save("window.json", {"model": "GPT-2 with 355 million numbers", "tokens": [tok.decode([t]) for t in ids], "views": VIEWS, "seen": rows, "curve": curve})
 
 
@@ -268,7 +270,7 @@ def form():
         for shots in (0, 1, 2):
             for strict in (False, True):
                 text, steps = fill(tok, model, ask(message, shots), strict)
-                cases.append({"message": message, "shots": shots, "strict": strict, "valid": meaning(text) is not None, "right": meaning(text) == truth, "steps": steps})
+                cases.append({"message": message, "truth": truth, "shots": shots, "strict": strict, "valid": meaning(text) is not None, "right": meaning(text) == truth, "steps": steps})
                 print(shots, "strict" if strict else "free  ", repr(text[:80]), "| valid" if cases[-1]["valid"] else "| -", "right" if cases[-1]["right"] else "")
     # rates over many messages, made from building blocks so that the right answer is known
     names = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]

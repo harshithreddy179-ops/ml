@@ -3,9 +3,10 @@
     python3 training/measure_noise.py <folder with the four MNIST files> <working folder with painter.pt>
 
 A small network that recognises 16 by 16 digits is the judge. For every setting 1,000 digits are painted (100 of each) and compared
-with 1,000 real ones: how many does the judge read as the wanted digit, how different are pictures of the same digit, and how far
-are both clouds of pictures from each other (the Frechet distance, in the 64 features of the judge). Also: is a painted digit closer
-to a training picture than a real new digit is? Writes assets/data/noise.bin, noise.json and painted.bin (the pictures for the votes).
+with 4,000 real ones from the held-out part of MNIST: how many does the judge read as the wanted digit, how different are pictures of
+the same digit, and how far are both clouds of pictures from each other (the Frechet distance, in the 64 features of the judge)? The
+yardstick is a line for 1,000 other real digits, also held out. The held-out digits are shuffled first, because the first half of that
+file was written by other people than the second. Also: is a painted digit closer to a training picture than a real new digit is? Writes assets/data/noise.bin, noise.json and painted.bin (the pictures for the votes).
 """
 import json
 import pathlib
@@ -78,20 +79,21 @@ if __name__ == "__main__":
     (DATA / "noise.bin").write_bytes(raw)
     print("noise.bin", len(raw), "bytes", flush=True)
     digits = torch.arange(10).repeat_interleave(100)
-    real = torch.cat([held_x[held_y == d][:100] for d in range(10)])
-    other = torch.cat([x[y == d][:100] for d in range(10)])
+    mixed = torch.randperm(len(held_x), generator=torch.Generator().manual_seed(2))
+    some = lambda part, count: torch.cat([held_x[part][held_y[part] == d][:count] for d in range(10)])
+    real, rest = some(mixed[5000:], 100), some(mixed[:5000], 400)
     with torch.no_grad():
-        real_f, other_f = judge.see(real), judge.see(other)
+        real_f, rest_f = judge.see(real), judge.see(rest)
     near = lambda a: torch.cdist(a.flatten(1), x.flatten(1)).amin(1).mean().item()
-    out = {"side": SIDE, "widths": WIDTHS, "layout": layout, "nobody": NOBODY, "judge": round(right, 4), "real": {"right": round((judge(real).argmax(1) == digits).float().mean().item(), 3), "variety": round(variety(real_f, digits), 2), "distance": round(frechet(other_f, real_f), 2), "near": round(near(real), 2)}, "rows": []}
+    out = {"side": SIDE, "widths": WIDTHS, "layout": layout, "nobody": NOBODY, "judge": round(right, 4), "real": {"right": round((judge(real).argmax(1) == digits).float().mean().item(), 3), "variety": round(variety(real_f, digits), 2), "distance": round(frechet(real_f, rest_f), 2), "near": round(near(real), 2)}, "rows": []}
     print("real digits", out["real"], flush=True)
-    votes = {}
+    votes = {}                                                                     # without guidance the digit is what the judge reads, because nobody asked for one
     for guide, steps in dict.fromkeys([(g, 25) for g in GUIDES] + [(2, s) for s in STEPS]):
         made = paint(model, digits, steps, guide, r=torch.Generator().manual_seed(7))
         with torch.no_grad():
             feature = judge.see(made)
             said = judge.say(feature).argmax(1)
-        out["rows"].append({"guide": guide, "steps": steps, "right": round((said == digits).float().mean().item(), 3), "variety": round(variety(feature, digits), 2), "distance": round(frechet(feature, real_f), 2), "near": round(near(made), 2)})
+        out["rows"].append({"guide": guide, "steps": steps, "right": round((said == digits).float().mean().item(), 3), "variety": round(variety(feature, digits if guide else said), 2), "distance": round(frechet(feature, rest_f), 2), "near": round(near(made), 2)})
         votes[(guide, steps)] = made
         print(out["rows"][-1], flush=True)
     chosen = torch.cat([votes[v].view(10, 100, -1)[:, :6] for v in VOTES] + [real.view(10, 100, -1)[:, :6]])     # settings and digits, six pictures each

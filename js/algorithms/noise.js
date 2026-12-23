@@ -5,11 +5,12 @@ import { rng, gaussian } from './random.js';
 export const keep = (t) => { const a = (((t + 0.008) / 1.008) * Math.PI) / 2; return [Math.cos(a), Math.sin(a)]; };
 
 /* ---- points ---- */
-/** Shapes to paint: lists of points between -1 and 1. */
+const large = (list) => list.map(([x, y]) => [1.6 * x, 1.6 * y]);
+/** Shapes to paint: lists of points that spread about as far as pure noise does. */
 export const SHAPES = {
-  heart: (n) => Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n; return [Math.sin(a) ** 3 * 0.95, (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 17 + 0.08]; }),
-  moons: (n) => Array.from({ length: n }, (_, i) => { const up = i % 2, a = (Math.PI * i) / n; return up ? [0.55 * Math.cos(a) - 0.3, 0.7 * Math.sin(a) - 0.1] : [0.3 - 0.55 * Math.cos(a), 0.15 - 0.7 * Math.sin(a)]; }),
-  letter: (n) => Array.from({ length: n }, (_, i) => { const u = (4 * i) / n, k = Math.floor(u), f = u - k; return [[-0.8 + 0.02 * f, -0.8 + 1.6 * f], [-0.8 + 0.8 * f, 0.8 - 1.1 * f], [0.8 * f, -0.3 + 1.1 * f], [0.8 - 0.02 * f, 0.8 - 1.6 * f]][k]; }),
+  heart: (n) => large(Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n; return [Math.sin(a) ** 3 * 0.95, (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 17 + 0.08]; })),
+  moons: (n) => large(Array.from({ length: n }, (_, i) => { const up = i % 2, a = (Math.PI * i) / n; return up ? [0.55 * Math.cos(a) - 0.3, 0.7 * Math.sin(a) - 0.1] : [0.3 - 0.55 * Math.cos(a), 0.15 - 0.7 * Math.sin(a)]; })),
+  letter: (n) => large(Array.from({ length: n }, (_, i) => { const u = (4 * i) / n, k = Math.floor(u), f = u - k; return [[-0.8, -0.8 + 1.6 * f], [-0.8 + 0.8 * f, 0.8 - 1.1 * f], [0.8 * f, -0.3 + 1.1 * f], [0.8, 0.8 - 1.6 * f]][k]; })),
 };
 /** The best possible guess of the clean point behind a noisy one: a mean of all examples, weighted by how well each explains what we see. `blur` lets every example stand for its neighbourhood. */
 export function bestGuess(p, examples, t, blur = 0) {
