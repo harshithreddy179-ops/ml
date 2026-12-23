@@ -1,7 +1,6 @@
 // Shared pieces of navigation: a lesson's contents, filters for long lists, and links to what comes next.
-import { h, icon, announce, debounce, plural } from './dom.js';
+import { h, icon, announce, debounce, plural, fold } from './dom.js';
 import { stepsOf } from './steps.js';
-import { fold } from './search.js';
 import { LESSONS, moduleById, lessonById, lessonsOf } from './data/curriculum.js';
 import { ALGORITHMS } from './data/algorithms.js';
 import { PROJECTS } from './data/projects.js';

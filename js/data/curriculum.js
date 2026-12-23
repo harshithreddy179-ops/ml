@@ -824,7 +824,7 @@ export const moduleById = (id) => MODULES.find((x) => x.id === id);
 export const lessonById = (id) => LESSONS.find((x) => x.id === id);
 export const lessonsOf = (moduleId) => LESSONS.filter((l) => l.module === moduleId);
 /** Phases whose modules are finished, so nothing in them is still to come. */
-export const DONE_PHASES = [1, 2, 3, 4, 5, 6, 7];
+export const DONE_PHASES = [1, 2, 3, 4, 5, 6, 7, 8];
 export const isComplete = (mod) => DONE_PHASES.includes(mod.phase);
 export const isLive = (mod) => lessonsOf(mod.id).length > 0;
 export const totalHours = () => MODULES.reduce((sum, x) => sum + x.hours, 0);

@@ -1,5 +1,5 @@
-import { h, icon, announce } from './dom.js';
-import { buildIndex, query, fold } from './search.js';
+import { h, icon, announce, fold } from './dom.js';
+import { buildIndex, query } from './search.js';
 import * as progress from './progress.js';
 
 /** Before anything is typed: where you stopped, what is due, your bookmarks, then some good places to look. */
@@ -60,10 +60,4 @@ export function openSearch() {
   update();
   dialog.showModal();
   input.focus();
-}
-export function searchKeys() {
-  document.addEventListener('keydown', (e) => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range';
-    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); openSearch(); }
-  });
 }

@@ -46,3 +46,23 @@ test('places in an imported file are checked', () => {
   const { places } = progress.validate({ v: 1, places: { vectors: 'summary', matrices: '<img src=x>', '../x': 'summary', gradients: 7 } });
   assert.deepEqual(places, { vectors: 'summary' });
 });
+
+/** Every file that one module needs before it can start. */
+function needed(start, found = new Set()) {
+  if (found.has(start.href)) return found;
+  found.add(start.href);
+  for (const [, from] of readFileSync(start, 'utf8').matchAll(/^import [^;]*?from '(\.[^']+)'/gm)) needed(new URL(from, start), found);
+  return found;
+}
+test('a slow phone fetches the files of the first page side by side, and none of them in vain', () => {
+  const root = new URL('..', import.meta.url), at = (path) => new URL(path, root), app = at('js/app.js').href, shell = needed(at('js/app.js'));
+  const named = [...readFileSync(at('index.html'), 'utf8').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => at(m[1]).href);
+  assert.deepEqual(named.sort(), [...shell].filter((x) => x !== app).sort());
+  assert.ok(!named.some((x) => /glossary|search-ui/.test(x)), 'the glossary and the search window come later');
+  for (const [hash, starts] of [['', ['js/views/home.js', 'js/visualizations/boundary.js']], ['#/learn/linear-regression', ['js/views/lesson.js']]]) {
+    const asked = [];
+    new Function('location', 'document', readFileSync(at('js/ahead.js'), 'utf8'))({ hash }, { createElement: () => ({}), head: { appendChild: (link) => asked.push(at(link.href).href) } });
+    const wanted = new Set(starts.flatMap((s) => [...needed(at(s))]));
+    assert.deepEqual(asked.sort(), [...wanted].filter((x) => !shell.has(x)).sort(), hash || 'home');
+  }
+});

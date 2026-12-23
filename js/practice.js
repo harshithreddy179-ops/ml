@@ -1,6 +1,6 @@
 // Practice problems on the page. The answers are judged in practice-check.js.
 // Nothing a learner types is ever run. Answers are compared with outputs recorded from real Python.
-import { h, swap, announce } from './dom.js';
+import { h, swap, announce, reachable } from './dom.js';
 import { inline } from './markdown.js';
 import { inlineNodes } from './render.js';
 import { tokens } from './highlight.js';
@@ -8,7 +8,7 @@ import { sameOutput, checkFill, checkOrder, shuffled } from './practice-check.js
 
 const rich = (text) => inlineNodes(inline(text));
 const paint = (text) => tokens(text, 'python').map(([kind, t]) => (kind ? h('span', { class: kind }, t) : t));
-const block = (code) => h('div', { class: 'code' }, h('pre', { tabindex: 0 }, h('code', {}, paint(code))));
+const block = (code) => h('div', { class: 'code' }, reachable(h('pre', {}, h('code', {}, paint(code)))));
 export const KINDS = { predict: 'Predict the output', fill: 'Fill the gap', order: 'Order the lines', bug: 'Find the wrong line' };
 
 /** One problem. `solved` is called the first time it is answered correctly without giving up. */
@@ -20,7 +20,7 @@ export function problemCard(problem, { onsolve }) {
   const explain = (extra) => swap(after, h('div', { class: 'callout note' }, extra, h('p', {}, rich(problem.explain))));
   const win = (extra) => { over = true; const xp = onsolve(); say(`Correct.${xp ? ` +${xp} XP.` : ''}`, true); explain(extra); giveUp.hidden = true; };
   const miss = (text) => { tries += 1; giveUp.hidden = tries < 2; say(text, false); };
-  const real = (text) => h('div', { class: 'output' }, h('p', {}, 'Prints'), h('pre', { tabindex: 0 }, text));
+  const real = (text) => h('div', { class: 'output' }, h('p', {}, 'Prints'), reachable(h('pre', {}, text)));
   const giveUp = h('button', { type: 'button', class: 'btn quiet', hidden: true, onclick: () => { over = true; giveUp.hidden = true; say('Here is the answer. Come back to this one tomorrow.', false); explain(reveal()); } }, 'Show the answer');
   let body, reveal;
 
@@ -47,7 +47,7 @@ export function problemCard(problem, { onsolve }) {
       if (!input.value.trim()) { say('The gap is still empty.', false); return; }
       const result = checkFill(problem, input.value);
       if (result.ok) win(real(problem.prints)); else miss(result.say || 'Not one of the answers we have checked. Look at what the result has to be.');
-    } }, h('div', { class: 'code' }, h('pre', { tabindex: 0 }, h('code', {}, paint(before), input, paint(rest)))), h('div', { class: 'btn-row' }, h('button', { class: 'btn primary' }, 'Check'), giveUp));
+    } }, h('div', { class: 'code' }, reachable(h('pre', {}, h('code', {}, paint(before), input, paint(rest))))), h('div', { class: 'btn-row' }, h('button', { class: 'btn primary' }, 'Check'), giveUp));
     body = [form];
   } else if (problem.kind === 'order') {
     const start = shuffled(problem);

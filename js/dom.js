@@ -66,3 +66,11 @@ export function toast(title, body) {
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 export const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+/** Text without capitals, accents and apostrophes, for comparing what somebody types. */
+export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+
+/** A box that scrolls sideways has to be reachable with the Tab key. One that shows everything should not be a stop on the way. */
+export const stopIfWide = (node) => { if (node.scrollWidth > node.clientWidth + 1) node.tabIndex = 0; else node.removeAttribute('tabindex'); };
+const wide = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((entries) => entries.forEach((e) => stopIfWide(e.target)));
+if (typeof document !== 'undefined') document.fonts?.addEventListener('loadingdone', () => document.querySelectorAll('[data-wide]').forEach(stopIfWide));
+export const reachable = (node) => { node.dataset.wide = ''; wide?.observe(node); return node; };

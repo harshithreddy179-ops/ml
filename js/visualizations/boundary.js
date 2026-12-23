@@ -257,7 +257,7 @@ export default async function boundary({ hero = false } = {}) {
     const r = W < 560 ? 3.6 : 4.4;
     c.lineWidth = 2; c.lineCap = 'round';
     const side = W < 560 ? 21 : 27;
-    if (kind === 'digits') sprites ??= [blue, orange].map((colour) => new Map(points.map((p) => [p, inkShape(p.pixels, colour, 56)])));
+    if (kind === 'digits') sprites ??= new Map(points.map((p) => [p, inkShape(p.pixels, p.label ? orange : blue, 56)]));
     const cols = Math.ceil(Math.sqrt((points.length * W) / H)), rows = Math.ceil(points.length / cols);
     points.forEach((p, i) => {
       let [x, y] = px(p);
@@ -270,7 +270,7 @@ export default async function boundary({ hero = false } = {}) {
       const wrong = (model.score(p, m) > 0 ? 1 : 0) !== p.label;
       c.strokeStyle = p.label ? orange : blue;
       c.beginPath();
-      if (p.pixels) c.drawImage(sprites[p.label].get(p), x - side / 2, y - side / 2, side, side);
+      if (p.pixels) c.drawImage(sprites.get(p), x - side / 2, y - side / 2, side, side);
       else if (p.label) { c.moveTo(x - r, y - r); c.lineTo(x + r, y + r); c.moveTo(x + r, y - r); c.lineTo(x - r, y + r); } else c.arc(x, y, r, 0, 7);
       c.stroke();
       if (wrong) { c.globalAlpha = drawn; c.strokeStyle = ink; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, p.pixels ? side * 0.62 : r + 5.5, 0, 7); c.stroke(); c.lineWidth = 2; }
@@ -336,18 +336,31 @@ export function stamp(canvas, pixels, colour) {
   return canvas;
 }
 
+const bell = (d) => { const a = Math.abs(d); return a < 1 ? 1 - 2.25 * a * a + 1.25 * a * a * a : a < 2 ? 3 - 6 * a + 3.75 * a * a - 0.75 * a * a * a : 0; }; // cubic interpolation, a little sharpened
+const reaches = new Map();
+/** For every pixel along one side: how loudly it hears each of the 8 cells. The same for rows and columns, so it is worked out once. */
+function reachOf(n) {
+  if (!reaches.has(n)) {
+    const table = new Float32Array(n * 8);
+    for (let p = 0; p < n; p += 1) for (let cell = 0; cell < 8; cell += 1) table[p * 8 + cell] = bell(((p + 0.5) / n) * 9 - 1 - cell); // half a pixel of margin all round
+    reaches.set(n, table);
+  }
+  return reaches.get(n);
+}
+
 /** The same digit with its edges smoothed for display, so it reads as handwriting at any size. */
 export function inkShape(pixels, colour, n = 96) {
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = n;
-  const c = canvas.getContext('2d'), v = parseInt(colour.slice(1), 16), image = c.createImageData(n, n);
-  const at = (x, y) => (x < 0 || y < 0 || x > 7 || y > 7 ? 0 : pixels[y * 8 + x]);
-  const bell = (d) => { const a = Math.abs(d); return a < 1 ? 1 - 2.25 * a * a + 1.25 * a * a * a : a < 2 ? 3 - 6 * a + 3.75 * a * a - 0.75 * a * a * a : 0; }; // cubic interpolation, a little sharpened
-  for (let py = 0; py < n; py += 1) for (let px = 0; px < n; px += 1) {
-    const x = ((px + 0.5) / n) * 9 - 1, y = ((py + 0.5) / n) * 9 - 1, x0 = Math.floor(x), y0 = Math.floor(y); // half a pixel of margin all round
-    let sum = 0;
-    for (let j = -1; j < 3; j += 1) for (let i = -1; i < 3; i += 1) { const p = at(x0 + i, y0 + j); if (p) sum += p * bell(x - x0 - i) * bell(y - y0 - j); }
-    const t = Math.max(0, Math.min(1, (sum - 0.4) / Math.max(0.05, 9 / n)));
-    image.data.set([v >> 16, (v >> 8) & 255, v & 255, Math.round(255 * t * t * (3 - 2 * t))], (py * n + px) * 4);
+  const c = canvas.getContext('2d'), v = parseInt(colour.slice(1), 16), image = c.createImageData(n, n), { data } = image, reach = reachOf(n);
+  const row = new Float32Array(8);
+  for (let py = 0, at = 0; py < n; py += 1) {
+    for (let x = 0; x < 8; x += 1) { let sum = 0; for (let y = 0; y < 8; y += 1) sum += pixels[y * 8 + x] * reach[py * 8 + y]; row[x] = sum; } // first downwards, then across
+    for (let px = 0; px < n; px += 1, at += 4) {
+      let sum = 0;
+      for (let x = 0; x < 8; x += 1) sum += row[x] * reach[px * 8 + x];
+      const t = Math.max(0, Math.min(1, (sum - 0.4) / Math.max(0.05, 9 / n)));
+      data[at] = v >> 16; data[at + 1] = (v >> 8) & 255; data[at + 2] = v & 255; data[at + 3] = Math.round(255 * t * t * (3 - 2 * t));
+    }
   }
   c.putImageData(image, 0, 0);
   return canvas;

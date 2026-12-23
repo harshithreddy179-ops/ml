@@ -28,9 +28,9 @@ Nobody has trained the model for a quiz about capitals. It sees two examples, un
 | Examples in the prompt | Capitals | Opposites | Past tense |
 |---|---|---|---|
 | none | 0% | 0% | 0% |
-| 1 | 82% | 20% | 18% |
+| 1 | 80% | 20% | 18% |
 | 4 | 92% | 88% | 70% |
-| 16 | 92% | 90% | 92% |
+| 16 | 95% | 90% | 92% |
 
 ::: analogy The expert without a memory
 Imagine an expert who forgets everything as soon as you leave the room. Each time you come back, you have to put the whole file on the desk again. The expert reads incredibly fast. But the desk has a certain size, and in a very thick file even an expert overlooks a note on page 412.

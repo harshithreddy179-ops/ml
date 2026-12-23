@@ -1,5 +1,5 @@
 // Turns the Markdown tree into DOM nodes.
-import { h, announce } from './dom.js';
+import { h, announce, reachable } from './dom.js';
 import { math } from './math.js';
 import { inline, statements } from './markdown.js';
 import { term } from './terms.js';
@@ -52,7 +52,7 @@ function codeLines(text, lang) {
 function printed(text, wrap = (x) => x) {
   const lines = text.split('\n'), cells = lines.map((l) => [...l.matchAll(/\s{2,}(\S+)/g)].filter((m) => m.index).flatMap((m) => { const end = m.index + m[0].length; return [end - m[1].length, -end]; }));
   const even = lines.map((l, i) => [i - 1, i + 1].some((j) => cells[j]?.some((c) => cells[i].includes(c))));
-  return h('pre', { tabindex: 0, style: { '--cols': Math.max(1, ...lines.filter((l, i) => even[i]).map((l) => [...l].length)) } }, wrap(lines.map((l, i) => h('span', { class: even[i] ? 'even' : 'free' }, l || h('br')))));
+  return reachable(h('pre', { style: { '--cols': Math.max(1, ...lines.filter((l, i) => even[i]).map((l) => [...l].length)) } }, wrap(lines.map((l, i) => h('span', { class: even[i] ? 'even' : 'free' }, l || h('br'))))));
 }
 
 /** A table that does not fit becomes a list of cards, one per row, with the column names in front of the values. */
@@ -61,9 +61,9 @@ const tableWidths = new WeakMap();
 const tableWatcher = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((entries) => entries.forEach(({ target, contentRect: { width } }) => { if (tableWidths.get(target) !== width) { tableWidths.set(target, width); stack(target); } }));
 function table({ head, rows }) {
   const cell = (c, i) => h('td', {}, head[i]?.length > 0 && h('span', { class: 'head' }, inlineNodes(head[i])), h('span', {}, inlineNodes(c)));
-  const box = h('div', { class: 'table', tabindex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, head.map((c) => h('th', { scope: 'col' }, inlineNodes(c))))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map(cell))))));
+  const box = h('div', { class: 'table' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((c) => h('th', { scope: 'col' }, inlineNodes(c))))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map(cell))))));
   tableWatcher?.observe(box);
-  return box;
+  return reachable(box);
 }
 
 export function codeBlock({ lang, title, text, numbered }) {
@@ -74,7 +74,7 @@ export function codeBlock({ lang, title, text, numbered }) {
     setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
   });
   return h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', {}, title || { python: 'Python', starter: 'Starter code', tests: 'Tests', js: 'JavaScript', cpp: 'C++' }[lang] || 'Text'), copy),
-    lang === 'text' ? printed(text, (lines) => h('code', {}, lines)) : h('pre', { class: numbered ? 'numbered' : null }, h('code', {}, codeLines(text, lang === 'starter' || lang === 'tests' ? 'python' : lang))));
+    lang === 'text' ? printed(text, (lines) => h('code', {}, lines)) : reachable(h('pre', { class: numbered ? 'numbered' : null }, h('code', {}, codeLines(text, lang === 'starter' || lang === 'tests' ? 'python' : lang)))));
 }
 
 /** Explanations that a reader can switch off for the whole site: open for everybody until then. */

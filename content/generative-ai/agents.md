@@ -248,7 +248,7 @@ The further down, the more flexible, but also the more expensive and the harder 
 ```
 
 ```exercise
-{"id":"with-check","level":2,"q":"The same steps with 90%. A check now notices 8 of 10 mistakes, and the step is repeated. How likely do all 10 steps succeed? Give a decimal number.","answer":0.804,"tolerance":0.006,"slips":[{"value":0.349,"say":"That is without the check."},{"value":0.978,"say":"That is $q$, the chance for one step. Take it to the power of 10."}],"hints":["$q = 0.9 / (1 - 0.1 \\times 0.8) = 0.9783$"],"solution":["$0.9783^{10} = 0.803$, about $0.80$. The check more than doubles the success."]}
+{"id":"with-check","level":2,"q":"The same steps with 90%. A check now notices 8 of 10 mistakes, and the step is repeated. How likely do all 10 steps succeed? Give a decimal number.","answer":0.803,"tolerance":0.006,"slips":[{"value":0.349,"say":"That is without the check."},{"value":0.978,"say":"That is $q$, the chance for one step. Take it to the power of 10."}],"hints":["$q = 0.9 / (1 - 0.1 \\times 0.8) = 0.9783$"],"solution":["$0.9783^{10} = 0.803$, about $0.80$. The check more than doubles the success."]}
 ```
 
 ```exercise

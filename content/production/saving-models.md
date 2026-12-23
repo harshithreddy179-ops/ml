@@ -224,8 +224,8 @@ ONNX:         [1540.6]
 ::: lines
 columns = make_column_transformer((OneHotEncoder(), ["sky"]), remainder="passthrough") | The preparation is part of the pipeline, so it travels inside the file
 joblib.dump(model, "bikes.joblib") | Convenient, for files that never leave your own hands
-skops.io.get_untrusted_types(file="bikes.skops") | Lists the parts that skops does not know. You look at them and say yes or no
 file.write(to_onnx(model, X[:1]).SerializeToString()) | Translates the whole pipeline. One example row tells it the names and types of the inputs
+skops.io.get_untrusted_types(file="bikes.skops") | Lists the parts that skops does not know. You look at them and say yes or no
 session.run(None, inputs)[0].ravel() | ONNX Runtime calculates without scikit-learn
 :::
 

@@ -1,4 +1,5 @@
 // One index over everything: lessons, topics, laboratories, algorithms, projects and glossary terms.
+import { fold } from './dom.js';
 import { MODULES, LESSONS, moduleById, isLive } from './data/curriculum.js';
 import { GLOSSARY } from './data/glossary.js';
 import { LABS } from './data/labs.js';
@@ -15,8 +16,6 @@ const PAGES = [
   ['Glossary', '#/glossary', 'Every term in plain words', 'definitions dictionary meaning'], ['Research', '#/research', 'How to read papers, and which to read first', 'papers'],
   ['Specializations', '#/specializations', 'Ten directions to go deep in, each with its own path', 'tracks fields specialise'], ['Career roadmap', '#/career', 'A year planned by your hours, and what the foundations do not give you', 'job interview work twelve months plan'], ['My progress', '#/progress', 'Finished lessons, reviews, bookmarks, export and import', 'xp streak achievements backup reset goal'],
 ];
-
-export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
 
 export function buildIndex() {
   const items = [];

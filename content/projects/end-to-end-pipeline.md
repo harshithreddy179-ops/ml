@@ -325,7 +325,7 @@ Read the table slowly, because it is more honest than most advertising for pipel
 - **Training every week is worth the most.** It halves the error.
 - **On good files the checks bring nothing.** They even cost a little, 711 instead of 697, because a check sometimes keeps an old model that would have been fine to replace.
 - **With bad files they pay for themselves.** After the October file, the version without checks is nearly as bad as a model that is never trained at all.
-- **Not every bad file hurts.** The week in Fahrenheit and the doubled week changed the errors only a little. The file in thousands ruined two months. Nobody knows beforehand which kind will come.
+- **Not every bad file hurts.** The week in Fahrenheit and the doubled week changed the errors only a little. The file in thousands ruined six weeks. Nobody knows beforehand which kind will come.
 
 One more line deserves a look: three weeks had more than twice the usual error although every check was green. Checks find broken *files*. They cannot know that something in the city is different this week. For that you watch the error itself.
 

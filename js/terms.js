@@ -44,3 +44,4 @@ export function term(id, label) {
 }
 document.addEventListener('pointerdown', (e) => { if (open && !open.pop.contains(e.target) && !open.button.contains(e.target)) closeTerm(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); closeTerm(true); } }, true);
+addEventListener('hashchange', () => closeTerm());

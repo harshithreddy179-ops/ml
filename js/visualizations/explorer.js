@@ -1,5 +1,5 @@
 // Real measurements of 344 penguins. Choose what goes where, and see the code that draws the same chart.
-import { h, s, add } from '../dom.js';
+import { h, s, add, reachable } from '../dom.js';
 import { scope, segmented, board, axes, linear, ticks, nextId } from './kit.js';
 
 let file = null;
@@ -15,7 +15,7 @@ const corr = (p) => { const n = p.length, mx = p.reduce((a, q) => a + q[0], 0) /
 export default async function explorer({ x: x0 = 'bill_length_mm', y: y0 = 'bill_depth_mm', by: by0 = 'none', kind: k0 = 'scatter' } = {}) {
   const birds = await loadPenguins(), sc = scope();
   let kind = k0, xk = x0, yk = y0, by = by0;
-  const code = h('pre', { tabindex: 0 }), say = h('p', { class: 'status', role: 'status' }), key = h('p', { class: 'key' });
+  const code = reachable(h('pre')), say = h('p', { class: 'status', role: 'status' }), key = h('p', { class: 'key' });
   const select = (label, options, value, onchange) => { const id = nextId('pick'); const el = h('select', { class: 'field', id, onchange: () => { onchange(el.value); draw(); } }, Object.entries(options).map(([k, t]) => h('option', { value: k, selected: k === value }, t))); return { el: h('div', { class: 'pick' }, h('label', { for: id }, label), el) }; };
   const groupsOf = (rows) => (by === 'none' ? [['all', rows]] : [...new Set(rows.map((r) => r[by]))].filter((v) => v !== null).sort().map((g) => [g, rows.filter((r) => r[by] === g)]));
   const chart = board(sc, { label: 'Chart of penguin measurements', height: 400, role: 'img', draw(layer, w, hgt) {
@@ -37,7 +37,9 @@ export default async function explorer({ x: x0 = 'bill_length_mm', y: y0 = 'bill
     chart.redraw();
     const rows = birds.filter((r) => r[xk] !== null && r[yk] !== null), groups = groupsOf(rows);
     key.replaceChildren(); if (by !== 'none') add(key, groups.map(([g, l], i) => h('span', { class: `k${i}` }, `${['●', '✕', '■'][i]} ${g} (${l.length})`)));
-    code.textContent = `import seaborn as sns\n\n${kind === 'scatter' ? `sns.scatterplot(df, x="${xk}", y="${yk}"${by === 'none' ? '' : `,\n                hue="${by}", style="${by}"`})` : `sns.histplot(df, x="${xk}"${by === 'none' ? '' : `, hue="${by}"`}, bins=18)`}`;
+    const colour = by === 'none' ? [] : [kind === 'scatter' ? `hue="${by}", style="${by}"` : `hue="${by}"`];
+    const parts = kind === 'scatter' ? [`x="${xk}"`, `y="${yk}"`, ...colour] : [`x="${xk}"`, 'bins=18', ...colour];
+    code.textContent = `import seaborn as sns\n\nsns.${kind === 'scatter' ? 'scatterplot' : 'histplot'}(\n    df,\n${parts.map((x) => `    ${x},`).join('\n')}\n)`;
     if (kind === 'scatter' && xk !== yk) {
       const r = corr(rows.map((q) => [q[xk], q[yk]])), each = groups.map(([g, l]) => [g, corr(l.map((q) => [q[xk], q[yk]]))]);
       const flips = by !== 'none' && each.every(([, v]) => Math.sign(v) === -Math.sign(r));

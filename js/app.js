@@ -3,8 +3,7 @@ import * as router from './router.js';
 import * as progress from './progress.js';
 import { arrive, settled, restore } from './places.js';
 import { themePicker } from './theme.js';
-import { openSearch, searchKeys } from './search-ui.js';
-import { closeTerm } from './terms.js';
+import { openSearch, searchKeys, warmSearch } from './search-open.js';
 import { segmented } from './visualizations/kit.js';
 import { sectionList, moduleList, lessonTurn, continueLink } from './nav.js';
 import { lessonById, moduleById } from './data/curriculum.js';
@@ -122,7 +121,6 @@ function fillSide() {
 let cleanup = [];
 let current = '', address = '';
 async function onRoute(route, load, fresh) {
-  closeTerm();
   const key = `${route.name}/${route.args[0] || ''}`;
   const main = $('#main'), place = arrive(), from = address;
   address = location.hash || '#/';
@@ -190,4 +188,4 @@ progress.onChange(() => {
   if (lesson && tab === 'module') fillSide();
   if (!progress.canSave() && !onRoute.warned) { onRoute.warned = true; announce('Progress cannot be saved in this browser. Export it from My progress before you leave.'); }
 });
-router.start(ROUTES, { onRoute });
+router.start(ROUTES, { onRoute }).then(warmSearch);

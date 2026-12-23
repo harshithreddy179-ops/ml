@@ -139,8 +139,10 @@ With DVC, it looks like this. The commands were run in this order for this lesso
 
 ```text Data under control
 git init && dvc init
-dvc add days.csv                # puts the file into the storeroom
-cat days.csv.dvc                # this small note goes into Git
+# Put the file into the storeroom:
+dvc add days.csv
+# This small note goes into Git:
+cat days.csv.dvc
     outs:
     - md5: e433e2e80b3860e813b2a37dd65a5733
       size: 26811
@@ -148,8 +150,9 @@ cat days.csv.dvc                # this small note goes into Git
       path: days.csv
 git add days.csv.dvc .gitignore && git commit -m "bike data, 2011 and 2012"
 
-git checkout HEAD~1 -- days.csv.dvc     # the note from one version earlier
-dvc checkout                            # ... and the data that belongs to it
+# The note from one version earlier, and the data that belongs to it:
+git checkout HEAD~1 -- days.csv.dvc
+dvc checkout
 ```
 
 For models, MLflow has a registry. The program that answers asks for the **champion**, and never for a number. So you can exchange the model without touching the program.

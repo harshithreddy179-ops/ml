@@ -26,7 +26,7 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] **Phase 5. Deep learning.** 19 lessons on networks from scratch, PyTorch, images, sequences and text, attention and transformers, with 20 laboratories, 7 algorithm pages, 4 projects and 27 practice problems for scikit-learn and PyTorch
 - [x] **Phase 6. Modern AI.** 18 lessons on language models, prompts, search, retrieval, tools, safety, LoRA, smaller and faster models, agents, pictures and words, and diffusion, with 20 laboratories, 6 algorithm pages and 8 projects
 - [x] **Phase 7. Research and production.** 26 lessons on saving, serving, watching and releasing models, on reading papers and running fair experiments, on five special directions and on careers, with 23 laboratories, 3 algorithm pages, 5 projects, ten specialization paths and a 12-month plan
-- [ ] **Phase 8. Polish.** A full audit of content, links, accessibility and speed
+- [x] **Phase 8. Polish.** Every formula, question, exercise, program and link checked once more, every page tested on a phone and a laptop, and a faster first page
 
 ### What Phase 1 contains
 
@@ -96,6 +96,16 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] Ten specialization paths, each with its daily work, its difficulties, lessons, free courses, papers, projects and three things to be able to do
 - [x] A year planned by goal and hours a week, kept on this device
 - [x] Projects: an end-to-end pipeline that replays a year of bike rentals, and four research projects (reproduce a paper, study a technique, implement an algorithm, test an idea of your own)
+
+### What Phase 8 contains
+
+- [x] Every formula, quiz question and exercise of the 128 lessons read again and recalculated
+- [x] Every Python program on the site run again and compared with the output on its page
+- [x] Links to papers, documentation and datasets opened
+- [x] Every page opened at 360 and 1280 pixels, light and dark, with axe-core and without a single console error
+- [x] Every laboratory timed on a processor slowed down four times, to find what would stutter on a cheap phone
+- [x] The files of the first page load side by side. The search window and the glossary follow afterwards
+- [x] Boxes that scroll sideways can be reached with the Tab key, and boxes that show everything are no stop on the way
 
 ### Written for beginners
 
@@ -177,7 +187,7 @@ The browser tests open every page at 360px and 1280px in both themes and look fo
 | A browser cannot train large networks | Small models that really run, recordings for the rest, and notebooks with every program |
 | Running Python in the page needs a download of several megabytes | It stays out for now. Lessons ship as notebooks |
 | Progress lives in one browser | Export and import on the progress page |
-| Addresses use `#/`, so search engines see one page | Acceptable for now, to be revisited in Phase 8 |
+| Addresses use `#/`, so search engines see one page | Kept on purpose: the site runs on any plain file server, also from a folder on your own computer, without rewrites or a build step |
 
 ## Privacy and safety
 
