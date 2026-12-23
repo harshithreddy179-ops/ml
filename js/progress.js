@@ -245,6 +245,12 @@ export const LAB_GOALS = {
   'attention:own': ['Your own sentence', 'Watch a word of your own sentence look around'],
   'attention:sharp': ['All eyes on one word', 'Give one word more than 95% of the attention, by hand'],
   'heads:grammar': ['Grammar detective', 'Find heads for three different rules of grammar in the grid'],
+  'stories:own': ['Your story', 'Let the model write on from your own words'],
+  'stories:gap': ['The end matters', 'Write a gap that only the words after it can settle'],
+  'tensor:side': ['Turned, not scrambled', 'Turn both pictures on their side with permute'],
+  'tensor:heads': ['Two heads, one row', 'Join two attention heads as a transformer does'],
+  'stopping:saved': ['Saved from itself', 'Gain more than ten points by stopping in time'],
+  'stopping:hasty': ['Too hasty?', 'See what a patience of 1 or 2 does'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {

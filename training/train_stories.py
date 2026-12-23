@@ -1,15 +1,16 @@
 """Trains the two mini-transformers of the site on four children's books.
 
-    python3 training/train_stories.py <folder with the NLTK Gutenberg texts>
+    python3 training/train_stories.py <folder with the NLTK Gutenberg texts> [folder for the exact weights]
 
 Books, all in the public domain (Project Gutenberg, from the NLTK corpora): Alice's Adventures in Wonderland (Lewis Carroll, 1865),
 Stories to Tell to Children (Sara Cone Bryant, 1918), The Adventures of Buster Bear (Thornton W. Burgess, 1920),
 The Parent's Assistant (Maria Edgeworth, 1796).
 
 - "next": reads only what stands to the left, and learns to say what comes next (like GPT).
-- "gap": reads both sides, and learns to fill in hidden words (like BERT).
+- "gap": reads both sides, and learns to fill in hidden words (like BERT). It begins with the weights of the first one: on its own,
+  a model this small spends most of its time only learning how often each token occurs.
 Same books, same tokens, same size. Writes assets/data/stories.json (tokens and settings), stories-next.bin and stories-gap.bin
-(weights, one byte each). Needs PyTorch. Takes about 20 minutes on four processor cores.
+(weights, one byte each). Needs PyTorch. Takes about an hour on four processor cores.
 """
 import collections
 import json
@@ -106,9 +107,11 @@ def loss_of(model, data, starts, causal, mask, r):
     return F.cross_entropy(model(seen).flatten(0, 1), want.flatten())
 
 
-def train(data, held, vocab, causal, steps, seed=0):
+def train(data, held, vocab, causal, steps, seed=0, begin=None):
     torch.manual_seed(seed)
     model, r = Mini(vocab, causal), torch.Generator().manual_seed(seed)
+    if begin:
+        model.load_state_dict(begin)
     print("numbers:", sum(p.numel() for p in model.parameters()))
     big, rest = [p for p in model.parameters() if p.dim() == 2], [p for p in model.parameters() if p.dim() < 2]
     optimizer = torch.optim.AdamW([{"params": big, "weight_decay": 0.1}, {"params": rest, "weight_decay": 0}], lr=3e-3, betas=(0.9, 0.98))
@@ -169,13 +172,22 @@ if __name__ == "__main__":
     test = torch.arange(len(pages)) % 40 // 2 == 7                                # two pages in forty are held out
     data, held = pages[~test].flatten(), pages[test].flatten()
     file = {"about": "Trained by training/train_stories.py on four children's books in the public domain", "tokens": tokens, "merges": ["\t".join(m) for m in merges], "long": LONG, "wide": WIDE, "heads": HEADS, "deep": DEEP, "read": len(ids)}
-    for name, causal in [("next", True), ("gap", False)]:
-        model, loss = train(data, held, vocab, causal, int(sys.argv[2]) if len(sys.argv) > 2 else 6000)
+    begin = None
+    for name, causal, steps in [("next", True, 6000), ("gap", False, 3000)]:
+        saved = pathlib.Path(sys.argv[2]) / f"{name}.pt" if len(sys.argv) > 2 else None    # a folder for the exact weights, to go on after a pause
+        if saved and saved.exists():
+            model = Mini(vocab, causal)
+            model.load_state_dict(torch.load(saved, weights_only=True))
+            loss = held_loss(model, held, causal, vocab - 1)
+        else:
+            model, loss = train(data, held, vocab, causal, steps, begin=begin)
+            if saved:
+                torch.save(model.state_dict(), saved)
+        begin = {k: v.clone() for k, v in model.state_dict().items()}
         file["layout"] = pack(model, DATA / f"stories-{name}.bin")
         after = held_loss(model, held, causal, vocab - 1)
         file[name] = {"loss": round(after, 3), "size": sum(p.numel() for p in model.parameters())}
         print(name, f"loss on held-out pages {loss:.3f}, with rounded weights {after:.3f}")
-        torch.save(model.state_dict(), f"/tmp/stories-{name}.pt")
         model.eval()
         if causal:
             for prompt in ["once upon a time there was a little", '"what is the matter?" said the']:

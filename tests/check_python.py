@@ -1,9 +1,11 @@
 """Runs every Python block in the lessons and compares what it prints with the page.
 
-    python3 tests/check_python.py            check
-    python3 tests/check_python.py --update   rewrite the output blocks from real runs, and rebuild notebooks/
+    python3 tests/check_python.py                       check all of them
+    python3 tests/check_python.py convolution titanic   check only these lessons and projects
+    python3 tests/check_python.py --update [names]      rewrite the output blocks from real runs, and rebuild notebooks/
 
-Needs numpy, scipy and scikit-learn.
+README.md lists the packages. Programs that use PyTorch run with the interpreter named in the
+environment variable TORCH_PYTHON, if there is one. Every lesson runs in an empty folder of its own.
 """
 import json
 import os
@@ -11,11 +13,25 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAIR = re.compile(r"```python([^\n]*)\n(.*?)\n```\n\n```output\n(.*?)```", re.S)
 update = "--update" in sys.argv
+only = {name for name in sys.argv[1:] if not name.startswith("--")}
 failures = count = 0
+
+
+def run_python(code, folder, *flags):
+    """Runs one program in a folder, where the files of the lesson's earlier programs still are."""
+    torch = re.search(r"^\s*(?:import|from) (?:torch|torchvision|transformers)\b", code, re.M)
+    python = os.environ.get("TORCH_PYTHON", sys.executable) if torch else sys.executable
+    env = {**os.environ, "MPLBACKEND": "agg", "OMP_NUM_THREADS": "2"}  # more threads would add up in another order and change the last digits
+    return subprocess.run([python, *flags, "-c", code.replace(DATA, (ROOT / "assets/data").as_uri() + "/").replace(PHOTOS, (ROOT / "assets/photos").as_uri() + "/")], capture_output=True, text=True, timeout=600, env=env, cwd=folder)
+
+
+def pages(folder, pattern):
+    return [path for path in sorted(pattern(folder)) if not only or path.stem in only]
 
 
 def notebook(title, blocks):
@@ -29,15 +45,17 @@ def notebook(title, blocks):
 
 
 DATA = "https://raw.githubusercontent.com/harshithreddy179-ops/ml/main/assets/data/"  # lessons read this, tests read the local copy
+PHOTOS = DATA.replace("/data/", "/photos/")
 
 PROJECT = re.compile(r"```(starter|tests)[^\n]*\n(.*?)\n```", re.S)
-for path in sorted((ROOT / "content" / "projects").glob("*.md")):  # the solution must pass the tests, and the starter must not
+for path in pages(ROOT / "content" / "projects", lambda f: f.glob("*.md")):  # the solution must pass the tests, and the starter must not
     text = path.read_text()
     parts = dict(PROJECT.findall(text))
     answer = PAIR.search(text) or re.search(r"```python([^\n]*)\n(.*?)\n```", text, re.S)
     count += 1
     for code, wanted in [(answer.group(2), True), (parts["starter"], False)]:
-        result = subprocess.run([sys.executable, "-c", (code + "\n" + parts["tests"]).replace(DATA, str(ROOT / "assets/data") + "/")], capture_output=True, text=True, timeout=240, env={**os.environ, "MPLBACKEND": "agg"})
+        with tempfile.TemporaryDirectory() as folder:
+            result = run_python(code + "\n" + parts["tests"], folder)
         if (result.returncode == 0) != wanted:
             failures += 1
             print(f"FAIL {path.name}: the {'solution fails' if wanted else 'starter already passes'}\n{result.stderr[-800:]}")
@@ -47,18 +65,19 @@ for path in sorted((ROOT / "content" / "projects").glob("*.md")):  # the solutio
         book["cells"][0]["source"] = [f"# Project: {title}\n", "\n", f"The full description, with hints, is at https://mindcraft-ml.vercel.app/#/projects/{path.stem}"]
         (ROOT / "notebooks" / f"project-{path.stem}.ipynb").write_text(json.dumps(book, indent=1) + "\n")
 
-for path in sorted((ROOT / "content").rglob("*.md")):
+for path in pages(ROOT / "content", lambda f: f.rglob("*.md")):
     text = path.read_text()
     if update:  # a new Python block gets an empty output block, filled in below
         text = re.sub(r"(```python[^\n]*\n(?:(?!```).)*\n```\n)(?!\n```output)", r"\1\n```output\n```\n", text, flags=re.S)
     blocks = []
+    folder = tempfile.TemporaryDirectory()
 
     def run(match):
         global failures, count
         title, code, expected = match.groups()
         count += 1
         blocks.append((title.strip(), code))
-        result = subprocess.run([sys.executable, "-W", "error::DeprecationWarning:__main__", "-c", code.replace(DATA, str(ROOT / "assets/data") + "/")], capture_output=True, text=True, timeout=240, env={**os.environ, "MPLBACKEND": "agg"})
+        result = run_python(code, folder.name, "-W", "error::DeprecationWarning:__main__")
         if result.returncode:
             failures += 1
             print(f"FAIL {path.name}:{title}\n{result.stderr}")
@@ -71,6 +90,7 @@ for path in sorted((ROOT / "content").rglob("*.md")):
         return match.group(0)
 
     new = PAIR.sub(run, text)
+    folder.cleanup()
     if text.count("```python") != len(blocks):
         failures += 1
         print(f"FAIL {path.name}: a Python block has no output block after it")
