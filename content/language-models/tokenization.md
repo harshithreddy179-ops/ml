@@ -84,7 +84,7 @@ Now *train* is written as `t` + `rain`: two tokens instead of five. The method h
 
 ## Build it from scratch
 
-We learn 200 joins from four children’s books.
+We learn 200 joins from three children’s books.
 
 ```python Learn the joins from a book
 import re
