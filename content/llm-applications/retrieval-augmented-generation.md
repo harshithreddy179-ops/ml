@@ -11,7 +11,7 @@ After this lesson you can:
 
 ## Why does it matter?
 
-A model has not read your documents, and it does not say so. We asked one with 783 million numbers sixteen questions about an invented hostel. Without the handbook, it named a late fee, a price of “$45 per month”, and “sarah” as the cook. Two of sixteen answers were right, by luck. With the right three passages from the handbook, 13 were right. This method is called [[rag|retrieval-augmented generation]], RAG, and it is probably the most common use of language models in companies.
+A model has not read your documents, and it does not say so. We asked one with 783 million numbers sixteen questions about an invented hostel. Without the handbook, it named a late fee, a price of 45 dollars per month, and “sarah” as the cook. Two of sixteen answers were right, by luck. With the right three passages from the handbook, 13 were right. This method is called [[rag|retrieval-augmented generation]], RAG, and it is probably the most common use of language models in companies.
 
 ## The idea in plain words
 

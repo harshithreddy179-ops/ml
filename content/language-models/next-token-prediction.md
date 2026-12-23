@@ -216,7 +216,7 @@ for step in range(601):
         torch.manual_seed(1)
         story = model.generate(**start, max_new_tokens=16, do_sample=True,
                                temperature=0.6, pad_token_id=0)
-        print(f"{step:3} {unsure:5.0f} {tok.decode(story[0])}")
+        print(f"{step:3} {unsure:5.0f} {tok.decode(story[0])[:50]}")
         model.train()
     places = torch.randint(len(book) - 64, (32, 1)) + torch.arange(64)
     batch = book[places]
@@ -227,11 +227,11 @@ for step in range(601):
 
 ```output
 601,600 numbers
-  0  1571 once upon a time thosear mock talb doing withoutl sto have cu ask ask dec aboutown day
- 30   455 once upon a time the the of, but.ed and, and a one. it they she
-100   313 once upon a time the said the little but and the stant, a ' said about they she
-300   180 once upon a time, and the little joe. the little joe fow, and he was a
-600   126 once upon a time, and the brahmin, and the floit. then they were
+  0  1571 once upon a time thosear mock talb doing withoutl
+ 30   455 once upon a time the the of, but.ed and, and a one
+100   313 once upon a time the said the little but and the s
+300   180 once upon a time, and the little joe. the little j
+600   126 once upon a time, and the brahmin, and the floit.
 ```
 
 ::: lines

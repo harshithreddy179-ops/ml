@@ -237,6 +237,11 @@ report("  with a bonus", taught, bonus=2)
 ```
 
 ```output
+                    numbers right the 3s
+teacher           1,276,810   98%    96%
+student, alone       79,510   87%     0%
+student, taught      79,510   94%    75%
+  with a bonus       79,510   96%    91%
 ```
 
 ::: lines

@@ -554,13 +554,121 @@ export const LESSONS = [
     summary: 'Cover a word and guess it. Whether the model may see what follows decides if it becomes a reader or a writer.',
     formulas: [['Temperature', 'P(k)=\\frac{\\exp(s_k/T)}{\\sum_j\\exp(s_j/T)}'], ['Perplexity', '\\exp(\\text{loss})']],
   },
+  {
+    id: 'tokenization', module: 'm18', file: 'content/language-models/tokenization.md',
+    title: 'Tokens: how a model reads', minutes: 50, tasks: 3, needs: ['bert-and-gpt'],
+    summary: 'A model sees neither letters nor words. Join the most frequent pairs again and again, and you get its alphabet.',
+    formulas: [['The next pair to join', '\\arg\\max_{(a,b)}\\ \\text{count}(ab)']],
+  },
+  {
+    id: 'next-token-prediction', module: 'm18', file: 'content/language-models/next-token-prediction.md',
+    title: 'One task: guess the next token', minutes: 55, tasks: 3, needs: ['tokenization'],
+    summary: 'Counting, a small network and GPT-2 play the same game. Why so much can be learned from guessing the next piece of a text.',
+    formulas: [['Loss', '-\\frac{1}{n}\\sum_t\\log P(\\text{token}_t\\mid\\text{before})'], ['Perplexity', '\\exp(\\text{loss})']],
+  },
+  {
+    id: 'sampling', module: 'm18', file: 'content/language-models/sampling.md',
+    title: 'Choosing a word: temperature, top-k, top-p', minutes: 45, tasks: 3, needs: ['next-token-prediction'],
+    summary: 'The model gives chances, and somebody has to draw. How careful or how daring a text becomes is decided here.',
+    formulas: [['Temperature', 'P(k)=\\frac{\\exp(s_k/T)}{\\sum_j\\exp(s_j/T)}']],
+  },
+  {
+    id: 'context-windows', module: 'm18', file: 'content/language-models/context-windows.md',
+    title: 'The context window: what a model has in view', minutes: 55, tasks: 3, needs: ['next-token-prediction'],
+    summary: 'Everything outside the window does not exist. Notes make reading fast, examples in the prompt teach, and long texts have their price.',
+    formulas: [['Memory of the notes', 'n\\cdot 2\\cdot L\\cdot H\\cdot d\\cdot b']],
+  },
+  {
+    id: 'instruction-tuning', module: 'm18', file: 'content/language-models/instruction-tuning.md',
+    title: 'From a text predictor to an assistant', minutes: 60, tasks: 3, needs: ['next-token-prediction'],
+    summary: 'Examples of good answers, then comparisons of two answers. How a model learns to help, and what can go wrong.',
+    formulas: [['Reward from comparisons', 'P(a\\text{ is preferred to }b)=\\frac{1}{1+e^{-(r(a)-r(b))}}']],
+  },
+  {
+    id: 'prompting', module: 'm19', file: 'content/llm-applications/prompting.md',
+    title: 'Prompts and answers in a fixed form', minutes: 55, tasks: 3, needs: ['instruction-tuning'],
+    summary: 'Say what you want, show how it looks, and force the form. Then a program can work with the answer.',
+    formulas: [['Only allowed tokens', 'P_{\\text{filter}}(w)=\\frac{P(w)}{\\sum_{v\\in A}P(v)}']],
+  },
+  {
+    id: 'semantic-search', module: 'm19', file: 'content/llm-applications/semantic-search.md',
+    title: 'Search by words and by meaning', minutes: 60, tasks: 3, needs: ['word-embeddings'],
+    summary: 'The old formula BM25 finds names, arrows find meaning, and both together find most. And how to search a million arrows quickly.',
+    formulas: [['BM25', '\\sum_{w\\in q}\\ln\\!\\left(1+\\frac{N-n_w+0.5}{n_w+0.5}\\right)\\frac{f_w(k+1)}{f_w+k\\left(1-b+b\\frac{|d|}{\\text{average}}\\right)}'], ['Joining two rankings', '\\frac{1}{60+\\text{place}_1}+\\frac{1}{60+\\text{place}_2}']],
+  },
+  {
+    id: 'retrieval-augmented-generation', module: 'm19', file: 'content/llm-applications/retrieval-augmented-generation.md',
+    title: 'Answers from your own documents', minutes: 60, tasks: 3, needs: ['semantic-search', 'prompting'],
+    summary: 'Cut, search, look again, answer. How a model speaks about texts that it has never learned, and where the chain breaks.',
+    formulas: [['Two questions, one chain', 'P(\\text{right})\\approx P(\\text{found})\\cdot P(\\text{right}\\mid\\text{found})']],
+  },
+  {
+    id: 'function-calling', module: 'm19', file: 'content/llm-applications/function-calling.md',
+    title: 'Tools: a model that asks a program', minutes: 55, tasks: 3, needs: ['prompting'],
+    summary: 'The model writes a request, your program checks and runs it. A small model learns to use a calculator.',
+    formulas: [['A few attempts', '1-(1-p)^k']],
+  },
+  {
+    id: 'evaluating-answers', module: 'm19', file: 'content/llm-applications/evaluating-answers.md',
+    title: 'Grading a machine that writes', minutes: 60, tasks: 3, needs: ['retrieval-augmented-generation'],
+    summary: 'Who grades the graders? A golden set, four kinds of judges, and a check whether an answer is supported by its source.',
+    formulas: [['Cohen’s kappa', '\\kappa=\\frac{p_o-p_e}{1-p_e}']],
+  },
+  {
+    id: 'llm-security', module: 'm19', file: 'content/llm-applications/llm-security.md',
+    title: 'Keeping an assistant safe', minutes: 55, tasks: 3, needs: ['function-calling'],
+    summary: 'Hidden orders in a mail, three doors that must not all be open, and a guard that does not ask the model.',
+    formulas: [['One attack is enough', '1-d^{\\,n}']],
+  },
+  {
+    id: 'lora', module: 'm20', file: 'content/generative-ai/lora.md',
+    title: 'LoRA: teaching a large model cheaply', minutes: 60, tasks: 3, needs: ['instruction-tuning'],
+    summary: 'The large model stays frozen. Narrow detours learn the new voice and fit into a small file.',
+    formulas: [['With a detour', 'h=Wx+\\frac{\\alpha}{r}B(Ax)']],
+  },
+  {
+    id: 'quantization-and-distillation', module: 'm20', file: 'content/generative-ai/quantization-and-distillation.md',
+    title: 'Smaller models: rounding and teaching', minutes: 60, tasks: 3, needs: ['lora'],
+    summary: 'Four bits instead of sixteen, and a small network that recognizes a digit it has never seen.',
+    formulas: [['Rounding', '\\hat w=s\\cdot\\text{round}(w/s)']],
+  },
+  {
+    id: 'serving', module: 'm20', file: 'content/generative-ai/serving.md',
+    title: 'Fast answers for many people', minutes: 55, tasks: 3, needs: ['context-windows'],
+    summary: 'Fetching is slow, calculating is fast. Shared trips, notes and good guesses make a model quick.',
+    formulas: [['Speed limit', '\\frac{n\\cdot v}{M+n\\cdot C}']],
+  },
+  {
+    id: 'agents', module: 'm20', file: 'content/generative-ai/agents.md',
+    title: 'Agents: a model in a loop', minutes: 60, tasks: 3, needs: ['function-calling'],
+    summary: 'Look, decide, act, look again. Why mistakes multiply, and why short notes help more than a cleverer model.',
+    formulas: [['A long task', 'P(\\text{success})=q^{\\,n}']],
+  },
+  {
+    id: 'multimodal-models', module: 'm20', file: 'content/generative-ai/multimodal-models.md',
+    title: 'Pictures and words in one space', minutes: 55, tasks: 3, needs: ['word-embeddings', 'convolutional-networks'],
+    summary: 'An eye and an ear learn together which caption belongs to which picture. Then a sentence can search your photographs.',
+    formulas: [['Row loss', '-\\frac{1}{n}\\sum_i\\log\\frac{e^{\\tau s_{ii}}}{\\sum_j e^{\\tau s_{ij}}}']],
+  },
+  {
+    id: 'diffusion-models', module: 'm20', file: 'content/generative-ai/diffusion-models.md',
+    title: 'Pictures out of noise', minutes: 60, tasks: 3, needs: ['training-deep-networks'],
+    summary: 'A network that can clean dirty pictures can also paint new ones. Build a painter of digits in one minute.',
+    formulas: [['The mixture', 'x_t=(1-t)\\,x+t\\,\\varepsilon'], ['Guidance', 'v=v_0+g\\,(v_1-v_0)']],
+  },
+  {
+    id: 'evaluating-generated-content', module: 'm20', file: 'content/generative-ai/evaluating-generated-content.md',
+    title: 'Which picture is better?', minutes: 50, tasks: 3, needs: ['diffusion-models'],
+    summary: 'Duels without names, a ranking with honest error bars, and a distance between whole crowds of pictures.',
+    formulas: [['Who wins', 'P(a\\text{ beats }b)=\\frac{s_a}{s_a+s_b}']],
+  },
 ];
 
 export const moduleById = (id) => MODULES.find((x) => x.id === id);
 export const lessonById = (id) => LESSONS.find((x) => x.id === id);
 export const lessonsOf = (moduleId) => LESSONS.filter((l) => l.module === moduleId);
 /** Phases whose modules are finished, so nothing in them is still to come. */
-export const DONE_PHASES = [1, 2, 3, 4, 5];
+export const DONE_PHASES = [1, 2, 3, 4, 5, 6];
 export const isComplete = (mod) => DONE_PHASES.includes(mod.phase);
 export const isLive = (mod) => lessonsOf(mod.id).length > 0;
 export const totalHours = () => MODULES.reduce((sum, x) => sum + x.hours, 0);

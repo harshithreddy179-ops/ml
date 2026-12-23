@@ -113,7 +113,7 @@ test('practice: every problem can be answered, and its lesson exists', () => PRA
   });
 }));
 test('laboratories: each live one has a loader, notes and a drawing', () => {
-  const notes = read('js/data/lab-notes.js'), draw = read('js/views/previews.js') + read('js/views/previews-networks.js');
+  const notes = read('js/data/lab-notes.js'), draw = ['', '-networks', '-language'].map((part) => read(`js/views/previews${part}.js`)).join('');
   LABS.filter((l) => l.live).forEach((l) => { assert.ok(VIZ.includes(l.id), l.id); assert.match(notes, new RegExp(`^  '?${l.id}'?: \\{`, 'm')); assert.match(draw, new RegExp(`^  ${l.id}(\\(|:)`, 'm')); });
   for (const [, id] of notes.matchAll(/lesson: '([^']+)'/g)) assert.ok(lessonById(id), id);
 });

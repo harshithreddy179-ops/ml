@@ -186,16 +186,16 @@ for shown in ("", examples):
     print("With two examples:" if shown else "Without examples:")
     for strict in (False, True):
         answer = fill(task + shown + ask, strict)
-        print("  filter" if strict else "  free  ", answer)
+        print("filter:" if strict else "free:", answer)
 ```
 
 ```output
 Without examples:
-  free    {"message": "I'm a guest, but I'm not a guest. Please enter
-  filter  {"day": "Thursday", "people": 1, "inside": false}
+free: {"message": "I'm a guest, but I'm not a guest. Please enter
+filter: {"day": "Thursday", "people": 1, "inside": false}
 With two examples:
-  free    {"day": "Thursday", "people": 12, "inside": true}
-  filter  {"day": "Thursday", "people": 12, "inside": true}
+free: {"day": "Thursday", "people": 12, "inside": true}
+filter: {"day": "Thursday", "people": 12, "inside": true}
 ```
 
 ::: lines

@@ -148,48 +148,59 @@ def train(notes):
         optimizer.zero_grad()
     return model.eval()
 
-def write(model, texts, vary):
+def write(model, texts):
     x = tok(texts, return_tensors="pt", padding=True)
-    out = model.generate(**x, max_new_tokens=16, do_sample=vary,
+    out = model.generate(**x, max_new_tokens=16, do_sample=False,
                          eos_token_id=end, pad_token_id=tok.pad_token_id)
-    return [tok.decode(row[x["input_ids"].shape[1]:]).split("¶")[0].split()
-            for row in out]
+    new = out[:, x["input_ids"].shape[1]:]
+    return [tok.decode(row).split("¶")[0] for row in new]
 
-def work(model, tasks, notes, tries, limit=12):
-    jobs = [{"text": f"¶{' '.join(w)}¶", "words": w, "left": tries,
-             "answer": None} for w in tasks]
+def work(model, tasks, notes, limit=12):
+    jobs = [{"text": f"¶{' '.join(words)}¶", "words": words, "log": [],
+             "answer": None} for words in tasks]
     for _ in range(limit):
-        live = [j for j in jobs if j["left"] and j["answer"] is None]
-        fresh = [j for j in live if j["left"] == tries]
-        again = [j for j in live if j["left"] < tries]
-        for group, vary in ((fresh, False), (again, True)):
-            texts = [j["text"] for j in group]
-            for job, line in zip(group, write(model, texts, vary) if texts else []):
-                match line:
-                    case ["done", answer]:
-                        job["answer"] = answer
-                    case ["do", name, a, b] if (
-                            name in tools and a.isdigit() and b.isdigit()
-                            and (not notes or [a, name, b] == job["words"][:3])):
-                        job["text"], job["words"] = do(
-                            job["text"], [a, name, b] + job["words"][3:], notes)
-                        job["left"] = tries
-                    case _:
-                        job["left"] -= 1
-    return [j["answer"] for j in jobs]
+        live = [job for job in jobs if job["answer"] is None]
+        lines = write(model, [job["text"] for job in live]) if live else []
+        for job, line in zip(live, lines):
+            job["log"].append(line)
+            match line.split():
+                case ["done", answer]:
+                    job["answer"] = answer
+                case ["do", name, a, b] if (
+                        name in tools and a.isdigit() and b.isdigit()
+                        and (not notes or [a, name, b] == job["words"][:3])):
+                    rest = [a, name, b] + job["words"][3:]
+                    job["text"], job["words"] = do(job["text"], rest, notes)
+                case _:
+                    job["answer"] = "I give up"
+    return jobs
 
 exams = {n: [task(random.Random(i), n) for i in range(50)]
          for n in range(1, 6)}
-print(f"{'steps':16}", *[f"{n:>4}" for n in exams])
-for notes in (False, True):
-    model = train(notes)
-    for tries in ((1, 4) if notes else (1,)):
-        row = []
-        for exam in exams.values():
-            said = work(model, [w for w, _ in exam], notes, tries)
-            row.append(sum(s == right for s, (_, right) in zip(said, exam)) / 50)
-        name = "whole history" if not notes else f"notes, {tries} tr{'y' if tries == 1 else 'ies'}"
-        print(f"{name:16}", *[f"{v:4.0%}" for v in row])
+print("steps        ", *[f"{n:>4}" for n in exams])
+for name, notes in (("whole history", False), ("short notes", True)):
+    model, row = train(notes), []
+    for exam in exams.values():
+        jobs = work(model, [words for words, _ in exam], notes)
+        row.append(sum(job["answer"] == right
+                       for job, (_, right) in zip(jobs, exam)) / len(exam))
+    print(f"{name:13}", *[f"{v:4.0%}" for v in row])
+    words, right = exams[3][0]
+    log = work(model, [words], notes)[0]["log"]
+    print("  ", " ".join(words), "\n     ", " | ".join(log),
+          "\n      right:", right)
+```
+
+```output
+steps            1    2    3    4    5
+whole history 100%  14%   0%   2%   0%
+   59 plus 99 plus 55 minus 35 
+      do plus 59 99 | do plus 158 97 | do minus 255 57 | done 198 
+      right: 178
+short notes   100% 100%  98%  98% 100%
+   59 plus 99 plus 55 minus 35 
+      do plus 59 99 | do plus 158 55 | do minus 213 35 | done 178 
+      right: 178
 ```
 
 ::: lines
@@ -197,11 +208,11 @@ return f"¶{' '.join(words)}¶", words | With notes: after `69 plus 88 minus 12`
 return f"{text}do {name} {a} {b}¶{result}¶", words | Without notes: everything that ever happened stays in the text
 case ["done", answer]: | The agent itself decides that it is finished
 and (not notes or [a, name, b] == job["words"][:3])): | The check: does the call fit the beginning of the note? If not, it is not run
-for group, vary in ((fresh, False), (again, True)): | A second attempt has to be a little random. Otherwise the model repeats the same mistake for ever
+job["answer"] = "I give up" | An honest “I give up” is better than a wrong result that nobody notices
 for _ in range(limit): | The most important line of every agent: after 12 rounds it is over
 :::
 
-The model is the same, the training is the same, the tasks are the same. With the whole history in its text, the agent already fails at two steps. With short notes, it masters tasks with five. The check with a few more attempts brings it further still. Experts call this *context engineering*: the art of showing a model exactly what it needs now.
+The model is the same, the training is the same, the tasks are the same. With the whole history in its text, the agent loses the thread after a single step. With short notes, it solves nearly every task, also the long ones. The reason: with good notes, *every* step is as easy as the first one. Experts call this *context engineering*: the art of showing a model exactly what it needs now.
 
 ## The same thing with a library
 
@@ -241,7 +252,7 @@ The further down, the more flexible, but also the more expensive and the harder 
 ```
 
 ```exercise
-{"id":"how-sure","level":3,"q":"A task has 50 steps and should succeed in 90% of the cases. How likely must every single step be right in the end, in percent? Two decimal places.","answer":99.79,"tolerance":0.02,"slips":[{"value":99.8,"say":"Very close. Take the 50th root of 0.9 with one more decimal place."},{"value":98.2,"say":"With 98.2% per step, only $0.982^{50} = 40\\%$ of the tasks succeed."},{"value":90,"say":"With 90% per step, nearly no task succeeds."}],"hints":["Solve $q^{50} = 0.9$.","$q = 0.9^{1/50}$"],"solution":["$q = e^{\\ln(0.9) / 50} = e^{-0.002107} = 0.99789$, so $99.79$%. Long tasks need steps that hardly ever fail, or good checks."]}
+{"id":"how-sure","level":3,"q":"A task has 50 steps and should succeed in 90% of the cases. How likely must every single step be right in the end, in percent? Two decimal places.","answer":99.79,"tolerance":0.011,"slips":[{"value":99.9,"say":"Close, but with 99.9% per step the task succeeds in 95% of the cases. A little less is enough."},{"value":98.2,"say":"With 98.2% per step, only $0.982^{50} = 40\\%$ of the tasks succeed."},{"value":90,"say":"With 90% per step, nearly no task succeeds."}],"hints":["Solve $q^{50} = 0.9$.","$q = 0.9^{1/50}$"],"solution":["$q = e^{\\ln(0.9) / 50} = e^{-0.002107} = 0.99789$, so $99.79$%. Long tasks need steps that hardly ever fail, or good checks."]}
 ```
 
 **A larger challenge.** Add a third tool to the agent, for example “times”, and tasks in which multiplication comes first. Now the note must be read more cleverly. How does the success change? What would a check look like that does not know the answer?
@@ -255,7 +266,7 @@ The further down, the more flexible, but also the more expensive and the harder 
   {"t":"The model itself decides on the next step, in a loop, until it is finished","ok":true,"why":"In a fixed procedure, the programmer has decided on the steps."},
   {"t":"It answers without a mistake","why":"Agents make many mistakes. That is why checks matter so much."}]},
  {"id":"q2","q":"An agent fails at long tasks. Each single step looks fine. What do you try first?","options":[
-  {"t":"Show it a short, current summary instead of the whole history, and check every step","ok":true,"why":"In our experiment, this made the difference between 8% and 98% for two steps."},
+  {"t":"Show it a short, current summary instead of the whole history, and check every step","ok":true,"why":"In our experiment, notes made the difference between hardly any task and nearly every task."},
   {"t":"Remove the limit, so that it has more time","why":"More rounds do not repair a wrong turn. They only make it more expensive."},
   {"t":"Add five more agents","why":"More agents, more chances for misunderstandings."}]},
  {"id":"q3","q":"You want to translate 500 product texts and check the length of each. What do you build?","options":[

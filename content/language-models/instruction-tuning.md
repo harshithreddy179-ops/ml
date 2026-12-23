@@ -68,7 +68,7 @@ P_{\text{new}}(y) \;\propto\; P_{\text{old}}(y) \cdot e^{\,r(y) / \beta}
 $$
 
 ::: symbols
-$A$ | the set A | all places at which the assistant speaks. $|A|$ is how many
+$A$ | the set A | all places at which the assistant speaks. $\|A\|$ is how many
 $r(y)$ | r of y | the reward of answer $y$: how much people like it
 $\propto$ | proportional to | equal, once everything is divided by the sum, so that it adds up to 1
 $\beta$ | beta | how strongly we hold on to the old model. Large: hardly any change. Small: only the reward counts
@@ -229,7 +229,7 @@ beta  learned from pairs     formula
 ```
 
 ::: lines
-a_wins = random.random() < … | The judge has a taste, but is not always consistent. That is why the better answer only wins *more often*
+a_wins = random.random() | The judge has a taste, but is not always consistent. That is why the better answer only wins *more often*
 lead = (s - old)[winner] - (s - old)[loser] | How much has the winner gained compared with the loser, since the old model?
 doubt = 1 / (1 + np.exp(beta * lead)) | Large as long as the winner does not lead clearly. Then the push is strong. This is the gradient of the DPO loss
 push = np.bincount(winner, doubt, 3) - np.bincount(loser, doubt, 3) | Winners up, losers down

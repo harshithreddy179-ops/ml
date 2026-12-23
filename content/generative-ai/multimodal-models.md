@@ -223,7 +223,7 @@ On 37 breeds of cats and dogs, we measured: with the name alone, CLIP was right 
 ```
 
 ```exercise
-{"id":"pile","level":2,"q":"A pile has 256 pairs. How many wrong combinations of picture and sentence does the table contain?","answer":65280,"tolerance":0,"slips":[{"value":255,"say":"That is the number for one picture. There are 256 pictures."},{"value":65536,"say":"That is the whole table. Take away the 256 true pairs on the diagonal."}],"hints":["The table has $256 \\times 256$ fields."],"solution":["$65{,}536 - 256 = 65{,}280$. That is why a large pile teaches so much at once."]}
+{"id":"pile","level":2,"q":"A pile has 256 pairs. How many wrong combinations of picture and sentence does the table contain?","answer":65280,"tolerance":0.5,"slips":[{"value":255,"say":"That is the number for one picture. There are 256 pictures."},{"value":65536,"say":"That is the whole table. Take away the 256 true pairs on the diagonal."}],"hints":["The table has $256 \\times 256$ fields."],"solution":["$65{,}536 - 256 = 65{,}280$. That is why a large pile teaches so much at once."]}
 ```
 
 ```exercise

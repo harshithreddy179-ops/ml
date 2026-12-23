@@ -274,7 +274,7 @@ width  comparisons  found of the true ten
 
 ::: lines
 exact = faiss.IndexFlatIP(64) | Compares with all 20,000. This is our truth
-graph = faiss.IndexHNSWFlat(64, 16, … | A graph with 16 links for each arrow, in several layers. The method is called HNSW
+graph = faiss.IndexHNSWFlat(64, 16 | A graph with 16 links for each arrow, in several layers. The method is called HNSW
 graph.hnsw.efSearch = width | How many candidates the walk keeps in mind. More means slower and more reliable
 :::
 
@@ -298,7 +298,7 @@ With about 400 comparisons instead of 20,000, we find practically all true neigh
 ```
 
 ```exercise
-{"id":"rare","level":2,"q":"You have 10,000 texts. A word occurs in 99 of them. How large is its factor “how rare” in BM25?","answer":4.61,"tolerance":0.01,"slips":[{"value":4.62,"say":"Close, but you forgot the $0.5$ above and below."},{"value":100.5,"say":"You forgot the logarithm."},{"value":0.0099,"say":"That is the share of the texts. We need the opposite: large for rare words."}],"hints":["$\\ln\\left(1 + \\frac{10000 - 99 + 0.5}{99 + 0.5}\\right)$","The fraction is $9901.5 / 99.5 = 99.51$."],"solution":["$\\ln(100.51) = 4.61$"]}
+{"id":"rare","level":2,"q":"You have 10,000 texts. A word occurs in 99 of them. How large is its factor “how rare” in BM25?","answer":4.61,"tolerance":0.01,"slips":[{"value":2,"say":"That is the logarithm to base 10. BM25 takes the natural one, ln."},{"value":100.5,"say":"You forgot the logarithm."},{"value":0.0099,"say":"That is the share of the texts. We need the opposite: large for rare words."}],"hints":["$\\ln\\left(1 + \\frac{10000 - 99 + 0.5}{99 + 0.5}\\right)$","The fraction is $9901.5 / 99.5 = 99.51$."],"solution":["$\\ln(100.51) = 4.61$"]}
 ```
 
 ```exercise

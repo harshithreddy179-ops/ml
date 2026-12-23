@@ -289,7 +289,7 @@ Does a detour learn as well as full training? A large comparison by Thinking Mac
 ## Try it yourself
 
 ```exercise
-{"id":"adapter-size","level":1,"q":"A table takes in 1,000 numbers and gives out 4,000. How many numbers does a detour of rank 8 have?","answer":40000,"tolerance":0,"slips":[{"value":4000000,"say":"That is the big table itself."},{"value":32000000,"say":"The detour has two thin tables: 1,000 by 8 and 8 by 4,000."},{"value":8000,"say":"That is only the first thin table. Add the second one."}],"hints":["$A$ has $8 \\times 1{,}000$ numbers.","$B$ has $4{,}000 \\times 8$ numbers."],"solution":["$8{,}000 + 32{,}000 = 40{,}000$, that is 1% of the big table."]}
+{"id":"adapter-size","level":1,"q":"A table takes in 1,000 numbers and gives out 4,000. How many numbers does a detour of rank 8 have?","answer":40000,"tolerance":0.5,"slips":[{"value":4000000,"say":"That is the big table itself."},{"value":32000000,"say":"The detour has two thin tables: 1,000 by 8 and 8 by 4,000."},{"value":8000,"say":"That is only the first thin table. Add the second one."}],"hints":["$A$ has $8 \\times 1{,}000$ numbers.","$B$ has $4{,}000 \\times 8$ numbers."],"solution":["$8{,}000 + 32{,}000 = 40{,}000$, that is 1% of the big table."]}
 ```
 
 ```exercise
@@ -297,7 +297,7 @@ Does a detour learn as well as full training? A large comparison by Thinking Mac
 ```
 
 ```exercise
-{"id":"largest-rank","level":3,"q":"An adapter for a table from 4,096 to 4,096 may have at most 1% as many numbers as the table. What is the largest possible rank (a whole number)?","answer":20,"tolerance":0,"slips":[{"value":40,"say":"You forgot that the detour has two thin tables."},{"value":41,"say":"Two thin tables, so half of that. And round down."},{"value":21,"say":"With 21 the adapter has 1.03%. Round down."}],"hints":["$2 \\times 4{,}096 \\times r \\le 0.01 \\times 4{,}096^2$","Divide both sides by $2 \\times 4{,}096$."],"solution":["$r \\le 0.01 \\times 4{,}096 / 2 = 20.48$, so $20$."]}
+{"id":"largest-rank","level":3,"q":"An adapter for a table from 4,096 to 4,096 may have at most 1% as many numbers as the table. What is the largest possible rank (a whole number)?","answer":20,"tolerance":0.4,"slips":[{"value":40,"say":"You forgot that the detour has two thin tables."},{"value":41,"say":"Two thin tables, so half of that. And round down."},{"value":21,"say":"With 21 the adapter has 1.03%. Round down."}],"hints":["$2 \\times 4{,}096 \\times r \\le 0.01 \\times 4{,}096^2$","Divide both sides by $2 \\times 4{,}096$."],"solution":["$r \\le 0.01 \\times 4{,}096 / 2 = 20.48$, so $20$."]}
 ```
 
 **A larger challenge.** Train an adapter with the rank 1, one with 4 and one with 16, on the plays. Draw the surprise against the number of steps for all three. In our own long recording for the laboratory, rank 16 was not better than rank 8. Can you see why when you also measure the surprise on the training pages?
