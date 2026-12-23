@@ -61,7 +61,7 @@ churn.to_csv(OUT / "churn.csv", index=False)
 rng = np.random.default_rng(13)
 n = 6000
 when = pd.Timestamp("2026-03-02") + pd.to_timedelta(np.sort(rng.uniform(0, 70 * 24 * 60, n)).round(), unit="min")
-hour, day = when.hour.to_numpy(), when.dayofweek.to_numpy()
+hour, day = when.hour.to_numpy(), when.day_of_week.to_numpy()
 rush_hour = np.isin(hour, [8, 9, 17, 18, 19]) & (day < 5)
 rain = (sigmoid(np.sin(np.arange(70) * 1.7) * 2 + rng.normal(0, 1.2, 70) - 1.4) > 0.5)[(when - when[0]).days.to_numpy().clip(0, 69)]
 distance = np.clip(rng.gamma(2.0, 3.4, n), 0.6, 38).round(1)
@@ -156,7 +156,7 @@ for d in ["2023-11-12", "2024-10-31", "2025-10-20", "2023-03-08", "2024-03-25", 
     gap = (pd.Timestamp(d) - days).days.to_numpy()
     festival += np.where((gap >= 0) & (gap <= 6), 1 - gap / 9, 0)
 advert = rng.random(len(days)) < 0.08
-level = 240 + 0.07 * t + np.array([-14, -20, -16, -6, 18, 58, 44])[days.dayofweek] + 22 * np.sin(2 * np.pi * (days.dayofyear - 80) / 365.25) + 120 * festival + 45 * advert
+level = 240 + 0.07 * t + np.array([-14, -20, -16, -6, 18, 58, 44])[days.day_of_week] + 22 * np.sin(2 * np.pi * (days.day_of_year - 80) / 365.25) + 120 * festival + 45 * advert
 noise = np.zeros(len(days))
 for i in range(1, len(days)):
     noise[i] = 0.55 * noise[i - 1] + rng.normal(0, 13)

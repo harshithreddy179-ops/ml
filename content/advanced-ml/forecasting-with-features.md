@@ -161,7 +161,7 @@ def table(h):                                    # only values that are at least
     return X, sales.shift(h).rolling(28).mean()  # the columns, and the recent level
 
 def add_known(X):                                # known in advance for any day
-    return X.assign(advert=shop["advert"], weekday=X.index.dayofweek, day_of_year=X.index.dayofyear)
+    return X.assign(advert=shop["advert"], weekday=X.index.day_of_week, day_of_year=X.index.day_of_year)
 
 print("days ahead  4 weeks  sales directly  distance from level")
 for h in [1, 7, 14, 28]:

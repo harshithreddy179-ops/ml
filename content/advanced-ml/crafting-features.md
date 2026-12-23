@@ -203,7 +203,7 @@ import pandas as pd
 
 rides = pd.read_csv("https://raw.githubusercontent.com/harshithreddy179-ops/ml/main/assets/data/rides.csv", parse_dates=["booked_at"])
 hour = rides["booked_at"].dt.hour
-workday = rides["booked_at"].dt.dayofweek < 5          # Monday is 0
+workday = rides["booked_at"].dt.day_of_week < 5          # Monday is 0
 rush = hour.isin([8, 9, 17, 18, 19])
 
 table = rides["cancelled"].groupby([workday.rename("workday"), rush.rename("rush hour")]).mean()

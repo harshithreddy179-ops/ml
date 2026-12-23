@@ -120,7 +120,7 @@ print(f"All tests passed. AUC {auc:.3f}, Brier score {score:.4f}, lazy rival {la
 ## Hints
 
 ::: hint How do I get the hour and the weekday?
-`when = pd.to_datetime(rides["booked_at"])`, then `when.dt.hour` and `when.dt.dayofweek`. Monday is 0, Sunday is 6.
+`when = pd.to_datetime(rides["booked_at"])`, then `when.dt.hour` and `when.dt.day_of_week`. Monday is 0, Sunday is 6.
 :::
 ::: hint How do I split by day?
 The dates are written as year-month-day, so ordinary text comparison sorts them correctly: `rides["booked_at"] < day`.
@@ -143,7 +143,7 @@ URL = "https://raw.githubusercontent.com/harshithreddy179-ops/ml/main/assets/dat
 
 def prepare(rides):
     when = pd.to_datetime(rides["booked_at"])
-    rush = (when.dt.dayofweek < 5) & when.dt.hour.isin([8, 9, 17, 18, 19])
+    rush = (when.dt.day_of_week < 5) & when.dt.hour.isin([8, 9, 17, 18, 19])
     return pd.DataFrame({
         "distance": rides["distance_km"],
         "wait": rides["expected_wait_min"],

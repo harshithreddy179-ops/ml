@@ -196,10 +196,10 @@ import pandas as pd
 
 days = pd.date_range("2024-01-01", periods=60, freq="D")
 rng = np.random.default_rng(0)
-sales = pd.Series(100 + 20 * (days.dayofweek >= 5) + rng.normal(0, 5, 60), index=days)
+sales = pd.Series(100 + 20 * (days.day_of_week >= 5) + rng.normal(0, 5, 60), index=days)
 
 print(sales.resample("MS").mean().round(1))
-print(sales.groupby(sales.index.dayofweek >= 5).mean().round(1))
+print(sales.groupby(sales.index.day_of_week >= 5).mean().round(1))
 print(sales.rolling(7).mean().dropna().head(2).round(1))
 print((sales - sales.shift(1)).iloc[1:3].round(1))
 ```
