@@ -662,13 +662,169 @@ export const LESSONS = [
     summary: 'Duels without names, a ranking with honest error bars, and a distance between whole crowds of pictures.',
     formulas: [['Who wins', 'P(a\\text{ beats }b)=\\frac{s_a}{s_a+s_b}']],
   },
+  {
+    id: 'saving-models', module: 'm21', file: 'content/production/saving-models.md',
+    title: 'A model in a file', minutes: 45, tasks: 3, needs: ['ml-workflow'],
+    summary: 'What belongs into a model file besides the weights, and why some files can take over your computer.',
+    formulas: [['Rounding', '|\\hat y_{\\text{saved}}-\\hat y|\\le\\tfrac12\\,10^{-d}\\big(1+\\sum|x_i|\\big)']],
+  },
+  {
+    id: 'model-apis', module: 'm21', file: 'content/production/model-apis.md',
+    title: 'Ask the model over the network', minutes: 50, tasks: 3, needs: ['saving-models'],
+    summary: 'Build a small service, check every request before the model sees it, and answer mistakes with a clear sentence.',
+    formulas: [['A chain of services', 'P=p^{\\,k}'], ['Trying again', 'P=1-(1-p)^r']],
+  },
+  {
+    id: 'batch-and-live', module: 'm21', file: 'content/production/batch-and-live.md',
+    title: 'Overnight or on demand?', minutes: 45, tasks: 3, needs: ['model-apis'],
+    summary: 'When a nightly table is enough, and why a server that is always busy makes everybody wait.',
+    formulas: [['Waiting', 'T=s+\\frac{\\rho s}{2(1-\\rho)}']],
+  },
+  {
+    id: 'data-drift', module: 'm21', file: 'content/production/data-drift.md',
+    title: 'When the inputs change', minutes: 50, tasks: 3, needs: ['ml-workflow', 'distributions'],
+    summary: 'Watch what comes in, tell a real alarm from the winter, and see a model fail although every input is quiet.',
+    formulas: [['PSI', '\\sum_i(q_i-p_i)\\ln\\frac{q_i}{p_i}']],
+  },
+  {
+    id: 'concept-drift', module: 'm21', file: 'content/production/concept-drift.md',
+    title: 'When the rule itself changes', minutes: 50, tasks: 3, needs: ['data-drift'],
+    summary: 'Replay a whole year to find out how often to train again, and how far to look back.',
+    formulas: [['Too old, too few', '\\Big(g\\tfrac{k+1}{2}\\Big)^2+\\frac{\\sigma^2}{k}']],
+  },
+  {
+    id: 'experiment-tracking', module: 'm21', file: 'content/production/experiment-tracking.md',
+    title: 'A logbook for experiments', minutes: 45, tasks: 3, needs: ['tuning'],
+    summary: 'Write down code, data, settings, chance and versions by themselves, so that you can repeat your best result.',
+    formulas: [['Luck of the best', '\\approx\\sigma\\sqrt{2\\ln n}']],
+  },
+  {
+    id: 'ml-pipelines', module: 'm22', file: 'content/mlops/ml-pipelines.md',
+    title: 'From notebook to pipeline', minutes: 50, tasks: 3, needs: ['experiment-tracking'],
+    summary: 'Steps with clear inputs and outputs. Only what has changed runs again.',
+    formulas: [['Fingerprint of a step', 'm=H(\\text{code},\\text{settings},m_1,m_2,\\dots)']],
+  },
+  {
+    id: 'versioning', module: 'm22', file: 'content/mlops/versioning.md',
+    title: 'Going back to any day', minutes: 45, tasks: 3, needs: ['ml-pipelines'],
+    summary: 'Fingerprints bring back every state of code, data and models. Build the idea behind Git in thirty lines.',
+    formulas: [['Equal by chance', '\\approx\\frac{n^2}{2^{\\,b+1}}']],
+  },
+  {
+    id: 'testing-and-ci', module: 'm22', file: 'content/mlops/testing-and-ci.md',
+    title: 'Tests that stop bad models', minutes: 50, tasks: 3, needs: ['ml-pipelines'],
+    summary: 'A broken model starts without an error. Test data, behaviour and quality, and let a robot do it after every change.',
+    formulas: [['Slips through', '(1-d_1)(1-d_2)\\cdots(1-d_k)']],
+  },
+  {
+    id: 'containers-and-cloud', module: 'm22', file: 'content/mlops/containers-and-cloud.md',
+    title: 'Containers and the cloud', minutes: 50, tasks: 3, needs: ['model-apis'],
+    summary: 'Pack the whole tower of software, build it in seconds, and rent a computer without a nasty invoice.',
+    formulas: [['One busy hour', '\\frac{c}{\\rho}']],
+  },
+  {
+    id: 'deployment-strategies', module: 'm22', file: 'content/mlops/deployment-strategies.md',
+    title: 'Releasing without fear', minutes: 50, tasks: 3, needs: ['testing-and-ci', 'estimation'],
+    summary: 'Canary, shadow and A/B test. How to notice a bad model after ten people, not after ten thousand.',
+    formulas: [['Alarm', 'z=\\frac{\\hat p_{\\text{new}}-\\hat p_{\\text{old}}}{\\sqrt{\\hat p(1-\\hat p)(1/n_{\\text{new}}+1/n_{\\text{old}})}}']],
+  },
+  {
+    id: 'reading-papers', module: 'm23', file: 'content/research/reading-papers.md',
+    title: 'How to read a paper', minutes: 50, tasks: 3, needs: ['estimation'],
+    summary: 'Three rounds, one claim, and two checks with which you can test a table in a minute.',
+    formulas: [['Uncertainty of a score', '\\hat p\\pm2\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}']],
+  },
+  {
+    id: 'designing-experiments', module: 'm23', file: 'content/research/designing-experiments.md',
+    title: 'An experiment that can fail', minutes: 50, tasks: 3, needs: ['estimation', 'training-deep-networks'],
+    summary: 'One change, many runs, the same effort for both sides. With one run each, you are often wrong.',
+    formulas: [['Runs needed', 'n\\approx16\\Big(\\frac{s}{\\Delta}\\Big)^2']],
+  },
+  {
+    id: 'ablation-studies', module: 'm23', file: 'content/research/ablation-studies.md',
+    title: 'Which part does the work?', minutes: 45, tasks: 3, needs: ['designing-experiments'],
+    summary: 'Switch off one part after another. Some matter, some hide behind others, and some do harm.',
+    formulas: [['Loss of a part', 'E(\\text{all}\\setminus j)-E(\\text{all})']],
+  },
+  {
+    id: 'comparing-models', module: 'm23', file: 'content/research/comparing-models.md',
+    title: 'Better, or only lucky?', minutes: 50, tasks: 3, needs: ['designing-experiments'],
+    summary: 'Compare two models where they disagree, say how large the gap is, and do not fall for the best of twenty.',
+    formulas: [['Coin test', 'p=2\\sum_{k\\ge\\max(b,c)}\\binom nk\\,2^{-n}']],
+  },
+  {
+    id: 'reproducing-and-benchmarks', module: 'm23', file: 'content/research/reproducing-and-benchmarks.md',
+    title: 'Rebuilding results, trusting rankings', minutes: 50, tasks: 3, needs: ['comparing-models'],
+    summary: 'Rebuild a paper in checkable steps, and climb a leaderboard with nothing but coins.',
+    formulas: [['Climbing by luck', '\\Phi\\big(\\sqrt{2k/(\\pi n)}\\big)']],
+  },
+  {
+    id: 'learning-by-reward', module: 'm24', file: 'content/specializations/learning-by-reward.md',
+    title: 'Learning by reward', minutes: 60, tasks: 3, needs: ['probability-and-bayes'],
+    summary: 'No right answers, only points. A walker learns its way through a maze that it has never seen from above.',
+    formulas: [['Q-learning', 'Q(s,a)\\leftarrow Q(s,a)+\\alpha\\big(r+\\gamma\\max_{a\'}Q(s\',a\')-Q(s,a)\\big)']],
+  },
+  {
+    id: 'policy-gradients', module: 'm24', file: 'content/specializations/policy-gradients.md',
+    title: 'More of what went well', minutes: 60, tasks: 3, needs: ['learning-by-reward', 'logistic-regression'],
+    summary: 'Four weights learn to balance a pole. The same idea improves language models.',
+    formulas: [['REINFORCE', 'w\\leftarrow w+\\eta\\sum_t(G_t-b)\\nabla\\ln\\pi(a_t\\mid s_t)']],
+  },
+  {
+    id: 'graph-networks', module: 'm24', file: 'content/specializations/graph-networks.md',
+    title: 'Networks that listen to neighbours', minutes: 55, tasks: 3, needs: ['backpropagation', 'matrices'],
+    summary: 'Friendships, streets, molecules. Two known people are enough to place 33 of 34 members of a club.',
+    formulas: [['Graph convolution', 'H\'=\\sigma(SHW)']],
+  },
+  {
+    id: 'physics-in-the-loss', module: 'm24', file: 'content/specializations/physics-in-the-loss.md',
+    title: 'Teaching a model the laws of nature', minutes: 60, tasks: 3, needs: ['backpropagation'],
+    summary: 'Nine measurements and one equation look into the future. And an honest look at when a classical method wins.',
+    formulas: [['Points and law', '\\frac1n\\sum(x(t_i)-x_i)^2+\\lambda\\frac1m\\sum(\\text{violation})^2']],
+  },
+  {
+    id: 'training-at-scale', module: 'm24', file: 'content/specializations/training-at-scale.md',
+    title: 'Many machines, one model', minutes: 50, tasks: 3, needs: ['pytorch-training'],
+    summary: 'Divide the work, average the gradients, and see the wall that no amount of money moves.',
+    formulas: [['Time for a step', 'T(n)=\\frac Cn+2T_0\\frac{n-1}{n}']],
+  },
+  {
+    id: 'jobs-in-ml', module: 'm25', file: 'content/career/jobs-in-ml.md', kind: 'idea',
+    title: 'What people in ML really do', minutes: 35, tasks: 3, needs: [],
+    summary: 'Five kinds of work behind the same titles, and what this course cannot give you.',
+    formulas: [],
+  },
+  {
+    id: 'portfolio', module: 'm25', file: 'content/career/portfolio.md', kind: 'idea',
+    title: 'Show what you can do', minutes: 35, tasks: 3, needs: ['ml-workflow'],
+    summary: 'Your own question, a page that is read to the end, and an honest section about what does not work.',
+    formulas: [],
+  },
+  {
+    id: 'open-source-and-kaggle', module: 'm25', file: 'content/career/open-source-and-kaggle.md', kind: 'idea',
+    title: 'Open source and competitions', minutes: 35, tasks: 3, needs: ['cross-validation'],
+    summary: 'A first contribution, a first competition, and what each of them proves about you.',
+    formulas: [],
+  },
+  {
+    id: 'research-internships', module: 'm25', file: 'content/career/research-internships.md', kind: 'idea',
+    title: 'A way into research', minutes: 35, tasks: 3, needs: ['reading-papers'],
+    summary: 'A question of the right size, a letter that is answered, and offers that you should refuse.',
+    formulas: [],
+  },
+  {
+    id: 'interviews', module: 'm25', file: 'content/career/interviews.md', kind: 'idea',
+    title: 'Thinking aloud in interviews', minutes: 40, tasks: 3, needs: [],
+    summary: 'Five kinds of conversations, an order for open questions, and a way to practise that stays in your memory.',
+    formulas: [],
+  },
 ];
 
 export const moduleById = (id) => MODULES.find((x) => x.id === id);
 export const lessonById = (id) => LESSONS.find((x) => x.id === id);
 export const lessonsOf = (moduleId) => LESSONS.filter((l) => l.module === moduleId);
 /** Phases whose modules are finished, so nothing in them is still to come. */
-export const DONE_PHASES = [1, 2, 3, 4, 5, 6];
+export const DONE_PHASES = [1, 2, 3, 4, 5, 6, 7];
 export const isComplete = (mod) => DONE_PHASES.includes(mod.phase);
 export const isLive = (mod) => lessonsOf(mod.id).length > 0;
 export const totalHours = () => MODULES.reduce((sum, x) => sum + x.hours, 0);

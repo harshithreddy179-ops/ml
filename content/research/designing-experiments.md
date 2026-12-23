@@ -148,7 +148,7 @@ the old method:  26.9% as it comes,  95.7% after 20 attempts
 ```
 
 ::: lines
-machine = SVC(gamma="auto") # somebody else's old method, never adjusted | “auto” was the standard setting in old versions. It fits these pictures badly
+machine = SVC(gamma="auto")  # somebody else's old method, never adjusted | “auto” was the standard setting in old versions. It fits these pictures badly
 search = RandomizedSearchCV(model, choices, n_iter=20, cv=3, random_state=0) | 20 random attempts for each method, judged on the training data only
 tuned = search.fit(X_train, y_train).score(X_test, y_test) | The test data is opened once, at the end
 :::

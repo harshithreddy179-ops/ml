@@ -149,8 +149,8 @@ a reproduction between 88% and 95% would agree with us
 ```
 
 ::: lines
-torch.manual_seed(seed) # start weights, dropout | One line for almost everything that is random
-order = torch.Generator().manual_seed(seed) # the order of the examples | The loader gets its own source of chance, so that nothing else can disturb it
+torch.manual_seed(seed) | One line for almost everything that is random
+order = torch.Generator().manual_seed(seed) | The loader gets its own source of chance, so that nothing else can disturb it
 torch.use_deterministic_algorithms(True) | Some operations on graphics cards are not repeatable. With this line, PyTorch complains and does not stay silent
 low, high = scores.mean() - 2 * scores.std(), scores.mean() + 2 * scores.std() | Where would we expect a single run of somebody else?
 :::

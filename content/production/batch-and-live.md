@@ -153,7 +153,7 @@ all days in one call: more than 50 times faster for each day: True
 ```
 
 ::: lines
-model.predict(X) # the first call is slower | The first call prepares things. If you measure it, you measure the wrong thing
+model.predict(X)  # the first call is slower | The first call prepares things. If you measure it, you measure the wrong thing
 singly = seconds( | 200 separate calls, as in a live service
 together = seconds( | One call with all 731 days, as in a nightly batch
 :::

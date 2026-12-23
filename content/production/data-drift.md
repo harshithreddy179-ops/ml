@@ -180,7 +180,7 @@ with the number of rides:        0.83
 ::: lines
 test = ks_2samp(july[name][~july.new], july[name][july.new]) | July 2011 against July 2012. The sign ~ means “not”
 return cross_val_score(judge, part[columns], part.new, cv=5, scoring="roc_auc").mean() | 0.5 means guessing. The larger the number, the easier it is to tell old from new
-can_tell(names + ["rides"], days) | The same with the answers. Now it suddenly works
+can_tell(names + ['rides'], days) | The same with the answers. Now it suddenly works
 :::
 
 The weather of the two years cannot be told apart: 0.53 is nearly guessing. No test that looks only at the weather could have raised an alarm. And still the model of 2011 was wrong by about 2,000 rides a day. So you need a second kind of watching, and that is the next lesson.

@@ -167,7 +167,7 @@ machine alone:  96.7%
 
 ::: lines
 model = Pipeline([("scale", StandardScaler()), ("shrink", PCA(20, random_state=0)), | It looks professional: scale, shrink, bring to the same length, then decide
-cross_val_score(model.set_params(**settings \| without), X, y, cv=5) | Five times trained, five times tested, with this set of parts
+without), X, y, cv=5) | Five times trained, five times tested, with this set of parts
 now = score(**{name: "passthrough"}) | This step does nothing now
 :::
 

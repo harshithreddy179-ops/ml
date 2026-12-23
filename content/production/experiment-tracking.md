@@ -138,7 +138,7 @@ without a seed, the same error: False
 def run(settings, note=""): | There is no other way to train in this program. So nothing can happen without an entry
 "data": hashlib.sha256(raw).hexdigest()[:8], | The first 8 signs of the fingerprint of the file. That is enough to notice every change
 with open("runs.jsonl", "a") as file: | "a" means append. Old lines are never touched. One line is one run, written as JSON
-run(base \| {"days": 60, "depth": 3}, "smaller trees") | The sign between two dictionaries joins them: everything from base, with two changes
+{"days": 60, "depth": 3}, "smaller trees") | The sign between two dictionaries joins them: everything from base, with two changes
 again = run(best["settings"], "check") | The real test of a logbook: can we repeat the best run from the notes alone?
 print("without a seed, the same error:", | Without a seed, the forest uses other random numbers each time. It is lost
 :::
