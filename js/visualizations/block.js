@@ -34,7 +34,7 @@ export default async function block() {
   const text = h('p', { class: 'tale page' }), guess = h('p', { class: 'guess' });
   const piece = (id) => { const t = file.tokens[id] ?? '□'; return t === '¶' ? '¶' : t; };
   function paint() {
-    const ids = facts.texts[page]; swap(text, ids.map((id, i) => { const q = seen[i - 1]; return h('span', { class: i === chosen ? 'chosen' : '', style: q ? { '--share': `${Math.round(Math.min(72, 9 * Math.max(0, q.loss - 0.7)))}%` } : {}, 'data-at': i }, piece(id), file.tokens[id] === '¶' ? h('br') : null); }));
+    const ids = facts.texts[page]; swap(text, ids.map((id, i) => { const q = seen[i - 1]; return h('span', { class: i === chosen ? 'chosen' : '', style: q ? { '--share': `${Math.round(Math.min(62, 9 * Math.max(0, q.loss - 0.7)))}%` } : {}, 'data-at': i }, piece(id), file.tokens[id] === '¶' ? h('br') : null); }));
     const q = seen[chosen - 1]; swap(guess, q ? ['Here it stood ', h('b', {}, `“${piece(facts.texts[page][chosen]).trim() || 'space'}”`), `, which it had given ${chance(Math.exp(-q.loss))}. It had expected `, q.best.map(([id, p], i) => [i ? ', ' : '', h('b', {}, `“${piece(id).trim() || 'space'}”`), ` ${chance(p)}`]), '.'] : 'Press a piece to see what the model had expected there.');
   }
   const chance = (p) => (p < 0.01 ? 'less than 1%' : `${Math.round(100 * p)}%`);

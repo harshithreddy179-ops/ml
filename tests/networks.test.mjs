@@ -19,6 +19,7 @@ import { wordbook } from '../js/algorithms/wordbook.js';
 import { tokenizer, readWeights, transformer, candidates, pick } from '../js/algorithms/transformer.js';
 import { PARTS, ranking } from '../js/visualizations/block.js';
 import { fromHex } from '../js/visualizations/pixels.js';
+import { MAPS, SUMS } from '../js/visualizations/wordmap.js';
 import { rng } from '../js/algorithms/random.js';
 
 const file = (name) => readFileSync(new URL(name, import.meta.url)), json = (name) => JSON.parse(file(name)), data = (name) => `../assets/data/${name}`;
@@ -125,6 +126,8 @@ test('the date translator writes the right date', () => {
 });
 test('word vectors: neighbours and analogies', () => {
   const book = wordbook(json(data('vectors.json')), buffer(data('vectors.bin'))), at = (w) => book.find(w);
+  const shown = [...SUMS.flat(), ...Object.values(MAPS).flatMap((m) => (m.groups || [m.pairs]).join(' ').split(' '))];
+  assert.deepEqual(shown.filter((w) => at(w) < 0), [], 'every word that the laboratory shows is in the book');
   assert.equal(book.words.length, 3200); assert.equal(at('zzzz'), -1); assert.equal(at('PARIS'), at('Paris')); near(book.alike(at('river'), at('river')), 1, 1e-5);
   assert.equal(book.near(book.row(at('river')), { skip: [at('river')], count: 1 })[0][0], 'lake'); assert.ok(book.analogy(at('man'), at('king'), at('woman'), 3).some(([w]) => w === 'queen'));
 });

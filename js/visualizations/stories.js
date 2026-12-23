@@ -24,7 +24,7 @@ export default async function stories({ tab = 'write' } = {}) {
   function add(id) { ids.push(id); if (ids.length > 420) { stop(); say.textContent = 'That is a long page. Start again with a new beginning.'; return false; } read(false); return true; }
   function draw() {
     const from = memory.ids.length ? ids.length - memory.ids.length : 0, eyes = looks.at(-1).at(-1), n = eyes[0].length, seen = Array.from({ length: n }, (_, i) => eyes.reduce((t, e) => t + e[i], 0) / eyes.length), top = Math.max(...seen);
-    swap(chips, ids.map((id, i) => h('span', { class: i < given ? 'given' : '', style: i >= from ? { '--share': `${Math.round(70 * (seen[i - from] / top) ** 0.8)}%` } : {} }, file.tokens[id] === '¶' ? h('br') : file.tokens[id])));
+    swap(chips, ids.map((id, i) => h('span', { class: i < given ? 'given' : '', style: i >= from ? { '--share': `${Math.round(62 * (seen[i - from] / top) ** 0.8)}%` } : {} }, file.tokens[id] === '¶' ? h('br') : file.tokens[id])));
     const options = candidates(list, { heat, topP: 1, ban: NEVER }), kept = new Set(candidates(list, { heat, topP: wide, ban: NEVER }).map(([i]) => i));
     swap(next, options.slice(0, 8).map(([id, p]) => h('li', { class: kept.has(id) ? '' : 'shut' }, h('button', { type: 'button', onclick: () => { stop(); if (add(id)) draw(); } }, show(file.tokens[id])), h('span', { class: 'lane' }, h('i', { style: { width: `${100 * p}%` } })), h('span', { class: 'num' }, percent(p)))));
     if (!runner.running) say.textContent = `${kept.size.toLocaleString('en-US')} of ${file.tokens.length.toLocaleString('en-US')} pieces are still in the draw. The first choice has ${percent(options[0][1])}. Press a piece to add it, or let it write.`;

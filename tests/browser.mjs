@@ -43,10 +43,10 @@ for (const [label, options] of [['360px light', { ...phone, viewport: { width: 3
         for (const bad of ['undefined', 'NaN', '[object', 'falsefalse', 'nullnull', '#/learn']) if (text.includes(bad)) out.push(`shows "${bad.trim()}"`);
         if (document.querySelectorAll('#main h1').length !== 1) out.push('not exactly one h1');
         for (const el of document.querySelectorAll('#main input:not([type=range])')) if (el.offsetHeight > 80) out.push(`input ${el.offsetHeight}px tall`);
-        // 44px targets, except words inside running text and a 10 by 10 grid that cannot be wider than the phone.
+        // 44px targets, except words inside running text and two grids (10 by 10, 12 by 12) that cannot be wider than the phone.
         if (innerWidth < 500) for (const el of document.querySelectorAll('button, input:not([type=range]):not([type=file]), a.btn, .nav-link, summary')) {
           const r = el.getBoundingClientRect();
-          if (r.width && (r.height < 43.5 || r.width < 23.5) && !el.closest('p') && el.type !== 'checkbox' && !el.matches('.term, .matrix button')) out.push(`small target ${Math.round(r.width)}×${Math.round(r.height)}: ${(el.className || el.tagName).toString().slice(0, 30)} "${el.textContent.trim().slice(0, 20)}"`);
+          if (r.width && (r.height < 43.5 || r.width < 23.5) && !el.closest('p') && el.type !== 'checkbox' && !el.matches('.term, .matrix button, .head-cell')) out.push(`small target ${Math.round(r.width)}×${Math.round(r.height)}: ${(el.className || el.tagName).toString().slice(0, 30)} "${el.textContent.trim().slice(0, 20)}"`);
         }
         return [...new Set(out)].slice(0, 8);
       });

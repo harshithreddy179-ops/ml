@@ -6,13 +6,13 @@ import { pca, project } from '../algorithms/components.js';
 import { scope, segmented, board, layout, button, linear, arrow, beside, num } from './kit.js';
 import { glyph } from './plane.js';
 
-const SUMS = [['man', 'king', 'woman'], ['Japan', 'Tokyo', 'India'], ['walk', 'walked', 'swim'], ['big', 'bigger', 'cold'], ['possible', 'impossible', 'honest'], ['France', 'Paris', 'Italy'], ['man', 'doctor', 'woman']];
+export const SUMS = [['man', 'king', 'woman'], ['Japan', 'Tokyo', 'India'], ['walk', 'walked', 'swim'], ['big', 'bigger', 'cold'], ['possible', 'impossible', 'honest'], ['France', 'Paris', 'Italy'], ['man', 'doctor', 'woman']];
 const NOTES = { 'France,Paris,Italy': 'Wrong: the capital of Italy is Rome. Vectors come from how words are used, not from an atlas, and sometimes the sum lands next to the wrong neighbour.', 'man,doctor,woman': 'This is a prejudice, not a fact. In the texts of the web, “nurse” stands near “woman” more often, and the vectors have copied that. A system that sorts applications with such vectors would copy it too.' };
-const MAPS = {
+export const MAPS = {
   capitals: { name: 'Capitals', pairs: 'France Paris Germany Berlin Spain Madrid Japan Tokyo India Delhi China Beijing Russia Moscow Egypt Cairo Greece Athens', says: 'Every arrow goes from a country to its capital. Nobody told the vectors what a capital is, and yet the arrows point much the same way.' },
-  past: { name: 'Past tense', pairs: 'walk walked talk talked jump jumped swim swam eat ate drink drank write wrote', says: 'Every arrow goes from now to the past. Regular and irregular verbs take a similar step.' },
+  past: { name: 'Past tense', pairs: 'walk walked play played turn turned swim swam eat ate take took write wrote', says: 'Every arrow goes from now to the past. Regular and irregular verbs take a similar step.' },
   young: { name: 'Male and female', pairs: 'man woman king queen brother sister uncle aunt father mother son daughter boy girl', says: 'Every arrow goes from the male word to the female one.' },
-  themes: { name: 'Themes', groups: ['apple banana mango lemon tomato bread', 'cat dog horse rabbit lion fox', 'doctor nurse teacher farmer actor lawyer', 'happy sad angry nervous proud tired'], says: 'Food, animals, jobs and feelings. Words of one theme gather, because they appear next to the same other words.' },
+  themes: { name: 'Themes', groups: ['apple banana mango lemon tomato bread', 'cat dog horse rabbit lion fox', 'doctor nurse teacher farmer actor lawyer', 'happy sad angry nervous proud excited'], says: 'Food, animals, jobs and feelings. Words of one theme gather, because they appear next to the same other words.' },
 };
 
 export default async function wordmap({ tab = 'near', word = 'river' } = {}) {

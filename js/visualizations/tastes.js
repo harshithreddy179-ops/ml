@@ -24,6 +24,7 @@ export default function tastes() {
   const map = board(sc, { label: 'Films and people placed by what was learned about them', height: 320, role: 'img', draw(layer, w, hgt) {
     const xy = (v) => [v[0] || 0, v[1] || 0], pts = [...m.Q.map(xy), ...m.P.map(xy)], lim = Math.max(0.6, ...pts.flat().map(Math.abs)) * 1.15, sx = linear(-lim, lim, 12, w - 12), sy = linear(-lim, lim, hgt - 12, 12), kinds = ['thriller', 'action', 'science fiction', 'drama', 'romance', 'comedy'];
     add(layer, [s('path', { class: 'part', d: `M12 ${sy(0)}H${w - 12}M${sx(0)} 12V${hgt - 12}` }), m.P.slice(1).map((p) => s('circle', { class: 'stray', cx: sx(xy(p)[0]), cy: sy(xy(p)[1]), r: 3.5 })), m.Q.map((q, i) => s('rect', { class: `mark g${[3, 3, 0, 2, 1, 5][kinds.indexOf(FILMS[i][1])]}`, x: sx(xy(q)[0]) - 4, y: sy(xy(q)[1]) - 4, width: 8, height: 8 })), s('circle', { class: 'p-dot', cx: sx(xy(m.P[0])[0]), cy: sy(xy(m.P[0])[1]), r: 9 })]);
+    if (!epoch) return; // before learning everybody stands in the middle, and names would cover each other
     const named = [{ at: xy(m.P[0]), text: 'You', size: 14, gap: 9 }, ...m.Q.map((q, i) => ({ at: xy(q), text: FILMS[i][0], size: 12.5, gap: 4 }))].map((p) => ({ ...p, x: sx(p.at[0]), y: sy(p.at[1]) }));
     add(layer, beside(named, w, hgt).map((at, i) => s('text', { class: `map-name ${i ? '' : 'strong'}`, ...at }, named[i].text)));
   } });

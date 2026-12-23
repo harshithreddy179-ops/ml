@@ -16,7 +16,7 @@ export function paintPixels(canvas, map, w, h2, { style = 'photo', top = 0 } = {
   }
   c.putImageData(image, 0, 0);
 }
-export const pixels = (label, cls = '') => h('canvas', { class: `pixels ${cls}`, role: 'img', 'aria-label': label, width: 1, height: 1 });
+export const pixels = (label, cls = '') => h('canvas', { class: `pixels ${cls}`, width: 1, height: 1, ...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' }) });
 export const fromBase64 = (text) => Float32Array.from(atob(text), (c) => c.charCodeAt(0) / 255);
 /** Pixel text such as '00af', one hex digit per pixel, to numbers from 0 to 1. */
 export const fromHex = (text) => Float32Array.from(text, (c) => parseInt(c, 16) / 15);
