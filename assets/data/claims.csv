@@ -1,0 +1,33 @@
+section,claim,supported
+Arrival,A new key costs 300 rupees.,1
+Arrival,A lost card costs 300 rupees.,0
+Arrival,The office is closed on Sundays.,1
+Arrival,The office opens at 8 am.,0
+Arrival,"If you arrive at night, a guard gives you the key.",1
+Rooms,You may use an electric kettle in your room.,0
+Rooms,Each room is shared by two people.,1
+Rooms,Someone has to be present when the room is inspected.,0
+Meals,Dinner is served every day.,0
+Meals,There is no dinner on Sundays.,1
+Meals,You can have breakfast at 8.,1
+Meals,Lunch is served from 1 to 3.,0
+Laundry,Washing and drying together cost 60 rupees.,1
+Laundry,You can pay for the washing machine with coins.,0
+Laundry,The machines are on the ground floor.,0
+Internet,"You can connect a phone, a laptop and a tablet.",1
+Internet,You can connect five devices.,0
+Visitors,Your brother may sleep at the hostel.,0
+Visitors,Parents may stay for two nights.,1
+Visitors,Parents may stay for two weeks.,0
+Quiet hours,On Tuesday it must be quiet after 10 pm.,1
+Quiet hours,On Saturday it must be quiet after 10 pm.,0
+Payment,The rent includes electricity.,1
+Payment,The rent includes the meals.,0
+Payment,A delay of two days costs 100 rupees.,1
+Health and safety,The nurse is there on Fridays.,0
+Health and safety,You must not use the lift during a fire.,1
+Moving out,The deposit is returned within forty days.,0
+Moving out,The deposit is returned within two weeks.,1
+Bicycles,Parking a car costs 200 rupees a year.,0
+Bicycles,You can keep a bicycle in the shed.,1
+Repairs,The caretaker repairs small things on the same day.,1

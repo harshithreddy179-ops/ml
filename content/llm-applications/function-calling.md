@@ -167,6 +167,14 @@ for tool in (False, True):
     print("   ", asks[0][6:], said[0], "| right:", right[0])
 ```
 
+```output
+150 sums       plus  minus  times
+in the head     10%     0%     0%
+    what is 59 plus 63? 121 | right: 122
+calculator     100%   100%   100%
+    what is 59 plus 63? 122 | right: 122
+```
+
 ::: lines
 def run(call): … return "error" | Our program checks the call and runs it. Whatever is not a known tool with two whole numbers gives an error, not a crash
 (f" {name} {a} {b}¶", True), | The model is marked on the call …
@@ -175,7 +183,7 @@ calls = write(model, [q + "¶call:" for q in asks]) | First round: the model wri
 texts = [f"{q}¶call: {c}¶result: {run(c)}¶answer:" | Our program calculates and adds the result to the text
 :::
 
-The same model, the same number of steps. In the head it guesses. With the calculator, nearly every sum is right. It did not get better at arithmetic. It learned **when and how to ask**, and that is much easier.
+The same model, the same number of steps. In the head it only guesses, and often it comes close, which is the worst kind of wrong. With the calculator, all 150 sums are right. The model did not get better at arithmetic. It learned **how to ask**, and that is much easier.
 
 ## The same thing with a library
 
@@ -205,7 +213,7 @@ def free_tables(day: Day) -> int:
 def book(day: Day, people: Guests) -> str:
     """Books one table. Ask the guest to confirm before you call this."""
     if free[day] == 0:
-        raise ToolError(f"no table is free on {day}, look at another day")
+        raise ToolError(f"{day} is full, try another day")
     free[day] -= 1
     return f"booked for {people} on {day}"
 
@@ -213,18 +221,42 @@ async def talk():
     async with Client(server) as client:
         for tool in (await client.list_tools()).tools:
             print(f"{tool.name}: {tool.description}")
-            print("   ", tool.input_schema["properties"])
+            for name, rule in tool.input_schema["properties"].items():
+                print("   ", name, rule)
         for name, values in [("free_tables", {"day": "Friday"}),
                              ("book", {"day": "Friday", "people": 2}),
                              ("book", {"day": "Saturday", "people": 2}),
                              ("book", {"day": "Saturday", "people": 200})]:
             result = await client.call_tool(name, values)
-            text = " ".join(result.content[0].text.split())
-            print(name, *values.values(), "->", text[:64])
+            print("\ncall:", name, *values.values())
+            for line in result.content[0].text.splitlines()[:3]:
+                print("   ", line.split(" [")[0])
 
 worker = threading.Thread(target=asyncio.run, args=[talk()])
 worker.start()
 worker.join()
+```
+
+```output
+free_tables: How many tables are still free on this day?
+    day {'enum': ['Friday', 'Saturday', 'Sunday'], 'type': 'string'}
+book: Books one table. Ask the guest to confirm before you call this.
+    day {'enum': ['Friday', 'Saturday', 'Sunday'], 'type': 'string'}
+    people {'maximum': 20, 'minimum': 1, 'type': 'integer'}
+
+call: free_tables Friday
+    0
+
+call: book Friday 2
+    Error executing tool book: Friday is full, try another day
+
+call: book Saturday 2
+    booked for 2 on Saturday
+
+call: book Saturday 200
+    Error executing tool book: 1 validation error for bookArguments
+    people
+      Input should be less than or equal to 20
 ```
 
 ::: lines
