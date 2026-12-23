@@ -6,7 +6,7 @@ import { scope, slider, layout, readouts, board, linear, num } from './kit.js';
 
 const ms = (v) => (v >= 1 ? `${num(v, 2)} s` : `${num(1000 * v, v < 0.01 ? 1 : 0)} ms`);
 export default function crew() {
-  const sc = scope(); let machines = 4, size = 500, link = 1250, compute = 0.8; const now = (n = machines) => ({ machines: n, compute, megabytes: size, link });
+  const sc = scope(); let machines = 4, size = 200, link = 1250, compute = 0.8; const now = (n = machines) => ({ machines: n, compute, megabytes: size, link });
   const picture = board(sc, { label: 'How much faster the training becomes with more machines', height: 260, role: 'img', draw(g, w, hgt) {
     const x = linear(0, 6, 40, w - 14), y = linear(0, 6, hgt - 26, 12), at = (n) => Math.log2(n); g.append(s('g', { class: 'axes', 'aria-hidden': 'true' }, [1, 4, 16, 64].map((v) => [s('line', { x1: 40, x2: w - 14, y1: y(at(v)), y2: y(at(v)) }), s('text', { x: 34, y: y(at(v)) + 4, 'text-anchor': 'end' }, `${v}×`), s('text', { x: x(at(v)), y: hgt - 7, 'text-anchor': v === 64 ? 'end' : 'middle' }, v === 64 ? '64 machines' : String(v))])), s('path', { class: 'size-line', d: `M${x(0)} ${y(0)}L${x(6)} ${y(6)}` }));
     const pts = Array.from({ length: 49 }, (_, i) => 2 ** (i / 8)).map((n) => `${x(at(n))} ${y(Math.max(-0.4, at(speedup(now(n)))))}`); g.append(s('path', { class: 'size-line on', d: `M${pts.join('L')}` }), s('circle', { class: 'curve-dot', cx: x(at(machines)), cy: y(Math.max(0, at(speedup(now())))), r: 6 })); } });

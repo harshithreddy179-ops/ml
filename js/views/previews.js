@@ -19,8 +19,9 @@ import { platt } from '../algorithms/calibration.js';
 import { holtWinters } from '../algorithms/series.js';
 import { NETWORKS } from './previews-networks.js';
 import { LANGUAGE } from './previews-language.js';
+import { PRODUCTION } from './previews-production.js';
 
-const MORE = { ...NETWORKS, ...LANGUAGE };
+const MORE = { ...NETWORKS, ...LANGUAGE, ...PRODUCTION };
 
 const W = 320, H = 190;
 const frame = (...kids) => s('svg', { class: 'preview', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, kids);

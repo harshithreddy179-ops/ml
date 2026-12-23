@@ -9,8 +9,8 @@ const sec = (v) => (v < 1 ? `${Math.round(1000 * v)} ms` : v < 100 ? `${num(v, 1
 export default function queue() {
   const sc = scope(); let rate = 8, seconds = 0.1, servers = 1, seed = 1, log = [], sorted = [];
   const line = board(sc, { label: 'One minute of requests. The height of a bar is the time that somebody waits for the answer.', height: 220, role: 'img', draw(g, w, hgt) {
-    const part = log.filter((p) => p.came < 60), top = Math.max(1, ...part.map((p) => p.end - p.came)), x = linear(0, 60, 40, w - 8), y = linear(0, top, hgt - 28, 12), base = seconds;
-    g.append(s('g', { class: 'axes', 'aria-hidden': 'true' }, [0, top / 2, top].map((v) => [s('line', { x1: 40, x2: w - 8, y1: y(v), y2: y(v) }), s('text', { x: 34, y: y(v) + 4, 'text-anchor': 'end' }, sec(v))]), [0, 20, 40, 60].map((v) => s('text', { x: x(v), y: hgt - 8, 'text-anchor': v === 60 ? 'end' : v ? 'middle' : 'start' }, v === 60 ? '60 seconds' : String(v)))),
+    const part = log.filter((p) => p.came < 60), top = Math.max(1, ...part.map((p) => p.end - p.came)), x = linear(0, 60, 52, w - 8), y = linear(0, top, hgt - 28, 12), base = seconds;
+    g.append(s('g', { class: 'axes', 'aria-hidden': 'true' }, [0, top / 2, top].map((v) => [s('line', { x1: 52, x2: w - 8, y1: y(v), y2: y(v) }), s('text', { x: 46, y: y(v) + 4, 'text-anchor': 'end' }, sec(v))]), [0, 20, 40, 60].map((v) => s('text', { x: x(v), y: hgt - 8, 'text-anchor': v === 60 ? 'end' : v ? 'middle' : 'start' }, v === 60 ? '60 seconds' : String(v)))),
       ...part.map((p) => { const t = p.end - p.came; return s('line', { class: t > 5 * base ? 'spike far' : 'spike', x1: x(p.came), x2: x(p.came), y1: y(0), y2: y(t) }); }));
   } });
   const spread = board(sc, { label: 'How the waiting times are spread, with the median, the 95th and the 99th percentile', height: 150, role: 'img', draw(g, w, hgt) {

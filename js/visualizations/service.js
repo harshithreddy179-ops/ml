@@ -18,7 +18,7 @@ export function problems(day) {
 
 export default async function service() {
   const days = readTable(await fetch('assets/data/bikes.csv').then((r) => r.text())).slice(-90), w = fit(days.map((d) => describe(d)), days.map((d) => d.rides));
-  let careful = true; const box = h('textarea', { class: 'word-input code-input', rows: 6, spellcheck: 'false', 'aria-label': 'Your request, written as JSON' }), log = h('ol', { class: 'talk' }), say = h('p', { class: 'status', role: 'status' });
+  let careful = true; const box = h('textarea', { class: 'word-input code-input', rows: 8, spellcheck: 'false', 'aria-label': 'Your request, written as JSON' }), log = h('ol', { class: 'talk' }), say = h('p', { class: 'status', role: 'status' });
   const show = (day) => { box.value = day ? JSON.stringify(day, null, 1).replace(/\n}/, '\n}') : 'How many bikes tomorrow?'; };
   function reply(text) {
     let day; try { day = JSON.parse(text); } catch { return careful ? [422, { problems: { request: 'this is not JSON' } }] : [500, 'Internal Server Error']; }
@@ -32,11 +32,11 @@ export default async function service() {
     const [status, body, hidden] = reply(box.value);
     log.append(h('li', { class: 'you' }, h('b', {}, 'POST /predict'), h('pre', {}, box.value.slice(0, 600))), h('li', { class: status === 200 && !hidden ? 'res' : 'bad' }, h('b', {}, `Answer ${status}`), h('pre', {}, typeof body === 'string' ? body : JSON.stringify(body, null, 1))));
     while (log.children.length > 8) log.firstChild.remove(); log.scrollTop = log.scrollHeight;
-    say.textContent = status === 200 && hidden ? 'The most dangerous answer of all: a wrong request, a friendly 200, and a number that looks real. Nobody will notice.' : status === 200 ? 'The request fits the rules, so the model may answer. The version tells you later which model it was.' : status === 422 ? '422 means: I understand you, but I cannot work with this. Every problem is named, so the sender can repair it.' : '500 means: the service itself broke. The sender learns nothing.';
+    say.textContent = status === 200 && hidden ? 'The most dangerous answer of all: a wrong request, a friendly 200, and a number. If nobody looks at it, nobody will notice.' : status === 200 ? 'The request fits the rules, so the model may answer. The version tells you later which model it was.' : status === 422 ? '422 means: I understand you, but I cannot work with this. Every problem is named, so the sender can repair it.' : '500 means: the service itself broke. The sender learns nothing.';
     if (status === 200 && hidden && labMilestone('service:silent')) toast('A silent mistake', 'A wrong request, and a number that looks like an answer.');
     if (status === 422 && Object.keys(body.problems).length >= 3 && labMilestone('service:three')) toast('Three at once', 'A good service names all problems in one answer.');
   }
   show(GOOD); say.textContent = 'Send the request, then break it.';
   return { el: layout(h('div', { class: 'stack' }, h('div', { class: 'btn-row' }, CASES.map(([name, day]) => button(name, () => show(day), 'quiet'))), box, h('div', { class: 'btn-row' }, button('Send', send, 'primary')), log), say, checkbox('The service checks every request first', true, (v) => { careful = v; say.textContent = v ? 'Every field is compared with the rules before the model sees it.' : 'Now the model gets whatever arrives. Send the broken requests again.'; }).el,
-    h('p', { class: 'lab-name' }, 'The rules'), h('ul', { class: 'plain-list' }, Object.entries(RULES).map(([n, [a, b]]) => h('li', {}, h('code', {}, n), `: a number from ${a} to ${b}`)), h('li', {}, h('code', {}, 'sky'), `: ${SKIES.join(', ')}`), h('li', {}, h('code', {}, 'workday'), ': 0 or 1'))), destroy() {} };
+    h('p', { class: 'lab-name' }, 'The rules'), h('ul', { class: 'plain-list' }, Object.entries(RULES).map(([n, [a, b]]) => h('li', {}, h('code', {}, n), `: a number from ${a < 0 ? `−${-a}` : a} to ${b}`)), h('li', {}, h('code', {}, 'sky'), `: ${SKIES.join(', ')}`), h('li', {}, h('code', {}, 'workday'), ': 0 or 1'))), destroy() {} };
 }

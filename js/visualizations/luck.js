@@ -8,7 +8,7 @@ import { scope, slider, segmented, layout, button, readouts, board, linear, num 
 
 const NAME = { relu: 'ReLU', tanh: 'tanh', logistic: 'sigmoid' }, PAIRS = { close: ['relu', 'tanh'], far: ['logistic', 'tanh'] };
 export default async function luck() {
-  const all = (await fetch('assets/data/luck.json').then((r) => r.json())).seeds, sc = scope(); let pair = 'close', runs = 1, seed = 3, all40 = false, drawn, wrong = 0, tries = 0;
+  const all = (await fetch('assets/data/luck.json').then((r) => r.json())).seeds, sc = scope(); let pair = 'close', runs = 1, seed = 4, all40 = false, drawn, wrong = 0, tries = 0;
   const picture = board(sc, { label: 'Results of single runs for both methods', height: 230, role: 'img', draw(g, w, hgt) {
     const x = linear(91.5, 95.2, 12, w - 12), rows = PAIRS[pair]; g.append(s('g', { class: 'axes', 'aria-hidden': 'true' }, [92, 93, 94, 95].map((v) => [s('line', { x1: x(v), x2: x(v), y1: 6, y2: hgt - 24 }), s('text', { x: x(v), y: hgt - 7, 'text-anchor': 'middle' }, `${v}%`)])));
     rows.forEach((id, r) => { const y = 62 + r * 92, mine = drawn[r], stack = {}, m = mean(mine), put = (v) => { const k = v.toFixed(1); stack[k] = (stack[k] || 0) + 1; return y - (stack[k] - 1) * 8; }; g.append(s('text', { x: 12, y: y - 36, 'font-weight': 600 }, NAME[id]));

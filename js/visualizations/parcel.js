@@ -24,7 +24,7 @@ export default async function parcel() {
       : f.text ? h('pre', { class: 'code-box' }, f.text) : seen[f.id].length ? h('ol', { class: 'parcel-steps' }, seen[f.id].filter(([what]) => what === 'takes').map(([, name]) => h('li', { class: /system|eval/.test(name) ? 'danger' : '' }, h('code', {}, name), h('span', {}, NOTE[name] || '')))) : h('p', {}, 'Nothing is fetched, nothing is called: only a small table with numbers.'),
       open && !f.text && h('p', { class: 'fine' }, 'Read with Python’s pickletools, without loading the file.'));
     swap(row, !open && button('Look inside', () => { opened.add(f.id); draw(); }, 'primary'), told === undefined && [button('Load it', () => decide(true)), button('Refuse it', () => decide(false))], told !== undefined && at < FILES.length - 1 && button('Next file', () => { at += 1; draw(); }, 'primary'));
-    const good = FILES.filter((x) => answers.get(x.id) === x.safe).length; reads.set({ right: `${good} of ${answers.size}`, left: String(FILES.length - answers.size) });
+    const good = FILES.filter((x) => answers.get(x.id) === x.safe).length; reads.set({ right: answers.size ? `${good} of ${answers.size}` : '–', left: String(FILES.length - answers.size) });
     say.textContent = told === undefined ? (open ? 'Would you load this file?' : 'Decide, or look inside first. Looking runs nothing.') : `${told === f.safe ? 'Right.' : f.safe ? 'Too careful this time.' : 'That was dangerous.'} ${f.why}`; say.className = `status ${told === undefined ? '' : told === f.safe ? 'good' : 'bad'}`;
   }
   function decide(load) {
