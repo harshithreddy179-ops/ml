@@ -24,7 +24,7 @@ failures = count = 0
 
 def run_python(code, folder, *flags):
     """Runs one program in a folder, where the files of the lesson's earlier programs still are."""
-    torch = re.search(r"^\s*(?:import|from) (?:torch|torchvision|transformers|tokenizers|peft|faiss|sentence_transformers|mcp|pydantic|diffusers)\b", code, re.M)
+    torch = re.search(r"^\s*(?:import|from) (?:torch|torchvision|transformers|tokenizers|peft|torchao|faiss|sentence_transformers|mcp|pydantic|diffusers)\b", code, re.M)
     python = os.environ.get("TORCH_PYTHON", sys.executable) if torch else sys.executable
     env = {**os.environ, "MPLBACKEND": "agg", "OMP_NUM_THREADS": "2", "HF_HUB_OFFLINE": "1"}  # more threads would add up in another order and change the last digits
     return subprocess.run([python, *flags, "-c", code.replace(DATA, (ROOT / "assets/data").as_uri() + "/").replace(PHOTOS, (ROOT / "assets/photos").as_uri() + "/")], capture_output=True, text=True, timeout=600, env=env, cwd=folder)
