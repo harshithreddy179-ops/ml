@@ -27,3 +27,9 @@ export function wordArrows(buffer, list, size) {
 /** Mean arrow of the words of a text; rare words weigh more. `look(word)` gives an arrow or null. */
 export function meanArrow(text, look, weigh = () => 1) { let out = null, n = 0; for (const w of words(text)) { const v = look(w); if (!v) continue; const g = weigh(w); out ??= new Float32Array(v.length); for (let i = 0; i < v.length; i += 1) out[i] += g * v[i]; n += 1; } if (!out) return null; const len = Math.hypot(...out) || 1; return { arrow: out.map((x) => x / len), n }; }
 export const cosine = (a, b) => { let t = 0; for (let i = 0; i < a.length; i += 1) t += a[i] * b[i]; return t; };
+
+/** Cuts a book into pieces of `size` words. Each piece begins `lap` percent of its length before the last one ended. Size 0: one piece for each section. */
+export function cut(sections, size, lap = 0) {
+  const texts = sections.map(([title, text]) => `${title}. ${text}`); if (!size) return texts;
+  const tokens = texts.join(' ').split(/\s+/), step = size - Math.floor((size * lap) / 100), out = []; for (let i = 0; i < Math.max(1, tokens.length - (size - step)); i += step) out.push(tokens.slice(i, i + size).join(' ')); return out;
+}

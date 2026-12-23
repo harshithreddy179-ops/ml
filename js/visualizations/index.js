@@ -88,6 +88,8 @@ const LOADERS = {
   finder: () => import('./finder.js'),
   force: () => import('./force.js'),
   grades: () => import('./grades.js'),
+  chunks: () => import('./chunks.js'),
+  voices: () => import('./voices.js'),
 };
 export const VIZ_NAMES = Object.keys(LOADERS);
 

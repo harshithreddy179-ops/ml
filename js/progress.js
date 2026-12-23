@@ -289,6 +289,10 @@ export const LAB_GOALS = {
   'force:blocked': ['Against its will', 'Find a token at which everything that fits has less than 5% together.'],
   'grades:all': ['All sixteen', 'Grade every answer.'],
   'grades:fooled': ['Close is not right', 'Find a wrong answer whose closeness is above 0.9.'],
+  'chunks:best': ['A good setting', 'Find a setting that answers at least as many questions as the best one, minus one.'],
+  'chunks:invented': ['Made up', 'Find a question for which the model invents an answer although the handbook says nothing.'],
+  'voices:own': ['A new home', 'Raise a voice until its own sentence surprises the model less than the children’s sentence.'],
+  'voices:mix': ['A duet', 'Mix two voices so that both sentences become clearly less surprising.'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {
