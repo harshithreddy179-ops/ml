@@ -216,11 +216,12 @@ def largest_error(net, X, y, **how):
 X, y = load_digits(return_X_y=True)
 A, B, a, b = train_test_split(X / 16, y, test_size=0.3, random_state=0, stratify=y)
 net = start([64, 32, 32, 10])
-print(f"largest error of a slope:  correct {largest_error(net, A, a):.9f}")
-print(f"                          sabotage {largest_error(net, A, a, sabotage=True):.9f}")
+print("largest error of a slope")
+print(f"  correct:  {largest_error(net, A, a):.9f}")
+print(f"  sabotage: {largest_error(net, A, a, sabotage=True):.9f}")
 
 np.seterr(all="ignore")
-print("\nlayers               numbers  correct  sabotage")
+print("\nlayers            numbers  correct sabotage")
 for hidden in [[], [32], [32, 32], [32, 32, 32, 32]]:
     sizes, scores = [64, *hidden, 10], []
     for sabotage in (False, True):
@@ -228,18 +229,19 @@ for hidden in [[], [32], [32, 32], [32, 32, 32, 32]]:
         train(net, A, a, sabotage=sabotage)
         scores.append(accuracy(net, B, b))
     count = sum(w.size + c.size for w, c in net)
-    print(f"{'-'.join(map(str, sizes)):19} {count:8,} {scores[0]:8.1%} {scores[1]:9.1%}")
+    print(f"{'-'.join(map(str, sizes)):17} {count:7,} {scores[0]:8.1%} {scores[1]:8.1%}")
 ```
 
 ```output
-largest error of a slope:  correct 0.000000000
-                          sabotage 0.049981839
+largest error of a slope
+  correct:  0.000000000
+  sabotage: 0.049981839
 
-layers               numbers  correct  sabotage
-64-10                    650    95.9%     95.9%
-64-32-10               2,410    97.2%     96.3%
-64-32-32-10            3,466    97.4%     96.5%
-64-32-32-32-32-10      5,578    97.0%     10.0%
+layers            numbers  correct sabotage
+64-10                 650    95.9%    95.9%
+64-32-10            2,410    97.2%    96.3%
+64-32-32-10         3,466    97.4%    96.5%
+64-32-32-32-32-10   5,578    97.0%    10.0%
 ```
 :::
 

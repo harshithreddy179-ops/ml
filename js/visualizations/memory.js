@@ -1,7 +1,7 @@
 // How long does a network remember? A plain recurrent cell against an LSTM, then a turn at being the gates yourself.
 import { h, s, add, swap, toast } from '../dom.js';
 import { labMilestone } from '../progress.js';
-import { fading, byHand } from '../algorithms/attention.js';
+import { fading, byHand } from '../algorithms/memory.js';
 import { scope, slider, segmented, readouts, board, layout, button, linear, axes, num } from './kit.js';
 
 /** Puzzles for the gates: what arrives, what has to be said (null: silence), and the task in words. */

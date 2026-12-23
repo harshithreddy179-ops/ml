@@ -193,7 +193,7 @@ y = df.set_index | The months become the index. `asfreq("MS")` says: one value p
 parts = | Trend, season and rest with STL. `robust=True` keeps single odd values from bending the curves
 swing = … growth = | For every year: the distance between the highest and the lowest season value, and the growth of the yearly average
 for years | Four decades side by side
-adfuller | The test asks: could this series be a [[random-walk\|random walk]] that never returns? A small p-value says no
+adfuller | The test asks: could this series be a [[random-walk|random walk]] that never returns? A small p-value says no
 :::
 
 Two findings. At the end the air fills up about two thirds faster than at the beginning, and the breathing of the forests has become a little deeper too. A fixed season would have hidden the second.

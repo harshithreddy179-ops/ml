@@ -1,7 +1,7 @@
 // A translator small enough to read: it turns written dates into 2026-12-22, one character at a time, and shows where it looks.
 import { h, swap, toast } from '../dom.js';
 import { labMilestone } from '../progress.js';
-import { translator } from '../algorithms/attention.js';
+import { translator } from '../algorithms/translator.js';
 import { unpackBytes } from '../algorithms/images.js';
 import { scope, layout, button } from './kit.js';
 
@@ -27,5 +27,5 @@ export default async function dates({ text = TRY[1] } = {}) {
   const play = button('Watch it write', () => { if (runner.running) { stop(); draw(); return; } moving = 1; at = 0; wait = 0; play.textContent = 'Stop'; draw(); runner.start(); }, 'primary');
   work();
   return { el: layout([h('label', { class: 'word-field' }, h('span', {}, 'Write a date in English'), input), h('p', { class: 'pixel-name spaced' }, 'It reads'), source, h('p', { class: 'pixel-name spaced' }, 'It writes'), target, h('p', { class: 'pixel-name spaced' }, 'Where it looks: one row for each character it writes'), h('div', { class: 'look-scroll' }, map)],
-    say, h('div', { class: 'btn-row' }, play, button('Uncover', () => { covered.clear(); stop(); work(); })), h('p', { class: 'lab-name' }, 'Try these'), h('div', { class: 'btn-row' }, TRY.map((q) => button(q, () => { line = input.value = q; covered.clear(); stop(); at = 5; work(); }, 'quiet'))), h('p', { class: 'fine' }, `${file.size.toLocaleString('en-US')} numbers. On ${file.tested.toLocaleString('en-US')} new dates it was right in ${(100 * file.accuracy).toFixed(2)}% of cases. Dates with slashes are read as month/day/year.`)), destroy: sc.destroy };
+    say, h('div', { class: 'btn-row' }, play, button('Uncover', () => { covered.clear(); stop(); work(); })), h('p', { class: 'lab-name' }, 'Try these'), h('div', { class: 'btn-row' }, TRY.map((q) => button(q, () => { line = input.value = q; covered.clear(); stop(); at = 5; work(); }, 'quiet'))), h('p', { class: 'fine' }, `${file.size.toLocaleString('en-US')} numbers. On ${file.tested.toLocaleString('en-US')} new dates it was right in ${(100 * file.accuracy).toFixed(2)}% of cases. Dates with slashes are read as day/month/year.`)), destroy: sc.destroy };
 }

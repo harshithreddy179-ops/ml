@@ -275,7 +275,7 @@ Large writers can now do many tasks of the readers as well, simply because you a
 ## Common mistakes
 
 ::: mistake Taking fluent text for true text
-A writer learns what usually comes next, not what is true. It sounds equally sure in both cases. For facts you need sources, and [Phase 6](#/courses/m18) shows how to connect the two.
+A writer learns what usually comes next, not what is true. It sounds equally sure in both cases. For facts you need sources, and [LLM engineering](#/courses/m19) shows how to connect the two.
 :::
 
 - **Letting BERT write.** It can fill gaps, but it was never trained to continue.

@@ -1,7 +1,7 @@
 // Finding objects: measure an overlap, tidy up the many boxes of a real detector, and compare a mask pixel by pixel.
 import { h, s, add, swap, toast } from '../dom.js';
 import { labMilestone } from '../progress.js';
-import { iou, suppress } from '../algorithms/images.js';
+import { iou, suppress } from '../algorithms/boxes.js';
 import { scope, slider, segmented, checkbox, readouts, layout, draggable, num, css, ARROWS } from './kit.js';
 
 const box = ([kind, x, y, w, hgt]) => ({ kind, x, y, w, h: hgt }), percent = (v) => `${Math.round(100 * v)}%`;

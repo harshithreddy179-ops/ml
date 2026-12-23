@@ -1,7 +1,7 @@
 // A network with one input is a line with bends, one for every neuron. Bend it by hand, or let gradient descent do it.
 import { h, s, add, toast, plural } from '../dom.js';
 import { labMilestone } from '../progress.js';
-import { fromBends, bent, bendLearner } from '../algorithms/network.js';
+import { fromBends, bent, bendLearner } from '../algorithms/bends.js';
 import { scope, segmented, readouts, board, handle, layout, button, linear, axes, ticks, num, rush } from './kit.js';
 
 const TARGETS = { hill: ['Hill', (x) => 1.5 + 7 * Math.exp(-(((x - 5) / 1.9) ** 2))], wave: ['Wave', (x) => 5 + 3 * Math.sin(x * 0.95)], stairs: ['Step', (x) => 2 + 6 / (1 + Math.exp(-3 * (x - 5)))], valley: ['Two levels', (x) => (x < 3 ? 8 - 1.6 * x : x < 7 ? 3.2 : 3.2 + 1.5 * (x - 7))] };

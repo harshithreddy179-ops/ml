@@ -50,6 +50,7 @@ function check(tree, where) {
   const text = (s) => { for (const n of inline(s)) visit(n); };
   const visit = (n) => {
     if (n.type === 'math' || n.type === 'mathblock') typeset(n.text, where);
+    if (n.type === 'text') assert.ok(!/\[\[|\]\]|\*\*|\$|`/.test(n.text), `${where}: signs that should have become a format: ${n.text}`);
     if (n.type === 'term') assert.ok(termById(n.id), `${where}: unknown term ${n.id}`);
     if (n.type === 'link' && n.href.startsWith('#')) assert.ok(resolves(n.href), `${where}: broken link ${n.href}`);
     if (n.type === 'link' && !n.href.startsWith('#')) assert.match(n.href, /^https:\/\//);

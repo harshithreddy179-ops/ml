@@ -88,4 +88,4 @@ export function candidates(scores, { heat = 1, topK = Infinity, topP = 1, ban = 
   const total = kept.reduce((t, [, p]) => t + p, 0);
   return kept.map(([i, p]) => [i, p / total]);
 }
-export function pick(list, random) { let r = random(); for (const [i, p] of list) { r -= p; if (r <= 0) return i; } return list[0][0]; }
+export function pick(list, random) { let r = random(); for (const [i, p] of list) { r -= p; if (r <= 0) return i; } return list.at(-1)[0]; }

@@ -49,7 +49,8 @@ export function inline(text) {
   return out;
 }
 
-const cells = (row) => row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => inline(c.trim().replace(/\\\|/g, '|')));
+/** The cells of one table row. A bar inside [[term|text]] or behind a backslash belongs to its cell. */
+const cells = (row) => row.trim().replace(/^\||\|$/g, '').replace(/\[\[[^\]]*\]\]|\\\|/g, (part) => part.replace(/\\?\|/, '\u0001')).split('|').map((c) => inline(c.trim().replace(/\u0001/g, '|')));
 /** Finds the lines of code that each explanation speaks about. Rows quote the code, so an edited program cannot drift away from its notes. */
 export function lineNotes(code, rows) {
   const all = code.split('\n'); let from = 0;

@@ -202,7 +202,7 @@ Seven Summers (romance|drama)
 ::: lines
 genres = | Text such as `comedy\|family` becomes one column of zeros and ones per genre
 average = | What everybody thinks of each film
-better = … tastes[person] = | For each person a [[ridge\|ridge regression]] with a handful of rows. The penalty keeps it from jumping to conclusions
+better = … tastes[person] = | For each person a [[ridge|ridge regression]] with a handful of rows. The penalty keeps it from jumping to conclusions
 answer = | The general opinion plus this person’s liking for the genres
 alike = | Similarity of films, computed only from who liked them. Genres are not used here
 near = | The three most similar films. Position 0 is the film itself, so skip it

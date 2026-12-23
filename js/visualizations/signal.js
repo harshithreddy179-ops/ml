@@ -1,7 +1,8 @@
 // How far does a signal get in a deep network? Twelve layers of random weights, measured forwards and backwards before any training.
 import { h, s, add, toast } from '../dom.js';
 import { labMilestone } from '../progress.js';
-import { signals, ACTIVATIONS } from '../algorithms/network.js';
+import { signals } from '../algorithms/signals.js';
+import { ACTIVATIONS } from '../algorithms/network.js';
 import { scope, slider, segmented, checkbox, readouts, board, layout, button, linear, num } from './kit.js';
 
 const DEPTH = 12, BINS = 25, power = (v) => (v === 0 ? '0' : v >= 0.01 && v < 1000 ? num(v, v < 1 ? 2 : 1) : `10${String(Math.round(Math.log10(v))).replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`);

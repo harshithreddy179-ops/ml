@@ -275,35 +275,36 @@ print(f"guess: {math.log(kinds):.2f}   count pairs: {-chance[data[cut:-1], data[
 
 torch.manual_seed(0)
 model = Writer()
-print("step   loss  real words   what it writes")
+print("step  loss  real  what it writes")
 
 def report(step):
     if step in (0, 50, 200, 500, 1500):
         text = write(model, "Once upon a time ", 600)
-        print(f"{step:4} {surprise(model, data[cut:]):6.2f} {real_words(text):10.0%}   {text[17:49]!r}")
+        print(f"{step:4} {surprise(model, data[cut:]):5.2f} {real_words(text):5.0%}  {text[17:41]!r}")
 
 train(model, data[:cut], watch=report)
 report(1500)
 print()
-print(textwrap.fill(write(model, "The little bear ", 280), 60))
+print(textwrap.fill(write(model, "The little bear ", 280), 44))
 ```
 
 ```output
 guess: 4.17   count pairs: 2.39
 
-step   loss  real words   what it writes
-   0   4.35         6%   "e(:wLyzv-AKW;soXF.; W zXq('yP\n'F"
-  50   2.94        11%   'tl  e tengr aat t i.o aerd on e '
- 200   2.24        38%   'the cow mor ot the here ithow th'
- 500   1.88        77%   "it to sees. He not's begale over"
-1500   1.62        89%   'to she had so the must way a cri'
+step  loss  real  what it writes
+   0  4.35    6%  'e(:wLyzv-AKW;soXF.; W zX'
+  50  2.94   11%  'tl  e tengr aat t i.o ae'
+ 200  2.24   38%  'the cow mor ot the here '
+ 500  1.88   77%  "it to sees. He not's beg"
+1500  1.62   89%  'to she had so the must w'
 
-The little bear an who little Chattere to pretty so stuping
-her make it self. I have the to heep, and said to the began
-and one one the with wife was he wricklew the sat the
-Electine little Fir Catcher ween to he came wime a very on
-so for and the sight at I see was some until his a me! It
-she a
+The little bear an who little Chattere to
+pretty so stuping her make it self. I have
+the to heep, and said to the began and one
+one the with wife was he wricklew the sat
+the Electine little Fir Catcher ween to he
+came wime a very on so for and the sight at
+I see was some until his a me! It she a
 ```
 :::
 

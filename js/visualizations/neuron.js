@@ -1,7 +1,7 @@
 // One neuron: two inputs, two weights, a bias and a yes or no. Set it by hand, let it correct itself, then find what it can never do.
 import { h, s, add, swap, toast } from '../dom.js';
 import { labMilestone } from '../progress.js';
-import { fires, correct } from '../algorithms/network.js';
+import { fires, correct } from '../algorithms/perceptron.js';
 import { scope, slider, segmented, board, layout, button, num, rush } from './kit.js';
 import { plane, glyph } from './plane.js';
 import { wire } from './wires.js';

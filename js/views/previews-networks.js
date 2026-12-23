@@ -1,8 +1,9 @@
 // Small drawings for the laboratories about neural networks, made with the same code that the laboratories use.
 import { s } from '../dom.js';
-import { fromBends, bent } from '../algorithms/network.js';
+import { fromBends, bent } from '../algorithms/bends.js';
 import { convolve, KERNELS } from '../algorithms/images.js';
-import { fading, placeCode } from '../algorithms/attention.js';
+import { fading } from '../algorithms/memory.js';
+import { placeCode } from '../algorithms/positions.js';
 import { rng, gaussian } from '../algorithms/random.js';
 import { arrow } from '../visualizations/kit.js';
 import { wire } from '../visualizations/wires.js';

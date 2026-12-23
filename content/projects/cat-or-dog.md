@@ -203,28 +203,30 @@ two = teach(NA, a)
 right = (two.predict(NB) == b).sum()
 low, high = interval(right, len(b))
 print(f"borrowed network:  {right / len(b):.1%}, between {low:.1%} and {high:.1%}")
-print(f"empty photos that a model with two words calls a cat: {(two.predict(NF) == 'cat').sum()} of 30")
+print(f"empty photos called “cat”: {(two.predict(NF) == 'cat').sum()} of 30")
 
 X, y = np.vstack([NA, NE]), np.concatenate([a, e])
 three, best = teach(X, y), choose_limit(X, y)
-print("\n             the door opens for")
-print("limit   cats of 100   dogs of 100   nobody of 30")
+print("\nthe door opens for")
+print("limit   100 cats   100 dogs   30 empty")
 for limit in sorted([0.5, 0.8, best, 0.95]):
     opens = [door(three, n, limit).sum() for n in (NB[b == "cat"], NB[b == "dog"], NF)]
-    print(f"{limit:5.2f} {opens[0]:12} {opens[1]:13} {opens[2]:14}" + ("   <- chosen" if limit == best else ""))
+    print(f"{limit:.2f}{'*' if limit == best else ' '} {opens[0]:10} {opens[1]:10} {opens[2]:10}")
+print("* chosen with the training photos")
 ```
 
 ```output
 average colour:    56.5%
 borrowed network:  93.0%, between 88.6% and 95.8%
-empty photos that a model with two words calls a cat: 8 of 30
+empty photos called “cat”: 8 of 30
 
-             the door opens for
-limit   cats of 100   dogs of 100   nobody of 30
- 0.50           94             8              0
- 0.80           93             6              0
- 0.85           91             6              0   <- chosen
- 0.95           88             2              0
+the door opens for
+limit   100 cats   100 dogs   30 empty
+0.50          94          8          0
+0.80          93          6          0
+0.85*         91          6          0
+0.95          88          2          0
+* chosen with the training photos
 ```
 :::
 

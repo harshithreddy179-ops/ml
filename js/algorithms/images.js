@@ -52,21 +52,3 @@ export function readPlainly([w1, b1, w2, b2], image) {
   const hidden = Array.from({ length: 8 }, (_, j) => { let t = b1[j]; for (let i = 0; i < 784; i += 1) t += w1[j * 784 + i] * image[i]; return Math.max(0, t); });
   return { hidden, scores: Array.from({ length: 10 }, (_, d) => hidden.reduce((t, v, i) => t + v * w2[d * 8 + i], b2[d])) };
 }
-
-/** Boxes are { x, y, w, h }. Shared area divided by the area that either of them covers. */
-export function iou(a, b) {
-  const wide = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)), tall = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)), shared = wide * tall, all = a.w * a.h + b.w * b.h - shared;
-  return all > 0 ? shared / all : 0;
-}
-/** Non-maximum suppression: keep the surest box, drop those of the same kind that overlap it too much, repeat. */
-export function suppress(boxes, cut) {
-  const left = boxes.map((b, i) => i).sort((i, j) => boxes[j].score - boxes[i].score), kept = [], dropped = new Map();
-  while (left.length) { const best = left.shift(); kept.push(best); for (let i = left.length - 1; i >= 0; i -= 1) if (boxes[left[i]].kind === boxes[best].kind && iou(boxes[left[i]], boxes[best]) > cut) dropped.set(left.splice(i, 1)[0], best); }
-  return { kept, dropped };
-}
-/** Two masks of zeros and ones. */
-export function overlap(a, b) {
-  let both = 0, one = 0, other = 0, same = 0;
-  for (let i = 0; i < a.length; i += 1) { both += a[i] & b[i]; one += a[i]; other += b[i]; same += a[i] === b[i]; }
-  return { iou: both / Math.max(1, one + other - both), dice: (2 * both) / Math.max(1, one + other), same: same / a.length };
-}

@@ -1,7 +1,8 @@
 // Attention does not notice order. Positions are added as a pattern of waves, or by turning the vectors. Compare both.
 import { h, s, add, swap, toast } from '../dom.js';
 import { labMilestone } from '../progress.js';
-import { placeCode, speed, dot } from '../algorithms/attention.js';
+import { placeCode, speed } from '../algorithms/positions.js';
+import { dot } from '../algorithms/attention.js';
 import { scope, slider, segmented, board, layout, linear, axes, css, num } from './kit.js';
 
 const SIZE = 32, LONG = 60;

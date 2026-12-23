@@ -13,8 +13,9 @@ export default async function stopping({ run = 'many', patience: begin = 5 } = {
 
   const chart = board(sc, { label: 'Loss after every epoch, on the training pictures and on the pictures held back', height: 300, role: 'img', draw(layer, w, hgt) {
     const r = now(), pad = { l: 46, r: 14, t: 26, b: 42 }, x = linear(1, LAST, pad.l, w - pad.r), y = linear(0, 2, hgt - pad.b, pad.t), kept = forever ? at : soFar(), line = (list, cls) => s('path', { class: cls, d: list.slice(0, at + 1).map((v, i) => `${i ? 'L' : 'M'}${x(i + 1).toFixed(1)} ${y(v).toFixed(1)}`).join('') });
+    const edge = x(kept + 1) < pad.l + 36; // no room above the dot: the label goes to its right
     const wait = !forever && at > kept && s('rect', { class: 'wait', x: x(kept + 1), y: pad.t, width: x(at + 1) - x(kept + 1), height: hgt - pad.b - pad.t });
-    add(layer, [wait, axes({ x, y, w, hgt, pad, xTicks: [1, 50, 100, 150], yTicks: ticks(0, 2, 4), xLabel: 'Epochs', yLabel: 'Loss' }), line(r.train, 'line-a'), line(r.check, 'line-b'), s('circle', { class: 'kept', cx: x(kept + 1), cy: y(r.check[kept]), r: 7 }), s('text', { class: 'mark-text', x: Math.min(x(kept + 1), w - 60), y: y(r.check[kept]) - 14, 'text-anchor': 'middle' }, `epoch ${kept + 1}`)]);
+    add(layer, [wait, axes({ x, y, w, hgt, pad, xTicks: [1, 50, 100, 150], yTicks: ticks(0, 2, 4), xLabel: 'Epochs', yLabel: 'Loss' }), line(r.train, 'line-a'), line(r.check, 'line-b'), s('circle', { class: 'kept', cx: x(kept + 1), cy: y(r.check[kept]), r: 7 }), s('text', { class: 'mark-text', x: edge ? x(kept + 1) + 13 : Math.min(x(kept + 1), w - 60), y: y(r.check[kept]) + (edge ? 5 : -14), 'text-anchor': edge ? 'start' : 'middle' }, `epoch ${kept + 1}`)]);
   } });
   const test = board(sc, { label: 'Share of new pictures read correctly after every epoch', height: 170, role: 'img', draw(layer, w, hgt) {
     const pad = { l: 46, r: 14, t: 26, b: 34 }, x = linear(1, LAST, pad.l, w - pad.r), y = linear(0.7, 1, hgt - pad.b, pad.t), kept = plan().best;

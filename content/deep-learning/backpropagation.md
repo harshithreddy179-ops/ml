@@ -132,7 +132,7 @@ W1[0, 0] -= 0.00001
 for step in range(1001):
     h, p, loss = forward()
     if step in (0, 100, 300, 1000):
-        print(f"step {step:4}  loss {loss:.4f}  answers", *p.ravel().round(2))
+        print(f"step {step:4} loss {loss:.3f} says", *p.ravel().round(2))
     for weight, slope in zip([W1, b1, W2, b2], backward(h, p)):
         weight -= 0.5 * slope
 ```
@@ -140,10 +140,10 @@ for step in range(1001):
 ```output
 backpropagation says -0.02928
 nudging says         -0.02928
-step    0  loss 0.6712  answers 0.5 0.66 0.46 0.55
-step  100  loss 0.1231  answers 0.05 0.9 0.86 0.17
-step  300  loss 0.0215  answers 0.01 0.98 0.98 0.03
-step 1000  loss 0.0051  answers 0.0 0.99 0.99 0.01
+step    0 loss 0.671 says 0.5 0.66 0.46 0.55
+step  100 loss 0.123 says 0.05 0.9 0.86 0.17
+step  300 loss 0.022 says 0.01 0.98 0.98 0.03
+step 1000 loss 0.005 says 0.0 0.99 0.99 0.01
 ```
 
 ::: lines

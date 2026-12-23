@@ -9,8 +9,15 @@ import { labById } from './data/labs.js';
 import { mountWhenNear } from './visualizations/index.js';
 import { get } from './progress.js';
 
+/** A full stop or comma behind a term or a formula never slips to the next line alone. */
+const glue = (nodes, made) => made.reduce((out, el, i) => {
+  const stop = ['term', 'math'].includes(nodes[i - 1]?.type) && nodes[i].type === 'text' && el.match(/^[.,;:!?)”’…]+/)?.[0];
+  if (stop) out.push(h('span', { class: 'nobr' }, out.pop(), stop), el.slice(stop.length)); else out.push(el);
+  return out;
+}, []);
+
 export function inlineNodes(nodes) {
-  return nodes.map((n) => {
+  return glue(nodes, nodes.map((n) => {
     switch (n.type) {
       case 'text': return n.text;
       case 'code': return h('code', {}, n.text);
@@ -19,16 +26,17 @@ export function inlineNodes(nodes) {
       case 'link': return n.href.startsWith('#') ? h('a', { href: n.href }, inlineNodes(n.children)) : h('a', { href: n.href, target: '_blank', rel: 'noopener' }, inlineNodes(n.children));
       default: return h(n.type, {}, inlineNodes(n.children));
     }
-  });
+  }));
 }
 
 /** Coloured code, one element per line. A line that is too long goes on below, set in from where it began, so nobody has to scroll sideways. */
 function codeLines(text, lang) {
   const lines = [[]], depth = text.split('\n').map((l) => l.search(/\S|$/));
-  const split = (piece, where) => piece.split(where).flatMap((x, i) => (i ? [h('wbr'), x] : [x]));
+  const split = (marked) => marked.split('\u0001').filter(Boolean).flatMap((x, i) => (i ? [h('wbr'), x] : [x])); // \u0001 marks the good places to break
   const pieceOf = (kind, piece, first) => {
     if (kind === 'c' && !first) return h('span', { class: 'c tail' }, piece); // a remark behind the code moves down as a whole
-    const parts = kind === 's' ? (piece.includes('://') ? split(piece, /(?<=\/)/) : [piece]) : split(piece, /(?<=[([{,])(?!$)|(?=\.(?:$|[a-z_]))/); // good places to break
+    const parts = kind === 's' ? (piece.includes('://') ? split(piece.replace(/\//g, '/\u0001')) : [piece]) // an address: behind every slash
+      : split(piece.replace(/([([{,])(?=[^])/g, '$1\u0001').replace(/\.(?=$|[a-z_])/g, '\u0001.')); // code: behind a bracket or comma, in front of .method
     return kind ? h('span', { class: kind }, parts) : parts;
   };
   for (const [kind, part] of tokens(text, lang)) part.split('\n').forEach((piece, i) => { if (i) lines.push([]); if (piece) lines.at(-1).push(pieceOf(kind, piece, !lines.at(-1).flat().some((x) => typeof x !== 'string' || x.trim()))); });
