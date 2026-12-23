@@ -15,7 +15,7 @@ export default function stepsLab() {
   } });
   const curve = board(sc, { label: 'Share of finished tasks for every length of the task', height: 190, role: 'img', draw(g, w, hgt) {
     const x = linear(1, 60, 34, w - 10), y = linear(0, 1, hgt - 26, 12), path = (c) => `M${Array.from({ length: 60 }, (_, i) => `${x(i + 1)} ${y(chain(right, i + 1, c))}`).join('L')}`;
-    g.append(s('g', { class: 'axes', 'aria-hidden': 'true' }, [0, 0.5, 1].map((v) => [s('line', { x1: 34, x2: w - 10, y1: y(v), y2: y(v) }), s('text', { x: 28, y: y(v) + 4, 'text-anchor': 'end' }, `${100 * v}%`)]), [1, 20, 40, 60].map((v) => s('text', { x: x(v), y: hgt - 8, 'text-anchor': 'middle' }, String(v))), s('text', { class: 'axis-name', x: w - 10, y: hgt - 32, 'text-anchor': 'end' }, 'steps')),
+    g.append(s('g', { class: 'axes', 'aria-hidden': 'true' }, [0, 0.5, 1].map((v) => [s('line', { x1: 34, x2: w - 10, y1: y(v), y2: y(v) }), s('text', { x: 28, y: y(v) + 4, 'text-anchor': 'end' }, `${100 * v}%`)]), [1, 20, 40, 60].map((v) => s('text', { x: x(v), y: hgt - 8, 'text-anchor': v === 60 ? 'end' : 'middle' }, v === 60 ? '60 steps' : String(v)))),
       s('path', { class: 'size-line', d: path(0) }), s('path', { class: 'size-line on', d: path(caught) }), s('circle', { class: 'curve-dot', cx: x(count), cy: y(chain(right, count, caught)), r: 6 }));
   } });
   const reads = readouts({ done: ['Tasks finished', 'lead'], each: ['One step right'], cost: ['Work for each step'] }), say = h('p', { class: 'status', role: 'status' });

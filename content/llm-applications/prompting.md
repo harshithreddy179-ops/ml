@@ -186,7 +186,7 @@ for shown in ("", examples):
     print("With two examples:" if shown else "Without examples:")
     for strict in (False, True):
         answer = fill(task + shown + ask, strict)
-        print("filter:" if strict else "free:", answer)
+        print("filter:" if strict else "free:", answer.strip())
 ```
 
 ```output

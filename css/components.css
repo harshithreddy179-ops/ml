@@ -141,7 +141,7 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 24px; border: 2px s
 .line-notes button { min-height: var(--tap); padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--cobalt-text); font: 600 .9rem var(--mono); } .line-notes button:hover { text-decoration: underline; } .line-notes button[aria-pressed='true'] { background: var(--cobalt); color: var(--on-cobalt); }
 @media (hover: hover) { .line-notes li:hover { background: var(--cobalt-wash); } }
 @media (max-width: 520px) { .symbols dl > div { grid-template-columns: 1fr; } }
-.fold.check summary { display: grid; gap: 2px; padding-block: 12px; } .fold.check summary small { font: 600 var(--t-xs) var(--sans); color: var(--cobalt-text); }
+.fold.check { display: block; font: inherit; cursor: auto; } .fold.check summary { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding-block: 12px; } .fold.check summary small { font: 600 var(--t-xs) var(--sans); color: var(--cobalt-text); align-self: center; } .fold.check summary span { grid-column: 2; }
 
 /* Quiz and exercises */
 .grade { display: flex; align-items: center; gap: 9px; font: 600 var(--t-sm) var(--sans); color: var(--ink-2); } .grade i { display: flex; gap: 3px; } .grade b { width: 14px; height: 6px; border: 1.5px solid var(--cobalt); } .grade :is(.g-1 b:nth-child(-n + 1), .g-2 b:nth-child(-n + 2), .g-3 b) { background: var(--cobalt); }

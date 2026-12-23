@@ -85,7 +85,7 @@ B wins clearly, above all because of the rare word.
 
 ## Build it from scratch
 
-We search the glossary of this site, 266 entries as of today. For the test there are 40 questions, written down with their right answers *before* the first result was known. For the meaning we use a small table with one arrow for each word. The arrow of a text is the average of its words.
+We search a copy of the glossary of this site with 308 entries. For the test there are 40 questions, written down with their right answers *before* the first result was known. For the meaning we use a small table with one arrow for each word. The arrow of a text is the average of its words.
 
 ```python Two searches, and both together
 import json
@@ -162,12 +162,12 @@ for search in (equal_words, meaning):
 
 ```output
 40 questions   first  top 3   MRR
-equal_words       20     22  0.56
-meaning           16     26  0.53
-both              21     26  0.60
+equal_words       18     22  0.53
+meaning           16     23  0.51
+both              19     25  0.57
 
 too good on the examples, bad in real life
-equal_words  Validation set, Error analysis, Pretraining,
+equal_words  Error analysis, Validation set, Pretraining,
 meaning      Overfitting, Generalization, Cold start,
 ```
 
@@ -217,11 +217,11 @@ for question in ["too good on the examples, bad in real life",
 ```
 
 ```output
-table: (266, 768)
-first 23, top 3 31, MRR 0.68
+table: (308, 768)
+first 22, top 3 30, MRR 0.66
 0.63 too good on the examples, bad in real life -> Overfitting
 0.52 how do I bake bread -> Attention
-0.57 asdf qwertz -> Positional encoding
+0.59 asdf qwertz -> TF-IDF
 ```
 
 ::: lines
@@ -230,7 +230,7 @@ order = np.argsort(-asked @ table.T, axis=1).tolist() | All cosines at once with
 cosine[best] | How similar the best text is
 :::
 
-31 of 40 questions have the right entry among the first three. That is the best result of all.
+30 of 40 questions have the right entry among the first three. That is the best result of all.
 
 But look at the last two lines. Our glossary says nothing about bread, and “asdf qwertz” is nonsense. The search still returns something, and the nonsense even gets a *higher* cosine than the bread. **A search always finds something. It does not notice when there is nothing to find.**
 
@@ -283,7 +283,7 @@ With about 400 comparisons instead of 20,000, we find practically all true neigh
 ## Common mistakes
 
 ::: mistake Trusting the cosine as a measure of truth
-“0.63” means nothing by itself. Each model has its own scale. With ours, even nonsense gets 0.57. If you need a limit, look at the scores of good and bad hits in your own data, and set it there.
+“0.63” means nothing by itself. Each model has its own scale. With ours, even nonsense gets 0.59. If you need a limit, look at the scores of good and bad hits in your own data, and set it there.
 :::
 
 - **Throwing away the keyword search.** Article numbers, names and abbreviations are where arrows are weakest.

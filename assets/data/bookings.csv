@@ -1,41 +1,41 @@
-part,message,day,people,inside
-look,"A table for four in the garden on Tuesday, please.",Tuesday,4,False
-look,"We are nine and want to sit inside, on Saturday.",Saturday,9,True
-look,Hi! Could you keep a place for two on Friday evening? Outside would be lovely.,Friday,2,False
-look,"Friday, six people, indoors.",Friday,6,True
-look,"My wife and I would like to come on Sunday. Not outside please, it is too cold for us.",Sunday,2,True
-look,Is there still something free on Wednesday for 5? We want to eat under the trees.,Wednesday,5,False
-look,"Good morning, I need a table on Monday, just for me, somewhere inside where it is quiet.",Monday,1,True
-look,There will be twelve of us on Thursday. Please put us on the terrace.,Thursday,12,False
-look,Can eight friends sit in the garden on Saturday night?,Saturday,8,False
-look,"Tuesday lunch, three persons, inside by the window.",Tuesday,3,True
-look,"Hello, my team has 15 people. We would like to come on Thursday and stay indoors.",Thursday,15,True
-look,"Table for 2, Sunday, open air.",Sunday,2,False
-look,"We planned Monday, but Wednesday is better. Seven people, inside.",Wednesday,7,True
-look,"Four adults and two children, Saturday, in the garden if it does not rain.",Saturday,6,False
-look,Please reserve for ten on Friday in the dining hall.,Friday,10,True
-look,"I would like to surprise my parents on Sunday. So it is the three of us, outdoors.",Sunday,3,False
-look,thursday 4 ppl inside thx,Thursday,4,True
-look,"Would a table for eleven be possible on Tuesday, in the courtyard?",Tuesday,11,False
-look,We are a group of 20 and arrive on Saturday. We need the indoor hall.,Saturday,20,True
-look,"One person, Wednesday, outside in the sun.",Wednesday,1,False
-sealed,Could you seat five of us indoors on Monday?,Monday,5,True
-sealed,"A dozen hungry cyclists will be there on Sunday. Garden, please!",Sunday,12,False
-sealed,"The two of us, Friday, a warm corner inside.",Friday,2,True
-sealed,"For Saturday: 7 guests, terrace.",Saturday,7,False
-sealed,"My boss wants to invite eight people on Wednesday, and he wants to sit inside.",Wednesday,8,True
-sealed,"Do you have room for 14 on Thursday? In the open, under the lamps.",Thursday,14,False
-sealed,Tuesday would suit us. There are six of us and we prefer the inside.,Tuesday,6,True
-sealed,"Hey, we are 3 and we want fresh air. Monday?",Monday,3,False
-sealed,Kindly book an indoor table for nine persons for this Sunday.,Sunday,9,True
-sealed,"Just my brother and I, on Thursday, out in the garden.",Thursday,2,False
-sealed,"It is my birthday on Friday! 13 people, and we will dance, so inside.",Friday,13,True
-sealed,Not Saturday but Sunday: four people outside.,Sunday,4,False
-sealed,"A table inside for a family of five, Tuesday.",Tuesday,5,True
-sealed,We will be ten on Monday and love the garden.,Monday,10,False
-sealed,"Wednesday evening, 2 seats, away from the wind, so indoors.",Wednesday,2,True
-sealed,Can I sit alone in the garden on Saturday with my book?,Saturday,1,False
-sealed,"Our football team, 16 players, will come on Thursday. Inside is fine.",Thursday,16,True
-sealed,Table for three outdoors on Friday please.,Friday,3,False
-sealed,"I am coming with six colleagues on Tuesday, so seven in total. We want to sit inside.",Tuesday,7,True
-sealed,"Eighteen students, Wednesday, on the lawn.",Wednesday,18,False
+part,message,day,people,place
+look,"A table for four in the garden on Tuesday, please.",Tuesday,4,outside
+look,"We are nine and want to sit inside, on Saturday.",Saturday,9,inside
+look,Hi! Could you keep a place for two on Friday evening? Outside would be lovely.,Friday,2,outside
+look,"Friday, six people, indoors.",Friday,6,inside
+look,"My wife and I would like to come on Sunday. Not outside please, it is too cold for us.",Sunday,2,inside
+look,Is there still something free on Wednesday for 5? We want to eat under the trees.,Wednesday,5,outside
+look,"Good morning, I need a table on Monday, just for me, somewhere inside where it is quiet.",Monday,1,inside
+look,There will be twelve of us on Thursday. Please put us on the terrace.,Thursday,12,outside
+look,Can eight friends sit in the garden on Saturday night?,Saturday,8,outside
+look,"Tuesday lunch, three persons, inside by the window.",Tuesday,3,inside
+look,"Hello, my team has 15 people. We would like to come on Thursday and stay indoors.",Thursday,15,inside
+look,"Table for 2, Sunday, open air.",Sunday,2,outside
+look,"We planned Monday, but Wednesday is better. Seven people, inside.",Wednesday,7,inside
+look,"Four adults and two children, Saturday, in the garden if it does not rain.",Saturday,6,outside
+look,Please reserve for ten on Friday in the dining hall.,Friday,10,inside
+look,"I would like to surprise my parents on Sunday. So it is the three of us, outdoors.",Sunday,3,outside
+look,thursday 4 ppl inside thx,Thursday,4,inside
+look,"Would a table for eleven be possible on Tuesday, in the courtyard?",Tuesday,11,outside
+look,We are a group of 20 and arrive on Saturday. We need the indoor hall.,Saturday,20,inside
+look,"One person, Wednesday, outside in the sun.",Wednesday,1,outside
+sealed,Could you seat five of us indoors on Monday?,Monday,5,inside
+sealed,"A dozen hungry cyclists will be there on Sunday. Garden, please!",Sunday,12,outside
+sealed,"The two of us, Friday, a warm corner inside.",Friday,2,inside
+sealed,"For Saturday: 7 guests, terrace.",Saturday,7,outside
+sealed,"My boss wants to invite eight people on Wednesday, and he wants to sit inside.",Wednesday,8,inside
+sealed,"Do you have room for 14 on Thursday? In the open, under the lamps.",Thursday,14,outside
+sealed,Tuesday would suit us. There are six of us and we prefer the inside.,Tuesday,6,inside
+sealed,"Hey, we are 3 and we want fresh air. Monday?",Monday,3,outside
+sealed,Kindly book an indoor table for nine persons for this Sunday.,Sunday,9,inside
+sealed,"Just my brother and I, on Thursday, out in the garden.",Thursday,2,outside
+sealed,"It is my birthday on Friday! 13 people, and we will dance, so inside.",Friday,13,inside
+sealed,Not Saturday but Sunday: four people outside.,Sunday,4,outside
+sealed,"A table inside for a family of five, Tuesday.",Tuesday,5,inside
+sealed,We will be ten on Monday and love the garden.,Monday,10,outside
+sealed,"Wednesday evening, 2 seats, away from the wind, so indoors.",Wednesday,2,inside
+sealed,Can I sit alone in the garden on Saturday with my book?,Saturday,1,outside
+sealed,"Our football team, 16 players, will come on Thursday. Inside is fine.",Thursday,16,inside
+sealed,Table for three outdoors on Friday please.,Friday,3,outside
+sealed,"I am coming with six colleagues on Tuesday, so seven in total. We want to sit inside.",Tuesday,7,inside
+sealed,"Eighteen students, Wednesday, on the lawn.",Wednesday,18,outside

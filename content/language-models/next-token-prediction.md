@@ -227,7 +227,7 @@ for step in range(601):
 
 ```output
 601,600 numbers
-  0  1571 once upon a time thosear mock talb doing withoutl
+  0  1571 once upon a time thosear mock talb doing withoutl 
  30   455 once upon a time the the of, but.ed and, and a one
 100   313 once upon a time the said the little but and the s
 300   180 once upon a time, and the little joe. the little j
