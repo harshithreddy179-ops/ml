@@ -1,5 +1,6 @@
-// End to end checks in a real browser: node tests/browser.mjs [part of a check's name]
+// End to end checks in a real browser: node tests/browser.mjs [parts of the names of checks]
 // Needs Playwright with Chromium. PLAYWRIGHT=/path/to/node_modules/ uses a copy installed elsewhere.
+// PAGES=learn/agents,playground/steps limits the checks of every page to these.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -16,7 +17,8 @@ try { axe = readFileSync(createRequire(process.env.PLAYWRIGHT || import.meta.url
 
 const PORT = 4199, BASE = `http://localhost:${PORT}/#/`;
 const ROUTES = ['', 'start', 'path', 'courses', 'playground', 'practice', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress', 'nowhere',
-  ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient', 'courses/m2', ...PRACTICE.map(([id]) => `practice/${id}`), ...PROJECTS.flatMap(([, , list]) => list).filter((p) => p[3]).map((p) => `projects/${p[3]}`)];
+  ...LESSONS.map((l) => `learn/${l.id}`), ...LABS.filter((l) => l.live).map((l) => `playground/${l.id}`), ...ALGORITHMS.map((a) => `algorithms/${a.id}`), `courses/${MODULES[0].id}`, 'glossary/gradient', 'courses/m2', ...PRACTICE.map(([id]) => `practice/${id}`), ...PROJECTS.flatMap(([, , list]) => list).filter((p) => p[3]).map((p) => `projects/${p[3]}`)]
+  .filter((r) => !process.env.PAGES || process.env.PAGES.split(',').includes(r));
 const server = await serve(PORT);
 const browser = await chromium.launch();
 const checks = [];
@@ -378,9 +380,9 @@ check('storage blocked: the site still works', desktop, async (page) => {
   await go(page, 'learn/gradient-descent'); await page.waitForSelector('.quiz .opt');
 });
 
-const only = process.argv[2];
+const only = process.argv.slice(2);
 let failed = 0;
-const queue = checks.filter((c) => !only || c.name.includes(only));
+const queue = checks.filter((c) => !only.length || only.some((part) => c.name.includes(part)));
 async function worker() {
   for (let next = queue.shift(); next; next = queue.shift()) {
     const { name, options, run } = next;

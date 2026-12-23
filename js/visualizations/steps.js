@@ -11,7 +11,7 @@ export default function stepsLab() {
   const sc = scope(); let right = 0.95, count = 20, caught = 0, seed = 1, runs = [], shown = Infinity, share = 0;
   const tracks = board(sc, { label: 'Twenty attempts, one in each line. A line that reaches the right side is a finished task.', height: 360, role: 'img', draw(g, w, hgt) {
     const x = linear(0, count, 8, w - 30), y = (i) => 12 + i * ((hgt - 20) / RUNS), size = Math.min(5, (x(1) - x(0)) * 0.34);
-    runs.forEach((run, i) => { const seen = run.track.slice(0, shown); g.append(s('line', { class: 'track-line', x1: x(0), x2: x(count), y1: y(i), y2: y(i) }), ...seen.map((q, k) => s('circle', { class: q.ok ? (q.again ? 'fixed' : 'fine-step') : 'broken', cx: x(k + 0.5), cy: y(i), r: q.ok ? size : size + 1.5 })), run.done && seen.length === count && s('path', { class: 'done-mark', d: `M${w - 22} ${y(i)}l4 5l8 -10` })); });
+    runs.forEach((run, i) => { const seen = run.track.slice(0, shown); g.append(s('line', { class: 'track-line', x1: x(0), x2: x(count), y1: y(i), y2: y(i) }), ...seen.map((q, k) => s('circle', { class: q.ok ? (q.again ? 'fixed' : 'fine-step') : 'broken', cx: x(k + 0.5), cy: y(i), r: q.ok ? size : size + 1.5 })), ...(run.done && seen.length === count ? [s('path', { class: 'done-mark', d: `M${w - 22} ${y(i)}l4 5l8 -10` })] : [])); });
   } });
   const curve = board(sc, { label: 'Share of finished tasks for every length of the task', height: 190, role: 'img', draw(g, w, hgt) {
     const x = linear(1, 60, 34, w - 10), y = linear(0, 1, hgt - 26, 12), path = (c) => `M${Array.from({ length: 60 }, (_, i) => `${x(i + 1)} ${y(chain(right, i + 1, c))}`).join('L')}`;
