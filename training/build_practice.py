@@ -3,6 +3,8 @@
     python3 training/build_practice.py           check that nothing has changed
     python3 training/build_practice.py --update  write assets/data/practice.json and notebooks/practice-*.ipynb
 
+Needs NumPy, pandas, Matplotlib, scikit-learn and PyTorch.
+
 No output is typed by hand: predictions come from running the code. Every accepted answer is run, every
 listed slip is shown to be wrong, and every order of the lines is tried so that all correct ones count.
 """
@@ -19,7 +21,7 @@ import warnings
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "training"))
-from practice import data_tools, python_basics, python_more  # noqa: E402
+from practice import data_tools, machine_learning, python_basics, python_more  # noqa: E402
 
 os.environ["MPLBACKEND"] = "Agg"
 warnings.simplefilter("ignore")
@@ -72,7 +74,7 @@ def build(topic, p):
         lines = p["lines"]
         out["prints"] = run("\n".join(lines))
         assert out["prints"], f"{where} fails"
-        head = 1 if lines[0].startswith("import") else 0   # an import belongs on top; do not move it
+        head = 1 if lines[0].startswith(("import", "from")) else 0   # an import belongs on top; do not move it
         good = [[*range(head), *o] for o in itertools.permutations(range(head, len(lines)))
                 if run("\n".join(lines[i] for i in [*range(head), *o])) == out["prints"]]
         out["lines"], out["orders"] = lines, good
@@ -100,7 +102,7 @@ def notebook(topic):
 
 
 def main():
-    topics = python_basics.TOPICS + python_more.TOPICS + data_tools.TOPICS
+    topics = python_basics.TOPICS + python_more.TOPICS + data_tools.TOPICS + machine_learning.TOPICS
     files, home = {}, os.getcwd()
     result = []
     with tempfile.TemporaryDirectory() as scratch:

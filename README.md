@@ -23,7 +23,7 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] **Phase 2. Python and mathematics.** 23 lessons on Python, NumPy, pandas, Matplotlib, linear algebra, calculus, probability and statistics, with 13 laboratories, 141 practice problems, 23 writing tasks and 4 projects
 - [x] **Phase 3. Classical machine learning.** 23 lessons on workflows, regression, classification, eight core algorithms and unsupervised learning, with 13 laboratories, 12 algorithm pages and 7 projects
 - [x] **Phase 4. Advanced machine learning.** 17 lessons on feature engineering, explaining models, tuning, calibration, rare cases, time series and recommenders, with 16 laboratories, 6 algorithm pages and 7 projects
-- [ ] **Phase 5. Deep learning.** Networks from scratch, PyTorch, images, sequences and text, attention, transformers. Projects: network from scratch, handwritten digits, cat or dog, mini-transformer
+- [x] **Phase 5. Deep learning.** 19 lessons on networks from scratch, PyTorch, images, sequences and text, attention and transformers, with 20 laboratories, 7 algorithm pages, 4 projects and 27 practice problems for scikit-learn and PyTorch
 - [ ] **Phase 6. Modern AI.** Language models, retrieval, agents, fine-tuning, generative models. Projects: semantic search, RAG, study assistant, news brief, resume and code reviewer, office assistant, LoRA fine-tuning
 - [ ] **Phase 7. Research and production.** Deployment, MLOps, reading and reproducing papers, ten specializations, 12-month roadmap, interviews. Projects: end-to-end pipeline and four research projects
 - [ ] **Phase 8. Polish.** A full audit of content, links, accessibility and speed
@@ -65,6 +65,17 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] Module 12: collaborative filtering, matrix factorization, ranking measures, newcomers
 - [x] Projects: loan approval, customer churn, ride cancellation, card fraud, film review sentiment, hate speech detection, film recommendations
 
+### What Phase 5 contains
+
+- [x] Module 13: one neuron, layers and activation functions, backpropagation, starting weights and slopes that vanish
+- [x] Module 14: tensors and autograd, the training loop and how to read its curves, dropout, normalization, early stopping
+- [x] Module 15: convolution, convolutional networks, transfer learning, detection and segmentation
+- [x] Module 16: word vectors, recurrent networks, LSTM and GRU, encoder and decoder, attention
+- [x] Module 17: self-attention, several heads and places, the transformer block, BERT and GPT
+- [x] Small models trained for this site that really run in the page: a digit network, a date translator, two transformers with a million numbers each that read old children's books
+- [x] Projects: a network from scratch, reading PIN codes, a door that opens for the cat, a mini-transformer
+- [x] Practice sets "Building and testing models" and "PyTorch: shapes and training"
+
 ### Written for beginners
 
 - [x] Formulas come with a table that names every symbol, how to say it and what it means
@@ -72,13 +83,13 @@ One phase at a time. Each one is finished, tested and deployed before the next b
 - [x] Lessons stop for a moment of thinking, and end with three exercises: warm-up, step up, stretch
 - [x] Each module shows a mastery ladder: read it, remember it, use it, build with it
 - [x] On a phone, long lines of code, tables and formulas fold instead of scrolling sideways
-- [x] The lessons of modules 1 to 8 in the same format
+- [x] The same format in every lesson, enforced by a test
 
 ### Getting around
 
 - [x] In a lesson, one sidebar holds its contents in five steps, the other lessons of the module and the site menu. On a phone, a bar under the top edge does the same
 - [x] The site remembers the section where you stopped, and Back returns to the line you left
-- [x] "Find your starting point": six descriptions, or up to eight questions that stop where something is missing
+- [x] "Find your starting point": eight descriptions, or up to eight questions that stop where something is missing
 - [x] Courses open in place to show their lessons. Courses, laboratories, algorithms, projects and the glossary have filters
 - [x] Previous and next on every lesson, module, laboratory, algorithm and project, and links from each lesson to what belongs to it
 - [x] Search covers pages too, and opens with where you stopped, reviews that are due and your bookmarks
@@ -102,12 +113,12 @@ js/
   data/               curriculum, glossary, laboratories, projects, papers
   vendor/katex/       KaTeX, loaded only on pages with formulas
 content/              lessons in Markdown
-training/             scripts that train the digit reader and build the datasets
+training/             scripts that train the small models, record the large ones and build the datasets
 notebooks/            generated from the lessons
 tests/
 ```
 
-**Adding practice problems:** edit `training/practice/*.py` and run `python3 training/build_practice.py --update`. It runs every problem in Python and writes `assets/data/practice.json` and the notebooks.
+**Adding practice problems:** edit `training/practice/*.py` and run `python3 training/build_practice.py --update`. It runs every problem in Python and writes `assets/data/practice.json` and the notebooks. It needs PyTorch too.
 
 **Adding a lesson:** write a Markdown file in `content/`, add one entry to `LESSONS` in `js/data/curriculum.js`, run the tests. They check that every section, link, term, formula and quiz is sound.
 
@@ -115,25 +126,28 @@ tests/
 
 ```
 npm test                            # the maths, the lessons, search, saved progress
-python3 tests/check_python.py       # needs numpy, pandas, scipy, scikit-learn, sympy, matplotlib, seaborn, statsmodels, shap, optuna, implicit; runs the Python in every lesson and compares the printed output
+python3 tests/check_python.py       # runs the Python in every lesson and project, and compares the printed output
 npm install && npx playwright install chromium && npm run test:browser
 ```
 
-The browser tests open every page at 360px and 1280px in both themes and look for sideways scrolling, console errors, small touch targets and accessibility failures. They also train the models, draw digits with a mouse, take the quizzes, reload, export, import and feed in hostile files.
+The Python check needs numpy, pandas, scipy, scikit-learn, sympy, matplotlib, seaborn, statsmodels, shap, optuna and implicit. Lessons on deep learning also need torch, torchvision, transformers and Pillow; torchvision downloads the weights of its pretrained networks once. If those live in another environment, name its interpreter: `TORCH_PYTHON=/path/to/python python3 tests/check_python.py`. Add the names of lessons or projects to check only these. Networks add numbers in an order that depends on the number of threads, so the check uses two.
+
+The browser tests open every page at 360px and 1280px in both themes and look for sideways scrolling, console errors, small touch targets and accessibility failures. They also train the models, draw digits with a mouse, translate a date, let the story writer write, take the quizzes, reload, export, import and feed in hostile files.
 
 ## What is real, and what is not
 
-- Every model on the site is computed in your browser. Nothing is a recording.
+- Almost every laboratory computes its model in your browser. A few replay measurements of larger networks: the training doctor, early stopping, borrowed eyes, object detection, the 144 heads of RoBERTa and the switches of the transformer block. Each says so, and names the script in `training/` that made the recording.
 - The digit reader has 650 numbers, trained in Python by `training/train_digits.py`. It reads 440 of 450 held-out digits correctly (97.8%). Those digits come from the same 13 writers as the training set, so expect less on yours. It cannot say "this is not a digit".
 - The regression and mango datasets are invented, and so are the Bengaluru house prices and the shoppers. Loans, churn, rides, card payments, shop sales, films with their ratings, and the comments about invented groups are simulated by `training/make_simulations.py`. The pages say so. The Titanic, message, student, language, film review and carbon dioxide data are real.
-- The classical algorithms are written for this site. `tests/classical.test.mjs` holds them against scikit-learn, SciPy, statsmodels and SHAP (`tests/make_reference.py` writes the reference).
+- The story writer has 1,002,240 numbers and has read four books. It has learned spelling, common words and the beginnings of grammar, not sense. The date translator was trained on invented dates and gives an answer to any text, as such models do.
+- The algorithms are written for this site. `tests/classical.test.mjs` holds the classical ones against scikit-learn, SciPy, statsmodels and SHAP, and `tests/networks.test.mjs` holds the networks against PyTorch (`tests/make_reference.py` and `tests/make_torch_reference.py` write the references).
 - Hours in the learning path are planning estimates, not measurements.
 
 ## Known limits
 
 | Limit | What we do about it |
 |---|---|
-| A browser cannot train large networks | Phases 5 and 6 use small models that really run, and link to free notebooks for the rest |
+| A browser cannot train large networks | Small models that really run, recordings for the rest, and notebooks with every program |
 | Running Python in the page needs a download of several megabytes | It stays out for now. Lessons ship as notebooks |
 | Progress lives in one browser | Export and import on the progress page |
 | Addresses use `#/`, so search engines see one page | Acceptable for now, to be revisited in Phase 8 |
@@ -144,4 +158,4 @@ Drawings and progress never leave the device. Text is never inserted as HTML, im
 
 ## Credits
 
-Penguins: K. Gorman, published as *palmerpenguins* by A. Horst, A. Hill and K. Gorman (2020), CC0. Handwriting: E. Alpaydin and C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0. Messages: T. Almeida and J. Gómez Hidalgo, *SMS Spam Collection*, UCI, CC BY 4.0, filtered and shortened. Student marks: P. Cortez and A. Silva, *Student Performance*, UCI, CC BY 4.0. Languages: the Universal Declaration of Human Rights in twelve languages, United Nations. Titanic passengers: the copy distributed with seaborn. Film reviews: B. Pang and L. Lee, *Seeing stars* (2005), sentence polarity dataset, CC BY 4.0, 4,000 sentences. Carbon dioxide: C. D. Keeling and T. P. Whorf, Mauna Loa Observatory, as distributed with statsmodels. `training/make_datasets.py` turns the originals into the files in `assets/data`. Fonts: Instrument Sans, Source Serif 4 and JetBrains Mono, SIL Open Font License. Formulas: KaTeX, MIT. Code: MIT, see `LICENSE`.
+Penguins: K. Gorman, published as *palmerpenguins* by A. Horst, A. Hill and K. Gorman (2020), CC0. Handwriting: E. Alpaydin and C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0. Messages: T. Almeida and J. Gómez Hidalgo, *SMS Spam Collection*, UCI, CC BY 4.0, filtered and shortened. Student marks: P. Cortez and A. Silva, *Student Performance*, UCI, CC BY 4.0. Languages: the Universal Declaration of Human Rights in twelve languages, United Nations. Titanic passengers: the copy distributed with seaborn. Film reviews: B. Pang and L. Lee, *Seeing stars* (2005), sentence polarity dataset, CC BY 4.0, 4,000 sentences. Carbon dioxide: C. D. Keeling and T. P. Whorf, Mauna Loa Observatory, as distributed with statsmodels. 28 × 28 digits: Y. LeCun and C. Cortes, *MNIST*, CC BY-SA 3.0, 6,200 pictures. Photographs of pets: O. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar, *Oxford-IIIT Pet Dataset*, CC BY-SA 4.0, cropped and reduced. Pictures for the convolution laboratory: Chelsea the cat by S. van der Walt, CC0, and Greek coins, Brooklyn Museum, no known copyright restrictions. Word vectors: *Explosion Vectors*, CC0, reduced to 64 numbers per word. Attention of RoBERTa: Y. Liu and others, as distributed in spaCy's English pipeline, MIT. Detection, segmentation and image features: pretrained models of torchvision, BSD. Books for the story models: L. Carroll, S. C. Bryant, T. W. Burgess and M. Edgeworth, public domain, Project Gutenberg. The scripts in `training/` turn the originals into the files in `assets/data`. Fonts: Instrument Sans, Source Serif 4 and JetBrains Mono, SIL Open Font License. Formulas: KaTeX, MIT. Code: MIT, see `LICENSE`.

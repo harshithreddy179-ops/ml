@@ -163,3 +163,8 @@ test('displayed formulas split only at outermost gaps', () => {
   assert.deepEqual(statements('\\text{x\\qquad y}'), ['\\text{x\\qquad y}']);
   for (const l of LESSONS) walk(parse(read(l.file)), (n) => { if (n.type === 'mathblock') for (const p of statements(n.text)) typeset(p, l.id); });
 });
+test('stylesheets: a laboratory never restyles a class of the pages', () => {
+  const own = (file) => new Set([...read(file).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)].flatMap(([, s]) => s.split(',')).map((s) => /^\s*\.([a-z][\w-]*)\s*$/.exec(s)?.[1]).filter(Boolean));
+  const labs = own('css/viz.css'), known = ['level', 'node']; // these two are lines and circles in a drawing there, and boxes on the pages
+  for (const file of ['base', 'layout', 'components', 'pages', 'nav', 'home']) for (const name of own(`css/${file}.css`)) assert.ok(!labs.has(name) || known.includes(name), `.${name} is styled in ${file}.css and again in viz.css`);
+});

@@ -201,13 +201,13 @@ export const LESSONS = [
     formulas: [['Maximum likelihood', '\\hat\\theta=\\arg\\min_\\theta-\\sum\\ln p(x_i;\\theta)'], ['95% interval', '\\bar x\\pm1.96\\,\\dfrac{s}{\\sqrt n}']],
   },
   {
-    id: 'ml-workflow', module: 'm4', file: 'content/classical-ml/ml-workflow.md',
+    id: 'ml-workflow', module: 'm4', file: 'content/classical-ml/ml-workflow.md', practice: 'models',
     title: 'The workflow, and three piles of data', minutes: 35, tasks: 3, needs: ['types-of-ml-problems', 'pandas-tables'],
     summary: 'From a vague question to a score you can believe, by hiding some rows first.',
     formulas: [['Uncertainty of an accuracy', '\\sqrt{p(1-p)/n}']],
   },
   {
-    id: 'preparing-features', module: 'm4', file: 'content/classical-ml/preparing-features.md',
+    id: 'preparing-features', module: 'm4', file: 'content/classical-ml/preparing-features.md', practice: 'models',
     title: 'Preparing features without cheating', minutes: 45, tasks: 3, needs: ['ml-workflow', 'pandas-cleaning'],
     summary: 'Fill gaps, scale numbers, encode words, and never let the test rows help.',
     formulas: [['Standardise', 'z=\\dfrac{x-\\mu_{\\text{train}}}{\\sigma_{\\text{train}}}']],
@@ -219,7 +219,7 @@ export const LESSONS = [
     formulas: [['Expected error', '\\text{bias}^2+\\text{variance}+\\text{noise}']],
   },
   {
-    id: 'cross-validation', module: 'm4', file: 'content/classical-ml/cross-validation.md',
+    id: 'cross-validation', module: 'm4', file: 'content/classical-ml/cross-validation.md', practice: 'models',
     title: 'Testing five times instead of once', minutes: 40, tasks: 3, needs: ['ml-workflow', 'overfitting'],
     summary: 'Use every row for testing exactly once, and choose the number that matters.',
     formulas: [['Average over folds', '\\frac1k\\sum_j\\text{score}_j']],
@@ -255,7 +255,7 @@ export const LESSONS = [
     formulas: [['Softmax', '\\hat p_k=\\dfrac{e^{z_k}}{\\sum_j e^{z_j}}'], ['Cross-entropy', '-\\ln\\hat p_{\\text{true}}']],
   },
   {
-    id: 'precision-and-recall', module: 'm6', file: 'content/classical-ml/precision-and-recall.md',
+    id: 'precision-and-recall', module: 'm6', file: 'content/classical-ml/precision-and-recall.md', practice: 'models',
     title: 'Four ways an answer can end', minutes: 40, tasks: 3, needs: ['logistic-regression'],
     summary: 'Confusion matrix, precision, recall and F1, and why accuracy hides what matters.',
     formulas: [['Precision', '\\dfrac{TP}{TP+FP}'], ['Recall', '\\dfrac{TP}{TP+FN}'], ['F1', '\\dfrac{2PR}{P+R}']],
@@ -465,13 +465,13 @@ export const LESSONS = [
     formulas: [['He start', '\\text{spread of }w=\\sqrt{2/n_{\\text{in}}}'], ['Skip connection', 'x\\leftarrow x+f(x)']],
   },
   {
-    id: 'pytorch-tensors', module: 'm14', file: 'content/deep-learning/pytorch-tensors.md',
+    id: 'pytorch-tensors', module: 'm14', file: 'content/deep-learning/pytorch-tensors.md', practice: 'pytorch',
     title: 'PyTorch: tensors that remember', minutes: 45, tasks: 3, needs: ['numpy-arrays', 'backpropagation'],
     summary: 'NumPy arrays with two superpowers: they calculate their own slopes, and they can move to a graphics card.',
     formulas: [['Matching shapes', '(n,\\,k)\\cdot(k,\\,m)\\to(n,\\,m)']],
   },
   {
-    id: 'pytorch-training', module: 'm14', file: 'content/deep-learning/pytorch-training.md',
+    id: 'pytorch-training', module: 'm14', file: 'content/deep-learning/pytorch-training.md', practice: 'pytorch',
     title: 'The training loop', minutes: 50, tasks: 3, needs: ['pytorch-tensors'],
     summary: 'Five lines that train every network in the world, and what goes wrong when one of them is missing.',
     formulas: [['Cross-entropy', 'L=-\\log\\frac{e^{z_y}}{\\sum_k e^{z_k}}']],
@@ -560,7 +560,7 @@ export const moduleById = (id) => MODULES.find((x) => x.id === id);
 export const lessonById = (id) => LESSONS.find((x) => x.id === id);
 export const lessonsOf = (moduleId) => LESSONS.filter((l) => l.module === moduleId);
 /** Phases whose modules are finished, so nothing in them is still to come. */
-export const DONE_PHASES = [1, 2, 3, 4];
+export const DONE_PHASES = [1, 2, 3, 4, 5];
 export const isComplete = (mod) => DONE_PHASES.includes(mod.phase);
 export const isLive = (mod) => lessonsOf(mod.id).length > 0;
 export const totalHours = () => MODULES.reduce((sum, x) => sum + x.hours, 0);

@@ -161,6 +161,36 @@ for (const part of [0, 1, 2]) check(`every button in every other laboratory work
   }
 });
 
+const press = (page, text) => page.locator('.lab-stage').getByRole('button', { name: text, exact: true }).first().click();
+const status = (page, text) => page.waitForFunction((t) => [...document.querySelectorAll('.lab-stage .status')].some((e) => new RegExp(t).test(e.textContent)), text, { timeout: 60000 });
+const earned = (page) => page.locator('.goals .got').count();
+check('neural networks: a neuron learns, a network trains, shapes are turned, a box is fitted by hand and by keyboard', desktop, async (page) => {
+  await go(page, 'playground/neuron'); await press(page, 'Let it learn'); await status(page, 'Learned after');
+  await press(page, 'EXACTLY ONE'); await press(page, 'Let it learn'); await status(page, 'turning in circles');
+  await press(page, 'Use three neurons'); await press(page, 'Show one solution'); await status(page, 'A says'); assert.equal(await earned(page), 1);
+  await go(page, 'playground/network'); await press(page, 'Train'); await status(page, 'Solved');
+  await page.locator('.net-cell').nth(3).click(); await page.locator('.lab-stage label:has-text("Switch this neuron off") input').check(); await status(page, 'Without this neuron'); assert.ok(await earned(page) >= 1);
+  await go(page, 'playground/tensor'); await press(page, 'Pictures on their side'); await press(page, '.permute(1, 0, 2)'); await press(page, '.permute(0, 2, 1)'); await status(page, 'PyTorch|Follow|cards|across'); await press(page, 'Back to x');
+  await press(page, '.reshape(2, 4, 3)'); await status(page, 'The shape is right, but'); await press(page, 'Undo'); await press(page, '.permute(0, 2, 1)'); await status(page, 'Right\\.'); assert.equal(await earned(page), 1);
+  await go(page, 'playground/boxes'); await press(page, 'Overlap'); const overlap = async () => Number(await page.locator('.lab-stage dd').first().innerText());
+  const first = await overlap(), grab = page.locator('.grab-box'), b = await grab.boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.mouse.move(b.x + b.width / 2 + 90, b.y + b.height / 2 - 60, { steps: 5 }); await page.mouse.up(); assert.notEqual(await overlap(), first);
+  const second = await overlap(); await grab.focus(); for (let i = 0; i < 4; i += 1) await page.keyboard.press('Shift+ArrowRight'); assert.notEqual(await overlap(), second);
+});
+check('language models: my own words in attention, a date, a story and a gap; the part that matters most', desktop, async (page) => {
+  const type = async (label, text) => { const field = page.locator('.lab-stage').getByLabel(label); await field.fill(text); await field.press('Tab'); };
+  await go(page, 'playground/attention'); await type('A sentence', 'the queen of england met a <b>king'); await status(page, 'takes most from'); assert.equal(await page.locator('.lab-stage .word-input + * b, .lab-stage .asks b').count(), 0); assert.equal(await earned(page), 1);
+  await go(page, 'playground/dates'); await type('Write a date in English', '3 january 2020'); assert.equal((await page.locator('.letters.out').innerText()).replace(/\s/g, ''), '2020-01-03');
+  await go(page, 'playground/stories'); await type('A beginning', 'the old king had a daughter'); const pieces = () => page.locator('.tale span').count(), before = await pieces();
+  await press(page, 'Let it write'); await page.waitForFunction((n) => document.querySelectorAll('.tale span').length > n + 15, before, { timeout: 60000 }); await press(page, 'Stop'); assert.equal(await earned(page), 1);
+  await press(page, 'Fill the gap'); await type('Before the gap', 'the wolf'); await type('After the gap', 'the pig for dinner.'); assert.match(await page.locator('.gap-line').innerText(), /^the wolf \S+ the pig for dinner\.$/);
+  const { PARTS, ranking } = await import('../js/visualizations/block.js'), { loss } = JSON.parse(readFileSync(new URL('../assets/data/block.json', import.meta.url), 'utf8'));
+  await go(page, 'playground/block'); const parts = page.locator('.tower .part'), names = ['think3', 'look3', 'think2', 'look2', 'think1', 'look1', 'think0', 'look0', 'places'];
+  const worst = PARTS[PARTS.map((_, i) => loss[1 << i]).reduce((best, v, i, all) => (v > all[best] ? i : best), 0)], trio = ranking(loss, 3)[0][1];
+  await parts.nth(names.indexOf(worst)).click(); assert.equal(await earned(page), 1); await press(page, 'All on');
+  for (const [i, name] of names.entries()) if (!trio.includes(name)) await parts.nth(i).click(); await status(page, 'best way to keep three parts'); assert.equal(await earned(page), 2);
+});
+
 check('sorter: ten situations, a score, and a discovery', desktop, async (page) => {
   await go(page, 'playground/sorter');
   for (let i = 0; i < 10; i += 1) { await page.locator('.sorter .chips button').nth(i % 5).click(); assert.equal(await page.locator('.sorter .chips .right').count(), 1); await page.click('.sorter .btn.primary'); }

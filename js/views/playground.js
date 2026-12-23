@@ -22,7 +22,7 @@ export default function playground({ args, onDestroy }) {
     return cards.filter((c) => !c.el.hidden).length;
   } });
   return { title: 'Playground', el: h('div', { class: 'wrap page' },
-    h('header', { class: 'page-head' }, h('h1', {}, 'Playground'), h('p', {}, 'Laboratories where the model is real and small enough to run in your browser. Break them. Nothing here can go wrong in a way that Reset does not fix.')),
+    h('header', { class: 'page-head' }, h('h1', {}, 'Playground'), h('p', {}, 'Laboratories with real models. Almost all of them run in your browser. A few replay measurements from networks that are too large for it, and say so. Break them. Nothing here can go wrong in a way that Reset does not fix.')),
     filter, groups.map((g) => g.el),
     later.length > 0 && h('section', { class: 'later' }, h('h2', {}, 'Being built'), h('ul', {}, later.map((l) => h('li', {}, h('b', {}, l.title), h('span', {}, l.text), h('i', { class: 'tag' }, `Phase ${l.phase}`)))))) };
 }

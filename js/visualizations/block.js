@@ -57,7 +57,7 @@ export default async function block() {
   const pages = segmented({ label: 'Page', options: facts.texts.map((_, i) => [String(i), `Page ${i + 1}`]), value: '0', onchange: (v) => { page = Number(v); chosen = -1; seen = []; paint(); read(); } });
   const preset = (label, list) => button(label, () => { off.clear(); list.forEach((p) => off.add(p)); change(); }, 'quiet');
   change();
-  return { el: layout([reads.el, scale, say, h('div', { class: 'page-head' }, h('p', { class: 'pixel-name' }, 'A page it has never read'), pages.el), text, h('p', { class: 'key' }, h('span', {}, 'the stronger the colour, the greater the surprise')), guess],
+  return { el: layout([reads.el, scale, say, h('div', { class: 'page-top' }, h('p', { class: 'pixel-name' }, 'A page it has never read'), pages.el), text, h('p', { class: 'key' }, h('span', {}, 'the stronger the colour, the greater the surprise')), guess],
     h('p', { class: 'lab-name' }, 'Press a part to switch it off'), tower, h('div', { class: 'btn-row' }, preset('All on', []), preset('No looking around', ['look0', 'look1', 'look2', 'look3']), preset('No thinking', ['think0', 'think1', 'think2', 'think3'])),
     h('p', { class: 'fine' }, `The numbers above were measured beforehand on ${facts.pages} pages for all 512 combinations. The colours are calculated on your device. The model was trained with all its parts: a model trained without a part from the start would cope better.`)), destroy: () => { clearTimeout(wait); sc.destroy(); } };
 }

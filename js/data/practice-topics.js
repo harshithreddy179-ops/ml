@@ -64,5 +64,15 @@ export const PRACTICE = [
     "maths",
     "Mathematics in code",
     "Short problems on Mathematics in code, checked against real Python."
+  ],
+  [
+    "models",
+    "Building and testing models",
+    "Short problems on Building and testing models, checked against real Python."
+  ],
+  [
+    "pytorch",
+    "PyTorch: shapes and training",
+    "Short problems on PyTorch: shapes and training, checked against real Python."
   ]
 ];

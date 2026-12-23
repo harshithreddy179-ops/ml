@@ -7,7 +7,7 @@ import { PRACTICE } from './data/practice-topics.js';
 import { ALGORITHMS } from './data/algorithms.js';
 
 const PAGES = [
-  ['Home', '#/', 'The front page', 'start'], ['Find your starting point', '#/start', 'Six descriptions and a few questions that tell you where to begin', 'placement test level beginner where to begin'],
+  ['Home', '#/', 'The front page', 'start'], ['Find your starting point', '#/start', 'Descriptions and a few questions that tell you where to begin', 'placement test level beginner where to begin'],
   ['Learning path', '#/path', 'How the modules depend on each other, and a planner for your weeks', 'map tree plan schedule roadmap order'], ['Courses', '#/courses', 'Every module with its lessons', 'syllabus curriculum list contents'],
   ['Practice problems', '#/practice', 'Short problems by topic', 'exercises questions'], ['Playground', '#/playground', 'All laboratories', 'labs experiments interactive'],
   ['Algorithms', '#/algorithms', 'What each one does, when to use it, and its code', 'reference list compare'], ['Projects', '#/projects', 'Things to build, from first steps to research', 'portfolio build ideas'],

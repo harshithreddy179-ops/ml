@@ -9,6 +9,7 @@ export const STARTS = [
   ['I know the maths too', 'Vectors, derivatives and probability are familiar. Start building and testing models.', 'ml-workflow'],
   ['I have trained models before', 'Make sure that your tests are honest, then go wherever you are curious.', 'cross-validation'],
   ['I want my models to be better', 'You know the usual algorithms. Better columns, honest chances and learning from mistakes come next.', 'crafting-features'],
+  ['I want to build neural networks', 'You can train a model and test it honestly. Begin with a single neuron, and end inside a transformer.', 'one-neuron'],
 ];
 
 /** Four steps of the placement questions. `options` are [text, is it right]. Exactly one is right. */
