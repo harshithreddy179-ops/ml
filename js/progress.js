@@ -11,7 +11,7 @@ export const PACES = {
 export const REVIEW_GAPS = [1, 3, 7, 16, 35]; // days until the next review, by box
 const XP = { lesson: 50, quiz: 10, exercise: 20, lab: 20, project: 100 };
 
-export const blank = () => ({ v: 1, theme: 'system', explain: true, pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, places: {}, bookmarks: [], events: [], last: null });
+export const blank = () => ({ v: 1, theme: 'system', explain: true, pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, cards: {}, roadmap: {}, places: {}, bookmarks: [], events: [], last: null });
 
 export const dayKey = (time = Date.now()) => {
   const d = new Date(time);
@@ -71,6 +71,8 @@ export function validate(raw) {
   copy(raw.lessons, out.lessons, (x) => isObject(x) && time(x.at) && { at: x.at });
   copy(raw.exercises, out.exercises, (x) => isObject(x) && time(x.at) && { at: x.at });
   copy(raw.labs, out.labs, (x) => isObject(x) && time(x.at) && { at: x.at });
+  copy(raw.cards, out.cards, (x) => isObject(x) && time(x.at) && int(x.box, 1, 5) && DAY.test(x.due) && { at: x.at, box: x.box, due: x.due });
+  copy(raw.roadmap, out.roadmap, (x) => isObject(x) && time(x.at) && { at: x.at });
   copy(raw.places, out.places, (x) => typeof x === 'string' && ID.test(x) && x);
   copy(raw.quizzes, out.quizzes, (x) =>
     isObject(x) && time(x.at) && int(x.score, 0, 100) && int(x.total, 1, 100) && x.score <= x.total && int(x.box, 1, 5) && DAY.test(x.due) &&
@@ -133,6 +135,10 @@ export function finishQuiz(id, score, total, correctIds) {
   return { xp, due: next.due };
 }
 export function solveExercise(id) { state.exercises[id] = { at: Date.now() }; const xp = record('exercise', id); save(); return xp; }
+/** An interview card: known well, or to be seen again tomorrow. */
+export function rateCard(id, known) { state.cards[id] = { at: Date.now(), ...schedule(state.cards[id], known) }; save(); return state.cards[id]; }
+export const cardDue = (id) => !state.cards[id] || state.cards[id].due <= dayKey();
+export function toggleStep(id) { if (state.roadmap[id]) delete state.roadmap[id]; else state.roadmap[id] = { at: Date.now() }; save(); return Boolean(state.roadmap[id]); }
 export const projectDone = (id) => state.events.some((e) => e.type === 'project' && e.id === id);
 export function finishProject(id) { const xp = record('project', id); save(); return xp; }
 export function labMilestone(id) {

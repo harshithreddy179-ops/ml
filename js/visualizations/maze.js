@@ -1,0 +1,35 @@
+// A walker that learns a small world only from rewards.
+import { h, s, toast, reducedMotion } from '../dom.js';
+import { labMilestone } from '../progress.js';
+import { rng } from '../algorithms/random.js';
+import { WORLD, MOVES, size, learner } from '../algorithms/maze.js';
+import { scope, slider, layout, button, readouts, board, linear, num } from './kit.js';
+
+export default function maze() {
+  const sc = scope(); let world = WORLD.map((l) => [...l]), seed = 1, me, set = { explore: 0.2, learn: 0.5, future: 0.95 }, focus = [0, 0], goal = 0; const lines = () => world.map((l) => l.join('')), [rows, cols] = size(WORLD);
+  const picture = board(sc, { label: 'The world. Arrows show the best known move, colours what a place is worth. Press a free square to build a wall.', height: 340, draw(g, w, hgt) {
+    const c = Math.min((w - 4) / cols, (hgt - 4) / rows), left = (w - c * cols) / 2, worth = me.Q.flat().map((q) => Math.max(...q)), top = Math.max(1, ...worth), low = Math.min(-1, ...worth);
+    world.forEach((line, r) => line.forEach((cell, k) => { const q = me.Q[r][k], v = Math.max(...q), x = left + k * c, y = 2 + r * c, known = q.some((t) => t !== 0), share = v >= 0 ? v / top : v / low, free = cell === '.' || cell === '#';
+      const turn = () => { focus = [r, k]; world[r][k] = cell === '#' ? '.' : '#'; loop.stop(); restart(cell === '#' ? 'A wall is gone. It starts to learn from the beginning.' : 'A new wall. It starts to learn from the beginning.'); picture.svg.querySelector(`[data-at="${r}-${k}"]`)?.focus({ preventScroll: true }); };
+      const node = s('g', free ? { class: 'cell-btn', role: 'button', tabindex: r === focus[0] && k === focus[1] ? 0 : -1, 'data-at': `${r}-${k}`, 'aria-label': `Row ${r + 1}, column ${k + 1}, ${cell === '#' ? 'wall' : 'free'}`, onclick: turn, onkeydown: (e) => { const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); } else if (d) { e.preventDefault(); move(d); } } } : {},
+        s('rect', { class: cell === '#' ? 'maze-wall' : 'maze-cell', x: x + 1, y: y + 1, width: c - 2, height: c - 2 }), cell !== '#' && cell !== 'G' && cell !== 'X' && known && s('rect', { class: v >= 0 ? 'px-a' : 'px-b', 'fill-opacity': 0.08 + 0.42 * share, x: x + 1, y: y + 1, width: c - 2, height: c - 2 }));
+      if (cell === 'G' || cell === 'X') node.append(s('rect', { class: cell === 'G' ? 'maze-goal' : 'maze-trap', x: x + 1, y: y + 1, width: c - 2, height: c - 2 }), s('text', { class: 'on-block', x: x + c / 2, y: y + c / 2 + 5, 'text-anchor': 'middle' }, cell === 'G' ? '+20' : '−20'));
+      else if (cell !== '#' && known) { const [dy, dx] = MOVES[me.best([r, k])], mx = x + c / 2, my = y + c / 2, a = c * 0.2; node.append(s('path', { class: 'maze-arrow', d: `M${mx - dx * a} ${my - dy * a}L${mx + dx * a} ${my + dy * a}M${mx + dx * a - (dx + dy) * a * 0.6} ${my + dy * a - (dy - dx) * a * 0.6}L${mx + dx * a} ${my + dy * a}L${mx + dx * a - (dx - dy) * a * 0.6} ${my + dy * a - (dy + dx) * a * 0.6}` })); }
+      if (cell === 'S') node.append(s('text', { x: x + 6, y: y + 16, 'font-size': 12, 'font-weight': 600 }, 'start')); g.append(node); }));
+    g.append(s('circle', { class: 'maze-me', cx: left + (me.at[1] + 0.5) * c, cy: 2 + (me.at[0] + 0.5) * c, r: c * 0.2 }));
+  } });
+  const move = ([dy, dx]) => { let [r, k] = focus; do { r += dy; k += dx; } while (world[r]?.[k] && !'.#'.includes(world[r][k])); if (!world[r]?.[k]) return; focus = [r, k]; picture.redraw(); picture.svg.querySelector(`[data-at="${r}-${k}"]`)?.focus({ preventScroll: true }); };
+  const curve = board(sc, { label: 'Points of each attempt', height: 110, role: 'img', draw(g, w, hgt) { const v = me.scores, x = linear(0, Math.max(60, v.length), 40, w - 8), y = linear(-120, 25, hgt - 8, 8); g.append(s('g', { class: 'axes', 'aria-hidden': 'true' }, [-100, 0, 20].map((t) => [s('line', { x1: 40, x2: w - 8, y1: y(t), y2: y(t) }), s('text', { x: 34, y: y(t) + 4, 'text-anchor': 'end' }, String(t).replace('-', '−'))])), ...(v.length ? [s('path', { class: 'size-line on', d: `M${v.map((t, i) => `${x(i)} ${y(Math.max(-120, t))}`).join('L')}` })] : [])); } });
+  const reads = readouts({ path: ['Best path without dice', 'lead'], n: ['Attempts'], late: ['Mean of the last 20'] }), say = h('p', { class: 'status', role: 'status' });
+  function draw() {
+    picture.redraw(); curve.redraw(); const p = me.path(), n = me.scores.length, late = me.scores.slice(-20); reads.set({ path: p.home ? `${p.way.length - 1} steps` : 'does not arrive', n: String(n), late: n ? num(late.reduce((a, b) => a + b, 0) / late.length, 1) : '–' });
+    if (n) say.textContent = p.home ? (set.explore >= 0.4 ? 'It knows the way, but it still tries so much at random that it often falls into the trap.' : 'It knows the way. Look at the colours: the worth of the goal has flowed back, square by square.') : n < 10 ? 'It stumbles about. Until it reaches the goal once by chance, it knows only that walls hurt.' : 'It has not found the way yet. Has it given up trying new things?';
+    if (p.home && labMilestone('maze:home')) toast('Home', 'Nobody showed it the way. It learned from rewards alone.'); if (p.home && lines().join() !== WORLD.join() && labMilestone('maze:own')) toast('Your own world', 'It found the way in a world that you built.');
+  }
+  const restart = (text) => { me = learner(lines(), rng(seed)); goal = 0; draw(); say.textContent = text; };
+  let slow = 0; const loop = sc.loop(picture.box, () => { if (goal > me.scores.length + 1) { me.episode(set); draw(); return true; } slow += 1; if (slow % 5) return true; const n = me.scores.length; me.move(set); picture.redraw(); if (me.scores.length > n) { goal = 0; draw(); return false; } return true; });
+  const run = (n) => { goal = me.scores.length + n; if (reducedMotion()) { while (me.scores.length < goal) me.episode(set); draw(); } else loop.start(); };
+  restart('It knows nothing: not where the goal is, not even that there is one.');
+  return { el: layout(h('div', { class: 'stack' }, picture.box, h('p', { class: 'key' }, h('span', { class: 'k0' }, '■ a good place'), h('span', { class: 'k1' }, '■ a bad place'), h('span', {}, 'Press a square: wall on or off')), h('p', { class: 'pixel-name' }, 'Points of each attempt'), curve.box), h('div', { class: 'btn-row' }, button('Watch one attempt', () => run(1)), button('50 attempts', () => run(50), 'primary'), button('Forget everything', () => { seed += 1; loop.stop(); restart('Everything is forgotten.'); }, 'quiet')), say, reads.el,
+    slider({ label: 'How often it tries something at random', min: 0, max: 1, step: 0.05, value: set.explore, format: (v) => `${Math.round(100 * v)}%`, oninput: (v) => { set.explore = v; } }).el, slider({ label: 'How much one experience counts', min: 0.05, max: 1, step: 0.05, value: set.learn, format: (v) => num(v), oninput: (v) => { set.learn = v; } }).el, slider({ label: 'How much the future counts', min: 0, max: 1, step: 0.05, value: set.future, format: (v) => num(v), oninput: (v) => { set.future = v; } }).el), destroy: sc.destroy };
+}
