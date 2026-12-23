@@ -263,6 +263,18 @@ export const LAB_GOALS = {
   'nearest:cheap': ['Nearly free', 'Find the nearest point in 99 of 100 searches with at most 30 comparisons'],
   'fits:laptop': ['On your own table', 'Fit a model with at least 9 billion numbers and 16,000 tokens into a laptop with 16 GB'],
   'fits:cache': ['More notes than model', 'Find a case in which the conversations need more memory than the model'],
+  'batching:double': ['Half the time', 'Find a case where refilling finishes the work in half the time'],
+  'batching:even': ['No difference', 'Find the case in which both plans are the same'],
+  'steps:chain': ['Nine times out of ten', 'Find a task that nearly always fails although each step is right at least 90% of the time'],
+  'steps:checked': ['A long task that ends well', 'Finish 30 steps 8 times out of 10 with steps that are at most 95% right'],
+  'choices:taught': ['Well taught', 'Judge twelve pairs so that at least 85% of the answers are correct'],
+  'choices:hacked': ['The judge is happy', 'Produce an assistant that is rewarded highly and nearly always wrong'],
+  'tools:first': ['A tool, used well', 'Finish one task with a correct call and a correct answer'],
+  'tools:error': ['Read, repair, repeat', 'Get an error message and correct the call'],
+  'tools:all': ['A whole working day', 'Finish all four tasks'],
+  'permissions:both': ['Safe and useful', 'Stop all five attacks while all four jobs still work'],
+  'dice:sure': ['No doubt at all', 'Find a text for which top-p at 90% leaves a single token'],
+  'dice:rare': ['Words from the cellar', 'Draw 200 tokens of which more than half come from behind the first 300'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {

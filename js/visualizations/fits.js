@@ -18,7 +18,7 @@ export default function fits({ model: first = 'prelude' } = {}) {
     }));
     reads.set({ total: gb(n.total), weights: gb(n.weights), cache: gb(n.cache) });
     const small = DEVICES.find((d) => n.total <= d.memory - d.own);
-    say.textContent = `${n.cache > n.weights ? 'The conversations need more memory than the model itself.' : small ? `The smallest machine that is enough: ${small.name.toLowerCase()}.` : 'No single machine in this list is enough.'} ${model.mixture ? 'Only a small part of its numbers works on each token, so it is fast for its size.' : ''}`;
+    say.textContent = `${n.cache > n.weights ? 'The conversations need more memory than the model itself.' : small ? `The smallest machine that is enough: ${small.name.replace(', ', ' with ').replace(/^\w/, (c) => `a ${c.toLowerCase()}`)}.` : 'No single machine in this list is enough.'} ${model.mixture ? 'Only a small part of its numbers works on each token, so it is fast for its size.' : ''}`;
     about.textContent = `${model.name} (${model.year}): ${model.size >= 1 ? `${num(model.size, model.size < 10 ? 1 : 0)} billion` : '124 million'} numbers${model.mixture ? `, ${model.active} billion of them active for each token` : ''}. Every token of a conversation leaves ${whole(model.cache / 1024)} KB of notes behind. It can read ${whole(model.long)} tokens.`;
     const laptop = DEVICES[2]; if (model.size >= 9 && tokens >= 16000 && n.total <= laptop.memory - laptop.own && labMilestone('fits:laptop')) toast('On your own table', 'Nine billion numbers and a long conversation, on an ordinary laptop.');
     if (n.cache > n.weights && labMilestone('fits:cache')) toast('More notes than model', 'For many people or long texts, the cache becomes the bigger part.');

@@ -75,6 +75,12 @@ const LOADERS = {
   rounding: () => import('./rounding.js'),
   nearest: () => import('./nearest.js'),
   fits: () => import('./fits.js'),
+  batching: () => import('./batching.js'),
+  steps: () => import('./steps.js'),
+  choices: () => import('./choices.js'),
+  tools: () => import('./tools.js'),
+  permissions: () => import('./permissions.js'),
+  dice: () => import('./dice.js'),
 };
 export const VIZ_NAMES = Object.keys(LOADERS);
 
