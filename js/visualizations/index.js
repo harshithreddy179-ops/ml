@@ -70,6 +70,11 @@ const LOADERS = {
   stories: () => import('./stories.js'),
   sorter: () => import('./sorter.js'),
   results: () => import('./results.js'),
+  pieces: () => import('./pieces.js'),
+  guess: () => import('./guess.js'),
+  rounding: () => import('./rounding.js'),
+  nearest: () => import('./nearest.js'),
+  fits: () => import('./fits.js'),
 };
 export const VIZ_NAMES = Object.keys(LOADERS);
 

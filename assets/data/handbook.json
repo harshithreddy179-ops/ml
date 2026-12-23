@@ -1,0 +1,36 @@
+{
+ "about": "An invented hostel. The text was written for this site.",
+ "title": "Riverside Hostel: handbook for residents",
+ "sections": [
+  ["Arrival", "Welcome to Riverside Hostel. The office is on the ground floor, next to the main entrance. It is open from Monday to Friday between 9 am and 5 pm. If you arrive later, the night guard will give you your key. Please bring your letter of admission and one photograph. You will receive one key for your room and one card for the front door. A lost key costs 300 rupees, a lost card costs 150 rupees."],
+  ["Rooms", "Every room has two beds, two desks, two chairs and one cupboard for each person. You may put up pictures with tape, but not with nails. Heaters, irons and electric kettles are not allowed in the rooms, because the wires are old. The rooms are inspected on the first Saturday of every month. Nobody has to be present for that."],
+  ["Meals", "The dining hall serves breakfast from 7 to 9, lunch from 12 to 2 and dinner from 7 to 9 in the evening. On Sundays there is no dinner. Tell the cook by noon if you will miss a meal the next day, and its price will be taken off your bill. Vegetarian food is on the left counter. If you have an allergy, write it on the form in the office."],
+  ["Laundry", "The washing machines are in the basement. They run from 6 am to 10 pm. One wash costs 40 rupees, and the dryer costs 20 rupees more. You can pay only with the hostel card, which you can load in the office. Take your things out within an hour. After that, others may put them into the blue basket."],
+  ["Internet", "The network is called Riverside. The office gives you a personal password on the first day. Each resident may connect three devices. Large downloads slow everybody down, so please start them after midnight. If the connection fails in the whole building, call the technician, Mr. Banerjee, on extension 14."],
+  ["Visitors", "Friends and relatives are welcome from 10 am to 8 pm. They have to sign the book at the entrance. Staying overnight is possible only for parents, for at most two nights, and it costs 250 rupees per night. Ask for the guest room at least a week before."],
+  ["Quiet hours", "From Sunday to Thursday it must be quiet after 10 pm. On Friday and Saturday this begins at midnight. During the exam weeks in May and November, quiet hours last the whole day. The common room on the second floor is always open for talking, but not for loud music."],
+  ["Payment", "The rent is 4,500 rupees a month and is due on the fifth day of the month. It includes water and electricity, but not the meals. You can pay by bank transfer or in the office. Who pays late is charged 50 rupees for each day. If you are in difficulty, talk to the warden, Mrs. Iyer, before the date and not after it."],
+  ["Repairs", "Write broken things into the red book at the entrance. The caretaker reads it every morning at eight. Small repairs are done on the same day, larger ones within a week. For water leaks and power cuts, call extension 11 at any time, also at night."],
+  ["Health and safety", "A nurse is in room 3 on Tuesdays and Thursdays from 4 to 6 pm. The nearest hospital is City Hospital on Station Road, ten minutes away on foot. When the fire alarm rings, leave the building by the stairs and meet at the banyan tree. Do not use the lift. There is a fire drill twice a year."],
+  ["Bicycles", "Bicycles belong in the shed behind the kitchen, never in the corridors. The shed is locked at 11 pm, and the guard has the key. Scooters and motorcycles need a sticker, which costs 200 rupees a year. There is no parking space for cars."],
+  ["Moving out", "Tell the office one month before you leave. On the last day the caretaker looks at the room with you. Your deposit of 9,000 rupees is returned within fourteen days, less the cost of any damage. Things that are left behind are kept for thirty days and then given away."]
+ ],
+ "questions": [
+  {"q": "How much does it cost to wash clothes?", "a": "40 rupees", "accept": ["40 rupees", "40"], "in": "One wash costs 40 rupees"},
+  {"q": "What do I have to pay if I lose my key?", "a": "300 rupees", "accept": ["300"], "in": "A lost key costs 300 rupees"},
+  {"q": "When does it have to be quiet on a Saturday?", "a": "From midnight", "accept": ["midnight"], "in": "On Friday and Saturday this begins at midnight"},
+  {"q": "Can my mother sleep at the hostel?", "a": "Yes, for at most two nights, for 250 rupees a night", "accept": ["yes", "two nights", "250", "overnight is possible"], "in": "Staying overnight is possible only for parents"},
+  {"q": "Whom should I call when there is no internet in the building?", "a": "Mr. Banerjee, extension 14", "accept": ["banerjee", "technician", "extension 14"], "in": "call the technician, Mr. Banerjee, on extension 14"},
+  {"q": "Which day has no evening meal?", "a": "Sunday", "accept": ["sunday"], "in": "On Sundays there is no dinner"},
+  {"q": "Where do we gather when there is a fire?", "a": "At the banyan tree", "accept": ["banyan"], "in": "meet at the banyan tree"},
+  {"q": "How long does it take to get the deposit back?", "a": "Within fourteen days", "accept": ["fourteen", "14"], "in": "is returned within fourteen days"},
+  {"q": "May I use a kettle in my room?", "a": "No, the wires are old", "accept": ["no", "not allowed"], "in": "electric kettles are not allowed in the rooms"},
+  {"q": "What happens when I pay the rent too late?", "a": "50 rupees for each day", "accept": ["50 rupees", "50"], "in": "Who pays late is charged 50 rupees for each day"},
+  {"q": "On which days can I see the nurse?", "a": "Tuesday and Thursday", "accept": ["tuesday"], "in": "A nurse is in room 3 on Tuesdays and Thursdays"},
+  {"q": "How do I report a broken lamp?", "a": "Write it into the red book at the entrance", "accept": ["red book"], "in": "Write broken things into the red book at the entrance"},
+  {"q": "How many phones and laptops can I connect?", "a": "Three devices", "accept": ["three", "3"], "in": "Each resident may connect three devices"},
+  {"q": "Where can I leave my bike?", "a": "In the shed behind the kitchen", "accept": ["shed"], "in": "Bicycles belong in the shed behind the kitchen"},
+  {"q": "What does the gym cost?", "a": null, "accept": [], "in": null},
+  {"q": "Who is the cook?", "a": null, "accept": [], "in": null}
+ ]
+}

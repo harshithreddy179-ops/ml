@@ -18,6 +18,9 @@ import { LANDS } from '../algorithms/search.js';
 import { platt } from '../algorithms/calibration.js';
 import { holtWinters } from '../algorithms/series.js';
 import { NETWORKS } from './previews-networks.js';
+import { LANGUAGE } from './previews-language.js';
+
+const MORE = { ...NETWORKS, ...LANGUAGE };
 
 const W = 320, H = 190;
 const frame = (...kids) => s('svg', { class: 'preview', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, kids);
@@ -104,4 +107,4 @@ const DRAW = {
   alike: () => frame([[5, 0, 4, 2, 0, 1], [5, 4, 5, 1, 2, 0], [2, 1, 0, 5, 5, 4], [4, 5, 4, 0, 2, 2]].map((row, i) => row.map((v, j) => [s('rect', { class: i && j === 1 && i !== 2 ? 'side-raw' : i ? 'px-line' : 'side-ripe', x: 22 + j * 46, y: 18 + i * 40, width: 43, height: 37 }), s('text', { class: 'mono-text', x: 43.5 + j * 46, y: 41 + i * 40, 'text-anchor': 'middle' }, v || (i ? '' : '?'))]))),
   order: () => frame([1, 0.63, 0.5, 0.43, 0.39].map((v, i) => [s('text', { class: 'mono-text', x: 22, y: 37 + i * 33 }, i + 1), s('rect', { class: 'side-raw', x: 46, y: 23 + i * 33, width: 250 * v, height: 18 }), s('rect', { class: 'px-a', x: 46, y: 23 + i * 33, width: 250 * v * [1, 0.43, 0.14, 0.14, 0][i], height: 18 })])),
 };
-export const preview = (id) => (NETWORKS[id] ? frame(NETWORKS[id]()) : DRAW[id]());
+export const preview = (id) => (MORE[id] ? frame(MORE[id]()) : DRAW[id]());

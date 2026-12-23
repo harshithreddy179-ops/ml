@@ -255,6 +255,14 @@ export const LAB_GOALS = {
   'borrowed:ten': ['Ten photos', 'See how well ten photos are enough with borrowed eyes.'],
   'block:worst': ['The part it needs most', 'Find the single part that does the most damage when it is missing.'],
   'block:trio': ['Three parts', 'Keep only three of the nine parts, and choose the best three.'],
+  'pieces:word': ['From letters to a word', 'Join letters until a word of at least eight letters is a single piece'],
+  'pieces:long': ['A long one', 'Write a text in which GPT-2 finds a token of at least twelve letters'],
+  'guess:all': ['Sixteen gaps', 'Fill all sixteen gaps'],
+  'rounding:small': ['A seventh of the size', 'Find a model of at most 560 KB that still chooses the same next piece 7 times out of 10'],
+  'nearest:miss': ['A dead end', 'Find a search that ends at the wrong point'],
+  'nearest:cheap': ['Nearly free', 'Find the nearest point in 99 of 100 searches with at most 30 comparisons'],
+  'fits:laptop': ['On your own table', 'Fit a model with at least 9 billion numbers and 16,000 tokens into a laptop with 16 GB'],
+  'fits:cache': ['More notes than model', 'Find a case in which the conversations need more memory than the model'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {
