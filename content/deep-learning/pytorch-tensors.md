@@ -115,7 +115,7 @@ step 100  loss 0.1538  w 0.703  b 4.207
 
 ::: lines
 flipper = … y = | Turn two columns into tensors. The weight is in kilograms, to keep the numbers small
-x = (flipper - … | Standardize: average 0, spread 1
+x = (flipper | Standardize: average 0, spread 1
 error = w * x | All 333 penguins at once. The single number `w` is stretched over all of them, as in NumPy
 w = w - … b = b - | The gradient of the squared error, which we had to work out ourselves
 :::
@@ -148,7 +148,8 @@ def train(clear):
         if clear:
             w.grad, b.grad = None, None
         losses.append(round(loss.item(), 3))
-    print("losses:", losses[0:101:20], f" w {w.item():.3f}  b {b.item():.3f}")
+    print("  loss, every 20 steps:", losses[0:101:20])
+    print(f"  at the end: w = {w.item():.3f}, b = {b.item():.3f}")
 
 print("cleared after every step")
 train(clear=True)
@@ -158,9 +159,11 @@ train(clear=False)
 
 ```output
 cleared after every step
-losses: [18.346, 0.156, 0.154, 0.154, 0.154, 0.154]  w 0.703  b 4.207
+  loss, every 20 steps: [18.346, 0.156, 0.154, 0.154, 0.154, 0.154]
+  at the end: w = 0.703, b = 4.207
 never cleared
-losses: [18.346, 18.695, 13.486, 5.948, 0.755, 1.124]  w 0.815  b 5.175
+  loss, every 20 steps: [18.346, 18.695, 13.486, 5.948, 0.755, 1.124]
+  at the end: w = 0.815, b = 5.175
 ```
 
 ::: lines

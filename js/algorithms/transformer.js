@@ -38,19 +38,24 @@ export function transformer(p, { long, wide, heads, deep }, causal) {
   function times(W, b, x, rows) { const out = new Float32Array(rows), n = x.length; for (let r = 0; r < rows; r += 1) { let t = b[r]; const at = r * n; for (let i = 0; i < n; i += 1) t += W[at + i] * x[i]; out[r] = t; } return out; }
   const part = (l, name) => p[`blocks.${l}.${name}`];
   const logits = (x) => { const y = norm(x, p['norm.weight'], p['norm.bias']), n = p['words.weight'].length / wide, out = new Float32Array(n), E = p['words.weight']; for (let r = 0; r < n; r += 1) { let t = 0; const at = r * wide; for (let i = 0; i < wide; i += 1) t += E[at + i] * y[i]; out[r] = t; } return out; };
-  const begin = (id, pos) => { const x = new Float32Array(wide); for (let i = 0; i < wide; i += 1) x[i] = p['words.weight'][id * wide + i] + p['places.weight'][pos * wide + i]; return x; };
-  /** One block for the positions `from` and later. `store` keeps the keys and values of everything read so far. */
-  function block(l, xs, store) {
+  const begin = (id, pos, off) => { const x = new Float32Array(wide), here = off?.has('places') ? 0 : 1; for (let i = 0; i < wide; i += 1) x[i] = p['words.weight'][id * wide + i] + here * p['places.weight'][pos * wide + i]; return x; };
+  /** One block for the positions `from` and later. `store` keeps the keys and values of everything read so far. Parts in `off` add nothing. */
+  function block(l, xs, store, off) {
+    const looking = !off?.has(`look${l}`), thinking = !off?.has(`think${l}`); if (!looking && !thinking) return { out: xs, looks: [] };
     const from = store.k.length, q = [];
-    for (const x of xs) { const all = times(part(l, 'qkv.weight'), part(l, 'qkv.bias'), norm(x, part(l, 'norm1.weight'), part(l, 'norm1.bias')), 3 * wide); q.push(all.subarray(0, wide)); store.k.push(all.subarray(wide, 2 * wide)); store.v.push(all.subarray(2 * wide)); }
+    if (looking) for (const x of xs) { const all = times(part(l, 'qkv.weight'), part(l, 'qkv.bias'), norm(x, part(l, 'norm1.weight'), part(l, 'norm1.bias')), 3 * wide); q.push(all.subarray(0, wide)); store.k.push(all.subarray(wide, 2 * wide)); store.v.push(all.subarray(2 * wide)); }
     const looks = [], out = xs.map((x, t) => {
-      const upto = causal ? from + t + 1 : store.k.length, mixed = new Float32Array(wide), mine = [];
-      for (let h = 0; h < heads; h += 1) {
-        const scores = []; for (let s = 0; s < upto; s += 1) { let d = 0; const k = store.k[s]; for (let i = h * size; i < (h + 1) * size; i += 1) d += q[t][i] * k[i]; scores.push(d / root); }
-        const share = softmax(scores); mine.push(share); for (let s = 0; s < upto; s += 1) { const v = store.v[s]; for (let i = h * size; i < (h + 1) * size; i += 1) mixed[i] += share[s] * v[i]; }
+      let y = x;
+      if (looking) {
+        const upto = causal ? from + t + 1 : store.k.length, mixed = new Float32Array(wide), mine = [];
+        for (let h = 0; h < heads; h += 1) {
+          const scores = []; for (let s = 0; s < upto; s += 1) { let d = 0; const k = store.k[s]; for (let i = h * size; i < (h + 1) * size; i += 1) d += q[t][i] * k[i]; scores.push(d / root); }
+          const share = softmax(scores); mine.push(share); for (let s = 0; s < upto; s += 1) { const v = store.v[s]; for (let i = h * size; i < (h + 1) * size; i += 1) mixed[i] += share[s] * v[i]; }
+        }
+        looks.push(mine);
+        const a = times(part(l, 'join.weight'), part(l, 'join.bias'), mixed, wide); y = x.map((v, i) => v + a[i]);
       }
-      looks.push(mine);
-      const a = times(part(l, 'join.weight'), part(l, 'join.bias'), mixed, wide), y = x.map((v, i) => v + a[i]);
+      if (!thinking) return y;
       const up = times(part(l, 'up.weight'), part(l, 'up.bias'), norm(y, part(l, 'norm2.weight'), part(l, 'norm2.bias')), 4 * wide); for (let i = 0; i < up.length; i += 1) if (up[i] < 0) up[i] = 0;
       const b = times(part(l, 'down.weight'), part(l, 'down.bias'), up, wide); return y.map((v, i) => v + b[i]);
     });
@@ -67,6 +72,11 @@ export function transformer(p, { long, wide, heads, deep }, causal) {
     },
     /** Reads everything at once and returns the scores for one place. */
     at(ids, place) { const { xs, looks } = read(fresh(), ids.slice(0, long)); return { scores: logits(xs[place]), looks }; },
+    /** Reads a page and says for every piece after the first how surprised it was, and what it had expected: [{ loss, best: [[id, probability], ...] }, ...]. */
+    survey(ids, off = new Set()) {
+      let xs = ids.slice(0, long).map((id, i) => begin(id, i, off)); for (let l = 0; l < deep; l += 1) xs = block(l, xs, { k: [], v: [] }, off).out;
+      return xs.slice(0, -1).map((x, i) => { const chance = softmax(Array.from(logits(x))), best = []; chance.forEach((c, id) => { if (best.length < 3 || c > best[2][1]) { best.push([id, c]); best.sort((a, b) => b[1] - a[1]); best.length = Math.min(3, best.length); } }); return { loss: -Math.log(chance[ids[i + 1]]), best }; });
+    },
   };
 }
 

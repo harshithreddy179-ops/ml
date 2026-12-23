@@ -21,7 +21,7 @@ export default async function borrowed({ tab = 'see' } = {}) {
       swap(picks, Array.from({ length: 8 }, (_, k) => (chosen >> 3) * 8 + k).map((i) => photo(i, 'button', { type: 'button', 'aria-pressed': String(i === chosen), 'aria-label': `Photo ${(i % 8) + 1}: ${name(i)}`, onclick: () => { chosen = i; draw(); } })));
       swap(rows, h('div', { class: 'pet-chosen' }, photo(chosen), h('p', {}, 'Which of the other 47 photos look most like this one?')), row('Compared pixel by pixel', file.pixels[chosen]), row('Compared by the borrowed network', file.eyes[chosen]));
       const own = (list) => list.filter((k) => breed(k) === breed(chosen)).length, [a, b] = [own(file.pixels[chosen]), own(file.eyes[chosen])];
-      say.textContent = b === 5 ? `All five neighbours are of the same breed, and nobody ever told this network the word “${NAMES[breed(chosen)]}”.` : `The network finds ${b}, the pixels find ${a}. ${b > a ? 'Look at the one that does not fit: what do the two photos share?' : ''}`;
+      say.textContent = b === 5 ? `All five neighbours are of the same breed, and nobody ever told this network the word “${NAMES[breed(chosen)]}”.` : `The network finds ${b}, the pixels find ${a}. ${b > a ? 'Look at a neighbour that does not fit: what do the two photos share?' : ''}`;
       if (b === 5 && a <= 1 && told && labMilestone('borrowed:breed')) toast('Never taught, still seen', 'The network was trained on other things, but its last layer already sorts these breeds.'); told = true;
     }
     draw();
@@ -35,7 +35,7 @@ export default async function borrowed({ tab = 'see' } = {}) {
       add(layer, [axes({ x: at, y, w, hgt, pad, xTicks: w < 420 ? [10, 50, 200, 960] : sizes, yTicks: [0.5, 0.6, 0.7, 0.8, 0.9, 1], fy: (v) => `${Math.round(v * 100)}%`, xLabel: 'Photos to learn from', yLabel: 'New photos sorted correctly' }), s('line', { class: 'here-line', x1: at(sizes[size]), x2: at(sizes[size]), y1: pad.t, y2: hgt - pad.b }),
         WAYS.map(([k, , g]) => { const rows = file.curves[k]; return s('g', { class: `way ${g}` }, rows.map((r, i) => s('line', { class: 'span', x1: at(sizes[i]), x2: at(sizes[i]), y1: y(Math.min(...r)), y2: y(Math.max(...r)) })), s('path', { d: rows.map((r, i) => `${i ? 'L' : 'M'}${at(sizes[i]).toFixed(1)} ${y(mean(r)).toFixed(1)}`).join('') }), rows.map((r, i) => s('circle', { cx: at(sizes[i]), cy: y(mean(r)), r: i === size ? 6.5 : 4 }))); })]);
     } });
-    const reads = readouts(Object.fromEntries(WAYS.map(([k, title], i) => [k, [title, i ? '' : 'whole']]))), say = h('p', { class: 'status', role: 'status' });
+    const reads = readouts(Object.fromEntries(WAYS.map(([k, title]) => [k, [title, 'whole']]))), say = h('p', { class: 'status', role: 'status' });
     function draw() {
       chart.redraw(); const v = Object.fromEntries(WAYS.map(([k]) => [k, mean(file.curves[k][size])])), wrong = (p) => Math.round((1 - p) * test); reads.set(Object.fromEntries(Object.entries(v).map(([k, p]) => [k, pc(p)])));
       say.textContent = `With ${sizes[size]} photos the network from zero gets ${wrong(v.zero)} of ${test} new photos wrong, the borrowed eyes only ${wrong(v.frozen)}. ${size ? '' : 'Ten photos: five cats and five dogs.'}`;

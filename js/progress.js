@@ -251,6 +251,10 @@ export const LAB_GOALS = {
   'tensor:heads': ['Two heads, one row', 'Join two attention heads as a transformer does'],
   'stopping:saved': ['Saved from itself', 'Gain more than ten points by stopping in time'],
   'stopping:hasty': ['Too hasty?', 'See what a patience of 1 or 2 does'],
+  'borrowed:breed': ['Never taught, still seen', 'Find a photo for which the network finds five of the same breed and the pixels at most one.'],
+  'borrowed:ten': ['Ten photos', 'See how well ten photos are enough with borrowed eyes.'],
+  'block:worst': ['The part it needs most', 'Find the single part that does the most damage when it is missing.'],
+  'block:trio': ['Three parts', 'Keep only three of the nine parts, and choose the best three.'],
   'descent:trapped': ['Stuck in the wrong valley', 'Settle in the shallower valley of the two-valley curve'],
 };
 export function badges(st = state) {
