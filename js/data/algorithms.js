@@ -101,9 +101,36 @@ export const ALGORITHMS = [
     tex: '\\phi_j=\\frac{1}{d!}\\sum_{\\pi}\\big[v(S_\\pi\\cup\\{j\\})-v(S_\\pi)\\big]', idea: 'Let the singers of a choir walk on stage in every possible order, and note how much the applause grows for each.',
     good: ['The shares add up to the prediction exactly', 'The only method that keeps all promises of fairness at once', 'Explains single cases, not only averages'], bad: ['Exact values cost time that doubles with every column', 'Related columns split the credit in confusing ways', 'Explains the model, not the world'],
     use: 'To answer “why this result for this person?”, and to find out what a model has really learned.', lab: 'credit', lesson: 'shap', source: 'js/algorithms/shapley.js' },
+  { id: 'perceptron', title: 'Perceptron', task: 'Predict a category', short: 'One neuron: weigh the inputs, add them up, answer yes or no. After each mistake, move the weights a little.',
+    tex: '\\hat y=\\begin{cases}1 & w^\\top x+b>0\\\\0 & \\text{otherwise}\\end{cases}\\qquad w\\leftarrow w+\\eta\\,(y-\\hat y)\\,x', idea: 'A judge with a list of pros and cons, who changes the importance of each item only after a wrong decision.',
+    good: ['Simple enough for pencil and paper', 'Finds a dividing line with certainty, if there is one', 'The building block of every larger network'], bad: ['Never settles if no straight cut separates the classes', 'Cannot learn “either one, but not both”', 'Says yes or no, but not how sure it is'],
+    use: 'To understand networks. For real work with straight cuts, logistic regression is the better choice.', lab: 'neuron', lesson: 'one-neuron', source: 'js/algorithms/network.js' },
+  { id: 'neural-network', title: 'Neural network', task: 'Predict a category or a number', short: 'Layers of neurons, each bending what the last one said. Backpropagation tells every weight how to change.',
+    tex: 'h=\\phi(W_1x+b_1),\\qquad \\hat y=\\sigma(W_2h+b_2)', idea: 'Folding a sheet of paper several times, until one straight cut separates everything that was tangled before.',
+    good: ['Can approximate almost any shape', 'Finds its own features', 'Grows with the amount of data'], bad: ['Needs much data and patience', 'Many settings to choose', 'On small tables, trees are usually better and quicker'],
+    use: 'Pictures, sound, text, and very large amounts of data. For small tables, try trees first.', lab: 'network', lesson: 'layers-and-activations', source: 'js/algorithms/network.js' },
+  { id: 'cnn', title: 'Convolutional network', task: 'Work with pictures', short: 'Small filters slide over a picture and find patterns, then patterns of patterns.',
+    tex: '(K*x)_{ij}=\\sum_{a,b}K_{ab}\\,x_{i+a,\\,j+b}', idea: 'A magnifying glass that is moved over a picture, always looking for the same small thing.',
+    good: ['Few weights, because the filter is the same everywhere', 'Finds a thing wherever it stands', 'Trained ones can be borrowed for your own few photos'], bad: ['Sees only a small part at a time, and needs depth for the whole', 'Not made for turned or strongly enlarged things', 'With very much data, transformers are as good or better'],
+    use: 'Photos, scans, and everything in which neighbours belong together. Start with a borrowed network.', lab: 'cnn', lesson: 'convolutional-networks', source: 'js/algorithms/images.js' },
+  { id: 'word-embeddings', title: 'Word vectors', task: 'Work with text and sequences', short: 'A list of numbers for every word, made so that words with similar neighbours get similar numbers.',
+    tex: '\\text{PMI}(a,b)=\\log\\frac{P(b\\mid a)}{P(b)},\\qquad \\cos(a,b)=\\frac{a\\cdot b}{\\lVert a\\rVert\\,\\lVert b\\rVert}', idea: 'Guest lists of a thousand parties: who always meets the same people probably belongs together.',
+    good: ['Learned from plain text, without labels', 'Similar words help each other', 'Small and fast'], bad: ['One vector for each word, even if it has two meanings', 'Opposites lie close together', 'Copy the prejudices of the texts'],
+    use: 'As the first layer of a network for text, and for a quick search by meaning.', lab: 'wordmap', lesson: 'word-embeddings', source: 'js/algorithms/wordbook.js' },
+  { id: 'recurrent-network', title: 'Recurrent network, LSTM and GRU', task: 'Work with text and sequences', short: 'Reads one piece after another and carries notes along. Gates decide what is kept.',
+    tex: 'h_t=\\tanh(Wx_t+Uh_{t-1}+b),\\qquad c_t=f\\odot c_{t-1}+i\\odot g', idea: 'Reading with a small notebook. The LSTM may leave old notes untouched, the plain network has to copy them again at each step.',
+    good: ['Any length, with few weights', 'Needs little memory while running', 'Works on data that arrives one by one'], bad: ['Forgets the beginning of long texts', 'Cannot be calculated in parallel', 'Transformers are better for language'],
+    use: 'Sensors, small devices and live signals. Take a GRU or LSTM, not the plain cell.', lab: 'memory', lesson: 'recurrent-networks', source: 'js/algorithms/attention.js' },
+  { id: 'attention', title: 'Attention', task: 'Work with text and sequences', short: 'Compare a question with many keys, turn the scores into shares, and mix the values accordingly.',
+    tex: '\\text{Attention}(Q,K,V)=\\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V', idea: 'A room full of people with name badges. You listen most to those whose badge fits your question.',
+    good: ['Every word can reach every other word in one step', 'All words are calculated at the same time', 'The shares can be looked at'], bad: ['The work grows with the square of the length', 'Does not know the order of the words by itself', 'The shares are a hint, not an explanation'],
+    use: 'Whenever a model has to pick what matters from many things. The heart of the transformer.', lab: 'attention', lesson: 'self-attention', source: 'js/algorithms/attention.js' },
+  { id: 'transformer', title: 'Transformer', task: 'Work with text and sequences', short: 'Blocks that first look around and then think, stacked many times. Every part only adds something.',
+    tex: 'x\\leftarrow x+\\text{Attention}(\\text{Norm}(x)),\\qquad x\\leftarrow x+\\text{Think}(\\text{Norm}(x))', idea: 'Rounds of a working group: first everybody listens to the others, then everybody thinks alone, again and again.',
+    good: ['The best known architecture for language', 'One blueprint from a million to hundreds of billions of weights', 'Can be pretrained on plain text and adapted to many tasks'], bad: ['Hungry for data and computing', 'Long texts are expensive', 'Sounds convincing even when it is wrong'],
+    use: 'Text above all, and more and more also pictures, sound and proteins. Take a pretrained one.', lab: 'block', lesson: 'transformer-block', source: 'js/algorithms/transformer.js' },
 ];
 /** What a learner may want to do, as the filter offers it: [text to look for in `task`, label]. */
-export const TASKS = [['a number', 'Predict a number'], ['a category', 'Predict a category'], ['groups', 'Find groups'], ['dimensions', 'Reduce dimensions'], ['Forecast', 'Forecast'], ['Recommend', 'Recommend'], ['Train', 'Train a model'], ['Explain', 'Explain a model']];
-export const PLANNED = [
-  [5, ['Neural networks', 'Convolution', 'LSTM', 'Self-attention']],
-];
+export const TASKS = [['a number', 'Predict a number'], ['a category', 'Predict a category'], ['groups', 'Find groups'], ['dimensions', 'Reduce dimensions'], ['Forecast', 'Forecast'], ['Recommend', 'Recommend'], ['pictures', 'Work with pictures'], ['sequences', 'Work with text and sequences'], ['Train', 'Train a model'], ['Explain', 'Explain a model']];
+/** What is still to come, by phase: [[phase, [names]], ...]. */
+export const PLANNED = [];
