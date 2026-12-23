@@ -42,6 +42,7 @@ const ICONS = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
   back: 'M19 12H5M11 6l-6 6 6 6',
   play: 'M8 5v14l11-7z',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
   list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
 };
 export const icon = (name) =>

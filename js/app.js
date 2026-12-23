@@ -12,7 +12,7 @@ import { lessonById, moduleById } from './data/curriculum.js';
 const NAV = [
   ['Learn', [['home', 'Home'], ['path', 'Learning path'], ['courses', 'Courses']]],
   ['Practise', [['practice', 'Practice problems'], ['playground', 'Playground'], ['algorithms', 'Algorithms'], ['projects', 'Projects']]],
-  ['Look further', [['glossary', 'Glossary'], ['research', 'Research'], ['career', 'Career roadmap'], ['progress', 'My progress']]],
+  ['Look further', [['glossary', 'Glossary'], ['specializations', 'Specializations'], ['research', 'Research'], ['career', 'Career roadmap'], ['progress', 'My progress']]],
 ];
 const href = (name) => (name === 'home' ? '#/' : `#/${name}`);
 const ROUTES = {
@@ -25,6 +25,7 @@ const ROUTES = {
   playground: () => import('./views/playground.js'),
   algorithms: () => import('./views/algorithms.js'),
   projects: () => import('./views/projects.js'),
+  specializations: () => import('./views/specializations.js'),
   research: () => import('./views/research.js'),
   career: () => import('./views/career.js'),
   glossary: () => import('./views/glossary.js'),

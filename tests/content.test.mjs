@@ -8,6 +8,7 @@ import { GLOSSARY, termById } from '../js/data/glossary.js';
 import { ALGORITHMS } from '../js/data/algorithms.js';
 import { LABS, labById } from '../js/data/labs.js';
 import { PROJECTS, projectById } from '../js/data/projects.js';
+import { TRACKS, trackById } from '../js/data/tracks.js';
 import { sameOutput, checkFill, checkOrder, shuffled } from '../js/practice-check.js';
 import { buildIndex, query } from '../js/search.js';
 
@@ -36,13 +37,14 @@ function reaches(ex) {
 /** Every internal address the site can produce must lead somewhere. */
 function resolves(href) {
   const [name = '', id, section] = href.replace('#/', '').split('/');
-  if (!id) return ['', 'start', 'path', 'courses', 'practice', 'playground', 'algorithms', 'projects', 'research', 'career', 'glossary', 'progress'].includes(name);
+  if (!id) return ['', 'start', 'path', 'courses', 'practice', 'playground', 'algorithms', 'projects', 'specializations', 'research', 'career', 'glossary', 'progress'].includes(name);
   if (name === 'learn') return Boolean(lessonById(id)) && (!section || parse(read(lessonById(id).file)).some((n) => n.id === section));
   if (name === 'courses') return Boolean(moduleById(id));
   if (name === 'playground') return Boolean(labById(id)?.live);
   if (name === 'algorithms') return ALGORITHMS.some((a) => a.id === id);
   if (name === 'practice') return PRACTICE_BANK.some((t) => t.id === id);
   if (name === 'projects') return Boolean(projectById(id));
+  if (name === 'specializations') return Boolean(trackById(id));
   if (name === 'glossary') return Boolean(termById(id));
   return false;
 }

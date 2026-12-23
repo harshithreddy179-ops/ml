@@ -11,7 +11,8 @@ export const PACES = {
 export const REVIEW_GAPS = [1, 3, 7, 16, 35]; // days until the next review, by box
 const XP = { lesson: 50, quiz: 10, exercise: 20, lab: 20, project: 100 };
 
-export const blank = () => ({ v: 1, theme: 'system', explain: true, pace: 'light', daysPerWeek: 2, lessons: {}, quizzes: {}, exercises: {}, labs: {}, cards: {}, roadmap: {}, places: {}, bookmarks: [], events: [], last: null });
+export const AIMS = ['data', 'engineer', 'applied', 'research', 'systems']; // where a year may lead: js/data/roadmap.js
+export const blank = () => ({ v: 1, theme: 'system', explain: true, pace: 'light', daysPerWeek: 2, goal: 'engineer', yearHours: 5, lessons: {}, quizzes: {}, exercises: {}, labs: {}, cards: {}, roadmap: {}, places: {}, bookmarks: [], events: [], last: null });
 
 export const dayKey = (time = Date.now()) => {
   const d = new Date(time);
@@ -60,6 +61,8 @@ export function validate(raw) {
   if (['system', 'light', 'dark'].includes(raw.theme)) out.theme = raw.theme;
   if (typeof raw.explain === 'boolean') out.explain = raw.explain;
   if (Object.hasOwn(PACES, raw.pace)) out.pace = raw.pace;
+  if (AIMS.includes(raw.goal)) out.goal = raw.goal;
+  if (int(raw.yearHours, 1, 20)) out.yearHours = raw.yearHours;
   if (int(raw.daysPerWeek, 1, 7)) out.daysPerWeek = raw.daysPerWeek;
   const copy = (from, to, clean) => {
     if (!isObject(from)) return;

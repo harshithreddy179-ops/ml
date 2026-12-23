@@ -5,6 +5,7 @@ import { LABS } from './data/labs.js';
 import { PROJECTS } from './data/projects.js';
 import { PRACTICE } from './data/practice-topics.js';
 import { ALGORITHMS } from './data/algorithms.js';
+import { TRACKS } from './data/tracks.js';
 
 const PAGES = [
   ['Home', '#/', 'The front page', 'start'], ['Find your starting point', '#/start', 'Descriptions and a few questions that tell you where to begin', 'placement test level beginner where to begin'],
@@ -12,7 +13,7 @@ const PAGES = [
   ['Practice problems', '#/practice', 'Short problems by topic', 'exercises questions'], ['Playground', '#/playground', 'All laboratories', 'labs experiments interactive'],
   ['Algorithms', '#/algorithms', 'What each one does, when to use it, and its code', 'reference list compare'], ['Projects', '#/projects', 'Things to build, from first steps to research', 'portfolio build ideas'],
   ['Glossary', '#/glossary', 'Every term in plain words', 'definitions dictionary meaning'], ['Research', '#/research', 'How to read papers, and which to read first', 'papers'],
-  ['Career roadmap', '#/career', 'What the foundations get you, and what they do not', 'job interview salary work'], ['My progress', '#/progress', 'Finished lessons, reviews, bookmarks, export and import', 'xp streak achievements backup reset goal'],
+  ['Specializations', '#/specializations', 'Ten directions to go deep in, each with its own path', 'tracks fields specialise'], ['Career roadmap', '#/career', 'A year planned by your hours, and what the foundations do not give you', 'job interview work twelve months plan'], ['My progress', '#/progress', 'Finished lessons, reviews, bookmarks, export and import', 'xp streak achievements backup reset goal'],
 ];
 
 export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
@@ -25,6 +26,7 @@ export function buildIndex() {
   LABS.filter((l) => l.live).forEach((l) => put('Lab', l.title, l.text, `#/playground/${l.id}`, l.topics, 5));
   PRACTICE.forEach(([id, title, topics]) => put('Practice', `Practice: ${title}`, topics, `#/practice/${id}`, 'problems exercises', 2));
   ALGORITHMS.forEach((a) => put('Algorithm', a.title, a.short, `#/algorithms/${a.id}`, '', 3));
+  TRACKS.forEach((t) => put('Direction', t.name, t.line, `#/specializations/${t.id}`, `specialization ${t.day}`, 3));
   GLOSSARY.forEach((g) => put('Term', g.term, g.plain, `#/glossary/${g.id}`, '', 4));
   MODULES.forEach((m) => put('Module', m.title, isLive(m) ? m.why : `Planned for phase ${m.phase}. ${m.why}`, `#/courses/${m.id}`, m.topics.join(' '), 1));
   PROJECTS.forEach(([level, , list]) => list.forEach(([title, , text, id]) => put('Project', title, id ? text : `Planned. ${text}`, id ? `#/projects/${id}` : '#/projects', level, id ? 4 : 0)));
