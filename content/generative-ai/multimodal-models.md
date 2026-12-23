@@ -147,6 +147,17 @@ with torch.no_grad():
         print(f"{wish:17} {np.sum(found == wish):2}{note}")
 ```
 
+```output
+which digit? right: 90%
+
+search            right among the first ten
+a thin three      10
+a thick nine      10
+a thick two        8  never seen together
+a thick four       5  never seen together
+a thin seven       9  never seen together
+```
+
 ::: lines
 pens = np.where(ink > usual[y], "thick", "thin") | A digit with more ink than usual for its kind is called thick. That is our invented caption
 nn.EmbeddingBag(len(vocab), 64) | The simplest possible ear: one arrow for each word, and their average for the sentence. CLIP uses a transformer here
@@ -193,6 +204,15 @@ print(f"cat or dog: {right.sum()} of {len(files)} right\n")
 for j, wish in enumerate(wishes, start=len(kinds)):
     best = table[:, j].topk(3).indices
     print(f"{wish:24}", *[files[i][5:12] for i in best])
+```
+
+```output
+cat or dog: 199 of 200 right
+
+a sleeping cat           cat_070 cat_014 cat_052
+a very fluffy white dog  dog_053 dog_023 dog_057
+a dog with a ball        dog_090 dog_074 dog_026
+a dog without a ball     dog_074 dog_090 dog_026
 ```
 
 ::: lines

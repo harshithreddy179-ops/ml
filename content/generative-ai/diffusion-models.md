@@ -177,6 +177,40 @@ nearest = torch.cdist(x, x).kthvalue(2, dim=1).values.mean()
 print(f"real digits{100:11}%{variety(x, y):10.1f}{nearest:11.1f}")
 ```
 
+```output
+after 0 of 20 steps
+ ▄   ▄▄▄        █▀  ▀ ██▄▄█    █▀▄▀ ▄▄   █▀█▀█  
+▄ ▀▀█▀ ▀  ▄▀ █  █▄  ▄▄███▄▀▄  ▀█▄▀█▀██  ▄ ▀ ▄▄█▀
+▀▄▀ █▀█   ██▀ ▀  ▀  █▄▄   ▀▀  ▀▄▄ █▀▀█  ▄ ██▄▄ ▄
+▄█▀ █▀▀▀  █ ▀█▀██▄  █▀██▄█ ▄  █▀▀▄   █  █▄▀█▄▀▀ 
+
+after 10 of 20 steps
+   ▄█▄        ▄ ▀     ███ ▄    █▀▀▀▄     █ █▀█  
+  ▀  ▀ ▀     █▄  ▄    ▀██▄ ▄   ▀ ▀█▀██    █▀▄▄█▀
+▀▀█ ▄ █   ▄▀▀ ▀  ▀   ▄▄▀   ▀  ▀   █▀     ▄█▄▄█  
+ ▄▀██▀▀▀  ▄ ▀█▀██▄  ▄▀██▄▄▄▄   ▀█▄▄▀    ▀  ▀█   
+
+after 14 of 20 steps
+  ▄▄█▄       █        ███      ▄█▀▀▄       ▄▀   
+  ▀  ▀       █▄       ▀▄█         █▀      █▀ ▄▄ 
+ ▀█   █     ▀▀▀       ▄█▀         ▀▀     ▄█▄▄█  
+  ▀██▀    ▄ ▀█▀██▄    ██▄▄▄     █▄▄▀       ▀█   
+
+after 20 of 20 steps
+  ▄██▄       █        ███       █▀█▄       ▄█   
+  █  ▀       █▄       ▀ █         █▀      █▀ ▄▄ 
+  █   █      ▀█       ▄█▀         ▀█     ▄█▄▄█  
+  ▀██▀       ████▄    ██▄▄▄     █▄▄█      ▀▀█   
+
+guidance steps  as wished  variety  nearest real
+    0      20       11%       4.8        2.8
+    1      20       98%       3.6        2.2
+    2      20      100%       3.6        2.0
+    8      20      100%       4.9        2.8
+    2       2      100%       2.7        1.9
+real digits        100%       4.5        2.1
+```
+
 ::: lines
 mixed = (1 - t)[:, None] * x[i] + t[:, None] * noise | The mixture. Every picture in the pile gets its own share of noise
 waves = t[:, None] * 2 ** torch.arange(8) | Tells the network the time as a pattern of waves, as for the positions in a [transformer](#/learn/multi-head-and-positions)
@@ -186,7 +220,7 @@ p = p - (without + guidance * (wanted - without)) / steps | One small step back,
 nearest = torch.cdist(x, x).kthvalue(2, dim=1).values.mean() | For real digits we take the second nearest, because the nearest is the digit itself
 :::
 
-These digits are not copies. The network made them out of random numbers. Now the table. *Variety* is the mean distance between pictures of the same digit, *nearest real* the distance to the most similar real one. Without guidance (0), the painter ignores the wish. With too much guidance (8), its digits are clear, but far away from everything real. With only 2 steps, they all look alike: the blurred average.
+These digits are not copies. The network made them out of random numbers. Now the table. *Variety* is the mean distance between pictures of the same digit, *nearest real* the distance to the most similar real one. Without guidance (0), the painter ignores the wish. With too much guidance (8), its digits are clear, but exaggerated: they move away from each other and also from everything real. With only 2 steps, they all look alike: the blurred average.
 
 ## The same thing with a library
 
@@ -234,6 +268,11 @@ judge = KNeighborsClassifier(3).fit(x.flatten(1), data.target)
 right = (judge.predict(p.flatten(1)) == wish.numpy()).mean()
 print(f"numbers: {sum(q.numel() for q in model.parameters()):,}")
 print(f"read as wished: {right:.0%}")
+```
+
+```output
+numbers: 635,681
+read as wished: 100%
 ```
 
 ::: lines
@@ -297,7 +336,7 @@ There is no collection inside. The model has a few billion numbers and has seen 
   {"t":"The noise was too weak","why":"At the start it is always pure noise."},
   {"t":"The computer calculates too imprecisely","why":"More exact numbers would give the same average."}]},
  {"id":"q3","q":"You raise the guidance from 2 to 8. What do you expect?","options":[
-  {"t":"More variety","why":"The opposite: all pictures are pushed in the same direction."},
+  {"t":"Digits that look more like real ones","why":"The opposite. In our table, the distance to the nearest real digit grows from 2.0 to 2.8."},
   {"t":"The painting takes four times as long","why":"The network is still asked twice for each step."},
   {"t":"Pictures that fit the wish very clearly, but look exaggerated","ok":true,"why":"Clearer, less natural. In the laboratory, the distance to real digits nearly tripled."}]}
 ]
@@ -307,7 +346,7 @@ There is no collection inside. The model has a few billion numbers and has seen 
 
 - Mix real pictures with noise and train a network to find the way back.
 - Paint by starting with pure noise and taking many small steps.
-- Guidance exaggerates the wish: clearer, but less natural and less varied.
+- Guidance exaggerates the wish: clearer, but less natural.
 - Large models do the same with compressed pictures, sentences and transformers.
 
 ## Further reading

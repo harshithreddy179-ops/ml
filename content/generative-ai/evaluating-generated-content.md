@@ -124,6 +124,21 @@ for number in (100, 3000):
               f"{seen[2]:7.0f} to{seen[37]:5.0f}{truth[name]:7}")
 ```
 
+```output
+100 votes      points   range     truth
+   A            107     33 to  205    100
+   B             88     18 to  153     60
+   C             57     17 to  126     40
+   D              6    -70 to   88    -50
+   E           -257   -368 to -185   -150
+3000 votes      points   range     truth
+   A             96     84 to  109    100
+   B             70     53 to   84     60
+   C             39     22 to   47     40
+   D            -51    -60 to  -31    -50
+   E           -155   -170 to -141   -150
+```
+
 ::: lines
 p = 1 / (1 + 10 ** ((truth[b] - truth[a]) / 400)) | The chance that a wins, from the difference of the points
 wins, weight = 0.5, 1 / (strength[me] + 1) | Everybody starts with half a win and half a defeat against an average opponent. Otherwise, somebody who has won all of three duels would be infinitely strong
@@ -168,6 +183,15 @@ crowds = {
 }
 for name, crowd in crowds.items():
     print(f"{name:22}{abs(distance(first, crowd)):6.2f}")
+```
+
+```output
+other real digits       0.07
+slightly noisy          0.34
+blurred                 1.60
+only ones and sevens    2.61
+ten digits, 80 times    3.46
+copies of the first     0.00
 ```
 
 ::: lines
