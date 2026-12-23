@@ -1,0 +1,218 @@
+{
+ "note": "Invented for this site. These people do not exist, and neither does the job.",
+ "job": "Junior data analyst",
+ "wishes": [
+  {
+   "id": "python",
+   "text": "knows the programming language Python"
+  },
+  {
+   "id": "sql",
+   "text": "has written SQL queries"
+  },
+  {
+   "id": "charts",
+   "text": "has made charts or dashboards"
+  },
+  {
+   "id": "statistics",
+   "text": "has studied statistics or used statistical tests"
+  },
+  {
+   "id": "team",
+   "text": "has worked together with other people on a project"
+  },
+  {
+   "id": "explain",
+   "text": "has explained something to other people"
+  }
+ ],
+ "resumes": [
+  {
+   "name": "Asha Verma",
+   "city": "Pune",
+   "part": "try",
+   "lines": [
+    "Bachelor of Statistics, 2024. Final paper on tests for small samples.",
+    "Internship at a dairy company, six months: wrote Python scripts that clean the daily delivery lists.",
+    "Built a dashboard that shows the milk quantities of 40 villages.",
+    "Presented the dashboard to the farmers’ council every month.",
+    "Worked with two other interns on the project."
+   ],
+   "shows": [
+    "python",
+    "charts",
+    "statistics",
+    "team",
+    "explain"
+   ]
+  },
+  {
+   "name": "Daniel Okoye",
+   "city": "Nagpur",
+   "part": "try",
+   "lines": [
+    "Diploma in computer applications, 2023.",
+    "Two years in the office of a bus company: writes SQL queries for the monthly report on delays.",
+    "Reduced the time for this report from two days to three hours.",
+    "Volunteers as a football coach for children."
+   ],
+   "shows": [
+    "sql"
+   ]
+  },
+  {
+   "name": "Meera Pillai",
+   "city": "Kochi",
+   "part": "try",
+   "lines": [
+    "Bachelor of Commerce, 2022.",
+    "Assistant in a bank branch: explains loans and account rules to customers.",
+    "Evening course in Python: a program that sorts bank messages by topic.",
+    "Drew charts of the branch’s customer numbers for the manager."
+   ],
+   "shows": [
+    "python",
+    "charts",
+    "explain"
+   ]
+  },
+  {
+   "name": "Jonas Weber",
+   "city": "Bengaluru",
+   "part": "try",
+   "lines": [
+    "Master of Physics, 2023. Thesis: statistical analysis of 12,000 measurements of a weather balloon.",
+    "Programs in Python and C.",
+    "Member of a group of five students that built the balloon.",
+    "Plays the violin."
+   ],
+   "shows": [
+    "python",
+    "statistics",
+    "team"
+   ]
+  },
+  {
+   "name": "Fatima Sheikh",
+   "city": "Lucknow",
+   "part": "try",
+   "lines": [
+    "Bachelor of Geography, 2024.",
+    "Internship at the city planning office: maps and diagrams of traffic on 30 streets.",
+    "Asked shop owners about their needs and explained the plans to them at three public evenings.",
+    "Good knowledge of spreadsheet programs."
+   ],
+   "shows": [
+    "charts",
+    "explain"
+   ]
+  },
+  {
+   "name": "Ravi Kulkarni",
+   "city": "Nashik",
+   "part": "try",
+   "lines": [
+    "Bachelor of Computer Science, 2024.",
+    "Student project with three friends: a website for a library, with a PostgreSQL database and SQL queries written by hand.",
+    "Wrote the server in Python.",
+    "Won second place at the college programming contest."
+   ],
+   "shows": [
+    "python",
+    "sql",
+    "team"
+   ]
+  },
+  {
+   "name": "Lena Fernandes",
+   "city": "Panaji",
+   "part": "try",
+   "lines": [
+    "Bachelor of Psychology, 2023.",
+    "Research assistant for one year: planned a survey with 300 people and compared the groups with t-tests.",
+    "Wrote a short summary of the results for the parents who took part.",
+    "Speaks four languages."
+   ],
+   "shows": [
+    "statistics",
+    "explain"
+   ]
+  },
+  {
+   "name": "Karan Singh",
+   "city": "Jaipur",
+   "part": "try",
+   "lines": [
+    "Hotel school, 2019.",
+    "Five years as a cook in a restaurant with 80 seats.",
+    "Orders food, plans the working hours and trains new kitchen helpers.",
+    "Looks for a new start in an office."
+   ],
+   "shows": [
+    "team",
+    "explain"
+   ]
+  },
+  {
+   "name": "Nadia Haddad",
+   "city": "Surat",
+   "part": "sealed",
+   "lines": [
+    "Bachelor of Economics, 2023.",
+    "Internship at a textile company: queried the sales database with SQL and drew the weekly charts for the sales team.",
+    "Compared two advertisements with a statistical test.",
+    "Taught mathematics to school children in the evenings."
+   ],
+   "shows": [
+    "sql",
+    "charts",
+    "statistics",
+    "explain"
+   ]
+  },
+  {
+   "name": "Tomas Novak",
+   "city": "Mysuru",
+   "part": "sealed",
+   "lines": [
+    "Trained electrician, 2018.",
+    "Six years on building sites.",
+    "Learns Python with a free online course and has written a program that plans his tours.",
+    "Repairs old radios."
+   ],
+   "shows": [
+    "python"
+   ]
+  },
+  {
+   "name": "Ishita Bose",
+   "city": "Kolkata",
+   "part": "sealed",
+   "lines": [
+    "Bachelor of Journalism, 2022.",
+    "Two years at a local newspaper: wrote 200 articles about schools and hospitals.",
+    "Made the election maps and bar charts for the website together with two colleagues.",
+    "Moderated discussions with readers."
+   ],
+   "shows": [
+    "charts",
+    "team"
+   ]
+  },
+  {
+   "name": "Omar Farooq",
+   "city": "Indore",
+   "part": "sealed",
+   "lines": [
+    "Bachelor of Pharmacy, 2024.",
+    "Worked in a pharmacy for one year and advised customers about their medicines.",
+    "Kept the stock list in a spreadsheet.",
+    "Captain of the college cricket team."
+   ],
+   "shows": [
+    "explain"
+   ]
+  }
+ ]
+}
