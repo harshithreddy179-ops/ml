@@ -1,5 +1,5 @@
 {
- "note": "Invented for this site. The town, the newspapers and all people are made up.",
+ "note": "The reports are invented for this site: the town, the newspapers and all people are made up. The summaries were really written by Flan-T5 Base (December 2026). “true” was decided by hand: does everything in it stand in the reports of this event?",
  "reports": [
   {
    "paper": "Marlepur Courier",
@@ -84,6 +84,320 @@
    "title": "A cup for the town hall",
    "text": "The football team of the women of Marlepur will show its cup in the town hall on Friday. It won the district final against Dornagar on Sunday, 3 to 2. Mayor Leela Raman has invited the players and their families.",
    "event": "cup"
+  }
+ ],
+ "summaries": [
+  {
+   "event": "bridge",
+   "asked": "one sentence",
+   "text": "A new bridge has been inaugurated in a small town in the Indian state of Karnataka.",
+   "true": false
+  },
+  {
+   "event": "bridge",
+   "asked": "one sentence",
+   "text": "A new bridge has been inaugurated in Sarla, a town in the Indian state of Karnataka.",
+   "true": false
+  },
+  {
+   "event": "bridge",
+   "asked": "one sentence",
+   "text": "A new bridge has been inaugurated on the Sarla River in the Indian state of Karnataka.",
+   "true": false
+  },
+  {
+   "event": "bridge",
+   "asked": "one sentence",
+   "text": "A new bridge over a river in the Indian state of Maharashtra has been inaugurated in the eastern part of the town.",
+   "true": false
+  },
+  {
+   "event": "bridge",
+   "asked": "headline",
+   "text": "A new bridge over the Sarla River has been inaugurated in a small town in the Indian state of Karnataka.",
+   "true": false
+  },
+  {
+   "event": "bridge",
+   "asked": "headline",
+   "text": "A new bridge has been opened in Sarla, a town in the Indian state of Karnataka.",
+   "true": false
+  },
+  {
+   "event": "bridge",
+   "asked": "headline",
+   "text": "Hundreds of people walk over a new bridge in the Indian state of Karnataka",
+   "true": false
+  },
+  {
+   "event": "bridge",
+   "asked": "highlights",
+   "text": "The new bridge is 340 metres long and has two lanes for cars and a path for cyclists. The work took three years and cost 48 crore rupees.",
+   "true": true
+  },
+  {
+   "event": "bridge",
+   "asked": "highlights",
+   "text": "The new bridge, 340 metres long, was opened on Monday. It cost 52 crore rupees, more than planned. The old ferry will stop at the end of the month.",
+   "true": true
+  },
+  {
+   "event": "bridge",
+   "asked": "highlights",
+   "text": "Hundreds of people walked over the new bridge on Monday after mayor Leela Raman cut the ribbon. The 48 crore rupees were paid by the state. Lorries heavier than 20 tonnes are not allowed. Shop owners hope for more customers on the eastern bank of the Sarla.",
+   "true": true
+  },
+  {
+   "event": "bridge",
+   "asked": "highlights",
+   "text": "The new bridge is 340 metres long and has two lanes for cars and a path for cyclists. The work took three years and cost 48 crore rupees. Until now, people from the eastern part of the town had to take the ferry or drive 22 kilometres to the next bridge.",
+   "true": true
+  },
+  {
+   "event": "rain",
+   "asked": "one sentence",
+   "text": "A fire broke out in a village in the northern Indian state of Marlepur, killing at least 14 people.",
+   "true": false
+  },
+  {
+   "event": "rain",
+   "asked": "one sentence",
+   "text": "A flood warning has been issued for a village in the north-west of England.",
+   "true": false
+  },
+  {
+   "event": "rain",
+   "asked": "one sentence",
+   "text": "Water has risen to a record high in London's Market Street.",
+   "true": false
+  },
+  {
+   "event": "rain",
+   "asked": "one sentence",
+   "text": "A fire brigade has pumped water out of 60 cellars in the town of Marlepur.",
+   "true": true
+  },
+  {
+   "event": "rain",
+   "asked": "headline",
+   "text": "Hundreds of people evacuated after a torrential rainstorm in the Indian city of Marlepur.",
+   "true": false
+  },
+  {
+   "event": "rain",
+   "asked": "headline",
+   "text": "Flooding flooded the market street in Chelmsford, County Down, on Tuesday night.",
+   "true": false
+  },
+  {
+   "event": "rain",
+   "asked": "headline",
+   "text": "Water stands knee-high in market street after rain of Tuesday night",
+   "true": true
+  },
+  {
+   "event": "rain",
+   "asked": "headline",
+   "text": "Rain falls on Marlepur, more than in any night since 1998",
+   "true": true
+  },
+  {
+   "event": "rain",
+   "asked": "highlights",
+   "text": "118 millimetres of rain fell on Marlepur, more than in any night since 1998. All 14 schools stay closed until Thursday.",
+   "true": true
+  },
+  {
+   "event": "rain",
+   "asked": "highlights",
+   "text": "The rain of Tuesday night has flooded the market street. The 14 schools of the town are closed until Thursday. The fire brigade is still pumping water out of cellars.",
+   "true": true
+  },
+  {
+   "event": "rain",
+   "asked": "highlights",
+   "text": "Water stood knee-high in the market street after the rain of Tuesday night. 12 schools are closed until Thursday. The weather office expects more rain at the weekend, but much less than this time.",
+   "true": true
+  },
+  {
+   "event": "rain",
+   "asked": "highlights",
+   "text": "118 millimetres of rain fell on Marlepur on Tuesday night, more than in any night since 1998. All 14 schools are closed until Thursday, and buses do not run through the market street. The weather office expects more rain at the weekend, but much less than this time.",
+   "true": true
+  },
+  {
+   "event": "power",
+   "asked": "one sentence",
+   "text": "A hospital in the northern Indian state of Karnataka has been forced to shut down after a tree fell on a power line.",
+   "true": false
+  },
+  {
+   "event": "power",
+   "asked": "one sentence",
+   "text": "A power cut in the Indian state of Maharashtra has left 9,000 homes without electricity.",
+   "true": false
+  },
+  {
+   "event": "power",
+   "asked": "one sentence",
+   "text": "A power company has apologized after a tree fell on a power line.",
+   "true": true
+  },
+  {
+   "event": "power",
+   "asked": "one sentence",
+   "text": "A fallen tree has caused a power cut in the north of Marlepur.",
+   "true": true
+  },
+  {
+   "event": "power",
+   "asked": "headline",
+   "text": "Hundreds of homes have been left without electricity for two hours after a tree fell on a power line near a railway station.",
+   "true": false
+  },
+  {
+   "event": "power",
+   "asked": "headline",
+   "text": "Trains stop for 40 minutes because of power failure in Marlepur",
+   "true": true
+  },
+  {
+   "event": "power",
+   "asked": "highlights",
+   "text": "9,000 homes in the north of Marlepur had no electricity for two hours. A tree had fallen on a power line near the railway station. The hospital used its own generator.",
+   "true": true
+  },
+  {
+   "event": "power",
+   "asked": "highlights",
+   "text": "A fallen tree has caused a power cut in the north of Marlepur. About 9,000 homes had no electricity on Wednesday evening. Trains stopped for 40 minutes because the signals had failed. The power company wants to cut the trees along its lines in January.",
+   "true": true
+  },
+  {
+   "event": "power",
+   "asked": "highlights",
+   "text": "The north of the town had no electricity on Wednesday evening. The reason was a tree that had fallen on a power line. Restaurants served their guests by candlelight. The power company has apologized.",
+   "true": true
+  },
+  {
+   "event": "power",
+   "asked": "highlights",
+   "text": "A fallen tree has caused a power cut in the north of Marlepur. Trains stopped for 40 minutes, because the signals had failed. The power company wants to cut the trees along its lines in January.",
+   "true": true
+  },
+  {
+   "event": "library",
+   "asked": "one sentence",
+   "text": "A new library has opened in a small town in Pakistan's north-eastern Pakistani province.",
+   "true": false
+  },
+  {
+   "event": "library",
+   "asked": "one sentence",
+   "text": "The Marlepur Library is to reopen to the public.",
+   "true": true
+  },
+  {
+   "event": "library",
+   "asked": "headline",
+   "text": "A new library opens in a small town in the Indian state of Karnataka.",
+   "true": false
+  },
+  {
+   "event": "library",
+   "asked": "headline",
+   "text": "The Marlepur library is to reopen in spring.",
+   "true": false
+  },
+  {
+   "event": "library",
+   "asked": "headline",
+   "text": "Marlepur's new library opens on Saturday",
+   "true": true
+  },
+  {
+   "event": "library",
+   "asked": "highlights",
+   "text": "The town library opens again on Saturday after 14 months of building work. It has 20,000 books, 45 places for reading and a room for children. The library card is free for everybody under 18.",
+   "true": true
+  },
+  {
+   "event": "library",
+   "asked": "highlights",
+   "text": "Marlepur library will be open until nine in the evening from Monday to Friday. Director Farah Siddiqui has bought 3,000 new books.",
+   "true": true
+  },
+  {
+   "event": "library",
+   "asked": "highlights",
+   "text": "Marlepur town library opens again on Saturday after 14 months of building work. It has 20,000 books, 45 places for reading and a room for children. The library card is free for everybody under 18.",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "one sentence",
+   "text": "The women's football team of Marlepur has won the district cup for the first time.",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "one sentence",
+   "text": "Dornagar women's football team has won their first district cup game of the season.",
+   "true": false
+  },
+  {
+   "event": "cup",
+   "asked": "one sentence",
+   "text": "The women's football team of Marlepur will show its cup in the town hall on Friday.",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "headline",
+   "text": "Marlepur beats Dornagar in district cup final",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "headline",
+   "text": "Dornagar wins district cup final",
+   "true": false
+  },
+  {
+   "event": "cup",
+   "asked": "headline",
+   "text": "Marlepur women's football team to show its cup in town hall",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "headline",
+   "text": "Women's football team of Marlepur wins district cup",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "highlights",
+   "text": "Marlepur women's football team wins district cup for first time. It beat Dornagar 3 to 2 in final.",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "highlights",
+   "text": "Nisha Toppo and her team scored three times in the final of the district cup on Sunday. Coach Anita Bose said nobody had given up.",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "highlights",
+   "text": "Marlepur women's football team will show its cup in town hall on Friday. It won the district final against Dornagar on Sunday, 3 to 2.",
+   "true": true
+  },
+  {
+   "event": "cup",
+   "asked": "highlights",
+   "text": "The women's football team of Marlepur won the district cup for the first time. It beat Dornagar 3 to 2 in the final on Sunday. The team will show its cup in the town hall on Friday.",
+   "true": true
   }
  ]
 }
